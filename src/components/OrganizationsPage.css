@@ -143,4 +143,6 @@
 .org-aud h2.org-kicker{margin:0 0 14px}
 .org-aud-paras{max-width:760px;margin:0 auto 26px;text-align:center}
 .org-aud-paras p{font-size:18px;line-height:1.6;color:var(--muted);margin:0 0 14px}
-.org-aud-paras .org-btn{margin-top:6px}
+.org-list-link{max-width:900px;margin:12px auto 0;text-align:end}
+.org-btn-outline{padding:9px 18px;border:1.5px solid var(--blue);color:var(--blue);background:transparent}
+.org-btn-outline:hover{background:var(--blue);color:white}

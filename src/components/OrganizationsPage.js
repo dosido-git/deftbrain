@@ -28,12 +28,13 @@ const AUDIENCES = [
   { key:'credit-unions', icon:'🏦', eyebrow:'Credit unions',
     paras:['Important financial decisions are usually made far from the branch: weighing dealer add-ons, comparing repair quotes or wondering why an alert says an account is locked.',
       'Give members practical help with money—and other—quandaries they face regularly.',
-      'DeftBrain guides them (deftly) through these and many other challenges. Help is always available and, should they need it, your member-services number is right there.'],
+      'DeftBrain guides them (deftly) through these and many other challenges. Help is always available and, should they need it, your member-services number is too.'],
     tools:['ScamRadar','BillRescue','BuyWise','UpsellShield','QuoteCheck','MarkupDetective','MoneyDiplomat','ContractDecoder','FakeReviewDetective'] },
-  { key:'libraries', icon:'📚', eyebrow:'Libraries', title:'A starting point for questions that arrive after the desk closes.',
-    moments:'A letter from a government office. A lease to read by Friday. What to ask the doctor. A book whose title won’t come.',
-    copy:'Extend the library’s role as a trusted source of practical information, in plain language and in 13 languages, with reader’s advisory and the reference desk one click away.',
-    packages:['everyday-paperwork','judging-what-you-read','ideas-and-diversions'], tools:['ResearchDecoder','PlainTalk','TipOfTongue','DocumentDetective','Bookmark','SignalVsNoise','PronounceItRight','HistoryToday','DoctorVisitPrep'] },
+  { key:'libraries', icon:'📚', eyebrow:'Libraries',
+    paras:['Provide your patrons with personal assistance after the reference desk closes.',
+      'DeftBrain can help patrons decipher a dense document, settle a dispute or ignite a creative spark.',
+      'Extend the library’s reach and make a positive difference in their lives while remaining just a click or a call away.'],
+    tools:['ResearchDecoder','PlainTalk','TipOfTongue','DocumentDetective','Bookmark','SignalVsNoise','RoommateCourt','HistoryToday','NameStorm'] },
   { key:'education', icon:'🎓', eyebrow:'Higher education', title:'Help students with everything outside the syllabus.',
     moments:'A first lease. A roommate standoff. Four deadlines in one week. A hard stretch they can’t quite name.',
     copy:'Give students practical help at any hour, alongside student services and the counseling center, never instead of them. Works for first-year programs, housing, career centers and adult education.',
@@ -151,7 +152,7 @@ export default function OrganizationsPage({ allTools = [] }) {
 
       <section className="org-section org-soft" aria-labelledby="org-who-title">
         <div className="org-shell">
-          <div className="org-section-heading centered"><h2 id="org-who-title">Built for organizations that help people.</h2><p>For example:</p></div>
+          <div className="org-section-heading centered"><h2 id="org-who-title">Built for organizations that help people.</h2></div>
           <nav className="org-tabs" aria-label="Kinds of organization">{AUDIENCES.map(a => <a key={a.key} href={`/organizations#${a.key}`}><span aria-hidden="true">{a.icon}</span>{a.eyebrow}</a>)}</nav>
         </div>
       </section>
@@ -163,8 +164,7 @@ export default function OrganizationsPage({ allTools = [] }) {
               <span className="org-aud-icon" aria-hidden="true">{a.icon}</span>
               {a.paras ? (<>
                 <h2 className="org-kicker" id={`org-aud-${a.key}`}>{a.eyebrow.toUpperCase()}</h2>
-                <div className="org-aud-paras">{a.paras.map(t => <p key={t}>{t}</p>)}
-                  <a className="org-btn org-btn-primary" href={`mailto:Org@deftbrain.com?subject=${encodeURIComponent(`DeftBrain pilot: ${a.eyebrow}`)}`}>Discuss a pilot →</a></div>
+                <div className="org-aud-paras">{a.paras.map(t => <p key={t}>{t}</p>)}</div>
               </>) : (<>
               <div className="org-kicker">{a.eyebrow.toUpperCase()}</div>
               <h2 className="org-aud-title" id={`org-aud-${a.key}`}>{a.title}</h2>
@@ -177,7 +177,6 @@ export default function OrganizationsPage({ allTools = [] }) {
                   <p>{a.copy}</p>
                   <h3>Packages that fit</h3>
                   <ul>{a.packages.map(id => pkgById[id] && <li key={id}><Link className="org-text-link" to={`/partners/packages/${id}`}>{pkgById[id].title}</Link></li>)}</ul>
-                  <a className="org-btn org-btn-primary" href={`mailto:Org@deftbrain.com?subject=${encodeURIComponent(`DeftBrain pilot: ${a.eyebrow}`)}`}>Discuss a pilot →</a>
                 </div>
               </div>
               </>)}
@@ -189,6 +188,7 @@ export default function OrganizationsPage({ allTools = [] }) {
                   <span className="org-scramble-pop" aria-hidden="true"><img src={`/scramble/${t.id}.webp`} alt="" loading="lazy" onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} /><b>{t.tagline}</b></span>
                 </Link>
               ))}</div>
+              <p className="org-list-link"><a className="org-btn org-btn-outline" href="/all-tools">See the list</a></p>
             </div>
           </section>
         );
@@ -200,7 +200,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       </section>
 
       <section className="org-section org-shell org-pilot" id="pilot">
-        <div><div className="org-kicker">START SMALL</div><h2>Start with a 90-day pilot.</h2><p>One package, your own page and everything you need to launch it. At the end, look at what people actually used and decide whether DeftBrain belongs in the resources you provide.</p><a className="org-btn org-btn-primary" href="mailto:Org@deftbrain.com?subject=DeftBrain%20Organization%20Pilot">Discuss a pilot →</a><p className="org-partner-link"><a className="org-text-link" href="#pricing">See pricing →</a></p><p className="org-partner-link"><Link className="org-text-link" to="/partners">Everything partners get is in the Partner Center →</Link></p><p className="org-partner-link"><Link className="org-text-link" to="/partners/sample-consortium">See a sample consortium, fully set up →</Link></p></div>
+        <div><div className="org-kicker">START SMALL</div><h2>Start with a 90-day pilot.</h2><p>One package, your own page and everything you need to launch it. At the end, look at what people actually used and decide whether DeftBrain belongs in the resources you provide.</p><p className="org-partner-link"><a className="org-text-link" href="#pricing">See pricing →</a></p><p className="org-partner-link"><Link className="org-text-link" to="/partners">Everything partners get is in the Partner Center →</Link></p><p className="org-partner-link"><Link className="org-text-link" to="/partners/sample-consortium">See a sample consortium, fully set up →</Link></p></div>
         <div className="org-pilot-points">
           <article><h3>Pick a package</h3><p>{CENTER.packages.length} ready packages, from scams and bills to leases, health visits, work conversations and pure curiosity, each with your own help line beside it.</p><Link className="org-text-link" to="/partners#pc-packages">See the packages →</Link></article>
           <article><h3>Get your own page</h3><p>A co-branded page at deftbrain.com/for/your-name, with your name, your intro and the rest of DeftBrain one click away.</p><Link className="org-text-link" to="/for/example-cu">See a sample page →</Link></article>
