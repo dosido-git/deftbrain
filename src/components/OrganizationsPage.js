@@ -5,6 +5,7 @@ import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { TOOL_COUNT_LABEL } from '../data/toolCount';
 import CENTER from '../data/partnerCenter.json';
+import { SCRAMBLE_COLORS, SCRAMBLE_SCALE, SCRAMBLE_TILT } from './HomeIntro';
 import './OrganizationsPage.css';
 
 const MOMENTS = [
@@ -23,26 +24,28 @@ const SHOWCASE_IDS = ['MarkupDetective','ConflictCoach','DecoderRing','UpsellShi
 // Each `key` is also the section's id, so outreach can link straight to it
 // (deftbrain.com/organizations#libraries). Package ids are partnerCenter.json's.
 const AUDIENCES = [
-  { key:'credit-unions', people:'members', icon:'🏦', eyebrow:'Banks and credit unions', title:'Help members before they pay, sign or reply.',
-    moments:'A text saying their account is locked. A medical bill that looks wrong. A dealer’s add-ons. A contractor’s quote.',
-    copy:'Members already trust you with their money. DeftBrain gives them a calm place to look at a decision before it costs them, with your member-service line right beside it.',
-    packages:['pay-or-reply','money-conversations'], tools:['ScamRadar','BillRescue','BuyWise'] },
-  { key:'libraries', people:'patrons', icon:'📚', eyebrow:'Libraries', title:'A starting point for questions that arrive after the desk closes.',
+  // Owner copy 2026-11-28: paragraphs only, no headline or package list.
+  { key:'credit-unions', icon:'🏦', eyebrow:'Credit unions',
+    paras:['Important financial decisions are usually made far from the branch: weighing dealer add-ons, comparing repair quotes or wondering why an alert says an account is locked.',
+      'Give members practical help with money—and other—quandaries they face regularly.',
+      'DeftBrain guides them (deftly) through these and many other challenges. Help is always available and, should they need it, your member-services number is right there.'],
+    tools:['ScamRadar','BillRescue','BuyWise','UpsellShield','QuoteCheck','MarkupDetective','MoneyDiplomat','ContractDecoder','FakeReviewDetective'] },
+  { key:'libraries', icon:'📚', eyebrow:'Libraries', title:'A starting point for questions that arrive after the desk closes.',
     moments:'A letter from a government office. A lease to read by Friday. What to ask the doctor. A book whose title won’t come.',
     copy:'Extend the library’s role as a trusted source of practical information, in plain language and in 13 languages, with reader’s advisory and the reference desk one click away.',
-    packages:['everyday-paperwork','judging-what-you-read','ideas-and-diversions'], tools:['ResearchDecoder','PlainTalk','TipOfTongue'] },
-  { key:'education', people:'students', icon:'🎓', eyebrow:'Higher education', title:'Help students with everything outside the syllabus.',
+    packages:['everyday-paperwork','judging-what-you-read','ideas-and-diversions'], tools:['ResearchDecoder','PlainTalk','TipOfTongue','DocumentDetective','Bookmark','SignalVsNoise','PronounceItRight','HistoryToday','DoctorVisitPrep'] },
+  { key:'education', icon:'🎓', eyebrow:'Higher education', title:'Help students with everything outside the syllabus.',
     moments:'A first lease. A roommate standoff. Four deadlines in one week. A hard stretch they can’t quite name.',
     copy:'Give students practical help at any hour, alongside student services and the counseling center, never instead of them. Works for first-year programs, housing, career centers and adult education.',
-    packages:['starting-on-campus','support-wellbeing','judging-what-you-read'], tools:['LeaseTrapDetector','ConceptCoach','MentalHealthNavigator'] },
-  { key:'community', people:'the people you serve', icon:'🏘️', eyebrow:'Community organizations', title:'An approachable first step for the people you serve.',
+    packages:['starting-on-campus','support-wellbeing','judging-what-you-read'], tools:['LeaseTrapDetector','ConceptCoach','MentalHealthNavigator','RoommateCourt','TaskAvalancheBreaker','FocusPocus','SkillGapMap','ArgueSmarter','LaundroMat'] },
+  { key:'community', icon:'🏘️', eyebrow:'Community organizations', title:'An approachable first step for the people you serve.',
     moments:'A form in confusing language. A deposit a landlord won’t return. A message that might be a scam. An appointment to get ready for.',
     copy:'No account and no technical experience needed: a starting point your staff can hand anyone, with your own help line beside it.',
-    packages:['everyday-paperwork','sign-or-move-in','health-visits'], tools:['PaperworkPath','RentersDepositSaver','TicketTackler'] },
-  { key:'employers', people:'employees', icon:'🏢', eyebrow:'Employers', title:'Support people beyond the job description.',
+    packages:['everyday-paperwork','sign-or-move-in','health-visits'], tools:['PaperworkPath','RentersDepositSaver','TicketTackler','ScamRadar','WhatsThatMean','DoctorVisitTranslator','ComplaintEscalationWriter','BillRescue','PlainTalk'] },
+  { key:'employers', icon:'🏢', eyebrow:'Employers', title:'Support people beyond the job description.',
     moments:'A raise to ask for. A conflict with a coworker. A parent’s medical appointment. A bill that won’t wait for the weekend.',
     copy:'Help with the everyday problems that follow people to work, and nothing about what anyone asks is reported back to you.',
-    packages:['work-conversations','money-conversations','health-visits'], tools:['DifficultTalkCoach','MoneyDiplomat','BragSheetBuilder'] },
+    packages:['work-conversations','money-conversations','health-visits'], tools:['DifficultTalkCoach','MoneyDiplomat','BragSheetBuilder','ConflictCoach','MeetingHijackStopper','EmailUrgencyTriager','SocialBatteryAdvisor','DoctorVisitPrep','VelvetHammer'] },
 ];
 
 // No backend: the answers become an email the visitor sends from their own app.
@@ -122,7 +125,7 @@ export default function OrganizationsPage({ allTools = [] }) {
 
       <section className="org-hero org-shell">
         <div className="org-kicker">DEFTBRAIN FOR ORGANIZATIONS</div>
-        <h1>Practical guidance for the people you serve, whenever they want direction.</h1>
+        <h1>Practical guidance for the people you serve, wherever they seek direction.</h1>
         <div className="org-actions"><span>No AI expertise required.</span></div>
         <div className="org-moments" aria-label="Examples of everyday questions">
           {MOMENTS.map((m,i) => <div key={m} className={`org-moment m${i+1}`}>“{m}”</div>)}
@@ -158,6 +161,11 @@ export default function OrganizationsPage({ allTools = [] }) {
           <section key={a.key} id={a.key} tabIndex={-1} className={`org-section org-aud${i % 2 ? ' org-soft' : ''}`} aria-labelledby={`org-aud-${a.key}`}>
             <div className="org-shell">
               <span className="org-aud-icon" aria-hidden="true">{a.icon}</span>
+              {a.paras ? (<>
+                <h2 className="org-kicker" id={`org-aud-${a.key}`}>{a.eyebrow.toUpperCase()}</h2>
+                <div className="org-aud-paras">{a.paras.map(t => <p key={t}>{t}</p>)}
+                  <a className="org-btn org-btn-primary" href={`mailto:Org@deftbrain.com?subject=${encodeURIComponent(`DeftBrain pilot: ${a.eyebrow}`)}`}>Discuss a pilot →</a></div>
+              </>) : (<>
               <div className="org-kicker">{a.eyebrow.toUpperCase()}</div>
               <h2 className="org-aud-title" id={`org-aud-${a.key}`}>{a.title}</h2>
               {/* Headline across the page; the text continues in two columns under it. */}
@@ -172,9 +180,15 @@ export default function OrganizationsPage({ allTools = [] }) {
                   <a className="org-btn org-btn-primary" href={`mailto:Org@deftbrain.com?subject=${encodeURIComponent(`DeftBrain pilot: ${a.eyebrow}`)}`}>Discuss a pilot →</a>
                 </div>
               </div>
-              {/* Without this line the three cards read as the whole package. */}
-              <p className="org-aud-sample">A few of the {TOOL_COUNT_LABEL} tools {a.people} might open first. These are examples, not the package: all of DeftBrain is one click away.</p>
-              <div className="org-sample-grid">{a.tools.map(id => <ToolMiniCard key={id} tool={byId[id]} />)}</div>
+              </>)}
+              <p className="org-aud-sample">Some suggestions:</p>
+              {/* The home page's Tool Scramble look, smaller; picture preview on hover or keyboard focus only, a tap just opens the tool. */}
+              <div className="org-scramble">{a.tools.map(id => byId[id]).filter(Boolean).map((t, j) => (
+                <Link key={t.id} to={`/${t.id}`} className="org-scramble-item" style={{ '--accent': SCRAMBLE_COLORS[j % SCRAMBLE_COLORS.length], '--scale': SCRAMBLE_SCALE[j % SCRAMBLE_SCALE.length], '--tilt': `${SCRAMBLE_TILT[j % SCRAMBLE_TILT.length]}deg` }}>
+                  <span className="org-scramble-name">{t.title}</span>
+                  <span className="org-scramble-pop" aria-hidden="true"><img src={`/scramble/${t.id}.webp`} alt="" loading="lazy" onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} /><b>{t.tagline}</b></span>
+                </Link>
+              ))}</div>
             </div>
           </section>
         );
