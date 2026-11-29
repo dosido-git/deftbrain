@@ -28,7 +28,10 @@ const MAX_TRIES = 40;
 const idOf = loc => (loc.key && loc.key !== 'default' ? loc.key : loc.pathname + loc.search + loc.hash);
 const loadViews = () => { try { return JSON.parse(sessionStorage.getItem(STORE)) || {}; } catch (_) { return {}; } };
 const linksTo = href => [...document.querySelectorAll('a[href]')].filter(a => a.getAttribute('href') === href);
-const linkKey = a => { const href = a.getAttribute('href'); return { href, n: linksTo(href).indexOf(a) }; };
+// top: where the link sat in the window when clicked. Back puts it there again, so
+// content that grew or shrank above it since then can't push it off screen
+// (Organizations cards: Back landed on blank space below the fold, 2026-11-29).
+const linkKey = a => { const href = a.getAttribute('href'); return { href, n: linksTo(href).indexOf(a), top: Math.round(a.getBoundingClientRect().top) }; };
 
 function focusQuietly(el) {
   if (!el) return;
@@ -131,10 +134,13 @@ export default function RouteFocus() {
 
     const attempt = () => {
       if (saved) {
-        window.scrollTo(0, saved.y);
-        if (Math.abs(window.scrollY - saved.y) > 2) return false;
+        const a = saved.link ? linksTo(saved.link.href)[saved.link.n] : null;
+        const target = a && typeof saved.link.top === 'number'
+          ? window.scrollY + a.getBoundingClientRect().top - saved.link.top
+          : saved.y;
+        window.scrollTo(0, target);
+        if (Math.abs(window.scrollY - target) > 2) return false;
         if (saved.link) {
-          const a = linksTo(saved.link.href)[saved.link.n];
           if (a) {
             // Script focus draws no ring, so Back gave no sign of which link you
             // came from (Organizations cards, 2026-11-29). Mark it until it loses focus.
