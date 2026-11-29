@@ -113,6 +113,6 @@ async function site(pageUrl) {
 const urls = fs.readFileSync(inPath, 'utf8').split(/\s+/).filter(Boolean);
 const results = [];
 let i = 0;
-async function worker() { while (i < urls.length) { const u = urls[i++]; results.push(await site(u)); process.stderr.write(`${results.length}/${urls.length}\r`); } }
+async function worker() { while (i < urls.length) { const u = urls[i++]; try { results.push(await site(u)); } catch { results.push({ page: u, found: {} }); }  /* one malformed site must not lose the whole run */ process.stderr.write(`${results.length}/${urls.length}\r`); } }
 await Promise.all(Array.from({ length: Number(process.env.W || 6) }, worker));
 fs.writeFileSync(outPath, JSON.stringify(results, null, 1));
