@@ -22,29 +22,32 @@ const MOMENTS = [
 const SHOWCASE_IDS = ['MarkupDetective','ConflictCoach','DecoderRing','UpsellShield','DoctorVisitTranslator','ComplaintEscalationWriter','TripRecon','Mend'];
 
 // Each `key` is also the section's id, so outreach can link straight to it
-// (deftbrain.com/organizations#libraries). Owner copy 2026-11-28.
+// (deftbrain.com/organizations#libraries). Owner copy 2026-11-29; the libraries text is a draft awaiting owner review.
 const AUDIENCES = [
-  { key:'credit-unions', icon:'🏦', eyebrow:'Credit unions',
-    paras:['Important financial decisions are usually made far from the branch: weighing dealer add-ons, comparing repair quotes or wondering why an alert says an account is locked.',
-      'Give members practical help with money—and other—quandaries they face regularly.',
-      'DeftBrain guides them (deftly) through these and many other challenges. Help is always available and, should they need it, your member-services number is too.'],
+  { key:'credit-unions', icon:'🏦', eyebrow:'Banks and credit unions',
+    paras:['Important financial decisions are usually made far from the branch: weighing dealer add-ons, comparing repair quotes, wondering why an alert says an account is locked.',
+      'Give members practical help with money questions and the everyday problems around them.',
+      'DeftBrain guides them through these situations and many others. Help is always available and, when they need a person, your service line is too.'],
     tools:['ScamRadar','BillRescue','BuyWise','UpsellShield','QuoteCheck','MarkupDetective','MoneyDiplomat','ContractDecoder','FakeReviewDetective'] },
   { key:'libraries', icon:'📚', eyebrow:'Libraries',
-    paras:['Provide your patrons with personal assistance after the reference desk closes. DeftBrain can help patrons decipher a dense document, settle a dispute or ignite a creative spark.',
-      'Extend the library’s reach and make a positive difference in their lives while remaining just a click or a call away.'],
+    paras:['Patrons bring questions the catalog can’t answer: a dense letter from an insurer, a standoff with a roommate, a word on the tip of the tongue, a story that won’t get started.',
+      'DeftBrain carries the spirit of the reference desk into the hours and places it can’t reach, with practical guidance for everyday puzzles.',
+      'It’s there after closing time, with your library a click or a call away.'],
     tools:['ResearchDecoder','PlainTalk','TipOfTongue','DocumentDetective','Bookmark','SignalVsNoise','RoommateCourt','HistoryToday','NameStorm'] },
   { key:'education', icon:'🎓', eyebrow:'Higher education',
-    paras:['DeftBrain supports entire academic communities in primarily non-academic ways—time management, interpersonal relations, home and daily life—helping them focus on school or work.',
-      'Links to campus services put further support within reach.'],
+    paras:['Faculty, staff and students carry a lot outside the classroom and office: a roommate standoff, a hard conversation with an advisor, a first lease, a week of bad sleep.',
+      'DeftBrain supports academic communities in the places that are easy to overlook: time, relationships, home and daily life, and much more.',
+      'Offer students, faculty and staff practical guidance for life’s awkward, confusing and curious moments, with your counseling center or help desk a click away.'],
     tools:['LeaseTrapDetector','ConceptCoach','MentalHealthNavigator','RoommateCourt','TaskAvalancheBreaker','FocusPocus','SkillGapMap','ArgueSmarter','LaundroMat'] },
   { key:'community', icon:'🏘️', eyebrow:'Community organizations',
-    paras:['Community organizations are often expected to do everything. Although DeftBrain doesn’t do “everything,” with more than 120 tools it has something for everyone.',
-      'Broaden your staff’s support and reach by sharing a link to a tool that fits the situation. DeftBrain is there whenever a community member needs it, with your organization’s helpline close by.'],
+    paras:['Community organizations are often expected to do everything.',
+      `Few can do it all. DeftBrain fills the gaps with ${TOOL_COUNT_LABEL} ways to work through everyday situations: a confusing bill, a lease to sign, a scam that looks real, a doctor’s visit to get ready for.`,
+      'DeftBrain is there whenever it’s needed, with your organization’s helpline close by.'],
     tools:['PaperworkPath','RentersDepositSaver','TicketTackler','ScamRadar','WhatsThatMean','DoctorVisitTranslator','ComplaintEscalationWriter','BillRescue','PlainTalk'] },
   { key:'employers', icon:'🏢', eyebrow:'Employers',
-    paras:[<>Give employees practical support for the decisions they face at work <em>and</em> at home.</>,
-      'DeftBrain helps employees think through whatever situation they are encountering and provides suggestions on what to say or ask and what options are available.',
-      'It’s an always-on resource you can offer alongside your existing benefits. Personal information always remains private.'],
+    paras:['Unresolved challenges at home can have an outsize effect on work.',
+      'DeftBrain is an always-available resource you can offer alongside existing benefits. It helps employees smooth out the wrinkles in their lives, so they can bring more focus to work.',
+      'Your company’s name is on it, so employees know who provided it, with your EAP or HR contact close by.'],
     tools:['DifficultTalkCoach','MoneyDiplomat','BragSheetBuilder','ConflictCoach','MeetingHijackStopper','EmailUrgencyTriager','SocialBatteryAdvisor','DoctorVisitPrep','VelvetHammer'] },
 ];
 
