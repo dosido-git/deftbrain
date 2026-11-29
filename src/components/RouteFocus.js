@@ -141,13 +141,8 @@ export default function RouteFocus() {
         window.scrollTo(0, target);
         if (Math.abs(window.scrollY - target) > 2) return false;
         if (saved.link) {
-          if (a) {
-            // Script focus draws no ring, so Back gave no sign of which link you
-            // came from (Organizations cards, 2026-11-29). Mark it until it loses focus.
-            a.setAttribute('data-route-return', '');
-            a.addEventListener('blur', () => a.removeAttribute('data-route-return'), { once: true });
-            a.focus({ preventScroll: true });
-          }
+          // No ring on Back: the owner wants the page exactly as it was (2026-11-29).
+          if (a) a.focus({ preventScroll: true });
         }
         return true;
       }
