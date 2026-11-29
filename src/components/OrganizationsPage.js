@@ -22,31 +22,30 @@ const MOMENTS = [
 const SHOWCASE_IDS = ['MarkupDetective','ConflictCoach','DecoderRing','UpsellShield','DoctorVisitTranslator','ComplaintEscalationWriter','TripRecon','Mend'];
 
 // Each `key` is also the section's id, so outreach can link straight to it
-// (deftbrain.com/organizations#libraries). Package ids are partnerCenter.json's.
+// (deftbrain.com/organizations#libraries). Owner copy 2026-11-28.
 const AUDIENCES = [
-  // Owner copy 2026-11-28: paragraphs only, no headline or package list.
   { key:'credit-unions', icon:'🏦', eyebrow:'Credit unions',
     paras:['Important financial decisions are usually made far from the branch: weighing dealer add-ons, comparing repair quotes or wondering why an alert says an account is locked.',
       'Give members practical help with money—and other—quandaries they face regularly.',
       'DeftBrain guides them (deftly) through these and many other challenges. Help is always available and, should they need it, your member-services number is too.'],
     tools:['ScamRadar','BillRescue','BuyWise','UpsellShield','QuoteCheck','MarkupDetective','MoneyDiplomat','ContractDecoder','FakeReviewDetective'] },
   { key:'libraries', icon:'📚', eyebrow:'Libraries',
-    paras:['Provide your patrons with personal assistance after the reference desk closes.',
-      'DeftBrain can help patrons decipher a dense document, settle a dispute or ignite a creative spark.',
+    paras:['Provide your patrons with personal assistance after the reference desk closes. DeftBrain can help patrons decipher a dense document, settle a dispute or ignite a creative spark.',
       'Extend the library’s reach and make a positive difference in their lives while remaining just a click or a call away.'],
     tools:['ResearchDecoder','PlainTalk','TipOfTongue','DocumentDetective','Bookmark','SignalVsNoise','RoommateCourt','HistoryToday','NameStorm'] },
-  { key:'education', icon:'🎓', eyebrow:'Higher education', title:'Help students with everything outside the syllabus.',
-    moments:'A first lease. A roommate standoff. Four deadlines in one week. A hard stretch they can’t quite name.',
-    copy:'Give students practical help at any hour, alongside student services and the counseling center, never instead of them. Works for first-year programs, housing, career centers and adult education.',
-    packages:['starting-on-campus','support-wellbeing','judging-what-you-read'], tools:['LeaseTrapDetector','ConceptCoach','MentalHealthNavigator','RoommateCourt','TaskAvalancheBreaker','FocusPocus','SkillGapMap','ArgueSmarter','LaundroMat'] },
-  { key:'community', icon:'🏘️', eyebrow:'Community organizations', title:'An approachable first step for the people you serve.',
-    moments:'A form in confusing language. A deposit a landlord won’t return. A message that might be a scam. An appointment to get ready for.',
-    copy:'No account and no technical experience needed: a starting point your staff can hand anyone, with your own help line beside it.',
-    packages:['everyday-paperwork','sign-or-move-in','health-visits'], tools:['PaperworkPath','RentersDepositSaver','TicketTackler','ScamRadar','WhatsThatMean','DoctorVisitTranslator','ComplaintEscalationWriter','BillRescue','PlainTalk'] },
-  { key:'employers', icon:'🏢', eyebrow:'Employers', title:'Support people beyond the job description.',
-    moments:'A raise to ask for. A conflict with a coworker. A parent’s medical appointment. A bill that won’t wait for the weekend.',
-    copy:'Help with the everyday problems that follow people to work, and nothing about what anyone asks is reported back to you.',
-    packages:['work-conversations','money-conversations','health-visits'], tools:['DifficultTalkCoach','MoneyDiplomat','BragSheetBuilder','ConflictCoach','MeetingHijackStopper','EmailUrgencyTriager','SocialBatteryAdvisor','DoctorVisitPrep','VelvetHammer'] },
+  { key:'education', icon:'🎓', eyebrow:'Higher education',
+    paras:['DeftBrain supports entire academic communities in primarily non-academic ways—time management, interpersonal relations, home and daily life—helping them focus on school or work.',
+      'Links to campus services put further support within reach.'],
+    tools:['LeaseTrapDetector','ConceptCoach','MentalHealthNavigator','RoommateCourt','TaskAvalancheBreaker','FocusPocus','SkillGapMap','ArgueSmarter','LaundroMat'] },
+  { key:'community', icon:'🏘️', eyebrow:'Community organizations',
+    paras:['Community organizations are often expected to do everything. Although DeftBrain doesn’t do “everything,” with more than 120 tools it has something for everyone.',
+      'Broaden your staff’s support and reach by sharing a link to a tool that fits the situation. DeftBrain is there whenever a community member needs it, with your organization’s helpline close by.'],
+    tools:['PaperworkPath','RentersDepositSaver','TicketTackler','ScamRadar','WhatsThatMean','DoctorVisitTranslator','ComplaintEscalationWriter','BillRescue','PlainTalk'] },
+  { key:'employers', icon:'🏢', eyebrow:'Employers',
+    paras:[<>Give employees practical support for the decisions they face at work <em>and</em> at home.</>,
+      'DeftBrain helps employees think through whatever situation they are encountering and provides suggestions on what to say or ask and what options are available.',
+      'It’s an always-on resource you can offer alongside your existing benefits. Personal information always remains private.'],
+    tools:['DifficultTalkCoach','MoneyDiplomat','BragSheetBuilder','ConflictCoach','MeetingHijackStopper','EmailUrgencyTriager','SocialBatteryAdvisor','DoctorVisitPrep','VelvetHammer'] },
 ];
 
 // No backend: the answers become an email the visitor sends from their own app.
@@ -101,7 +100,6 @@ export function ToolMiniCard({ tool }) {
 export default function OrganizationsPage({ allTools = [] }) {
   const byId = useMemo(() => Object.fromEntries(allTools.map(t => [t.id, t])), [allTools]);
   const showcase = SHOWCASE_IDS.map(id => byId[id]).filter(Boolean);
-  const pkgById = Object.fromEntries(CENTER.packages.map(p => [p.id, p]));
 
   // Arriving on a #section (and Back to where you were) is RouteFocus's job.
 
@@ -162,25 +160,8 @@ export default function OrganizationsPage({ allTools = [] }) {
           <section key={a.key} id={a.key} tabIndex={-1} className={`org-section org-aud${i % 2 ? ' org-soft' : ''}`} aria-labelledby={`org-aud-${a.key}`}>
             <div className="org-shell">
               <span className="org-aud-icon" aria-hidden="true">{a.icon}</span>
-              {a.paras ? (<>
-                <h2 className="org-kicker" id={`org-aud-${a.key}`}>{a.eyebrow.toUpperCase()}</h2>
-                <div className="org-aud-paras">{a.paras.map(t => <p key={t}>{t}</p>)}</div>
-              </>) : (<>
-              <div className="org-kicker">{a.eyebrow.toUpperCase()}</div>
-              <h2 className="org-aud-title" id={`org-aud-${a.key}`}>{a.title}</h2>
-              {/* Headline across the page; the text continues in two columns under it. */}
-              <div className="org-aud-head">
-                <div>
-                  <p className="org-aud-moments">{a.moments}</p>
-                </div>
-                <div className="org-aud-detail">
-                  <p>{a.copy}</p>
-                  <h3>Packages that fit</h3>
-                  <ul>{a.packages.map(id => pkgById[id] && <li key={id}><Link className="org-text-link" to={`/partners/packages/${id}`}>{pkgById[id].title}</Link></li>)}</ul>
-                </div>
-              </div>
-              </>)}
-              <p className="org-aud-sample">Some suggestions:</p>
+              <h2 className="org-kicker" id={`org-aud-${a.key}`}>{a.eyebrow.toUpperCase()}</h2>
+              <div className="org-aud-paras">{a.paras.map((t, k) => <p key={k}>{t}</p>)}</div>
               {/* The home page's Tool Scramble look, smaller; picture preview on hover or keyboard focus only, a tap just opens the tool. */}
               <div className="org-scramble">{a.tools.map(id => byId[id]).filter(Boolean).map((t, j) => (
                 <Link key={t.id} to={`/${t.id}`} className="org-scramble-item" style={{ '--accent': SCRAMBLE_COLORS[j % SCRAMBLE_COLORS.length], '--scale': SCRAMBLE_SCALE[j % SCRAMBLE_SCALE.length], '--tilt': `${SCRAMBLE_TILT[j % SCRAMBLE_TILT.length]}deg` }}>
@@ -188,7 +169,7 @@ export default function OrganizationsPage({ allTools = [] }) {
                   <span className="org-scramble-pop" aria-hidden="true"><img src={`/scramble/${t.id}.webp`} alt="" loading="lazy" onError={e => { e.currentTarget.parentElement.style.display = 'none'; }} /><b>{t.tagline}</b></span>
                 </Link>
               ))}</div>
-              <p className="org-list-link"><a className="org-btn org-btn-outline" href="/all-tools">See the list</a></p>
+              <p className="org-list-link"><a className="org-btn org-btn-primary org-btn-catalog" href="/all-tools">View the catalog</a></p>
             </div>
           </section>
         );

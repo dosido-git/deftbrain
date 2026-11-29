@@ -68,15 +68,8 @@
 .org-tabs{margin-bottom:0}
 .org-section.org-aud{padding-top:24px;scroll-margin-top:-24px} /* content starts near the top; a #link lands with the icon just under the sticky header */
 .org-aud:focus{outline:none}
-.org-aud-head{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start;margin-bottom:28px}
 .org-aud>.org-shell>.org-kicker{text-align:center}
-.org-aud-title{text-align:center;font-family:Georgia,serif;color:var(--navy);font-size:clamp(26px,2.8vw,36px);line-height:1.1;letter-spacing:-.02em;margin:0 0 18px}
-.org-aud-moments{font-family:Georgia,serif;color:var(--navy);font-size:20px;line-height:1.5;margin:0}
-.org-aud-detail>p{color:var(--muted);line-height:1.6;margin:0 0 20px}
-.org-aud-detail h3{color:var(--navy);font-size:15px;margin:0 0 8px}
-.org-aud-detail ul{margin:0 0 20px;padding-inline-start:1.1rem;line-height:1.8}
 
-@media(max-width:900px){.org-aud-head{grid-template-columns:1fr;gap:24px}}
 
 /* One emoji per kind of organization (2026-11-24), in a round badge. */
 .org-aud-icon{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 6px 20px rgba(32,43,54,.06);font-size:40px;line-height:1}
@@ -90,7 +83,6 @@
 .org-tabs a:hover{transform:translateY(-2px)}
 :root[data-theme="dark"] .org-tabs a{background:#232326}
 @media(max-width:640px){.org-tabs a{width:calc(50% - 7px);padding:14px 8px}.org-tabs a span{font-size:32px}}
-.org-aud-sample{color:var(--muted);font-size:15px;line-height:1.5;max-width:900px;margin:0 auto 10px}
 
 /* /organizations/pricing (OrgPricingPage.js) */
 .org-pricing-gate{max-width:560px}
@@ -144,5 +136,5 @@
 .org-aud-paras{max-width:760px;margin:0 auto 26px;text-align:center}
 .org-aud-paras p{font-size:18px;line-height:1.6;color:var(--muted);margin:0 0 14px}
 .org-list-link{max-width:900px;margin:12px auto 0;text-align:end}
-.org-btn-outline{padding:9px 18px;border:1.5px solid var(--blue);color:var(--blue);background:transparent}
-.org-btn-outline:hover{background:var(--blue);color:white}
+.org-btn-catalog{padding:10px 20px;border:1.5px solid var(--blue)}
+.org-btn.org-btn-catalog:hover,.org-btn.org-btn-catalog:active{background:white;color:var(--blue)}
