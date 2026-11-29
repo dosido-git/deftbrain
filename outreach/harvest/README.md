@@ -51,6 +51,22 @@ count as separate organisations.
 `followup_date`, `link_checked`, `link_placed`, `replied`, `reply_date` were
 added 2026-11-22. One follow-up only, 7–10 days after the first email.
 
+`python3 followups.py` writes `outreach/followups-YYYY-MM-DD.csv`: sent rows at
+least 7 days old with no bounce, reply, outcome note, placed link or earlier
+follow-up, one per address, and dropping pages that no longer carry the dead
+link. `Subject` is `Re: ` + the original. Body:
+
+    Following up on my note from <<date_sent>>: on your page <<page_name>> (<<prospect_url>>), the link <<which_link>> still goes to a page that no longer works.
+
+    If you update it, <<offer_desc>> from DeftBrain.com is one free option:
+    <<replacement_deftbrain>>
+
+    No reply needed if it isn't a fit. Thanks for keeping the page useful.
+
+    Dennis Joseph
+
+After sending, set `followup_date` on those rows in the sent log so a rerun skips them.
+
 `python3 linkcheck.py` loads every sent, unbounced prospect page and fills
 `link_placed` (`follow`, `nofollow` for nofollow/ugc/sponsored, `removed` if a
 placed link has gone, blank if not there yet) and `link_checked`. Pages that

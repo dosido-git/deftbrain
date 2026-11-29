@@ -53,32 +53,38 @@ def mac(s):
 today = datetime.date.today()
 stamp = f'{today.month}/{today.day}/{today:%y}'
 
-for PATH in PATHS:
-    if not os.path.exists(PATH): continue
-    rows = list(csv.DictReader(io.StringIO(open(PATH, 'rb').read().decode('mac_roman'), newline='')))
-    cols = list(rows[0].keys())
-    # Sent log: only rows that were sent and did not bounce. Earned-links log (no 'sent' column): every row.
-    todo = [r for r in rows if r['prospect_url'].startswith('http') and ('sent' not in r or (r['sent'].strip() == '1' and r['bounced'].strip() != '1'))]
-    pages = sorted({r['prospect_url'] for r in todo})
-    with ThreadPoolExecutor(12) as ex:
-        html = dict(zip(pages, ex.map(fetch, pages)))
+if __name__ == '__main__':  # followups.py imports fetch/placed without running the check
+    for PATH in PATHS:
+        if not os.path.exists(PATH): continue
+        rows = list(csv.DictReader(io.StringIO(open(PATH, 'rb').read().decode('mac_roman'), newline='')))
+        cols = list(rows[0].keys())
+        # Sent log: only rows that were sent and did not bounce. Earned-links log (no 'sent' column): every row.
+        todo = [r for r in rows if r['prospect_url'].startswith('http') and ('sent' not in r or (r['sent'].strip() == '1' and r['bounced'].strip() != '1'))]
+        pages = sorted({r['prospect_url'] for r in todo})
+        with ThreadPoolExecutor(12) as ex:
+            html = dict(zip(pages, ex.map(fetch, pages)))
 
-    changed = []
-    tally = {'follow': 0, 'nofollow': 0, 'removed': 0, 'not yet': 0, 'did not load': 0}
-    for r in todo:
-        h = html[r['prospect_url']]
-        if h is None:
-            tally['did not load'] += 1; continue
-        p = placed(h)
-        if not p and r['link_placed'] in ('follow', 'nofollow', 'removed'): p = 'removed'
-        if p != r['link_placed']: changed.append(f"  {r['link_placed'] or 'none'} -> {p or 'none'}: {r['prospect_url']}")
-        r['link_placed'], r['link_checked'] = p, stamp
-        tally[p or 'not yet'] += 1
+        changed = []
+        tally = {'follow': 0, 'nofollow': 0, 'removed': 0, 'not yet': 0, 'did not load': 0}
+        counted = set()  # a page emailed twice has two rows; count and report it once
+        for r in todo:
+            url = r['prospect_url']
+            first = url not in counted
+            counted.add(url)
+            h = html[url]
+            if h is None:
+                if first: tally['did not load'] += 1
+                continue
+            p = placed(h)
+            if not p and r['link_placed'] in ('follow', 'nofollow', 'removed'): p = 'removed'
+            if p != r['link_placed'] and first: changed.append(f"  {r['link_placed'] or 'none'} -> {p or 'none'}: {url}")
+            r['link_placed'], r['link_checked'] = p, stamp
+            if first: tally[p or 'not yet'] += 1
 
-    buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=cols, lineterminator='\r\n')
-    w.writeheader(); w.writerows(rows)
-    data = mac(buf.getvalue().rstrip('\r\n')).encode('mac_roman')  # built fully before the file is opened
-    open(PATH, 'wb').write(data)
-    print(os.path.basename(PATH) + ':', len(pages), 'pages checked:', ', '.join(f'{k} {v}' for k, v in tally.items()))
-    if changed: print('\n'.join(changed))
+        buf = io.StringIO()
+        w = csv.DictWriter(buf, fieldnames=cols, lineterminator='\r\n')
+        w.writeheader(); w.writerows(rows)
+        data = mac(buf.getvalue().rstrip('\r\n')).encode('mac_roman')  # built fully before the file is opened
+        open(PATH, 'wb').write(data)
+        print(os.path.basename(PATH) + ':', len(pages), 'pages checked:', ', '.join(f'{k} {v}' for k, v in tally.items()))
+        if changed: print('\n'.join(changed))
