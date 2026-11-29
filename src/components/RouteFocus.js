@@ -135,9 +135,15 @@ export default function RouteFocus() {
     const attempt = () => {
       if (saved) {
         const a = saved.link ? linksTo(saved.link.href)[saved.link.n] : null;
-        const target = a && typeof saved.link.top === 'number'
-          ? window.scrollY + a.getBoundingClientRect().top - saved.link.top
-          : saved.y;
+        // Where the link goes on screen: where it sat when clicked, unless that was
+        // near an edge (a card half under the fold) — then a little below the middle,
+        // with what's above it in view (owner, 2026-11-29).
+        let top = a && typeof saved.link.top === 'number' ? saved.link.top : null;
+        if (a && top !== null) {
+          const h = a.getBoundingClientRect().height, vh = window.innerHeight;
+          if (top < vh * 0.15 || top + h > vh * 0.8) top = Math.max(0, vh * 0.6 - h / 2);
+        }
+        const target = top !== null ? window.scrollY + a.getBoundingClientRect().top - top : saved.y;
         window.scrollTo(0, target);
         if (Math.abs(window.scrollY - target) > 2) return false;
         if (saved.link) {
