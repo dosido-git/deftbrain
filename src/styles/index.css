@@ -158,6 +158,10 @@ a.db-newtab::after {
 /* RouteFocus moves focus to a heading or section on arrival; they are not controls. */
 [data-route-focus]:focus { outline: none; }
 
+/* Back returns focus to the link you clicked; show which one (RouteFocus). */
+[data-route-return]:focus { outline: 2px solid #165b9a; outline-offset: 3px; }
+:root[data-theme="dark"] [data-route-return]:focus { outline-color: #93c5fd; }
+
 /* A tool's title row (tagline + Try Example, with Start over beside it) is a
    nowrap flex row written into each tool. In longer languages (Spanish,
    German...) the two buttons no longer fit a phone and the page scrolled

@@ -16,9 +16,11 @@ const DEFAULT_DESCRIPTION = 'Contest a parking ticket, plan a long layover, resc
  * @param {string} options.description - Meta description for this page
  * @param {string} [options.canonicalPath] - Canonical URL path (e.g., '/PlantRescue')
  * @param {string} [options.ogImageSlug] - Slug for OG image (e.g., 'what-if-machine'). Defaults to default.png.
+ * @param {boolean} [options.skip] - Leave the head alone.
  */
-export function useDocumentHead({ title, description, canonicalPath, ogImageSlug } = {}) {
+export function useDocumentHead({ title, description, canonicalPath, ogImageSlug, skip = false } = {}) {
   useEffect(() => {
+    if (skip) return undefined; // the page's head is set elsewhere (static homepage head)
     // â”€â”€ Title â”€â”€
     const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
     document.title = fullTitle;
@@ -66,7 +68,7 @@ export function useDocumentHead({ title, description, canonicalPath, ogImageSlug
       document.title = SITE_NAME;
       setMeta('description', DEFAULT_DESCRIPTION);
     };
-  }, [title, description, canonicalPath]);
+  }, [title, description, canonicalPath, skip]);
 }
 
 /**

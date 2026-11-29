@@ -88,7 +88,7 @@ function ToolCard({ tool }) {
 const categoryFromParam = v => (v && CATEGORY_META.find(c => c.slug === v || c.name === v)?.name) || 'All';
 const categorySlug = name => CATEGORY_META.find(c => c.name === name)?.slug || name;
 
-export default function AllToolsPage({ allTools = [] }) {
+export default function AllToolsPage({ allTools = [], home = false }) {
   const [params, setParams] = useSearchParams();
   const initialQ = params.get('q') || '';
   const initialCategory = categoryFromParam(params.get('category'));
@@ -123,6 +123,7 @@ export default function AllToolsPage({ allTools = [] }) {
     title: 'DeftBrain Toolbox — Free Guided Experiences, A–Z',
     description: `Browse ${TOOL_COUNT_LABEL} free guided experiences, A–Z or by topic: decode a dream, fix a bike, read a laundry label, plan a micro-adventure.`,
     canonicalPath: '/tools',
+    skip: home, // as the home page it keeps the homepage's own title and canonical
   });
   // The sand page color reaches the body (and overscroll) through a class;
   // src/styles/index.css gives it its light and dark values.
@@ -232,7 +233,7 @@ export default function AllToolsPage({ allTools = [] }) {
         isDark={isDark}
         onToggleTheme={toggleTheme}
         showCurrency={false}
-        current="/tools"
+        current={home ? '/' : '/tools'}
         onCategories={() => document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
       />
 

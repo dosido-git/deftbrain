@@ -135,7 +135,13 @@ export default function RouteFocus() {
         if (Math.abs(window.scrollY - saved.y) > 2) return false;
         if (saved.link) {
           const a = linksTo(saved.link.href)[saved.link.n];
-          if (a) a.focus({ preventScroll: true });
+          if (a) {
+            // Script focus draws no ring, so Back gave no sign of which link you
+            // came from (Organizations cards, 2026-11-29). Mark it until it loses focus.
+            a.setAttribute('data-route-return', '');
+            a.addEventListener('blur', () => a.removeAttribute('data-route-return'), { once: true });
+            a.focus({ preventScroll: true });
+          }
         }
         return true;
       }

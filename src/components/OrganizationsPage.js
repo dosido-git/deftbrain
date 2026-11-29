@@ -17,8 +17,8 @@ const MOMENTS = [
   "What am I supposed to do next?",
 ];
 
-// Matches the situations in the paragraph above it (bill, conversation,
-// message, purchase, medical visit, a problem that won't get answered).
+// Starts with the situations in the paragraph above it (bill, conversation,
+// message, purchase), then a few more.
 const SHOWCASE_IDS = ['MarkupDetective','ConflictCoach','DecoderRing','UpsellShield','DoctorVisitTranslator','ComplaintEscalationWriter','TripRecon','Mend'];
 
 // Each `key` is also the section's id, so outreach can link straight to it
@@ -136,7 +136,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       </section>
 
       <section className="org-section org-shell org-intro">
-        <div className="org-section-heading wide"><div className="org-kicker">EVERYDAY ASSISTANCE</div><h2>Help that doesn't fit neatly into a benefits category.</h2><p>People bring the rest of their lives with them—to work, to school, to the library, and everywhere else. A confusing bill. A difficult conversation. A suspicious message. A major purchase. A medical appointment. A problem with a landlord. DeftBrain guides them through such moments.</p></div>
+        <div className="org-section-heading wide"><div className="org-kicker">EVERYDAY ASSISTANCE</div><h2>Help that doesn't fit neatly into a benefits category.</h2><p>People bring the rest of their lives with them—to work, to school, to the library, and everywhere else. A confusing bill. A difficult conversation. A suspicious message. A major purchase. DeftBrain guides them through such moments.</p></div>
         <div className="org-tool-grid">{showcase.map(t => <ToolMiniCard key={t.id} tool={t} />)}</div>
       </section>
 

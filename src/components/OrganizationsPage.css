@@ -138,3 +138,4 @@
 .org-list-link{max-width:900px;margin:12px auto 0;text-align:end}
 .org-btn-catalog{padding:10px 20px;border:1.5px solid var(--blue)}
 .org-btn.org-btn-catalog:hover,.org-btn.org-btn-catalog:active{background:white;color:var(--blue)}
+.org-hero>.org-kicker{font-size:16px}
