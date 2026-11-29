@@ -1,7 +1,7 @@
 """Build the one follow-up wave from outreach/all-sent.csv.
 
 Usage: python3 followups.py [min_days=7]
-Writes outreach/followups-YYYY-MM-DD.csv (same columns as all-sent.csv; UTF-8, CRLF, no trailing newline).
+Writes outreach/followups-YYYY-MM-DD.csv (export.COLS, like every prospect file; UTF-8, CRLF, no trailing newline).
 
 Keeps a row only if: sent, not bounced, no reply or outcome note, no link placed,
 not already followed up, sent at least min_days ago, one row per address, and the
@@ -12,6 +12,7 @@ import csv, datetime, io, re, sys
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
+from export import COLS, segment
 from linkcheck import fetch, placed
 
 OUT = '/Users/SRsr/Desktop/deftbrain/outreach/'
@@ -44,7 +45,6 @@ raw = open(OUT + 'all-sent.csv', 'rb').read()
 try: text = raw.decode('utf-8')
 except UnicodeDecodeError: text = raw.decode('mac_roman')  # FileMaker exports may still be Mac Roman
 rows = list(csv.DictReader(io.StringIO(text, newline='')))
-COLS = list(rows[0].keys())
 seen, todo = set(), []
 for r in rows:
     to = r['To'].strip().lower()
@@ -66,7 +66,7 @@ for r in todo:
     elif placed(h): linked += 1; continue
     elif not still_dead_linked(h, r['dead_url']): fixed += 1; continue
     keep.append({**{c: r.get(c, '') for c in COLS}, 'Subject': 'Re: ' + r['Subject'].removeprefix('Re: '),
-                 'followup_date': stamp, 'sent': '',
+                 'followup_date': stamp, 'sent': '', 'ps_segment': segment(r['To']),
                  'offer_desc': r['offer_desc'] or ("Renter's Deposit Saver" if 'RentersDepositSaver' in r['replacement_deftbrain']
                                                    else 'our free state-by-state table of security deposit rules')})
 

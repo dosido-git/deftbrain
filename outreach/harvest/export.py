@@ -51,6 +51,8 @@ def reg(h):
 FOLD = str.maketrans({'\u2026': '...', '\u2019': "'", '\u2018': "'", '\u201c': '"', '\u201d': '"',
                       '\u2013': '-', '\u2014': '-', '\u2022': '-', '\u203a': '>', '\u2039': '<', '\u00a0': ' '})
 def fold(s):
+    # Fold values BEFORE the CSV writer quotes them: folding the written text turns a
+    # curly quote inside a quoted field into a bare " and breaks the row (2026-11-29).
     """Curly punctuation to ASCII; accented letters stay (the file is UTF-8)."""
     return s.translate(FOLD)
 
@@ -65,6 +67,11 @@ def segment(email):
     """Which /organizations section the P.S. links to, guessed from the address; 'none' = no P.S."""
     e = email.strip().lower()
     local, d = e.split('@', 1); host, tld = d.rsplit('.', 1)
+    # Country second levels (org.uk, edu.au, govt.nz...) stand in for the US top level.
+    parts = d.split('.')
+    if len(tld) == 2 and len(parts) >= 3 and SLD.match(parts[-2]):
+        tld = {'org': 'org', 'asn': 'org', 'ac': 'edu', 'edu': 'edu', 'sch': 'edu', 'school': 'edu',
+               'gov': 'gov', 'govt': 'gov', 'police': 'gov', 'nhs': 'gov', 'mil': 'gov', 'mod': 'gov', 'parliament': 'gov'}.get(parts[-2], 'com')
     if local in ('webmaster', 'press', 'media', 'mediarelations', 'news', 'newsroom', 'pressoffice') or local.endswith('-press'): return 'none'
     if tld in ('gov', 'mil') or re.search(r'(^|\.)(co|ci|city|state|town|twp)\.[a-z]{2}\.us$', d): return 'none'
     if d in ('gmail.com', 'yahoo.com', 'hotmail.com', 'outlook.com', 'aol.com'): return 'none'
@@ -79,6 +86,8 @@ assert segment('counseling@state.edu') == 'education'
 assert segment('webmaster@foo.org') == 'none'
 assert segment('info@city.gov') == 'none'
 assert segment('info@helpers.org') == 'community'
+assert segment('info@helpers.org.uk') == 'community' and segment('hello@shop.co.uk') == 'none'
+assert segment('wellbeing@uni.ac.uk') == 'education' and segment('info@council.govt.nz') == 'none'
 
 def cut(s, n=60):
     s = s.strip().strip('"')
@@ -101,89 +110,90 @@ def row(page, title, dead, anchor, tool_id, tool_name, email):
             'replacement_deftbrain': 'https://deftbrain.com/' + tool_id, 'sent': '', 'Subject': subject(name), 'To': email,
             'which_link': cut(fold(anchor)), 'ps_segment': segment(email)}
 
-args = sys.argv[1:]
-out_path = args[0]
-extra = args[args.index('--extra') + 1] if '--extra' in args else None
-inputs = [a for a in args[1:] if a != '--extra' and a != extra]
+if __name__ == '__main__':  # importable for COLS, segment(), fold() (normalize.py, followups.py)
+    args = sys.argv[1:]
+    out_path = args[0]
+    extra = args[args.index('--extra') + 1] if '--extra' in args else None
+    inputs = [a for a in args[1:] if a != '--extra' and a != extra]
 
-rows, seen = [], set()
-# One row per email (owner 2026-11-22: same-domain rows are fine, repeated emails are not); skip every email already sent.
-import os as _os
-_sent = '/Users/SRsr/Desktop/deftbrain/outreach/all-sent.csv'
-if _os.path.exists(_sent):
-    for _r in csv.DictReader(io.StringIO(read_csv_text(_sent), newline='')):
-        seen.add(_r['To'].strip().lower())
-# Emails already queued in an earlier export file are not new prospects.
-import glob as _glob
-for _f in _glob.glob('/Users/SRsr/Desktop/deftbrain/outreach/new-prospects-*.csv'):
-    if _os.path.abspath(_f) == _os.path.abspath(out_path): continue
-    for _r in csv.DictReader(io.StringIO(read_csv_text(_f), newline='')):
-        seen.add(_r.get('To', '').strip().lower())
-if extra:  # earlier hand-found rows, old 8-column layout
-    for x in csv.DictReader(open(extra, newline='', encoding='utf-8')):
-        if x['to'].startswith('(no email'): continue
-        name = 'Scam Radar' if x['replacement_deftbrain'].endswith('ScamRadar') else 'Bill Rescue'
-        r = row(x['prospect_url'], x['page_name'], x['dead_url'], x['which_link'], x['replacement_deftbrain'].rsplit('/', 1)[1], name, x['to'])
-        if r['To'].lower() in seen: continue
-        seen.add(r['To'].lower()); rows.append(r)
-for f in inputs:
-    for line in open(f):
-        x = json.loads(line)
-        if x.get('status') != 'prospect': continue
-        du = urlparse(x['dead'])
-        if JUNK.search(du.path + ('?' + du.query if du.query else '')): continue
-        if x['tool'] == 'MentalHealthNavigator' and MH_LOCAL.search(du.path): continue
-        if not good(x): continue
-        k = x['email'].strip().lower()
-        if k in seen: continue
-        seen.add(k)
-        rows.append(row(x['page'], x.get('title', ''), x['dead'], x['anchor'], x['tool'], x['toolName'], x['email']))
+    rows, seen = [], set()
+    # One row per email (owner 2026-11-22: same-domain rows are fine, repeated emails are not); skip every email already sent.
+    import os as _os
+    _sent = '/Users/SRsr/Desktop/deftbrain/outreach/all-sent.csv'
+    if _os.path.exists(_sent):
+        for _r in csv.DictReader(io.StringIO(read_csv_text(_sent), newline='')):
+            seen.add(_r['To'].strip().lower())
+    # Emails already queued in an earlier export file are not new prospects.
+    import glob as _glob
+    for _f in _glob.glob('/Users/SRsr/Desktop/deftbrain/outreach/new-prospects-*.csv'):
+        if _os.path.abspath(_f) == _os.path.abspath(out_path): continue
+        for _r in csv.DictReader(io.StringIO(read_csv_text(_f), newline='')):
+            seen.add(_r.get('To', '').strip().lower())
+    if extra:  # earlier hand-found rows, old 8-column layout
+        for x in csv.DictReader(open(extra, newline='', encoding='utf-8')):
+            if x['to'].startswith('(no email'): continue
+            name = 'Scam Radar' if x['replacement_deftbrain'].endswith('ScamRadar') else 'Bill Rescue'
+            r = row(x['prospect_url'], x['page_name'], x['dead_url'], x['which_link'], x['replacement_deftbrain'].rsplit('/', 1)[1], name, x['to'])
+            if r['To'].lower() in seen: continue
+            seen.add(r['To'].lower()); rows.append(r)
+    for f in inputs:
+        for line in open(f):
+            x = json.loads(line)
+            if x.get('status') != 'prospect': continue
+            du = urlparse(x['dead'])
+            if JUNK.search(du.path + ('?' + du.query if du.query else '')): continue
+            if x['tool'] == 'MentalHealthNavigator' and MH_LOCAL.search(du.path): continue
+            if not good(x): continue
+            k = x['email'].strip().lower()
+            if k in seen: continue
+            seen.add(k)
+            rows.append(row(x['page'], x.get('title', ''), x['dead'], x['anchor'], x['tool'], x['toolName'], x['email']))
 
-# Haiku fit check (judge.mjs): rows it judged DROP are left out.
-import os
-_v = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'verdicts.json')
-if os.path.exists(_v):
-    verdicts = json.load(open(_v))
-    rows = [r for r in rows if verdicts.get(r['prospect_url'] + '|' + r['dead_url'], {'keep': True})['keep']]
+    # Haiku fit check (judge.mjs): rows it judged DROP are left out.
+    import os
+    _v = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'verdicts.json')
+    if os.path.exists(_v):
+        verdicts = json.load(open(_v))
+        rows = [r for r in rows if verdicts.get(r['prospect_url'] + '|' + r['dead_url'], {'keep': True})['keep']]
 
-# Mail-server check (mxcheck.mjs): drop emails whose domain accepts no mail.
-_mx = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mx.json')
-if os.path.exists(_mx):
-    mx = json.load(open(_mx))
-    rows = [r for r in rows if mx.get(r['To'].split('@')[1].lower(), True)]
+    # Mail-server check (mxcheck.mjs): drop emails whose domain accepts no mail.
+    _mx = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mx.json')
+    if os.path.exists(_mx):
+        mx = json.load(open(_mx))
+        rows = [r for r in rows if mx.get(r['To'].split('@')[1].lower(), True)]
 
-# Same-domain rules (owner 2026-11-22): at most 3 rows per organisation; a 2nd/3rd row
-# only for a different subdomain or a different department address; no generic address
-# once the org has a specific one; none for orgs already emailed; extras go to the end
-# of the file so they are sent days after the first.
-GENERIC = re.compile(r'^(info|contact|contactus|webmaster|web|hello|general|office|admin|inquir|questions|help)\b', re.I)
-sent_orgs = set()
-if _os.path.exists(_sent):
-    for _r in csv.DictReader(io.StringIO(read_csv_text(_sent), newline='')):
-        if '@' in _r['To']: sent_orgs.add(reg(_r['To'].split('@')[1]))
-        if _r['prospect_url'].startswith('http'): sent_orgs.add(reg(urlparse(_r['prospect_url']).hostname))
-by_org = {}
-for r in rows:
-    by_org.setdefault(reg(urlparse(r['prospect_url']).hostname), []).append(r)
-first, extra_rows = [], []
-for org, rs in by_org.items():
-    if org in sent_orgs: continue
-    rs.sort(key=lambda r: bool(GENERIC.match(r['To'])))  # specific addresses first
-    kept = []
-    for r in rs:
-        if len(kept) == 3: break
-        host, local = urlparse(r['prospect_url']).hostname, r['To'].split('@')[0].lower()
-        if kept:
-            if GENERIC.match(local): continue
-            if any(urlparse(k['prospect_url']).hostname == host and k['To'].split('@')[0].lower() == local for k in kept): continue
-        kept.append(r)
-    first.append(kept[0]); extra_rows += kept[1:]
-rows = first + extra_rows
-buf = io.StringIO()
-w = csv.DictWriter(buf, fieldnames=COLS, lineterminator='\r\n', restval='')
-w.writeheader(); w.writerows(rows)
-text = buf.getvalue().rstrip('\r\n')
-assert all(r['To'] and '@' in r['To'] for r in rows)
-data = fold(text).encode('utf-8')  # built fully before the file is opened
-open(out_path, 'wb').write(data)
-print(len(rows), 'rows')
+    # Same-domain rules (owner 2026-11-22): at most 3 rows per organisation; a 2nd/3rd row
+    # only for a different subdomain or a different department address; no generic address
+    # once the org has a specific one; none for orgs already emailed; extras go to the end
+    # of the file so they are sent days after the first.
+    GENERIC = re.compile(r'^(info|contact|contactus|webmaster|web|hello|general|office|admin|inquir|questions|help)\b', re.I)
+    sent_orgs = set()
+    if _os.path.exists(_sent):
+        for _r in csv.DictReader(io.StringIO(read_csv_text(_sent), newline='')):
+            if '@' in _r['To']: sent_orgs.add(reg(_r['To'].split('@')[1]))
+            if _r['prospect_url'].startswith('http'): sent_orgs.add(reg(urlparse(_r['prospect_url']).hostname))
+    by_org = {}
+    for r in rows:
+        by_org.setdefault(reg(urlparse(r['prospect_url']).hostname), []).append(r)
+    first, extra_rows = [], []
+    for org, rs in by_org.items():
+        if org in sent_orgs: continue
+        rs.sort(key=lambda r: bool(GENERIC.match(r['To'])))  # specific addresses first
+        kept = []
+        for r in rs:
+            if len(kept) == 3: break
+            host, local = urlparse(r['prospect_url']).hostname, r['To'].split('@')[0].lower()
+            if kept:
+                if GENERIC.match(local): continue
+                if any(urlparse(k['prospect_url']).hostname == host and k['To'].split('@')[0].lower() == local for k in kept): continue
+            kept.append(r)
+        first.append(kept[0]); extra_rows += kept[1:]
+    rows = first + extra_rows
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=COLS, lineterminator='\r\n', restval='')
+    w.writeheader(); w.writerows({k: fold(v) if isinstance(v, str) else v for k, v in r.items()} for r in rows)
+    text = buf.getvalue().rstrip('\r\n')
+    assert all(r['To'] and '@' in r['To'] for r in rows)
+    data = text.encode('utf-8')  # built fully before the file is opened
+    open(out_path, 'wb').write(data)
+    print(len(rows), 'rows')
