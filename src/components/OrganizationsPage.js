@@ -176,7 +176,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       })}
 
       <section className="org-section org-shell org-privacy">
-        <div className="org-section-heading"><div className="org-kicker">PRIVACY BY DESIGN</div><h2>Private for them. Useful for you.</h2><p className="org-privacy-lead">What someone asks DeftBrain should be their business.</p><p>For an organizational offering, our goal is to give organizations useful aggregate adoption information without turning individual questions, answers, or results into employer or sponsor reporting.</p><div className="org-product-note"><strong>How it works today:</strong> on your own DeftBrain page, your organization sees only overall usage counts, and any group under 20 is shown as “fewer than 20.” Nothing anyone types is shared with you, and the page sets no advertising or analytics cookies. <Link to="/partners/privacy">Privacy and data details →</Link></div></div>
+        <div className="org-section-heading"><div className="org-kicker">PRIVACY BY DESIGN</div><h2>Private for them. Useful for you.</h2><p className="org-privacy-lead">What someone asks DeftBrain is their business.</p><p>Our goal is to give organizations useful metrics without turning individual questions, answers, or results into employer or sponsor reporting.</p></div>
         <div className="org-privacy-table"><div><h3>Individual</h3><p>Questions <strong>Private</strong></p><p>Answers <strong>Private</strong></p><p>Tool results <strong>Private</strong></p></div><div><h3>Organization</h3><p>Overall adoption <strong>Aggregate</strong></p><p>Popular categories <strong>Aggregate</strong></p><p>Usage trends <strong>Aggregate</strong></p></div></div>
       </section>
 
