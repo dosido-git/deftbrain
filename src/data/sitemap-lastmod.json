@@ -192,8 +192,8 @@
   "lastmod": "2026-11-18"
  },
  "static:tools": {
-  "hash": "6abf79fc76062f752bff244a55c04edb47fbb21b",
-  "lastmod": "2026-11-28"
+  "hash": "870e85886e8d3332bf62ac1084d56e0365b3cc6b",
+  "lastmod": "2026-11-29"
  },
  "category:home-daily-life": {
   "hash": "4b8b89d135c511f0acd2438986b9c8f5fbd812fc",
@@ -248,7 +248,7 @@
   "lastmod": "2026-10-06"
  },
  "static:organizations": {
-  "hash": "aca36840628a42946d453d71ce31331bfa07728f",
+  "hash": "5189cef6b4992d0332e9c42bca8ecab449ebb045",
   "lastmod": "2026-11-29"
  },
  "tool:ContractDecoder": {
