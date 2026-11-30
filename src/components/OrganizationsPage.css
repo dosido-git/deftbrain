@@ -139,3 +139,4 @@
 .org-btn-catalog{padding:10px 20px;border:1.5px solid var(--blue)}
 .org-btn.org-btn-catalog:hover,.org-btn.org-btn-catalog:active{background:white;color:var(--blue)}
 .org-hero>.org-kicker{font-size:16px}
+.org-pilot-list{list-style:disc;margin:0 0 22px;padding-inline-start:20px;color:var(--ink);font-size:16px;line-height:1.5}.org-pilot-list li{margin:0 0 6px}

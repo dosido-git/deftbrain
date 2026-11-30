@@ -51,6 +51,18 @@ const AUDIENCES = [
     tools:['DifficultTalkCoach','MoneyDiplomat','BragSheetBuilder','ConflictCoach','MeetingHijackStopper','EmailUrgencyTriager','SocialBatteryAdvisor','DoctorVisitPrep','VelvetHammer'] },
 ];
 
+const PILOT_INCLUDES = [
+  'One package of 4–6 tools chosen for your people',
+  'Your own page at deftbrain.com/for/your-name, with your name, logo and contacts',
+  'Your help line at the end of every result, on screen and in print',
+  'Launch materials written for you: emails, a website card, a staff script and a social post, each with its own tracked link',
+  'Printables with a QR code: a handout, a large-print handout and a poster',
+  'A 30-minute walkthrough for your staff',
+  'Midpoint and final usage reports, with no individual data',
+  'A named contact, with email replies within 2 business days',
+  'Security, privacy and accessibility documents for your review team',
+];
+
 // No backend: the answers become an email the visitor sends from their own app.
 function QuoteForm() {
   const [q, setQ] = useState({ org: '', sites: '', packages: [], languages: '', where: 'page', start: '' });
@@ -184,7 +196,10 @@ export default function OrganizationsPage({ allTools = [] }) {
       </section>
 
       <section className="org-section org-shell org-pilot" id="pilot">
-        <div><div className="org-kicker">START SMALL</div><h2>Start with a 90-day pilot.</h2><p>One package, your own page and everything you need to launch it. At the end, look at what people actually used and decide whether DeftBrain belongs in the resources you provide.</p><p className="org-partner-link"><a className="org-text-link" href="#pricing">See pricing →</a></p><p className="org-partner-link"><Link className="org-text-link" to="/partners">Everything partners get is in the Partner Center →</Link></p><p className="org-partner-link"><Link className="org-text-link" to="/partners/sample-consortium">See a sample consortium, fully set up →</Link></p></div>
+        <div><h2>Try a 90-day pilot.</h2>
+          {/* What a pilot includes: docs/marketing/organizations, Implementation Plan, "Paid pilot". Keep the handout in step. */}
+          <ul className="org-pilot-list">{PILOT_INCLUDES.map(x => <li key={x}>{x}</li>)}</ul>
+          <p>One package, your own page and everything you need to launch it. At the end, look at what people actually used and decide whether DeftBrain belongs in the resources you provide.</p><p className="org-partner-link"><a className="org-text-link" href="#pricing">See pricing →</a></p><p className="org-partner-link"><Link className="org-text-link" to="/partners">Everything partners get is in the Partner Center →</Link></p><p className="org-partner-link"><Link className="org-text-link" to="/partners/sample-consortium">See a sample consortium, fully set up →</Link></p></div>
         <div className="org-pilot-points">
           <article><h3>Pick a package</h3><p>{CENTER.packages.length} ready packages, from scams and bills to leases, health visits, work conversations and pure curiosity, each with your own help line beside it.</p><Link className="org-text-link" to="/partners#pc-packages">See the packages →</Link></article>
           <article><h3>Get your own page</h3><p>A co-branded page at deftbrain.com/for/your-name, with your name, your intro and the rest of DeftBrain one click away.</p><Link className="org-text-link" to="/for/example-cu">See a sample page →</Link></article>
