@@ -51,16 +51,33 @@ const AUDIENCES = [
     tools:['DifficultTalkCoach','MoneyDiplomat','BragSheetBuilder','ConflictCoach','MeetingHijackStopper','EmailUrgencyTriager','SocialBatteryAdvisor','DoctorVisitPrep','VelvetHammer'] },
 ];
 
-const PILOT_INCLUDES = [ // owner copy 2026-11-29; the two blanks filled in by Claude
-  'A collection of up to 10 tools chosen specifically for your community',
-  'Your partner page at DeftBrain.com with your branding and contact info',
-  'Your help line details displayed at the end of every result for anyone who arrives through your page',
-  'Launch materials: custom emails, scripts, social media posts, website cards',
-  'Printed materials: handouts (8½" × 11" or your custom size), large-print handouts, posters (suggested 11" × 17") and business-card-size DeftBrain cards with your name and a link to your page on the back',
-  'A 30-minute walkthrough for your staff',
-  'Your own metrics page showing monthly totals of visits, tools started and finished, topics and which links people used',
-  'A named contact, with email replies within 2 business days',
-  'Security, privacy and accessibility documents for your review team',
+// The 90-day pilot (owner copy, 2026-11-29). Every item links to its finished
+// example for the sample partner (PartnerExamples.js, /partners/examples#id).
+// Keep the prospect handout in step (docs/marketing/organizations).
+const EX = '/partners/examples#';
+const PILOT_GROUPS = [
+  ['Create', [
+    ['Your partner home page at DeftBrain.com/for/your-name with your branding & contact info', '/for/example-cu'],
+    ['Website cards for you to display on your sites/posts/emails', `${EX}website-cards`],
+    ['A metrics page with monthly totals of visits and tools used', `${EX}metrics`],
+  ]],
+  ['Add', [
+    ['Your help line details at the end of every result for anyone who arrives through your page', `${EX}help-line`],
+  ]],
+  ['Prepare', [
+    ['Custom emails, scripts and social media posts for you to send', `${EX}emails`],
+    ['A week-4 reminder, newsletter copy and staff scripts', `${EX}reminder`],
+    ['A timeline', `${EX}timeline`],
+  ]],
+  ['Send', [
+    ['Handouts (8½" × 11" or your custom size)', `${EX}handouts`],
+    ['Large-print handouts', `${EX}large-print`],
+    ['Posters (suggested 11" × 17")', `${EX}posters`],
+    ['Business cards with a QR code to your partner page', `${EX}cards`],
+  ]],
+  ['Schedule', [
+    ['A 30-minute walkthrough with your staff', `${EX}walkthrough`],
+  ]],
 ];
 
 // No backend: the answers become an email the visitor sends from their own app.
@@ -197,9 +214,15 @@ export default function OrganizationsPage({ allTools = [] }) {
 
       <section className="org-section org-shell org-pilot" id="pilot">
         <div><h2>Try a 90-day pilot.</h2>
-          {/* What a pilot includes: docs/marketing/organizations, Implementation Plan, "Paid pilot". Keep the handout in step. */}
-          <ul className="org-pilot-list">{PILOT_INCLUDES.map(x => <li key={x}>{x}</li>)}</ul>
-          <p>One package, your own page and everything you need to launch it. At the end, look at what people actually used and decide whether DeftBrain belongs in the resources you provide.</p><p className="org-partner-link"><a className="org-text-link" href="#pricing">See pricing →</a></p><p className="org-partner-link"><Link className="org-text-link" to="/partners">Everything partners get is in the Partner Center →</Link></p><p className="org-partner-link"><Link className="org-text-link" to="/partners/sample-consortium">See a sample consortium, fully set up →</Link></p></div>
+          <p className="org-pilot-select"><Link className="org-text-link" to="/partners/choose-tools">Select up to 10 tools specifically for your community →</Link></p>
+          <p className="org-pilot-we">We will:</p>
+          <dl className="org-pilot-groups">{PILOT_GROUPS.map(([verb, items]) => (
+            <React.Fragment key={verb}>
+              <dt>{verb}:</dt>
+              <dd><ul>{items.map(([text, to]) => <li key={text}><Link to={to}>{text}</Link></li>)}</ul></dd>
+            </React.Fragment>
+          ))}</dl>
+        </div>
         <div className="org-pilot-points">
           <article><h3>Pick a package</h3><p>{CENTER.packages.length} ready packages, from scams and bills to leases, health visits, work conversations and pure curiosity, each with your own help line beside it.</p><Link className="org-text-link" to="/partners#pc-packages">See the packages →</Link></article>
           <article><h3>Get your own page</h3><p>A co-branded page at deftbrain.com/for/your-name, with your name, your intro and the rest of DeftBrain one click away.</p><Link className="org-text-link" to="/for/example-cu">See a sample page →</Link></article>

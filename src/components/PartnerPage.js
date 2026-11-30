@@ -50,23 +50,7 @@ export default function PartnerPage({ allTools = [] }) {
 
   return (
     <main className="org-page partner-page" style={partner.accent ? { '--partner': partner.accent } : undefined}>
-      {/* The partner's colour (accent): the top band, the help box and the footer line (owner, 2026-11-29). */}
-      <header className="partner-bar">
-        <div className="org-shell partner-bar-inner">
-          <div className="partner-brand">
-            {partner.logo
-              ? <img className="partner-logo" src={partner.logo} alt="" width="80" height="80" />
-              : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
-            <span className="partner-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</span>
-          </div>
-          <div className="partner-bar-end">
-            <Link className="partner-with" to="/">by <b>Deft</b><b className="gold">Brain</b></Link>
-            <button type="button" className="org-theme-toggle" onClick={toggleTheme} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
-              <span aria-hidden="true">{isDark ? '☀️' : '🌙'}</span>
-            </button>
-          </div>
-        </div>
-      </header>
+      <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
 
       <section className="org-shell partner-main">
         {partner.sample && <p className="partner-sample">Sample page — the organization and phone number are fictional.</p>}
@@ -109,19 +93,48 @@ export default function PartnerPage({ allTools = [] }) {
         </p>
       </section>
 
-      {/* The partner's own footer: logo, name, address and service line, so the page reads as theirs. */}
-      <footer className="partner-footer">
-        <div className="org-shell partner-footer-inner">
-          {partner.logo
-            ? <img className="partner-footer-logo" src={partner.logo} alt="" width="56" height="56" />
-            : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
-          <div>
-            <p className="partner-footer-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</p>
-            {(partner.address || []).map(line => <p key={line}>{line}</p>)}
-            {partner.serviceLine && <p>{partner.serviceLine.label}: <a href={`tel:${partner.serviceLine.phone.replace(/[^\d+]/g, '')}`}>{partner.serviceLine.phone}</a></p>}
-          </div>
-        </div>
-      </footer>
+      <PartnerFooter partner={partner} />
     </main>
+  );
+}
+
+// The partner's band and footer, shared with the branded examples page (PartnerExamples.js).
+export function PartnerBar({ partner, isDark, toggleTheme }) {
+  // The partner's colour (accent): the top band, the help box and the footer line (owner, 2026-11-29).
+  return (
+    <header className="partner-bar">
+      <div className="org-shell partner-bar-inner">
+        <div className="partner-brand">
+          {partner.logo
+            ? <img className="partner-logo" src={partner.logo} alt="" width="80" height="80" />
+            : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
+          <span className="partner-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</span>
+        </div>
+        <div className="partner-bar-end">
+          <Link className="partner-with" to="/">by <b>Deft</b><b className="gold">Brain</b></Link>
+          <button type="button" className="org-theme-toggle" onClick={toggleTheme} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
+            <span aria-hidden="true">{isDark ? '☀️' : '🌙'}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
+
+export function PartnerFooter({ partner }) {
+  // The partner's own footer: logo, name, address and service line, so the page reads as theirs.
+  return (
+    <footer className="partner-footer">
+      <div className="org-shell partner-footer-inner">
+        {partner.logo
+          ? <img className="partner-footer-logo" src={partner.logo} alt="" width="56" height="56" />
+          : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
+        <div>
+          <p className="partner-footer-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</p>
+          {(partner.address || []).map(line => <p key={line}>{line}</p>)}
+          {partner.serviceLine && <p>{partner.serviceLine.label}: <a href={`tel:${partner.serviceLine.phone.replace(/[^\d+]/g, '')}`}>{partner.serviceLine.phone}</a></p>}
+        </div>
+      </div>
+    </footer>
   );
 }

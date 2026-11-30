@@ -23,6 +23,8 @@ import OrgPricingPage from './components/OrgPricingPage';
 import PartnerReportPage from './components/PartnerReportPage';
 import PartnerPage from './components/PartnerPage';
 import PartnerCenter from './components/PartnerCenter';
+import PartnerExamples from './components/PartnerExamples';
+import ChooseTools from './components/ChooseTools';
 import { SiteTailDemo } from './components/PublicProductDemo';
 import RouteFocus from './components/RouteFocus';
 
@@ -62,6 +64,8 @@ export default function App() {
                 <Route path="/for/:partnerId/:memberId" element={<PartnerPage allTools={tools} />} />
                 <Route path="/partners" element={<PartnerCenter allTools={tools} />} />
                 <Route path="/partners/report" element={<PartnerReportPage />} />
+                <Route path="/partners/examples" element={<PartnerExamples allTools={tools} />} />
+                <Route path="/partners/choose-tools" element={<ChooseTools allTools={tools} />} />
                 <Route path="/partners/:section" element={<PartnerCenter allTools={tools} />} />
                 <Route path="/partners/packages/:pkg" element={<PartnerCenter allTools={tools} />} />
                 <Route path="/:toolId" element={<ToolRenderer college={college} />} />

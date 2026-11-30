@@ -139,4 +139,12 @@
 .org-btn-catalog{padding:10px 20px;border:1.5px solid var(--blue)}
 .org-btn.org-btn-catalog:hover,.org-btn.org-btn-catalog:active{background:white;color:var(--blue)}
 .org-hero>.org-kicker{font-size:16px}
-.org-pilot-list{list-style:disc;margin:0 0 22px;padding-inline-start:20px;color:var(--ink);font-size:16px;line-height:1.5}.org-pilot-list li{margin:0 0 6px}
+.org-pilot-select{margin:0 0 18px;font-size:18px}
+.org-pilot-we{margin:0 0 8px;font-weight:800;color:var(--navy);font-size:16px}
+.org-pilot-groups{margin:0}
+.org-pilot-groups dt{margin:12px 0 4px;font-weight:800;color:var(--gold-text);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.org-pilot-groups dd{margin:0}
+.org-pilot-groups ul{list-style:disc;margin:0;padding-inline-start:20px;font-size:16px;line-height:1.5}
+.org-pilot-groups li{margin:0 0 5px}
+.org-pilot-groups a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.org-pilot-groups a:hover{color:var(--blue);text-decoration-color:currentColor}

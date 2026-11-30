@@ -41,3 +41,25 @@
 .partner-footer a{color:var(--blue);white-space:nowrap}
 .partner-quickhelp{margin:-12px 0 26px;font-size:16px;font-weight:700;color:var(--navy)}
 .partner-quickhelp a{color:var(--blue);white-space:nowrap}
+/* /partners/examples (PartnerExamples.js): each pilot item, finished for the sample partner. */
+.px-main{max-width:860px}
+.px-item{padding:26px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+.px-item h2{font-family:Georgia,serif;color:var(--navy);font-size:26px;margin:0 0 8px}
+.px-item>p{margin:0 0 12px;color:var(--muted);font-size:16px;line-height:1.55}
+.px-sub{font-size:15px;color:var(--navy);margin:16px 0 6px}
+.px-copy{white-space:pre-wrap;margin:0;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-family:inherit;font-size:14px;line-height:1.6;color:var(--ink)}
+.px-card{display:grid;grid-template-columns:120px 1fr;max-width:520px;margin:0 0 14px;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cream)}
+.px-card-art{display:grid;place-items:center;background:var(--soft)}
+.px-card-body{padding:14px 16px}
+.px-card-body h3{margin:0 0 4px;color:var(--navy);font-size:17px}
+.px-card-body p{margin:0 0 10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.px-card-btn{display:inline-block;padding:7px 14px;border-radius:999px;background:var(--partner,var(--blue));color:#fff;font-weight:800;font-size:13px}
+.px-card-body .px-card-fine{margin:8px 0 0;font-size:12px}
+.px-help{max-width:620px;padding:16px 20px;border:1px solid var(--line);border-radius:16px;background:var(--cream)}
+.px-help-title{margin:0 0 8px;font-weight:700;color:var(--ink)}
+.px-help ul{list-style:none;margin:0;padding:0}
+.px-help li{margin:0 0 6px;color:var(--ink)}
+.px-photo{display:block;max-width:100%;border-radius:12px;border:1px solid var(--line)}
+.px-photo-missing{display:inline-block;margin:0;padding:24px 28px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px}
+.px-agenda{margin:0;padding-inline-start:22px;color:var(--ink);line-height:1.7}
+@media(max-width:640px){.px-card{grid-template-columns:1fr}.px-card-art{padding:14px}}

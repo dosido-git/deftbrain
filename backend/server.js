@@ -1055,6 +1055,11 @@ if (IS_PRODUCTION) {
     res.set('X-Robots-Tag', 'noindex');
     res.sendFile(path.join(__dirname, '..', 'build', 'index.html'));
   });
+  // Pilot examples (PartnerExamples.js) and the tool chooser (ChooseTools.js).
+  app.get(['/partners/examples', '/partners/choose-tools'], (req, res) => {
+    res.set('X-Robots-Tag', 'noindex');
+    res.sendFile(path.join(__dirname, '..', 'build', 'index.html'));
+  });
   app.get(['/partners', '/partners/:page'], (req, res) => {
     res.set('X-Robots-Tag', 'noindex');
     const known = !req.params.page || PARTNER_CENTER.pages.includes(req.params.page);
