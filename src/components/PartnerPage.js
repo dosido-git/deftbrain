@@ -134,6 +134,7 @@ export function PartnerFooter({ partner }) {
           {(partner.address || []).map(line => <p key={line}>{line}</p>)}
           {partner.serviceLine && <p>{partner.serviceLine.label}: <a href={`tel:${partner.serviceLine.phone.replace(/[^\d+]/g, '')}`}>{partner.serviceLine.phone}</a></p>}
         </div>
+        <a className="partner-footer-db" href="/">Powered by <b>DeftBrain</b></a>
       </div>
     </footer>
   );

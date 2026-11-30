@@ -9,11 +9,16 @@
  * verification never completed, so it sits as static HTML on /about.
  */
 import React from 'react';
+import { useLocation } from 'react-router-dom';
 import { TOOL_FINDER_PAUSED } from '../data/toolFinderPaused';
 import SITE_NAV from '../data/siteNav.json';
 
 export default function Footer() {
+  const { pathname } = useLocation();
   const year = new Date().getFullYear();
+  // Partner-branded pages end on the partner's own footer, which links back to
+  // DeftBrain's home (PartnerFooter in PartnerPage.js; owner, 2026-11-29).
+  if (/^\/for\//.test(pathname) || pathname === '/partners/examples') return null;
   // Plain <a>: several targets (/guides, /about, /privacy, /terms) are static
   // pages, not routes, so every footer link is a full page load.
   const links = SITE_NAV.footer.filter(l => !(l.key === 'toolFinder' && TOOL_FINDER_PAUSED));
