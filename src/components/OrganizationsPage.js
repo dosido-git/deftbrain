@@ -60,7 +60,7 @@ const PILOT_GROUPS = [
     ['A partner home page at DeftBrain.com/for/your-name with your branding & contact info', '/for/example-cu'],
     ['Website cards to display on your sites, posts, emails and newsletters', `${EX}website-cards`],
     ['A metrics page with monthly totals of visits and tools used', '/api/partner-report/sample?partner=example-cu'],
-    ['For consortia, a combined metrics page across all members', null], // not built yet (2026-11-30)
+    ['For consortia, a combined metrics page across all members', '/api/partner-report/sample?partner=example-union'],
   ]],
   ['Add', [
     ['Your help line details at the end of every DeftBrain result for anyone who arrives through your page', `${EX}help-line`],
@@ -113,11 +113,11 @@ function PricingForm() {
   if (status === 'sent') return <p className="org-quote org-quote-thanks" ref={thanksRef} tabIndex={-1} role="status">Thank you. We’ll be in touch soon.</p>;
   return (
     <form className="org-quote" onSubmit={submit} noValidate aria-labelledby="org-pricing-title">
+      <label className="org-quote-wide org-quote-email">Professional email<input type="email" value={email} onChange={e => { setEmail(e.target.value); if (status === 'bademail') setStatus('idle'); }} autoComplete="email" placeholder="name@yourorganization.org" aria-invalid={status === 'bademail'} /></label>
       <fieldset className="org-quote-wide org-quote-types"><legend>Organization type (choose all that apply)</legend>
         {ORG_TYPES.map(t => <label key={t}><input type="checkbox" checked={types.includes(t)} onChange={() => toggle(t)} />{t}</label>)}
       </fieldset>
       <label className="org-quote-wide org-quote-count">How many organizations or branches?<input type="number" min="1" inputMode="numeric" value={count} onChange={e => setCount(e.target.value)} placeholder="1" /></label>
-      <label className="org-quote-wide org-quote-email">Professional email<input type="email" value={email} onChange={e => { setEmail(e.target.value); if (status === 'bademail') setStatus('idle'); }} autoComplete="email" placeholder="name@yourorganization.org" aria-invalid={status === 'bademail'} /></label>
       {status === 'bademail' && <p className="org-quote-wide org-quote-error" role="alert">Enter your professional email address.</p>}
       {status === 'failed' && <p className="org-quote-wide org-quote-error" role="alert">That didn’t go through. Try again, or write to <a href="mailto:orgs@deftbrain.com">orgs@DeftBrain.com</a>.</p>}
       <div className="org-quote-wide org-quote-send">
