@@ -20,7 +20,12 @@
       "BillRescue",
       "BuyWise",
       "QuoteCheck",
-      "UpsellShield"
+      "UpsellShield",
+      "MarkupDetective",
+      "FakeReviewDetective",
+      "ContractDecoder",
+      "DecoderRing",
+      "ComplaintEscalationWriter"
     ],
     "contacts": [
       {

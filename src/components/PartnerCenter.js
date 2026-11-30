@@ -124,7 +124,7 @@ function Overview({ byId }) {
 
       <section className="pc-section" aria-labelledby="pc-packages">
         <h2 id="pc-packages">Packages</h2>
-        <p className="pc-section-lead">Each package is three to five existing experiences for one kind of situation, with your own help line beside them. The full catalog of {TOOL_COUNT_LABEL} guided experiences stays one click away.</p>
+        <p className="pc-section-lead">Each package is ten existing tools: most for one kind of situation, plus a few from other corners of DeftBrain to show its range, with your own help line beside them. The full catalog of {TOOL_COUNT_LABEL} guided experiences stays one click away.</p>
         <div className="pc-packages">
           {CENTER.packages.map(p => (
             <article key={p.id} className="pc-package">
