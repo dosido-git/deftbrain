@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { TOOL_COUNT_LABEL } from '../data/toolCount';
 import { SCRAMBLE_COLORS, SCRAMBLE_SCALE, SCRAMBLE_TILT } from './HomeIntro';
+import { usePricingAccess, PricingGate, PricingResult } from './OrgPricingPage';
 import './OrganizationsPage.css';
 
 const MOMENTS = [
@@ -80,25 +81,6 @@ const PILOT_GROUPS = [
   ]],
 ];
 
-// Have a code already? Hand it to the pricing page, which unlocks from the
-// tab-only saved code on arrival (OrgPricingPage.js; same keys).
-function CodeEntry() {
-  const [code, setCode] = useState('');
-  const navigate = useNavigate();
-  const open = e => {
-    e.preventDefault();
-    if (!code.trim()) return;
-    try { sessionStorage.setItem('deft:pricing-code', code.trim()); sessionStorage.setItem('deft:pricing-seen', String(Date.now())); } catch (_) { /* the pricing page asks again */ }
-    navigate('/organizations/pricing');
-  };
-  return (
-    <form className="org-code-entry" onSubmit={open}>
-      <label>Have a code?<input type="text" value={code} onChange={e => setCode(e.target.value)} autoComplete="off" spellCheck="false" /></label>
-      <button type="submit" className="org-btn org-btn-primary">Open</button>
-    </form>
-  );
-}
-
 // Posts to /api/pricing-request (backend/routes/pricing-request.js), which mails
 // orgs@ with Reply-To set to the visitor. Keep ORG_TYPES in step with its TYPES.
 const ORG_TYPES = ['Credit union or bank', 'Library', 'College or university', 'Hospital or health center', 'Health plan or insurer', 'Government agency', 'Community organization', 'Employer', 'Union', 'Consortium or network', 'Other'];
@@ -160,6 +142,7 @@ export default function OrganizationsPage({ allTools = [] }) {
   // Arriving on a #section (and Back to where you were) is RouteFocus's job.
 
   const { isDark, toggleTheme } = useTheme();
+  const pricing = usePricingAccess();
   // Same head as scripts/prerender.js STATIC_PAGES.organizations — keep in sync.
   useDocumentHead({
     title: 'For Organizations — Practical Everyday Guidance',
@@ -239,7 +222,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-shell org-pilot org-pilot-single" id="pilot">
         <div className="org-pilot-center"><h2>Try a 90-day pilot.</h2>
           {/* Every pilot link opens in a new tab, so the visitor keeps their place here (owner, 2026-11-29). */}
-          <p className="org-pilot-select"><a className="org-text-link" href="/partners/choose-tools" target="_blank" rel="noopener noreferrer">Select up to 10 tools specifically for your community →<span className="sr-only"> (opens in a new tab)</span></a></p>
+          <p className="org-pilot-select"><a className="org-text-link" href="/partners/choose-tools" target="_blank" rel="noopener noreferrer">Select up to 10 tools to showcase for your community →<span className="sr-only"> (opens in a new tab)</span></a></p>
           <div className="org-pilot-body">
             <p className="org-pilot-we">We Will:</p>
             <dl className="org-pilot-groups">{PILOT_GROUPS.map(([verb, items]) => (
@@ -257,8 +240,9 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-soft org-pricing" id="pricing" aria-labelledby="org-pricing-title">
         <div className="org-shell">
           {/* Prices are not public (owner, 2026-11-26): they sit behind an access code at /organizations/pricing. */}
-          <div className="org-section-heading wide"><h2 id="org-pricing-title">Pricing</h2><div className="org-pricing-intro"><p>Kindly complete the form using your professional address. We’ll respond with a code authorizing <Link className="org-text-link" to="/organizations/pricing">pricing information</Link>.</p><CodeEntry /></div></div>
-          <PricingForm />
+          <div className="org-section-heading wide"><h2 id="org-pricing-title">Pricing</h2><div className="org-pricing-intro"><p>Please complete the form using your professional address. We will send you an access code to view pricing information.</p><PricingGate access={pricing} /></div></div>
+          <PricingResult access={pricing} />
+          {!pricing.pricing && <PricingForm />}
         </div>
       </section>
 
