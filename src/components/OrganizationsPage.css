@@ -149,3 +149,4 @@
 .org-pilot-groups a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .org-pilot-groups a:hover{color:var(--blue);text-decoration-color:currentColor}
 .org-pilot.org-pilot-single{grid-template-columns:1fr}
+.org-pilot-credit{margin:20px 0 0;font-size:17px;font-weight:700;color:var(--navy)}

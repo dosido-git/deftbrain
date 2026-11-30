@@ -222,6 +222,7 @@ export default function OrganizationsPage({ allTools = [] }) {
               <dd><ul>{items.map(([text, to]) => <li key={text}><Link to={to}>{text}</Link></li>)}</ul></dd>
             </React.Fragment>
           ))}</dl>
+          <p className="org-pilot-credit">The pilot fee counts in full toward your first year if you continue.</p>
         </div>
       </section>
 
