@@ -89,7 +89,7 @@
 :root[data-theme="dark"] .org-tabs a{background:#232326}
 @media(max-width:640px){.org-tabs a{width:calc(50% - 7px);padding:14px 8px}.org-tabs a span{font-size:32px}}
 
-/* /organizations/pricing (OrgPricingPage.js) */
+/* Pricing section, opened by access code (OrgPricingPage.js) */
 .org-pricing-gate{max-width:560px}
 .org-table-wrap{overflow-x:auto}
 .org-pricing-table{width:100%;max-width:680px;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}

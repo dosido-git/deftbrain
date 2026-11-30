@@ -1841,7 +1841,7 @@ router.get('/metrics/report', rateLimit(METRIC_LIMITS, 'metrics-report:'), (req,
     <p>Direct traffic has no recorded referrer or source tag.</p>
     ${srcRows || '<p>No source activity recorded in this range.</p>'}
     <h2>Pricing page by organization</h2>
-    <p style="font-size:11px;color:#888;margin:0 0 6px">Views of /organizations/pricing, by the organization each access code belongs to (codes: PRICING_ACCESS_CODES on Railway; make one with <code>node scripts/pricing-code.js "Name"</code>). ${pricingFailed} wrong-code attempt${pricingFailed === 1 ? '' : 's'} in this range.</p>
+    <p style="font-size:11px;color:#888;margin:0 0 6px">Pricing views (the Pricing section of /organizations), by the organization each access code belongs to (codes: PRICING_ACCESS_CODES on Railway; make one with <code>node scripts/pricing-code.js "Name"</code>). ${pricingFailed} wrong-code attempt${pricingFailed === 1 ? '' : 's'} in this range.</p>
     <table><tr><th>organization</th><th>views in range</th><th>all time</th><th>last viewed</th></tr>${pricingRows || '<tr><td colspan="4" style="color:#888">No pricing views yet.</td></tr>'}</table>
     <h2>Page not found (404)</h2>
     <p>Missing-page screens someone clicked, tapped or typed on; screens nobody touched are left out as likely bots. Entrances are those that started a visit. Earlier ranges may predate this tracking.</p>

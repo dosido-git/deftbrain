@@ -10,7 +10,7 @@ import './OrganizationsPage.css';
 // owner 2026-11-27). The report comes from POST /api/partner-report
 // (backend/routes/metrics.js) as printable HTML: totals only, small groups
 // hidden. Nothing is kept after the tab closes.
-const SALES = 'sales@deftbrain.com';
+const SALES = 'orgs@DeftBrain.com';
 
 // Reports cover one finished calendar month (the server refuses any other
 // window, so two reports can never be subtracted). The last twelve, newest first.

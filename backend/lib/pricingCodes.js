@@ -1,4 +1,4 @@
-// Organization access codes for /organizations/pricing (owner, 2026-11-27).
+// Organization access codes for the Pricing section of /organizations (owner, 2026-11-27).
 //
 // The list lives in backend/data/pricing-codes.json: one entry per organization
 // with its name, optional audience and a keyed hash of its code. The codes

@@ -374,7 +374,7 @@ function PrivacyData() {
       </section>
       <section className="pc-section" aria-labelledby="report">
         <h2 id="report">Sample report</h2>
-        <p className="pc-section-lead">Fictional numbers for the “Check before you pay or reply” package, one quarter.</p>
+        <p className="pc-section-lead">Fictional numbers for the “Check before you pay or reply” package, one month.</p>
         <table className="pc-table pc-num">
           <thead><tr><th scope="col">Experience</th><th scope="col">Started</th><th scope="col">Finished</th></tr></thead>
           <tbody>{rows.map(([t, s, f]) => <tr key={t}><td>{t}</td><td>{s ?? 'fewer than 20'}</td><td>{f ?? 'fewer than 20'}</td></tr>)}</tbody>
