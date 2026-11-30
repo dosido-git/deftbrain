@@ -212,7 +212,7 @@ export default function OrganizationsPage({ allTools = [] }) {
         <div className="org-privacy-table"><div><h3>Individual</h3><p>Questions <strong>Private</strong></p><p>Answers <strong>Private</strong></p><p>Tool results <strong>Private</strong></p></div><div><h3>Organization</h3><p>Overall adoption <strong>Aggregate</strong></p><p>Popular categories <strong>Aggregate</strong></p><p>Usage trends <strong>Aggregate</strong></p></div></div>
       </section>
 
-      <section className="org-section org-shell org-pilot" id="pilot">
+      <section className="org-section org-shell org-pilot org-pilot-single" id="pilot">
         <div><h2>Try a 90-day pilot.</h2>
           <p className="org-pilot-select"><Link className="org-text-link" to="/partners/choose-tools">Select up to 10 tools specifically for your community →</Link></p>
           <p className="org-pilot-we">We will:</p>
@@ -222,12 +222,6 @@ export default function OrganizationsPage({ allTools = [] }) {
               <dd><ul>{items.map(([text, to]) => <li key={text}><Link to={to}>{text}</Link></li>)}</ul></dd>
             </React.Fragment>
           ))}</dl>
-        </div>
-        <div className="org-pilot-points">
-          <article><h3>Pick a package</h3><p>{CENTER.packages.length} ready packages, from scams and bills to leases, health visits, work conversations and pure curiosity, each with your own help line beside it.</p><Link className="org-text-link" to="/partners#pc-packages">See the packages →</Link></article>
-          <article><h3>Get your own page</h3><p>A co-branded page at deftbrain.com/for/your-name, with your name, your intro and the rest of DeftBrain one click away.</p><Link className="org-text-link" to="/for/example-cu">See a sample page →</Link></article>
-          <article><h3>Launch with ready-made materials</h3><p>Emails, a website card, a staff script, tracked links and a printable handout with a QR code, filled in for you and approved by you.</p><Link className="org-text-link" to="/partners/launch-kit">Open the launch kit →</Link></article>
-          <article><h3>Review a report you can share</h3><p>Usage by month, by experience and by link, with no individual data.</p><a className="org-text-link" href="/api/partner-report/sample?partner=example-cu" target="_blank" rel="noopener noreferrer">See a sample report ↗</a></article>
         </div>
       </section>
 
