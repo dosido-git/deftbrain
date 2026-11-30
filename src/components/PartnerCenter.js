@@ -149,7 +149,7 @@ function Overview({ byId }) {
           <h3>What do we see?</h3><p>Overall usage counts only: visits, experiences started and finished, by month. Never what anyone typed or what they were shown.</p>
           <h3>Is this advice?</h3><p>No. It helps people see what matters, what their options are and what to ask next. Each page points to your own help line for decisions.</p>
           <h3>Which languages?</h3><p>Materials are in English. Another language can be added when every experience in your package has been checked in it.</p>
-          <h3>What if we stop?</h3><p>Remove your placements within 30 days. Your page address then forwards to DeftBrain's public pages, so printed handouts never lead nowhere.</p>
+          <h3>What if we stop?</h3><p>Take down your DeftBrain links (emails, web pages, handouts, posters) within 30 days. Your page address then forwards to DeftBrain's public pages, so printed handouts never lead nowhere.</p>
           <h3>How do people report a problem?</h3><p>Every page links to a short form, and you can always write to <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
         </div>
       </section>
@@ -216,8 +216,8 @@ function LaunchKit({ byId, params }) {
   const blurbs = tools.map((t, i) => `Month ${i + 1}: ${t.title}\n${t.tagline || t.description} Free and private from ${name}, with no account needed. ${link('newsletter')}`).join('\n\n');
   // The finished example fills in what a real launch would: an owner for each step and where it goes.
   const timeline = kit.sample
-    ? `Week 0, Monday: member communications lead approves all copy and placements, after compliance signs off on the help line sentence\nWeek 0, Thursday: DeftBrain checks the final wording and the tracked links\nLaunch day (Tuesday, week 1): newsletter goes out with the long email; website card goes live on the Help & Security page; handouts at every branch teller line and drive-through\nWeek 1: branch managers brief tellers and the call center with the staff script at the morning huddle\nWeek 2: social post on the credit union's usual channels\nWeek 4: reminder in the e-statement message area\nMonth 3: member communications lead and DeftBrain review the usage report and decide what to keep, move or stop`
-    : `Week 0: approve all copy and placements (owner: ____, approved on: ____)\nLaunch day: send the email, publish the website card, put out handouts\nWeek 1: brief front-line staff with the staff script\nWeek 4: send the reminder\nMonth 3: review the usage report together`;
+    ? `Week 0, Monday: member communications lead approves all copy and where each piece will appear, after compliance signs off on the help line sentence\nWeek 0, Thursday: DeftBrain checks the final wording and the tracked links\nLaunch day (Tuesday, week 1): newsletter goes out with the long email; website card goes live on the Help & Security page; handouts at every branch teller line and drive-through\nWeek 1: branch managers brief tellers and the call center with the staff script at the morning huddle\nWeek 2: social post on the credit union's usual channels\nWeek 4: reminder in the e-statement message area\nMonth 3: member communications lead and DeftBrain review the usage report and decide what to keep, move or stop`
+    : `Week 0: approve all copy and where each piece will appear (owner: ____, approved on: ____)\nLaunch day: send the email, publish the website card, put out handouts\nWeek 1: brief front-line staff with the staff script\nWeek 4: send the reminder\nMonth 3: review the usage report together`;
   const channels = [['Email', 'email'], ['Reminder', 'reminder'], ['Monthly newsletter', 'newsletter'], ['Website or portal', 'website'], ['Social posts', 'social'], ['Printed handout', 'print'], ['Poster or flier', 'poster'], ['Inside your website', 'embed'], ['Staff referrals', 'staff']];
   const poster = kit.format === 'poster';
 
@@ -256,7 +256,7 @@ function LaunchKit({ byId, params }) {
 
       <section className="pc-section pc-noprint" aria-labelledby="pc-links">
         <h2 id="pc-links">Tracked links</h2>
-        <p className="pc-section-lead">Use a different link in each place, so the usage report can show which placement worked. Nothing in these links identifies a person.</p>
+        <p className="pc-section-lead">Use a different link in each place, so the usage report can show which one worked. Nothing in these links identifies a person.</p>
         <table className="pc-table">
           <thead><tr><th scope="col">Where it goes</th><th scope="col">Link</th><th scope="col"><span className="pc-sr">Copy</span></th></tr></thead>
           <tbody>{channels.map(([label, ch]) => <tr key={ch}><td>{label}</td><td><code>{link(ch)}</code></td><td><CopyBtn content={link(ch)} label="Copy" exact quiet /></td></tr>)}</tbody>
@@ -265,7 +265,7 @@ function LaunchKit({ byId, params }) {
 
       <section className="pc-section pc-noprint" aria-labelledby="pc-timeline">
         <h2 id="pc-timeline">Launch timeline</h2>
-        <Material title="Placement calendar" note="Name one owner and an approval date before anything goes out." text={timeline} />
+        <Material title="Launch calendar" note="Name one owner and an approval date before anything goes out." text={timeline} />
       </section>
 
       <section className="pc-section" aria-labelledby="pc-handout-title">
@@ -323,7 +323,7 @@ function Guidelines() {
         <h2 id="pc-brand">Co-branding</h2>
         <ul className="pc-rules">
           <li>Your name and logo come first, “by DeftBrain” second. DeftBrain's name is always visible.</li>
-          <li>Send us your approved logo files. We use them only on the placements we agree, for the length of the agreement.</li>
+          <li>Send us your approved logo files. We use them only in the places we agree on, for the length of the agreement.</li>
           <li>Using your name, logo or results in a public case study needs your separate written approval.</li>
           <li>Every message is approved by you before it goes out. Send drafts to <a href={`mailto:${CONTACT}`}>{CONTACT}</a> for a quick check.</li>
         </ul>
@@ -355,7 +355,7 @@ function Guidelines() {
         <ul className="pc-rules">
           <li>Publish materials only in languages your package supports.</li>
           <li>The sensitive package (support and wellbeing) always shows crisis lines beside your own support service.</li>
-          <li>If the partnership ends, remove placements within 30 days. Your page address will forward to DeftBrain's public pages.</li>
+          <li>If the partnership ends, take down your DeftBrain links (emails, web pages, handouts, posters) within 30 days. Your page address will forward to DeftBrain's public pages.</li>
         </ul>
       </section>
     </>
