@@ -56,7 +56,7 @@ const PILOT_INCLUDES = [ // owner copy 2026-11-29; the two blanks filled in by C
   'Your partner page at DeftBrain.com with your branding and contact info',
   'Your help line details displayed at the end of every result for anyone who arrives through your page',
   'Launch materials: custom emails, scripts, social media posts, website cards',
-  'Printed materials: handouts (8½" × 11" or your custom size), large-print handouts, posters (suggested 11" × 17")',
+  'Printed materials: handouts (8½" × 11" or your custom size), large-print handouts, posters (suggested 11" × 17") and business-card-size DeftBrain cards with your name and a link to your page on the back',
   'A 30-minute walkthrough for your staff',
   'Your own metrics page showing monthly totals of visits, tools started and finished, topics and which links people used',
   'A named contact, with email replies within 2 business days',
