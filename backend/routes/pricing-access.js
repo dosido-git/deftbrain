@@ -1,5 +1,5 @@
 // Organization pricing, behind an access code (owner, 2026-11-26): prices are
-// not public. Visitors email sales@deftbrain.com from their organization
+// not public. Visitors email orgs@deftbrain.com from their organization
 // address and get a code of their own; /organizations/pricing posts it here.
 //
 // One code per organization, so the metrics report can show who looked and

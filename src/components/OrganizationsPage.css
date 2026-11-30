@@ -160,3 +160,10 @@
 :root[data-theme="dark"] .org-pilot-groups a{color:color-mix(in srgb,var(--blue) 80%,#18181b)}
 :root[data-theme="dark"] .org-pilot-groups a:hover{color:var(--blue)}
 .org-pilot-credit{margin:20px 0 0;font-size:17px;font-weight:700;color:var(--navy)}
+.org-pricing-intro{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+.org-pricing-intro>p{flex:0 1 760px;margin:0}
+.org-code-entry{display:flex;align-items:center;gap:8px}
+.org-code-entry label{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--navy)}
+.org-code-entry input{width:130px;font:inherit;font-weight:400;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+:root[data-theme="dark"] .org-code-entry input{background:#18181b}
+.org-code-entry button{border:0;cursor:pointer;font-family:inherit;padding:9px 16px;font-size:13px;line-height:1.4}

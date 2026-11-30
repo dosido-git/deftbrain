@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
@@ -79,6 +79,25 @@ const PILOT_GROUPS = [
     ['A 30-minute walkthrough with your staff', `${EX}walkthrough`],
   ]],
 ];
+
+// Have a code already? Hand it to the pricing page, which unlocks from the
+// tab-only saved code on arrival (OrgPricingPage.js; same keys).
+function CodeEntry() {
+  const [code, setCode] = useState('');
+  const navigate = useNavigate();
+  const open = e => {
+    e.preventDefault();
+    if (!code.trim()) return;
+    try { sessionStorage.setItem('deft:pricing-code', code.trim()); sessionStorage.setItem('deft:pricing-seen', String(Date.now())); } catch (_) { /* the pricing page asks again */ }
+    navigate('/organizations/pricing');
+  };
+  return (
+    <form className="org-code-entry" onSubmit={open}>
+      <label>Have a code?<input type="text" value={code} onChange={e => setCode(e.target.value)} autoComplete="off" spellCheck="false" /></label>
+      <button type="submit" className="org-btn org-btn-primary">Open</button>
+    </form>
+  );
+}
 
 // No backend: the two answers become a polite email the visitor sends from their own app.
 const ORG_TYPES = ['Credit union or bank', 'Library', 'College or university', 'Hospital or health center', 'Health plan or insurer', 'Government agency', 'Community organization', 'Employer', 'Union', 'Consortium or network', 'Other'];
@@ -230,7 +249,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-soft org-pricing" id="pricing" aria-labelledby="org-pricing-title">
         <div className="org-shell">
           {/* Prices are not public (owner, 2026-11-26): they sit behind an access code at /organizations/pricing. */}
-          <div className="org-section-heading"><h2 id="org-pricing-title">Pricing</h2><p>Kindly complete the form using your professional address. We’ll respond with a code authorizing <Link className="org-text-link" to="/organizations/pricing">pricing information</Link>.</p></div>
+          <div className="org-section-heading wide"><h2 id="org-pricing-title">Pricing</h2><div className="org-pricing-intro"><p>Kindly complete the form using your professional address. We’ll respond with a code authorizing <Link className="org-text-link" to="/organizations/pricing">pricing information</Link>.</p><CodeEntry /></div></div>
           <PricingForm />
         </div>
       </section>

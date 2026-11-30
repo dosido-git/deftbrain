@@ -11,7 +11,7 @@ import './OrganizationsPage.css';
 // come from POST /api/pricing-access (backend/routes/pricing-access.js) and
 // only for the right code, so they are never in this bundle. The code is kept
 // for this tab only, so a refresh doesn't ask again.
-const SALES = 'sales@deftbrain.com';
+const SALES = 'orgs@DeftBrain.com';
 const CODE_KEY = 'deft:pricing-code';
 // Signed out after 15 minutes without a click or key (owner, 2026-11-26), and
 // the saved code is dropped too, so a shared screen doesn't stay open.
@@ -125,7 +125,7 @@ export default function OrgPricingPage() {
     };
   }, [pricing]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const mail = `mailto:${SALES}?subject=${encodeURIComponent('DeftBrain pricing for our organization')}`;
+  const mail = `mailto:${SALES}?subject=${encodeURIComponent('Pilot pricing request')}`;
 
   return (
     <main className="org-page">
@@ -135,7 +135,7 @@ export default function OrgPricingPage() {
           <div className="org-kicker">DEFTBRAIN FOR ORGANIZATIONS</div>
           <h1 className="org-aud-title">{pricing?.org ? `Pricing for ${pricing.org}` : 'Pricing'}</h1>
           {pricing && <button type="button" className="org-pricing-signout" onClick={() => signOut('signedout')}>Sign out</button>}
-          {!pricing && <p>Email <a className="org-text-link" href={mail}>{SALES}</a> from your organization address to access pricing. We'll reply with an access code for your organization.</p>}
+          {!pricing && <p>Kindly complete the <Link className="org-text-link" to="/organizations#pricing">pricing form</Link> using your professional address. We’ll respond with a code authorizing pricing information.</p>}
         </div>
 
         {!pricing && (
