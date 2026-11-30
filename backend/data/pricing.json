@@ -4,21 +4,176 @@
   "updated": "2026-11-26",
   "upTo": 100000,
   "audiences": [
-    { "key": "libraries", "label": "Libraries", "unit": "resident", "units": "residents", "perPerson": 0.12, "perPersonAfter": 0.04, "minimum": 7500, "counts": "Your service-area population, not just cardholders.", "sizes": [10000, 25000, 50000, 100000, 250000, 500000, 1000000] },
-    { "key": "credit-unions", "label": "Credit unions", "unit": "member", "units": "members", "perPerson": 0.25, "perPersonAfter": 0.0833, "minimum": 7500, "sizes": [5000, 10000, 25000, 50000, 100000, 250000, 500000] },
-    { "key": "campuses", "label": "Higher education", "unit": "student", "units": "students", "perPerson": 1.00, "perPersonAfter": 0.3333, "minimum": 7500, "counts": "Enrolled students, full- and part-time.", "sizes": [1000, 2500, 5000, 10000, 25000, 50000] },
-    { "key": "community", "label": "Community organizations", "unit": "person served", "units": "people served", "perPerson": 0.75, "perPersonAfter": 0.25, "minimum": 5000, "counts": "Everyone you serve in a year.", "sizes": [1000, 5000, 10000, 25000, 50000, 100000] },
-    { "key": "employers", "label": "Employers", "unit": "employee", "units": "employees", "perPerson": 7.50, "perPersonAfter": 2.50, "minimum": 5000, "sizes": [250, 500, 1000, 2500, 5000, 10000] },
-    { "key": "health-plans", "label": "Health plans and insurers", "unit": "member", "units": "members", "perPerson": 0.50, "perPersonAfter": 0.1667, "minimum": 10000, "counts": "Covered members, or policyholders for property and casualty insurers.", "sizes": [25000, 50000, 100000, 250000, 500000, 1000000, 2500000] },
-    { "key": "health-care", "label": "Hospitals and health centers", "unit": "patient", "units": "patients", "perPerson": 0.50, "perPersonAfter": 0.1667, "minimum": 7500, "counts": "Unique patients seen in a year.", "sizes": [10000, 25000, 50000, 100000, 250000, 500000] },
-    { "key": "government", "label": "Government agencies", "unit": "resident", "units": "residents", "perPerson": 0.20, "perPersonAfter": 0.0667, "minimum": 7500, "counts": "Residents of the area you serve.", "sizes": [10000, 25000, 50000, 100000, 250000, 500000, 1000000] },
-    { "key": "unions", "label": "Unions", "unit": "member", "units": "members", "perPerson": 1.00, "perPersonAfter": 0.3333, "minimum": 5000, "counts": "Current members; retirees too if they're included.", "sizes": [1000, 5000, 10000, 25000, 100000, 500000, 1000000] }
+    {
+      "key": "libraries",
+      "label": "Libraries",
+      "unit": "resident",
+      "units": "residents",
+      "perPerson": 0.12,
+      "perPersonAfter": 0.04,
+      "minimum": 7500,
+      "counts": "Your service-area population, not just cardholders.",
+      "sizes": [
+        10000,
+        25000,
+        50000,
+        100000,
+        250000,
+        500000,
+        1000000
+      ]
+    },
+    {
+      "key": "credit-unions",
+      "label": "Credit unions",
+      "unit": "member",
+      "units": "members",
+      "perPerson": 0.25,
+      "perPersonAfter": 0.0833,
+      "minimum": 7500,
+      "sizes": [
+        5000,
+        10000,
+        25000,
+        50000,
+        100000,
+        250000,
+        500000
+      ]
+    },
+    {
+      "key": "campuses",
+      "label": "Higher education",
+      "unit": "student",
+      "units": "students",
+      "perPerson": 1.0,
+      "perPersonAfter": 0.3333,
+      "minimum": 7500,
+      "counts": "Enrolled students, full- and part-time.",
+      "sizes": [
+        1000,
+        2500,
+        5000,
+        10000,
+        25000,
+        50000
+      ]
+    },
+    {
+      "key": "community",
+      "label": "Community organizations",
+      "unit": "person served",
+      "units": "people served",
+      "perPerson": 0.75,
+      "perPersonAfter": 0.25,
+      "minimum": 5000,
+      "counts": "Everyone you serve in a year.",
+      "sizes": [
+        1000,
+        5000,
+        10000,
+        25000,
+        50000,
+        100000
+      ]
+    },
+    {
+      "key": "employers",
+      "label": "Employers",
+      "unit": "employee",
+      "units": "employees",
+      "perPerson": 7.5,
+      "perPersonAfter": 2.5,
+      "minimum": 5000,
+      "sizes": [
+        250,
+        500,
+        1000,
+        2500,
+        5000,
+        10000
+      ]
+    },
+    {
+      "key": "health-plans",
+      "label": "Health plans and insurers",
+      "unit": "member",
+      "units": "members",
+      "perPerson": 0.5,
+      "perPersonAfter": 0.1667,
+      "minimum": 10000,
+      "counts": "Covered members, or policyholders for property and casualty insurers.",
+      "sizes": [
+        25000,
+        50000,
+        100000,
+        250000,
+        500000,
+        1000000,
+        2500000
+      ]
+    },
+    {
+      "key": "health-care",
+      "label": "Hospitals and health centers",
+      "unit": "patient",
+      "units": "patients",
+      "perPerson": 0.5,
+      "perPersonAfter": 0.1667,
+      "minimum": 7500,
+      "counts": "Unique patients seen in a year.",
+      "sizes": [
+        10000,
+        25000,
+        50000,
+        100000,
+        250000,
+        500000
+      ]
+    },
+    {
+      "key": "government",
+      "label": "Government agencies",
+      "unit": "resident",
+      "units": "residents",
+      "perPerson": 0.2,
+      "perPersonAfter": 0.0667,
+      "minimum": 7500,
+      "counts": "Residents of the area you serve.",
+      "sizes": [
+        10000,
+        25000,
+        50000,
+        100000,
+        250000,
+        500000,
+        1000000
+      ]
+    },
+    {
+      "key": "unions",
+      "label": "Unions",
+      "unit": "member",
+      "units": "members",
+      "perPerson": 1.0,
+      "perPersonAfter": 0.3333,
+      "minimum": 5000,
+      "counts": "Current members; retirees too if they're included.",
+      "sizes": [
+        1000,
+        5000,
+        10000,
+        25000,
+        100000,
+        500000,
+        1000000
+      ]
+    }
   ],
   "notes": [
-    "One price a year, billed annually. It includes setup, your own page, the launch kit, ongoing promotion, usage reports and support.",
-    "Past the first 100,000 people, each additional person is a third of the rate.",
-    "Consortia and multi-site networks: one contract for every member, at 30% off each member's price.",
-    "A 90-day pilot is available; ask us about it.",
-    "No accounts to count. Everyone you serve can use DeftBrain; the public site stays free."
+    "Prices are in US dollars per year, billed annually, and include everything listed above.",
+    "For any organization, each person past the first 100,000 is one third of the base rate.",
+    "Consortia buying on behalf of their members receive 50% off each member's price.",
+    "No accounts to manage. Everyone you serve can use DeftBrain; the public site stays free."
   ]
 }

@@ -57,18 +57,20 @@ const AUDIENCES = [
 const EX = '/partners/examples#';
 const PILOT_GROUPS = [
   ['Create', [
-    ['Your partner home page at DeftBrain.com/for/your-name with your branding & contact info', '/for/example-cu'],
-    ['Website cards for you to display on your sites/posts/emails', `${EX}website-cards`],
+    ['A partner home page at DeftBrain.com/for/your-name with your branding & contact info', '/for/example-cu'],
+    ['Website cards to display on your sites, posts, emails and newsletters', `${EX}website-cards`],
     ['A metrics page with monthly totals of visits and tools used', '/api/partner-report/sample?partner=example-cu'],
+    ['For consortia, a combined metrics page across all members', null], // not built yet (2026-11-30)
   ]],
   ['Add', [
-    ['Your help line details at the end of every result for anyone who arrives through your page', `${EX}help-line`],
+    ['Your help line details at the end of every DeftBrain result for anyone who arrives through your page', `${EX}help-line`],
     ["Extra bandwidth for your IP ranges to ensure the best experience for your community", null], // nothing to show; set up with their IT team after signing
   ]],
   ['Prepare', [
-    ['Custom emails, scripts and social media posts for you to send', `${EX}emails`],
-    ['A week-4 reminder, newsletter copy and staff scripts', `${EX}reminder`],
-    ['A timeline', `${EX}timeline`],
+    ['Custom emails, social media and newsletter posts for you to send', `${EX}emails`],
+    ['Scripts for your staff to use', `${EX}scripts`],
+    ['Week-4 email reminders, newsletter copy', `${EX}reminder`],
+    ['A rollout timeline', `${EX}timeline`],
   ]],
   ['Send you', [
     ['Handouts (8½" × 11" or your custom size)', `${EX}handouts`],
@@ -224,7 +226,7 @@ export default function OrganizationsPage({ allTools = [] }) {
           {/* Every pilot link opens in a new tab, so the visitor keeps their place here (owner, 2026-11-29). */}
           <p className="org-pilot-select"><a className="org-text-link" href="/partners/choose-tools" target="_blank" rel="noopener noreferrer">Select up to 10 tools to showcase for your community →<span className="sr-only"> (opens in a new tab)</span></a></p>
           <div className="org-pilot-body">
-            <p className="org-pilot-we">We Will:</p>
+            <p className="org-pilot-we">For each organization, or each member of a consortium, we will:</p>
             <dl className="org-pilot-groups">{PILOT_GROUPS.map(([verb, items]) => (
               <React.Fragment key={verb}>
                 <dt>{verb}:</dt>
