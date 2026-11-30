@@ -31,7 +31,7 @@ const SECTIONS = [
 const HEADS = {
   '': { title: 'Partner Center', description: 'What a DeftBrain partnership includes: your own page, ready-to-send launch materials, and usage reports with no individual data.' },
   'launch-kit': { title: 'Launch kit — Partner Center', description: 'Emails, a website card, a staff script, tracked links and a printable handout, filled in for your organization.' },
-  guidelines: { title: 'Guidelines — Partner Center', description: 'How to describe DeftBrain to your people, and the co-branding rules.' },
+  guidelines: { title: 'Guidelines — Partner Center', description: 'How to describe DeftBrain to the people you serve, and the co-branding rules.' },
   privacy: { title: 'Privacy and data — Partner Center', description: 'What a partner page collects, what your organization sees, and which outside services are involved.' },
   'sample-consortium': { title: 'Sample consortium — Partner Center', description: 'Everything a consortium gets, set up for a fictional union: pages, reports, printed materials, letters and forms.' },
 };
@@ -115,7 +115,7 @@ function Overview({ byId }) {
       <section className="pc-section" aria-labelledby="pc-how">
         <h2 id="pc-how">How it works</h2>
         <ol className="pc-steps">
-          <li><b>Choose a package.</b> Pick the situations your people bring to you most. We confirm the experiences, the help line and the languages with you.</li>
+          <li><b>Choose a package.</b> Pick the situations the people you serve bring to you most. We confirm the experiences, the help line and the languages with you.</li>
           <li><b>We build your page.</b> Your name, your intro and your help line, on a page we set up and you review before launch.</li>
           <li><b>You launch it.</b> Send the emails, place the website card and hand out the flyer. Every word is yours to approve first.</li>
           <li><b>Review together.</b> Look at the usage report, see what people used, and decide what to keep or change.</li>
@@ -233,7 +233,7 @@ function LaunchKit({ byId, params }) {
       )}
 
       <form className="pc-form pc-noprint" onSubmit={e => e.preventDefault()} aria-label="Your details">
-        <label>Organization name<input value={kit.name} onChange={set('name')} placeholder="Example Credit Union" autoComplete="organization" /></label>
+        <label>Organization name<input value={kit.name} onChange={set('name')} placeholder="People's Credit Union" autoComplete="organization" /></label>
         <label>Package<PackageSelect value={kit.packageId} onChange={set('packageId')} /></label>
         <label>Page address<span className="pc-prefix"><span>{SITE}/for/</span><input value={kit.slug} onChange={e => setKit(k => ({ ...k, slug: e.target.value.split('/').slice(0, 2).map(slugify).join('/')}))} placeholder={slugify(kit.name) || 'your-organization'} /></span></label>
         <label>Help line sentence<input value={kit.helpText} onChange={set('helpText')} placeholder={`For decisions, talk to ${name}.`} /></label>
@@ -611,7 +611,7 @@ What it costs: one contract for every local. [Price from your DeftBrain quote.]`
               { name: 'hours', label: 'Hours', sample: 'weekdays 9–5' },
               { name: 'url', label: 'Web link (optional)', sample: '', wide: true },
             ]} />
-          <MailForm id="sc-f-tool" title="Request a new experience" lead="A situation your people keep bringing you that DeftBrain doesn't cover yet." submit="Send request"
+          <MailForm id="sc-f-tool" title="Request a new experience" lead="A situation the people you serve keep bringing you that DeftBrain doesn't cover yet." submit="Send request"
             subject={() => `${edition}: experience request`}
             fields={[
               { name: 'situation', label: 'The situation', sample: 'Members preparing for a grievance meeting.', wide: true, long: true },
@@ -651,7 +651,7 @@ What it costs: one contract for every local. [Price from your DeftBrain quote.]`
   );
 }
 
-const TITLES = { '': 'Everything you need to offer DeftBrain to your people.', 'launch-kit': 'Launch kit', guidelines: 'Guidelines', privacy: 'Privacy and data', 'sample-consortium': 'A sample consortium, fully set up' };
+const TITLES = { '': 'Everything you need to offer DeftBrain to your community.', 'launch-kit': 'Launch kit', guidelines: 'Guidelines', privacy: 'Privacy and data', 'sample-consortium': 'A sample consortium, fully set up' };
 
 export default function PartnerCenter({ allTools = [] }) {
   const { section: page = '', pkg: pkgId } = useParams();

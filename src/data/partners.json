@@ -1,7 +1,16 @@
 {
   "example-cu": {
-    "name": "Example Credit Union",
-    "initials": "EC",
+    "name": "People's Credit Union",
+    "initials": "PC",
+    "accent": "#0f5c63",
+    "address": [
+      "1000 Elm Street",
+      "Uniontown, MO 63001"
+    ],
+    "serviceLine": {
+      "label": "Customer Service",
+      "phone": "1-800-555-0100"
+    },
     "logo": "/partners/example-cu.svg",
     "sample": true,
     "packageTitle": "Check before you pay or reply",
@@ -15,7 +24,7 @@
     ],
     "contacts": [
       {
-        "label": "Think it's fraud? Call Example Credit Union first.",
+        "label": "Think it's fraud? Call People's Credit Union first.",
         "phone": "1-800-555-0100",
         "hours": "24 hours"
       },

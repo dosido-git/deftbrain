@@ -51,14 +51,14 @@ const AUDIENCES = [
     tools:['DifficultTalkCoach','MoneyDiplomat','BragSheetBuilder','ConflictCoach','MeetingHijackStopper','EmailUrgencyTriager','SocialBatteryAdvisor','DoctorVisitPrep','VelvetHammer'] },
 ];
 
-const PILOT_INCLUDES = [
-  'One package of 4–6 tools chosen for your people',
-  'Your own page at deftbrain.com/for/your-name, with your name, logo and contacts',
-  'Your help line at the end of every result, on screen and in print',
-  'Launch materials written for you: emails, a website card, a staff script and a social post, each with its own tracked link',
-  'Printables with a QR code: a handout, a large-print handout and a poster',
+const PILOT_INCLUDES = [ // owner copy 2026-11-29; the two blanks filled in by Claude
+  'A collection of up to 10 tools chosen specifically for your community',
+  'Your partner page at DeftBrain.com with your branding and contact info',
+  'Your help line details displayed at the end of every result for anyone who arrives through your page',
+  'Launch materials: custom emails, scripts, social media posts, website cards',
+  'Printed artifacts: handouts (8½" × 11" or your custom size), large-print handouts, posters (suggested 11" × 17")',
   'A 30-minute walkthrough for your staff',
-  'Midpoint and final usage reports, with no individual data',
+  'Your own metrics page showing monthly totals of visits, tools started and finished, topics and which links people used',
   'A named contact, with email replies within 2 business days',
   'Security, privacy and accessibility documents for your review team',
 ];
@@ -213,7 +213,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-shell org-pilot" id="why-license" aria-labelledby="org-why-title">
         <div><div className="org-kicker">WHY A LICENSE</div><h2 id="org-why-title">DeftBrain is free. So what are you paying for?</h2><p>Not access: anyone can use DeftBrain, and your page never puts any of it behind a fee. A license pays for what lets your organization offer DeftBrain as its own, recommend it with confidence and show what it did.</p></div>
         <div className="org-pilot-points">
-          <article><h3>A page that fits your people</h3><p>The public site opens on {TOOL_COUNT_LABEL} tools for everyone. Your page opens on the situations your people bring to you, with your own help line beside them, so staff have something specific to point to.</p><Link className="org-text-link" to="/for/example-cu">See a sample page →</Link></article>
+          <article><h3>A page that fits your community</h3><p>The public site opens on {TOOL_COUNT_LABEL} tools for everyone. Your page opens on the situations the people you serve bring to you, with your own help line beside them, so staff have something specific to point to.</p><Link className="org-text-link" to="/for/example-cu">See a sample page →</Link></article>
           <article><h3>Evidence for your board or funder</h3><p>Usage by month, by experience and by link, ready to share. Free use leaves you nothing to report; a partner page does, with no individual data.</p><a className="org-text-link" href="/api/partner-report/sample?partner=example-cu" target="_blank" rel="noopener noreferrer">See a sample report ↗</a></article>
           <article><h3>Answers for your review team</h3><p>What the page collects, where typed text goes and how long each service keeps it, in writing. We complete security and vendor questionnaires, including the HECVAT.</p><Link className="org-text-link" to="/partners/privacy">Privacy and data →</Link></article>
           <article><h3>A launch you don't have to write</h3><p>Emails, a website card, a staff script, tracked links and a printed handout, filled in for you. If you stop, your page forwards to DeftBrain's public pages, so no handout ever leads nowhere.</p><Link className="org-text-link" to="/partners/launch-kit">Open the launch kit →</Link></article>

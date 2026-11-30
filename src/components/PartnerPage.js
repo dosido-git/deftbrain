@@ -47,13 +47,13 @@ export default function PartnerPage({ allTools = [] }) {
   const tools = partner.tools.map(id => byId[id]).filter(Boolean);
 
   return (
-    <main className="org-page partner-page">
-      {/* Edition branding (consortia, 2026-11-27): an accent line in the partner's colour. */}
-      <header className="partner-bar" style={partner.accent ? { borderTop: `4px solid ${partner.accent}` } : undefined}>
+    <main className="org-page partner-page" style={partner.accent ? { '--partner': partner.accent } : undefined}>
+      {/* The partner's colour (accent): the top band, the help box and the footer line (owner, 2026-11-29). */}
+      <header className="partner-bar">
         <div className="org-shell partner-bar-inner">
           <div className="partner-brand">
             {partner.logo
-              ? <img className="partner-logo" src={partner.logo} alt="" width="40" height="40" />
+              ? <img className="partner-logo" src={partner.logo} alt="" width="80" height="80" />
               : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
             <span className="partner-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</span>
           </div>
@@ -100,6 +100,20 @@ export default function PartnerPage({ allTools = [] }) {
           <br />Provided by DeftBrain · <a href="/privacy">Privacy</a> · <a href="/contact">Report a problem</a>
         </p>
       </section>
+
+      {/* The partner's own footer: logo, name, address and service line, so the page reads as theirs. */}
+      <footer className="partner-footer">
+        <div className="org-shell partner-footer-inner">
+          {partner.logo
+            ? <img className="partner-footer-logo" src={partner.logo} alt="" width="56" height="56" />
+            : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
+          <div>
+            <p className="partner-footer-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</p>
+            {(partner.address || []).map(line => <p key={line}>{line}</p>)}
+            {partner.serviceLine && <p>{partner.serviceLine.label}: <a href={`tel:${partner.serviceLine.phone.replace(/[^\d+]/g, '')}`}>{partner.serviceLine.phone}</a></p>}
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

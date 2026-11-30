@@ -1,11 +1,11 @@
 /* /for/<partner> — rides OrganizationsPage.css variables, so dark mode comes
    from the same :root[data-theme="dark"] .org-page block. Logical properties
    only (RTL). */
-.partner-bar{border-bottom:1px solid var(--line);background:var(--cream)}
+.partner-bar{border-top:6px solid var(--partner,transparent);border-bottom:1px solid var(--line);background:var(--cream)}
 .partner-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.partner-brand{display:flex;align-items:center;gap:12px;min-width:0}
+.partner-brand{display:flex;align-items:center;gap:16px;min-width:0}
 .partner-badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--blue);color:var(--blue);font-weight:800;font-size:14px;flex:none}
-.partner-name{font-weight:800;font-size:18px;color:var(--navy)}
+.partner-name{font-weight:800;font-size:24px;color:var(--navy)}
 .partner-bar-end{display:flex;align-items:center;gap:14px}
 .partner-with{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
 .partner-with b{color:var(--blue)}
@@ -16,17 +16,23 @@
 .partner-intro{font-size:19px;line-height:1.6;color:var(--muted);margin:0 0 22px;max-width:760px}
 .partner-privacy{margin:0 0 30px;padding:14px 16px;background:var(--soft);border:1px solid var(--line);border-radius:12px;font-size:14px;line-height:1.55;color:var(--ink)}
 .partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.partner-help{margin:30px 0 0;padding:16px 18px;border:2px solid var(--blue);border-radius:12px;font-size:17px;font-weight:700;color:var(--navy)}
+.partner-help{margin:30px 0 0;padding:16px 18px;border:2px solid var(--partner,var(--blue));border-radius:12px;font-size:17px;font-weight:700;color:var(--navy)}
 .partner-help a{color:var(--blue);white-space:nowrap;text-decoration:underline}
 .partner-more{display:inline-block;margin-top:26px}
 .partner-foot{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--muted)}
 .partner-foot a{color:inherit}
 @media(max-width:900px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.partner-grid{grid-template-columns:1fr}.partner-name{font-size:16px}.partner-main{padding-top:28px}}
-.partner-logo{width:40px;height:40px;flex:none;display:block}
+@media(max-width:640px){.partner-grid{grid-template-columns:1fr}.partner-name{font-size:18px}.partner-main{padding-top:28px}.partner-logo{width:56px;height:56px}}
+.partner-logo{width:80px;height:80px;flex:none;display:block}
 /* Consortium editions (2026-11-27): a member's page names its consortium, and
    the consortium's page lists its members. */
 .partner-edition{margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
 .partner-members{margin:22px 0 6px}
 .partner-members h2{font-size:18px;margin:0 0 8px}
 .partner-members ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 18px}
+.partner-footer{border-top:4px solid var(--partner,var(--line));background:var(--soft)}
+.partner-footer-inner{display:flex;align-items:center;gap:16px;padding:24px 0 28px}
+.partner-footer-logo{width:56px;height:56px;flex:none;display:block}
+.partner-footer p{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
+.partner-footer .partner-footer-name{font-weight:800;font-size:16px;color:var(--navy)}
+.partner-footer a{color:var(--blue);white-space:nowrap}

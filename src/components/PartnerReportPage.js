@@ -78,7 +78,7 @@ export default function PartnerReportPage() {
           <h1 className="org-aud-title">{report ? `Usage report: ${report.name}` : 'Usage report'}</h1>
           {report
             ? <button type="button" className="org-pricing-signout" onClick={close}>Close report</button>
-            : <p>Partners: enter your report code to see how your people are using DeftBrain. Totals only; we never see or report what anyone types.</p>}
+            : <p>Partners: enter your report code to see how your community is using DeftBrain. Totals only; we never see or report what anyone types.</p>}
         </div>
 
         {!report && (
