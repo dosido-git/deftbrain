@@ -58,7 +58,7 @@
 .org-quote fieldset label{flex-direction:row;align-items:center;gap:8px;font-weight:400;color:var(--ink);margin-block-end:6px}
 .org-quote-pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 18px}
 .org-quote-send{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
-.org-quote-send button{border:0;cursor:pointer;font-family:inherit}
+.org-quote-send button{border:0;cursor:pointer;font-family:inherit;padding:9px 18px;font-size:13px;line-height:1.4}
 .org-quote-send span{font-size:13px;color:var(--muted);line-height:1.5;flex:1;min-width:220px}
 /* WCAG 1.4.1: a link inside a sentence is underlined, not told apart by colour alone. Kicker text uses --gold-text (4.5:1 on cream and soft); --gold stays for borders and marks. */
 .org-quote-send span a{color:var(--blue);text-decoration:underline}
@@ -141,7 +141,7 @@
 .org-aud-paras{max-width:760px;margin:0 auto 26px;text-align:center}
 .org-aud-paras p{font-size:18px;line-height:1.6;color:var(--muted);margin:0 0 14px}
 .org-list-link{max-width:900px;margin:12px auto 0;text-align:end}
-.org-btn-catalog{padding:10px 20px;border:1.5px solid var(--blue)}
+.org-btn-catalog{padding:7px 16px;font-size:13px;border:1.5px solid var(--blue)}
 .org-btn.org-btn-catalog:hover,.org-btn.org-btn-catalog:active{background:white;color:var(--blue)}
 .org-hero>.org-kicker{font-size:16px}
 .org-pilot-groups{margin:0}

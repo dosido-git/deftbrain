@@ -111,7 +111,6 @@ function PricingForm() {
       <label className="org-quote-wide org-quote-email">Professional email<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder="name@yourorganization.org" /></label>
       <div className="org-quote-wide org-quote-send">
         <button type="submit" className="org-btn org-btn-primary">Email for pricing →</button>
-        <span>Opens your email app with your answers filled in. Nothing is sent until you press send.</span>
       </div>
     </form>
   );
@@ -231,7 +230,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-soft org-pricing" id="pricing" aria-labelledby="org-pricing-title">
         <div className="org-shell">
           {/* Prices are not public (owner, 2026-11-26): they sit behind an access code at /organizations/pricing. */}
-          <div className="org-section-heading"><h2 id="org-pricing-title">Pricing</h2><p>Kindly complete the form using your professional address. We’ll respond with a code to <Link className="org-text-link" to="/organizations/pricing">view pricing information</Link>.</p></div>
+          <div className="org-section-heading"><h2 id="org-pricing-title">Pricing</h2><p>Kindly complete the form using your professional address. We’ll respond with a code authorizing <Link className="org-text-link" to="/organizations/pricing">pricing information</Link>.</p></div>
           <PricingForm />
         </div>
       </section>

@@ -1,6 +1,6 @@
 {
  "homepage": {
-  "hash": "f10a2861ee9aa58670c41d5d6af1191e2f07eda6",
+  "hash": "9350df3215475609074a929ea0afb94657fa3fc4",
   "lastmod": "2026-11-30"
  },
  "static:about": {
@@ -248,7 +248,7 @@
   "lastmod": "2026-10-06"
  },
  "static:organizations": {
-  "hash": "73f14535f42e9fbd5efc321a0ad8c40aa9087941",
+  "hash": "02ad001c618ab51c8092515c732ab75e50a58966",
   "lastmod": "2026-11-30"
  },
  "tool:ContractDecoder": {
