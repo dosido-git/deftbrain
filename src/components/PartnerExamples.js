@@ -51,7 +51,7 @@ export default function PartnerExamples({ allTools = [] }) {
   const k = kitTexts({ pkg, name: partner.name, slug: SAMPLE, helpText: firstPhone?.label, phone: firstPhone?.phone, byId, sample: true });
 
   return (
-    <main className="org-page partner-page" style={partner.accent ? { '--partner': partner.accent } : undefined}>
+    <main className={`org-page partner-page${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
 
       <section className="org-shell partner-main px-main">

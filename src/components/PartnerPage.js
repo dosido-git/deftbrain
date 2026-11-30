@@ -49,7 +49,7 @@ export default function PartnerPage({ allTools = [] }) {
   const quick = partner.serviceLine?.phone || (partner.contacts || []).find(c => c.phone)?.phone;
 
   return (
-    <main className="org-page partner-page" style={partner.accent ? { '--partner': partner.accent } : undefined}>
+    <main className={`org-page partner-page${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
 
       <section className="org-shell partner-main">

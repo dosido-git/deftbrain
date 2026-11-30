@@ -21,6 +21,7 @@ for (const [id, p] of Object.entries(PARTNERS)) {
   if (p.retired) continue;
   for (const k of ['packageTitle', 'intro']) if (!p[k]) bad(id, `missing ${k}`);
   if (p.accent !== undefined && !/^#[0-9a-fA-F]{6}$/.test(p.accent)) bad(id, 'accent must be a #rrggbb colour');
+  if (p.accent2 !== undefined && !/^#[0-9a-fA-F]{6}$/.test(p.accent2)) bad(id, 'accent2 must be a #rrggbb colour');
   if (p.address !== undefined && !(Array.isArray(p.address) && p.address.every(l => typeof l === 'string' && l.trim()))) bad(id, 'address must be a list of lines');
   if (p.serviceLine !== undefined && !(p.serviceLine && p.serviceLine.label && /^\+?[\d\s().-]{7,}$/.test(p.serviceLine.phone || ''))) bad(id, 'serviceLine needs a label and a phone');
   if (!Array.isArray(p.tools) || !p.tools.length) bad(id, 'tools must be a non-empty list');

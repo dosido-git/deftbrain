@@ -213,16 +213,19 @@ export default function OrganizationsPage({ allTools = [] }) {
       </section>
 
       <section className="org-section org-shell org-pilot org-pilot-single" id="pilot">
-        <div><h2>Try a 90-day pilot.</h2>
-          <p className="org-pilot-select"><Link className="org-text-link" to="/partners/choose-tools">Select up to 10 tools specifically for your community →</Link></p>
-          <p className="org-pilot-we">We will:</p>
-          <dl className="org-pilot-groups">{PILOT_GROUPS.map(([verb, items]) => (
-            <React.Fragment key={verb}>
-              <dt>{verb}:</dt>
-              <dd><ul>{items.map(([text, to]) => <li key={text}><Link to={to}>{text}</Link></li>)}</ul></dd>
-            </React.Fragment>
-          ))}</dl>
-          <p className="org-pilot-credit">The pilot fee counts in full toward your first year if you continue.</p>
+        <div className="org-pilot-center"><h2>Try a 90-day pilot.</h2>
+          {/* Every pilot link opens in a new tab, so the visitor keeps their place here (owner, 2026-11-29). */}
+          <p className="org-pilot-select"><a className="org-text-link" href="/partners/choose-tools" target="_blank" rel="noopener noreferrer">Select up to 10 tools specifically for your community →<span className="sr-only"> (opens in a new tab)</span></a></p>
+          <div className="org-pilot-body">
+            <p className="org-pilot-we">We Will:</p>
+            <dl className="org-pilot-groups">{PILOT_GROUPS.map(([verb, items]) => (
+              <React.Fragment key={verb}>
+                <dt>{verb}:</dt>
+                <dd><ul>{items.map(([text, to]) => <li key={text}><a href={to} target="_blank" rel="noopener noreferrer">{text}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul></dd>
+              </React.Fragment>
+            ))}</dl>
+            <p className="org-pilot-credit">The pilot fee counts in full toward your first year if you continue.</p>
+          </div>
         </div>
       </section>
 

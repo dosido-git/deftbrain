@@ -63,3 +63,22 @@
 .px-photo-missing{display:inline-block;margin:0;padding:24px 28px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px}
 .px-agenda{margin:0;padding-inline-start:22px;color:var(--ink);line-height:1.7}
 @media(max-width:640px){.px-card{grid-template-columns:1fr}.px-card-art{padding:14px}}
+/* The partner's own colours (owner, 2026-11-29): accent = main colour, accent2 = second.
+   Only when the record has them (.has-accent); text in the partner colour only in light
+   mode, where a dark brand colour reads; buttons, bands and the footer in both. */
+.partner-page.has-accent .partner-bar{border-top-color:var(--partner);border-bottom:3px solid var(--partner2)}
+.partner-page.has-accent .org-btn-primary{background:var(--partner);color:#fff}
+.partner-page.has-accent .org-btn-primary:hover{background:color-mix(in srgb,var(--partner) 85%,#000)}
+.partner-page.has-accent .px-card-btn{background:var(--partner)}
+.partner-page.has-accent .partner-quickhelp{border-inline-start:4px solid var(--partner2);padding-inline-start:12px}
+.partner-page.has-accent .partner-footer{background:var(--partner);border-top:4px solid var(--partner2)}
+.partner-page.has-accent .partner-footer p,.partner-page.has-accent .partner-footer .partner-footer-name,.partner-page.has-accent .partner-footer a{color:#fff}
+:root:not([data-theme="dark"]) .partner-page.has-accent{--cream:#fff}
+:root:not([data-theme="dark"]) .partner-page.has-accent .partner-main h1,
+:root:not([data-theme="dark"]) .partner-page.has-accent .px-item h2,
+:root:not([data-theme="dark"]) .partner-page.has-accent .partner-name,
+:root:not([data-theme="dark"]) .partner-page.has-accent .partner-quickhelp,
+:root:not([data-theme="dark"]) .partner-page.has-accent .org-tool-card h3,
+:root:not([data-theme="dark"]) .partner-page.has-accent .org-tool-card span,
+:root:not([data-theme="dark"]) .partner-page.has-accent .org-text-link,
+:root:not([data-theme="dark"]) .partner-page.has-accent .partner-quickhelp a{color:var(--partner)}
