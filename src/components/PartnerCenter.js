@@ -376,7 +376,7 @@ function PrivacyData() {
           <li>DeftBrain's own usage counter records page visits and which experiences were started and finished. It sets no cookies and stores no names, typed text or IP addresses.</li>
           <li>The suggestion box and newsletter signup appear only if you agree, and each says it goes to DeftBrain, not to you.</li>
           <li>Your contact details (phone, web link, hours) appear inside the experiences people open from your page. That is a plain link or phone number; nothing is sent to you when someone uses it.</li>
-          <li>You open your report yourself at <a href="/partners/report">deftbrain.com/partners/report</a> with a report code we send you. Each report covers one calendar quarter that has ended, so no two reports overlap; a pilot's midpoint and final reports come from us.</li>
+          <li>You open your report yourself at <a href="/partners/report">deftbrain.com/partners/report</a> with a report code we send you. Each report covers one calendar month that has ended, so no two reports overlap; a new month is ready on the 1st. A pilot's midpoint and final reports, which follow its own dates, come from us.</li>
         </ul>
       </section>
       <section className="pc-section" aria-labelledby="pc-see">
@@ -529,7 +529,7 @@ What we ask of each local:
   2. Share your page in your next newsletter, on your website and at your next meeting.
   3. Put the printed list of tools on the hall's notice board.
 
-Each local receives a quarterly usage report (totals only) and the consortium receives one report covering every local.
+Each local receives a monthly usage report (totals only) and the consortium receives one report covering every local.
 
 In solidarity,
 [Name]
@@ -548,7 +548,7 @@ What it is: free, private guided help for members' everyday situations (contract
 
 What members get: help at any hour, in 13 languages, with no account. Every experience points members back to their local or the union hall.
 
-What we see: a quarterly report for the whole union and for each local, with visits, what people came for and which channels worked. Totals only; small groups hidden; never what anyone typed.
+What we see: a monthly report for the whole union and for each local, with visits, what people came for and which channels worked. Totals only; small groups hidden; never what anyone typed.
 
 What it costs: one contract for every local. [Price from your DeftBrain quote.]`;
   return (

@@ -22,20 +22,18 @@ const roundShown = v => (v === null || v === undefined ? v : Math.round(v / ROUN
 // totals only: no per-experience rows and no topics.
 const SENSITIVE_TOOLS = new Set(require('../../src/data/partnerCenter.json').packages.filter(p => p.sensitive).flatMap(p => p.tools));
 
-// The fixed windows a partner can open by itself: whole calendar quarters that
-// have ended. Windows that don't overlap can't be subtracted from each other.
-// "2026-Q3" → { from: '2026-07', to: '2026-09' }, or null if not a finished quarter.
-function quarterRange(q, now = new Date()) {
-  const m = /^(\d{4})-Q([1-4])$/.exec(String(q || ''));
-  if (!m) return null;
-  const y = Number(m[1]); const first = (Number(m[2]) - 1) * 3 + 1;
-  const to = `${y}-${String(first + 2).padStart(2, '0')}`;
-  if (to >= now.toISOString().slice(0, 7)) return null; // not over yet
-  return { from: `${y}-${String(first).padStart(2, '0')}`, to };
+// The fixed windows a partner can open by itself: whole calendar months that
+// have ended (owner 2026-11-29; quarters before). Windows that don't overlap
+// can't be subtracted from each other, so never add a second window size.
+// "2026-10" → { from: '2026-10', to: '2026-10' }, or null if not a finished month.
+function monthRange(m, now = new Date()) {
+  if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(String(m || ''))) return null;
+  if (m >= now.toISOString().slice(0, 7)) return null; // not over yet
+  return { from: m, to: m };
 }
-function lastQuarter(now = new Date()) {
-  const y = now.getUTCFullYear(); const q = Math.floor(now.getUTCMonth() / 3); // 0-based current quarter
-  return q === 0 ? `${y - 1}-Q4` : `${y}-Q${q}`;
+function lastMonth(now = new Date()) {
+  const d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
+  return d.toISOString().slice(0, 7);
 }
 const MEASURES = ['visits', 'active', 'started', 'finished'];
 
@@ -153,10 +151,14 @@ function buildPartnerReport(events, partnerId, { partner = {}, from, to, fromDay
 
   // Rising or falling: the last month of the period against the month before,
   // only where both months reach the small-group floor (else no trend shown).
+  // A one-month report compares with the month before it, from the same events.
   const monthList = monthsBetween(start, end);
-  if (monthList.length >= 2) {
-    const [prevM, lastM] = monthList.slice(-2);
-    const startedIn = (topic, m) => rows.filter(e => measureOf(e) === 'started' && monthOf(e.at) === m && (categoryOf(toolOf(e.path)) || 'Other topics') === topic).length;
+  const single = monthList.length === 1;
+  if (monthList.length >= 1) {
+    const lastM = monthList[monthList.length - 1];
+    const prevM = single ? lastMonth(new Date(`${lastM}-15T00:00:00Z`)) : monthList[monthList.length - 2];
+    const pool = single ? mine : rows;
+    const startedIn = (topic, m) => pool.filter(e => measureOf(e) === 'started' && monthOf(e.at) === m && (categoryOf(toolOf(e.path)) || 'Other topics') === topic).length;
     for (const x of byTopic) {
       const a = startedIn(x.label, prevM); const b = startedIn(x.label, lastM);
       x.trend = a >= MIN_GROUP && b >= MIN_GROUP ? (b >= a * 1.2 ? 'rising' : b <= a * 0.8 ? 'falling' : 'steady') : null;
@@ -361,4 +363,4 @@ function sampleEvents(partner, { months = 6, now = new Date() } = {}) {
 // The sample banner goes right after <body> so nobody mistakes it for real usage.
 const markSample = html => html.replace('<body>', '<body><p style="background:#fff4d6;border:1px solid #e3c77a;border-radius:8px;padding:8px 12px;font-size:14px;color:#5c4a12;margin:0 0 18px"><b>Sample report.</b> The organization and every number here are fictional, to show what a partner sees.</p>');
 
-module.exports = { quarterRange, lastQuarter, buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, sampleEvents, markSample, suppressColumn, MIN_GROUP };
+module.exports = { monthRange, lastMonth, buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, sampleEvents, markSample, suppressColumn, MIN_GROUP };

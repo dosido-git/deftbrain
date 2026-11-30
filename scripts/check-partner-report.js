@@ -3,7 +3,7 @@
 // started on the partner page, hides groups of 1-19, and hides a second cell
 // when one hidden number could be worked out from a shown total.
 const assert = require('node:assert');
-const { buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, suppressColumn, quarterRange, lastQuarter } = require('../backend/lib/partnerReport');
+const { buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, suppressColumn, monthRange, lastMonth } = require('../backend/lib/partnerReport');
 
 // suppressColumn
 assert.deepStrictEqual(suppressColumn([50, 5, 0], true), [null, null, 0], 'lone hidden cell takes the next-smallest with it');
@@ -107,14 +107,19 @@ assert.strictEqual(sr.byExperience[0].started, 55);
 assert.deepStrictEqual(sr.byTopic, [], 'no topics');
 assert.ok(!renderPartnerReportHTML(sr).includes('GriefGuide') && !renderFunderSummaryHTML(sr).includes('Health'), 'nothing per tool or topic rendered');
 assert.strictEqual(r.sensitive, false);
-// Self-serve windows: finished calendar quarters only.
+// Self-serve windows: finished calendar months only (quarters until 2026-11-29).
 const now = new Date('2026-11-27T12:00:00Z');
-assert.deepStrictEqual(quarterRange('2026-Q3', now), { from: '2026-07', to: '2026-09' });
-assert.strictEqual(quarterRange('2026-Q4', now), null, 'not over yet');
-assert.strictEqual(quarterRange('2026-07', now), null);
-assert.strictEqual(lastQuarter(now), '2026-Q3');
-assert.strictEqual(lastQuarter(new Date('2026-02-01T00:00:00Z')), '2025-Q4');
-assert.deepStrictEqual(quarterRange('2026-Q1', new Date('2026-04-01T00:00:00Z')), { from: '2026-01', to: '2026-03' }, 'a quarter opens the day after it ends');
+assert.deepStrictEqual(monthRange('2026-10', now), { from: '2026-10', to: '2026-10' });
+assert.strictEqual(monthRange('2026-11', now), null, 'not over yet');
+assert.strictEqual(monthRange('2026-Q3', now), null, 'no other window size');
+assert.strictEqual(monthRange('2026-13', now), null);
+assert.strictEqual(lastMonth(now), '2026-10');
+assert.strictEqual(lastMonth(new Date('2026-01-05T00:00:00Z')), '2025-12');
+assert.deepStrictEqual(monthRange('2026-03', new Date('2026-04-01T00:00:00Z')), { from: '2026-03', to: '2026-03' }, 'a month opens the day after it ends');
+// A one-month report still shows the trend, against the month before.
+const one = buildPartnerReport(tev, 'acme', { partner: { tools: [] }, from: '2026-11', to: '2026-11', categoryOf: id => cat[id] || null });
+assert.strictEqual(one.byTopic.find(x => x.label === 'Money').trend, 'rising', 'Nov vs Oct');
+assert.strictEqual(one.totals.started + one.totals.finished + one.totals.visits + one.totals.active > 0, true);
 // Day-exact window for pilot reports: only Nov 5 events, Dec 2 left out.
 const dr = buildPartnerReport(events, 'acme', { partner: { tools: ['ScamRadar'] }, fromDay: '2026-11-01', toDay: '2026-11-30' });
 assert.strictEqual(dr.totals.visits, 60, 'the 9 December visits are outside the days');
