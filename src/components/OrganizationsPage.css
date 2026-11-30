@@ -46,8 +46,9 @@
 .org-quote h3{grid-column:1/-1;font-family:Georgia,serif;color:var(--navy);font-size:22px;line-height:1.2;margin:0}
 .org-quote>p{grid-column:1/-1;color:var(--muted);margin:-8px 0 0;line-height:1.55}
 .org-quote-wide{grid-column:1/-1}
+.org-quote>label{align-self:start}
 .org-quote label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:700;color:var(--navy)}
-.org-quote input[type=text],.org-quote input[type=number],.org-quote input[type=month]{font:inherit;font-weight:400;font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);min-width:0}
+.org-quote input[type=number]{font:inherit;font-weight:400;font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);min-width:0}
 .org-quote fieldset{border:0;margin:0;padding:0;min-width:0}
 .org-quote legend{font-size:14px;font-weight:700;color:var(--navy);margin-block-end:8px;padding:0}
 .org-quote fieldset label{flex-direction:row;align-items:center;gap:8px;font-weight:400;color:var(--ink);margin-block-end:6px}
@@ -59,7 +60,7 @@
 .org-quote-send span a{color:var(--blue);text-decoration:underline}
 .org-quote-send a{color:var(--blue)}
 :root[data-theme="dark"] .org-price-grid article,:root[data-theme="dark"] .org-quote{background:#232326}
-:root[data-theme="dark"] .org-quote input[type=text],:root[data-theme="dark"] .org-quote input[type=number],:root[data-theme="dark"] .org-quote input[type=month]{background:#18181b}
+:root[data-theme="dark"] .org-quote input[type=number]{background:#18181b}
 @media(max-width:1100px){.org-price-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){.org-quote-pkgs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.org-price-grid,.org-quote,.org-quote-pkgs{grid-template-columns:1fr}.org-quote{padding:14px}}

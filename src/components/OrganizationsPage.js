@@ -4,7 +4,6 @@ import SiteHeader from './SiteHeader';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { TOOL_COUNT_LABEL } from '../data/toolCount';
-import CENTER from '../data/partnerCenter.json';
 import { SCRAMBLE_COLORS, SCRAMBLE_SCALE, SCRAMBLE_TILT } from './HomeIntro';
 import './OrganizationsPage.css';
 
@@ -81,40 +80,35 @@ const PILOT_GROUPS = [
   ]],
 ];
 
-// No backend: the answers become an email the visitor sends from their own app.
-function QuoteForm() {
-  const [q, setQ] = useState({ org: '', sites: '', packages: [], languages: '', where: 'page', start: '' });
-  const set = k => e => setQ(v => ({ ...v, [k]: e.target.value }));
-  const togglePkg = title => setQ(v => ({ ...v, packages: v.packages.includes(title) ? v.packages.filter(x => x !== title) : [...v.packages, title] }));
+// No backend: the two answers become a polite email the visitor sends from their own app.
+const ORG_TYPES = ['Credit union or bank', 'Library', 'College or university', 'Hospital or health center', 'Government agency', 'Community organization', 'Employer', 'Consortium or network', 'Other'];
+function PricingForm() {
+  const [types, setTypes] = useState([]);
+  const toggle = t => setTypes(v => (v.includes(t) ? v.filter(x => x !== t) : [...v, t]));
+  const [count, setCount] = useState('');
   const body = [
-    `Organization: ${q.org}`,
-    `Organizations or branches covered: ${q.sites}`,
-    `Packages: ${q.packages.join('; ') || 'not sure yet'}`,
-    `Languages: ${q.languages || 'English'}`,
-    `Where it lives: ${q.where === 'page' ? 'a page on deftbrain.com' : 'inside our own site or app'}`,
-    `Target start: ${q.start || 'not set'}`,
+    'Hello,',
+    '',
+    'We would like to learn more about a 90-day DeftBrain pilot. Would you kindly send us a code to view pricing?',
+    '',
+    `Organization type: ${types.join(', ') || 'not given'}`,
+    `Number of organizations or branches: ${count || 'not given'}`,
+    '',
+    'Thank you for your time.',
+    '',
+    'Kind regards,',
+    '',
   ].join('\n');
-  const href = `mailto:Org@deftbrain.com?subject=${encodeURIComponent(`Quote request${q.org ? `: ${q.org}` : ''}`)}&body=${encodeURIComponent(body)}`;
+  const href = `mailto:orgs@deftbrain.com?subject=${encodeURIComponent('Pilot pricing request')}&body=${encodeURIComponent(body)}`;
   return (
-    <form className="org-quote" onSubmit={e => { e.preventDefault(); window.location.href = href; }} aria-labelledby="org-quote-title">
-      <h3 id="org-quote-title">Need more than one institution, or DeftBrain inside your own site?</h3>
-      <p>Tell us five things and we'll send a quote. No call needed unless something is unusual.</p>
-      <label className="org-quote-wide">Organization<input type="text" value={q.org} onChange={set('org')} autoComplete="organization" placeholder="Example Library Consortium" /></label>
-      <label>How many organizations or branches?<input type="number" min="1" inputMode="numeric" value={q.sites} onChange={set('sites')} placeholder="12" /></label>
-      <label>Which languages?<input type="text" value={q.languages} onChange={set('languages')} placeholder="English" /></label>
-      <fieldset className="org-quote-wide"><legend>Which packages?</legend>
-        <div className="org-quote-pkgs">{CENTER.packages.map(p => (
-          <label key={p.id}><input type="checkbox" checked={q.packages.includes(p.title)} onChange={() => togglePkg(p.title)} />{p.title}</label>
-        ))}</div>
+    <form className="org-quote" onSubmit={e => { e.preventDefault(); window.location.href = href; }} aria-labelledby="org-pricing-title">
+      <fieldset><legend>Organization type (choose all that apply)</legend>
+        {ORG_TYPES.map(t => <label key={t}><input type="checkbox" checked={types.includes(t)} onChange={() => toggle(t)} />{t}</label>)}
       </fieldset>
-      <fieldset><legend>Where should it live?</legend>
-        <label><input type="radio" name="org-where" checked={q.where === 'page'} onChange={() => setQ(v => ({ ...v, where: 'page' }))} />A page on deftbrain.com</label>
-        <label><input type="radio" name="org-where" checked={q.where === 'embed'} onChange={() => setQ(v => ({ ...v, where: 'embed' }))} />Inside our own site or app</label>
-      </fieldset>
-      <label>When would you like to start?<input type="month" value={q.start} onChange={set('start')} /></label>
+      <label>How many organizations or branches?<input type="number" min="1" inputMode="numeric" value={count} onChange={e => setCount(e.target.value)} placeholder="1" /></label>
       <div className="org-quote-wide org-quote-send">
-        <button type="submit" className="org-btn org-btn-primary">Email my quote request →</button>
-        <span>Opens your email app with your answers filled in. Nothing is sent until you press send. Or write to <a href="mailto:Org@deftbrain.com">Org@deftbrain.com</a>.</span>
+        <button type="submit" className="org-btn org-btn-primary">Email for pricing →</button>
+        <span>Opens your email app with your answers filled in. Send it from your institution’s address. Nothing is sent until you press send.</span>
       </div>
     </form>
   );
@@ -234,8 +228,8 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-soft org-pricing" id="pricing" aria-labelledby="org-pricing-title">
         <div className="org-shell">
           {/* Prices are not public (owner, 2026-11-26): they sit behind an access code at /organizations/pricing. */}
-          <div className="org-section-heading"><h2 id="org-pricing-title">Pricing</h2><p>Email <a className="org-text-link" href="mailto:orgs@deftbrain.com?subject=Pilot%20pricing%20request&body=Hello%2C%0A%0AWe%20would%20like%20to%20learn%20more%20about%20a%2090-day%20DeftBrain%20pilot%20for%20our%20organization.%20Would%20you%20kindly%20send%20us%20a%20code%20to%20view%20pricing%3F%0A%0AOrganization%3A%0AWho%20we%20serve%3A%0AApproximate%20number%20of%20people%3A%0A%0AThank%20you%20for%20your%20time.%0A%0AKind%20regards%2C%0A">orgs@DeftBrain.com</a> from your institution’s address. We will send you a code to <Link className="org-text-link" to="/organizations/pricing">access pricing information</Link>.</p></div>
-          <QuoteForm />
+          <div className="org-section-heading"><h2 id="org-pricing-title">Pricing</h2><p>Tell us two things and we will send you a code to view pricing. <Link className="org-text-link" to="/organizations/pricing">Have a code? →</Link></p></div>
+          <PricingForm />
         </div>
       </section>
 
