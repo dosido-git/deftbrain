@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
 import { useTheme } from '../hooks/useTheme';
@@ -99,37 +99,45 @@ function CodeEntry() {
   );
 }
 
-// No backend: the two answers become a polite email the visitor sends from their own app.
+// Posts to /api/pricing-request (backend/routes/pricing-request.js), which mails
+// orgs@ with Reply-To set to the visitor. Keep ORG_TYPES in step with its TYPES.
 const ORG_TYPES = ['Credit union or bank', 'Library', 'College or university', 'Hospital or health center', 'Health plan or insurer', 'Government agency', 'Community organization', 'Employer', 'Union', 'Consortium or network', 'Other'];
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 function PricingForm() {
   const [types, setTypes] = useState([]);
   const toggle = t => setTypes(v => (v.includes(t) ? v.filter(x => x !== t) : [...v, t]));
   const [count, setCount] = useState('');
   const [email, setEmail] = useState('');
-  const body = [
-    'Hello,',
-    '',
-    'We would like to learn more about a 90-day DeftBrain pilot. Would you kindly send us a code to view pricing?',
-    '',
-    `Organization type: ${types.join(', ') || 'not given'}`,
-    `Number of organizations or branches: ${count || 'not given'}`,
-    `Professional email: ${email || 'not given'}`,
-    '',
-    'Thank you for your time.',
-    '',
-    'Kind regards,',
-    '',
-  ].join('\n');
-  const href = `mailto:orgs@deftbrain.com?subject=${encodeURIComponent('Pilot pricing request')}&body=${encodeURIComponent(body)}`;
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | bademail | failed
+  const thanksRef = useRef(null);
+  const submit = async e => {
+    e.preventDefault();
+    if (!EMAIL_RE.test(email.trim())) { setStatus('bademail'); return; }
+    setStatus('sending');
+    try {
+      const res = await fetch('/api/pricing-request', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ types, count, email: email.trim() }),
+      });
+      if (!res.ok) { setStatus(res.status === 400 ? 'bademail' : 'failed'); return; }
+      setStatus('sent');
+      setTimeout(() => thanksRef.current?.focus(), 120);
+    } catch (_) {
+      setStatus('failed');
+    }
+  };
+  if (status === 'sent') return <p className="org-quote org-quote-thanks" ref={thanksRef} tabIndex={-1} role="status">Thank you. We’ll be in touch soon.</p>;
   return (
-    <form className="org-quote" onSubmit={e => { e.preventDefault(); window.location.href = href; }} aria-labelledby="org-pricing-title">
+    <form className="org-quote" onSubmit={submit} noValidate aria-labelledby="org-pricing-title">
       <fieldset className="org-quote-wide org-quote-types"><legend>Organization type (choose all that apply)</legend>
         {ORG_TYPES.map(t => <label key={t}><input type="checkbox" checked={types.includes(t)} onChange={() => toggle(t)} />{t}</label>)}
       </fieldset>
       <label className="org-quote-wide org-quote-count">How many organizations or branches?<input type="number" min="1" inputMode="numeric" value={count} onChange={e => setCount(e.target.value)} placeholder="1" /></label>
-      <label className="org-quote-wide org-quote-email">Professional email<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder="name@yourorganization.org" /></label>
+      <label className="org-quote-wide org-quote-email">Professional email<input type="email" value={email} onChange={e => { setEmail(e.target.value); if (status === 'bademail') setStatus('idle'); }} autoComplete="email" placeholder="name@yourorganization.org" aria-invalid={status === 'bademail'} /></label>
+      {status === 'bademail' && <p className="org-quote-wide org-quote-error" role="alert">Enter your professional email address.</p>}
+      {status === 'failed' && <p className="org-quote-wide org-quote-error" role="alert">That didn’t go through. Try again, or write to <a href="mailto:orgs@deftbrain.com">orgs@DeftBrain.com</a>.</p>}
       <div className="org-quote-wide org-quote-send">
-        <button type="submit" className="org-btn org-btn-primary">Email for pricing →</button>
+        <button type="submit" className="org-btn org-btn-primary" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Submit'}</button>
       </div>
     </form>
   );

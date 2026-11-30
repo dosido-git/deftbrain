@@ -167,3 +167,7 @@
 .org-code-entry input{width:130px;font:inherit;font-weight:400;font-size:14px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
 :root[data-theme="dark"] .org-code-entry input{background:#18181b}
 .org-code-entry button{border:0;cursor:pointer;font-family:inherit;padding:9px 16px;font-size:13px;line-height:1.4}
+.org-quote-error{margin:0;color:#b42318;font-size:14px;font-weight:700}
+.org-quote-error a{color:inherit}
+:root[data-theme="dark"] .org-quote-error{color:#fda29b}
+.org-quote-thanks{display:block;font-size:18px;font-weight:700;color:var(--navy);outline:none}
