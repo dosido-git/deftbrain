@@ -146,7 +146,7 @@
 .org-pilot-center{text-align:center}
 .org-pilot-select{margin:0 0 22px;font-size:19px}
 .org-pilot-body{display:inline-block;text-align:start;max-width:720px}
-.org-pilot-we{margin:0 0 6px;font-family:Georgia,serif;font-weight:700;color:var(--navy);font-size:24px}
+.org-pilot-we{margin:0 0 4px;font-weight:800;color:var(--navy);font-size:18px}
 .org-pilot-groups{margin:0;padding-inline-start:24px}
 .org-pilot-groups dt{margin:12px 0 4px;font-weight:800;color:var(--gold-text);font-size:13px;letter-spacing:.06em;text-transform:uppercase}
 .org-pilot-groups ul{list-style:disc;margin:0;padding-inline-start:44px;font-size:16px;line-height:1.5}
