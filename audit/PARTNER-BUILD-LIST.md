@@ -5,7 +5,8 @@ What exists today: one partner registry (`src/data/partners.json`), a
 co-branded start page per partner (`/for/<id>`, curated tools + help line),
 Partner Center with launch kit, handout and QR codes, an admin-only per-partner
 usage report (`backend/lib/partnerReport.js`, `/api/metrics/partner-report`),
-partner rate-limit budgets, and the access-code pricing page.
+partner rate-limit budgets, and the access-code pricing page (since 2026-11-30
+the Pricing section of /organizations; `/organizations/pricing` forwards there).
 
 Status: [ ] not started · [~] in progress · [x] done (commit)
 
@@ -104,3 +105,22 @@ the rest. Items needing the owner (E4, G4, H*) wait.
   member, request an experience, request report codes).
 - [x] I2. Organizations page: point "See a sample report" at the live sample
   report and add a "See a sample consortium" link (sales-page copy: owner).
+
+## J. Pilot offer and sales page (owner, 2026-11-29/30)
+- [x] J1. Pilot list on /organizations: each item links to a finished example for the
+  sample partner (People's Credit Union) at /partners/examples; words shared with the
+  launch kit (src/components/partnerKitTexts.js).
+- [x] J2. Tool chooser at /partners/choose-tools: a ready-made package of 10 or up to 10
+  tools one by one, sent by email.
+- [x] J3. Partner pages in the partner's colours: one partner-colour frame around the
+  page, 80px logo, partner footer with address and service line; DeftBrain footer and
+  ideas box hidden.
+- [x] J4. Reports by finished month (were quarters); a one-month report trends against the month before.
+- [x] J5. Printed materials DeftBrain prints and mails: handouts, large-print handouts,
+  posters, DeftBrain business cards with a QR code to the partner page.
+- [x] J6. Pricing request form (professional email, organization types, count) →
+  POST /api/pricing-request → orgs@ via Resend, Reply-To the visitor.
+- [x] J7. Pricing opens inside /organizations with an access code; rates added for
+  hospitals and health centers and government agencies; past 100,000 people the rate is
+  half; consortia 30% off each member's price.
+- [ ] J8. Photos of the printed pieces for /partners/examples (public/partners/examples/*.webp; owner).
