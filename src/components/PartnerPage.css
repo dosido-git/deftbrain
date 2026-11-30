@@ -85,3 +85,6 @@
 .partner-footer-db{margin-inline-start:auto;align-self:flex-end;font-size:13px;color:var(--muted);text-decoration:none;white-space:nowrap}
 .partner-footer-db:hover{text-decoration:underline}
 .partner-page.has-accent .partner-footer .partner-footer-db{color:#fff;opacity:1}
+/* Thin outlines in the partner's colour on the tool cards and privacy note (owner, 2026-11-29). Dark mode: a lighter tint, so the line still shows. */
+.partner-page.has-accent .partner-grid .org-tool-card,.partner-page.has-accent .partner-privacy{border:1.5px solid var(--partner)}
+:root[data-theme="dark"] .partner-page.has-accent .partner-grid .org-tool-card,:root[data-theme="dark"] .partner-page.has-accent .partner-privacy{border-color:color-mix(in srgb,var(--partner) 55%,#fff)}
