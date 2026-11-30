@@ -81,11 +81,12 @@ const PILOT_GROUPS = [
 ];
 
 // No backend: the two answers become a polite email the visitor sends from their own app.
-const ORG_TYPES = ['Credit union or bank', 'Library', 'College or university', 'Hospital or health center', 'Government agency', 'Community organization', 'Employer', 'Consortium or network', 'Other'];
+const ORG_TYPES = ['Credit union or bank', 'Library', 'College or university', 'Hospital or health center', 'Health plan or insurer', 'Government agency', 'Community organization', 'Employer', 'Union', 'Consortium or network', 'Other'];
 function PricingForm() {
   const [types, setTypes] = useState([]);
   const toggle = t => setTypes(v => (v.includes(t) ? v.filter(x => x !== t) : [...v, t]));
   const [count, setCount] = useState('');
+  const [email, setEmail] = useState('');
   const body = [
     'Hello,',
     '',
@@ -93,6 +94,7 @@ function PricingForm() {
     '',
     `Organization type: ${types.join(', ') || 'not given'}`,
     `Number of organizations or branches: ${count || 'not given'}`,
+    `Professional email: ${email || 'not given'}`,
     '',
     'Thank you for your time.',
     '',
@@ -102,13 +104,14 @@ function PricingForm() {
   const href = `mailto:orgs@deftbrain.com?subject=${encodeURIComponent('Pilot pricing request')}&body=${encodeURIComponent(body)}`;
   return (
     <form className="org-quote" onSubmit={e => { e.preventDefault(); window.location.href = href; }} aria-labelledby="org-pricing-title">
-      <fieldset><legend>Organization type (choose all that apply)</legend>
+      <fieldset className="org-quote-wide org-quote-types"><legend>Organization type (choose all that apply)</legend>
         {ORG_TYPES.map(t => <label key={t}><input type="checkbox" checked={types.includes(t)} onChange={() => toggle(t)} />{t}</label>)}
       </fieldset>
-      <label>How many organizations or branches?<input type="number" min="1" inputMode="numeric" value={count} onChange={e => setCount(e.target.value)} placeholder="1" /></label>
+      <label className="org-quote-wide org-quote-count">How many organizations or branches?<input type="number" min="1" inputMode="numeric" value={count} onChange={e => setCount(e.target.value)} placeholder="1" /></label>
+      <label className="org-quote-wide org-quote-email">Professional email<input type="email" value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" placeholder="name@yourorganization.org" /></label>
       <div className="org-quote-wide org-quote-send">
         <button type="submit" className="org-btn org-btn-primary">Email for pricing →</button>
-        <span>Opens your email app with your answers filled in. Send it from your institution’s address. Nothing is sent until you press send.</span>
+        <span>Opens your email app with your answers filled in. Nothing is sent until you press send.</span>
       </div>
     </form>
   );
@@ -228,7 +231,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-soft org-pricing" id="pricing" aria-labelledby="org-pricing-title">
         <div className="org-shell">
           {/* Prices are not public (owner, 2026-11-26): they sit behind an access code at /organizations/pricing. */}
-          <div className="org-section-heading"><h2 id="org-pricing-title">Pricing</h2><p>Tell us two things and we will send you a code to view pricing. <Link className="org-text-link" to="/organizations/pricing">Have a code? →</Link></p></div>
+          <div className="org-section-heading"><h2 id="org-pricing-title">Pricing</h2><p>Kindly complete the form using your professional address. We’ll respond with a code to <Link className="org-text-link" to="/organizations/pricing">view pricing information</Link>.</p></div>
           <PricingForm />
         </div>
       </section>
