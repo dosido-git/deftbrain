@@ -224,7 +224,7 @@ export default function OrganizationsPage({ allTools = [] }) {
                 <dd><ul>{items.map(([text, to]) => <li key={text}><a href={to} target="_blank" rel="noopener noreferrer">{text}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul></dd>
               </React.Fragment>
             ))}</dl>
-            <p className="org-pilot-credit">The pilot fee counts in full toward your first year if you continue.</p>
+            <p className="org-pilot-credit">The pilot fee counts in full toward your first full year.</p>
           </div>
         </div>
       </section>
