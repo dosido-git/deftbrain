@@ -59,22 +59,22 @@ const PILOT_GROUPS = [
   ['Create', [
     ['Your partner home page at DeftBrain.com/for/your-name with your branding & contact info', '/for/example-cu'],
     ['Website cards for you to display on your sites/posts/emails', `${EX}website-cards`],
-    ['A metrics page with monthly totals of visits and tools used', `${EX}metrics`],
+    ['A metrics page with monthly totals of visits and tools used', '/api/partner-report/sample?partner=example-cu'],
   ]],
   ['Add', [
     ['Your help line details at the end of every result for anyone who arrives through your page', `${EX}help-line`],
-    ["Extra room for your shared network, so many people using DeftBrain from your building won't hit the daily limit", null], // nothing to show; set up with their IT team after signing
+    ["Extra bandwidth for your IP ranges to ensure the best experience for your community", null], // nothing to show; set up with their IT team after signing
   ]],
   ['Prepare', [
     ['Custom emails, scripts and social media posts for you to send', `${EX}emails`],
     ['A week-4 reminder, newsletter copy and staff scripts', `${EX}reminder`],
     ['A timeline', `${EX}timeline`],
   ]],
-  ['Send', [
+  ['Send you', [
     ['Handouts (8½" × 11" or your custom size)', `${EX}handouts`],
     ['Large-print handouts', `${EX}large-print`],
     ['Posters (suggested 11" × 17")', `${EX}posters`],
-    ['Business cards with a QR code to your partner page', `${EX}cards`],
+    ['DeftBrain business cards with a QR code to your partner page', `${EX}cards`],
   ]],
   ['Schedule', [
     ['A 30-minute walkthrough with your staff', `${EX}walkthrough`],
@@ -226,22 +226,10 @@ export default function OrganizationsPage({ allTools = [] }) {
               </React.Fragment>
             ))}</dl>
             <p className="org-pilot-credit">The pilot fee counts in full toward your first full year.</p>
-            <p className="org-pilot-exit">If you stop, your page forwards to DeftBrain's public site, so no handout or poster ever leads nowhere.</p>
           </div>
         </div>
       </section>
 
-      {/* Answers the buyer's first question: why pay when DeftBrain is free?
-          Only what the Partner Center already delivers; no promised features. */}
-      <section className="org-section org-shell org-pilot" id="why-license" aria-labelledby="org-why-title">
-        <div><div className="org-kicker">WHY A LICENSE</div><h2 id="org-why-title">DeftBrain is free. So what are you paying for?</h2><p>Not access: anyone can use DeftBrain, and your page never puts any of it behind a fee. A license pays for what lets your organization offer DeftBrain as its own, recommend it with confidence and show what it did.</p></div>
-        <div className="org-pilot-points">
-          <article><h3>A page that fits your community</h3><p>The public site opens on {TOOL_COUNT_LABEL} tools for everyone. Your page opens on the situations the people you serve bring to you, with your own help line beside them, so staff have something specific to point to.</p><Link className="org-text-link" to="/for/example-cu">See a sample page →</Link></article>
-          <article><h3>Evidence for your board or funder</h3><p>Usage by month, by experience and by link, ready to share. Free use leaves you nothing to report; a partner page does, with no individual data.</p><a className="org-text-link" href="/api/partner-report/sample?partner=example-cu" target="_blank" rel="noopener noreferrer">See a sample report ↗</a></article>
-          <article><h3>Answers for your review team</h3><p>What the page collects, where typed text goes and how long each service keeps it, in writing. We complete security and vendor questionnaires, including the HECVAT.</p><Link className="org-text-link" to="/partners/privacy">Privacy and data →</Link></article>
-          <article><h3>A launch you don't have to write</h3><p>Emails, a website card, a staff script, tracked links and a printed handout, filled in for you. If you stop, your page forwards to DeftBrain's public pages, so no handout ever leads nowhere.</p><Link className="org-text-link" to="/partners/launch-kit">Open the launch kit →</Link></article>
-        </div>
-      </section>
 
       <section className="org-section org-soft org-pricing" id="pricing" aria-labelledby="org-pricing-title">
         <div className="org-shell">
