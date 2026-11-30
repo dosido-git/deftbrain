@@ -26,10 +26,6 @@ import PartnerCenter from './components/PartnerCenter';
 import { SiteTailDemo } from './components/PublicProductDemo';
 import RouteFocus from './components/RouteFocus';
 
-// Experiment (owner, 2026-11-29): the home page shows the A–Z tool list.
-// false restores the dashboard home.
-const HOME_SHOWS_TOOL_LIST = true;
-
 export default function App() {
   const [college] = useState("");
   const [searchTerm, setSearchTerm] = useState('');
@@ -48,7 +44,7 @@ export default function App() {
           <div className="db-app-root min-h-screen bg-white font-sans flex flex-col">
             <div className="flex-1">
               <Routes>
-                <Route path="/" element={HOME_SHOWS_TOOL_LIST ? <AllToolsPage allTools={tools} home /> :
+                <Route path="/" element={
                   <div className="min-h-screen bg-[var(--db-sand50)]">
                     <DashBoard
                       allTools={tools}
