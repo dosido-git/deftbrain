@@ -20,7 +20,7 @@ const IDLE_MS = IDLE_MIN * 60 * 1000;
 const usd = n => formatCurrency(n, 'en-US', 'USD');
 
 // Prices by audience (owner, 2026-11-26): each audience has a per-person rate
-// for the first 100,000 people, a third of it after that, and a minimum. Rates
+// for the first 100,000 people, half of it after that, and a minimum. Rates
 // come from the server with the rest of the prices (pricing model, "Market by
 // audience"). A code can carry the organization's audience, which opens there.
 function quoteFor(people, a, upTo) {

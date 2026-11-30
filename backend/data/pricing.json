@@ -10,7 +10,7 @@
       "unit": "resident",
       "units": "residents",
       "perPerson": 0.12,
-      "perPersonAfter": 0.04,
+      "perPersonAfter": 0.06,
       "minimum": 7500,
       "counts": "Your service-area population, not just cardholders.",
       "sizes": [
@@ -29,7 +29,7 @@
       "unit": "member",
       "units": "members",
       "perPerson": 0.25,
-      "perPersonAfter": 0.0833,
+      "perPersonAfter": 0.125,
       "minimum": 7500,
       "sizes": [
         5000,
@@ -47,7 +47,7 @@
       "unit": "student",
       "units": "students",
       "perPerson": 1.0,
-      "perPersonAfter": 0.3333,
+      "perPersonAfter": 0.5,
       "minimum": 7500,
       "counts": "Enrolled students, full- and part-time.",
       "sizes": [
@@ -65,7 +65,7 @@
       "unit": "person served",
       "units": "people served",
       "perPerson": 0.75,
-      "perPersonAfter": 0.25,
+      "perPersonAfter": 0.375,
       "minimum": 5000,
       "counts": "Everyone you serve in a year.",
       "sizes": [
@@ -83,7 +83,7 @@
       "unit": "employee",
       "units": "employees",
       "perPerson": 7.5,
-      "perPersonAfter": 2.5,
+      "perPersonAfter": 3.75,
       "minimum": 5000,
       "sizes": [
         250,
@@ -100,7 +100,7 @@
       "unit": "member",
       "units": "members",
       "perPerson": 0.5,
-      "perPersonAfter": 0.1667,
+      "perPersonAfter": 0.25,
       "minimum": 10000,
       "counts": "Covered members, or policyholders for property and casualty insurers.",
       "sizes": [
@@ -119,7 +119,7 @@
       "unit": "patient",
       "units": "patients",
       "perPerson": 0.5,
-      "perPersonAfter": 0.1667,
+      "perPersonAfter": 0.25,
       "minimum": 7500,
       "counts": "Unique patients seen in a year.",
       "sizes": [
@@ -137,7 +137,7 @@
       "unit": "resident",
       "units": "residents",
       "perPerson": 0.2,
-      "perPersonAfter": 0.0667,
+      "perPersonAfter": 0.1,
       "minimum": 7500,
       "counts": "Residents of the area you serve.",
       "sizes": [
@@ -156,7 +156,7 @@
       "unit": "member",
       "units": "members",
       "perPerson": 1.0,
-      "perPersonAfter": 0.3333,
+      "perPersonAfter": 0.5,
       "minimum": 5000,
       "counts": "Current members; retirees too if they're included.",
       "sizes": [
@@ -172,8 +172,8 @@
   ],
   "notes": [
     "Prices are in US dollars per year, billed annually, and include everything listed above.",
-    "For any organization, each person past the first 100,000 is one third of the base rate.",
-    "Consortia buying on behalf of their members receive 50% off each member's price.",
+    "For any organization, each person past the first 100,000 is one half of the base rate.",
+    "Consortia buying on behalf of their members receive 30% off each member's price.",
     "No accounts to manage. Everyone you serve can use DeftBrain; the public site stays free."
   ]
 }
