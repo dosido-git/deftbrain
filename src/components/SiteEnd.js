@@ -65,13 +65,15 @@ function Part({ kicker, intro, label, placeholder, type, button, onSend, autoCom
 }
 
 export default function SiteEnd() {
-  // Partner pages (/for/<id>) show each form only if that partner opted in
-  // (partners.json `suggestions` / `newsletter`), labelled as DeftBrain's.
+  // Partner pages (/for/<id>) never show the suggestion box (owner, 2026-11-29: the page
+  // ends on the partner's footer); the newsletter only if that partner opted in
+  // (partners.json `newsletter`), labelled as DeftBrain's. The branded examples page shows neither.
   const { pathname } = useLocation();
   const partnerId = (pathname.match(/^\/for\/([^/]+(?:\/[^/]+)?)/) || [])[1];
   const partner = partnerId ? resolvePartner(partnerId) : null;
   const onPartnerPage = partnerId !== undefined;
-  const showIdeas = !onPartnerPage || !!partner?.suggestions;
+  if (pathname === '/partners/examples') return null;
+  const showIdeas = !onPartnerPage;
   const showNews = !onPartnerPage || !!partner?.newsletter;
   const sendIdea = async (problem) => {
     const { ok } = await post('/api/idea', { problem, source: partner ? 'partner-page' : 'site-end', path: window.location.pathname });
