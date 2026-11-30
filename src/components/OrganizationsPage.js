@@ -234,7 +234,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-soft org-pricing" id="pricing" aria-labelledby="org-pricing-title">
         <div className="org-shell">
           {/* Prices are not public (owner, 2026-11-26): they sit behind an access code at /organizations/pricing. */}
-          <div className="org-section-heading"><div className="org-kicker">PRICING</div><h2 id="org-pricing-title">Pricing depends on the size of your organization.</h2><p>Email <a className="org-text-link" href="mailto:sales@deftbrain.com?subject=DeftBrain%20pricing%20for%20our%20organization">sales@deftbrain.com</a> from your organization address to access pricing. <Link className="org-text-link" to="/organizations/pricing">Have an access code? →</Link></p></div>
+          <div className="org-section-heading"><h2 id="org-pricing-title">Pricing</h2><p>Email <a className="org-text-link" href="mailto:orgs@deftbrain.com?subject=Pilot%20pricing%20request&body=Hello%2C%0A%0AWe%20would%20like%20to%20learn%20more%20about%20a%2090-day%20DeftBrain%20pilot%20for%20our%20organization.%20Would%20you%20kindly%20send%20us%20a%20code%20to%20view%20pricing%3F%0A%0AOrganization%3A%0AWho%20we%20serve%3A%0AApproximate%20number%20of%20people%3A%0A%0AThank%20you%20for%20your%20time.%0A%0AKind%20regards%2C%0A">orgs@DeftBrain.com</a> from your institution’s address. We will send you a code to <Link className="org-text-link" to="/organizations/pricing">access pricing information</Link>.</p></div>
           <QuoteForm />
         </div>
       </section>

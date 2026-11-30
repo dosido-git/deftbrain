@@ -150,8 +150,8 @@ function organizationsPageHTML() {
     + `<ol style="padding-left:1.25rem;margin:0"><li>Select a tool to fit the situation. No prompt writing.</li><li>Answer a few thoughtful questions.</li><li>Done! Clear thinking, useful questions, and real options to weigh.</li></ol>`
     + `<h2 style="${STATIC_H2}">Try a 90-day pilot.</h2>`
     + `<p style="line-height:1.6;margin:0">Select up to 10 tools for your community. We create your partner page, website cards and a monthly metrics page; add your help line to every result and extra bandwidth for your IP ranges; prepare emails, scripts, social posts, a week-4 reminder, newsletter copy and a timeline; send you handouts, large-print handouts, posters and DeftBrain business cards; and walk your staff through it in 30 minutes. The pilot fee counts in full toward your first full year. Your organization sees only overall usage counts, with any group under 20 hidden. Nothing anyone types is shared with you.</p>`
-    + `<h2 style="${STATIC_H2}">Pricing depends on the size of your organization.</h2>`
-    + `<p style="line-height:1.6;margin:0">Email <a href="mailto:sales@deftbrain.com">sales@deftbrain.com</a> from your organization address to access pricing.</p>`
+    + `<h2 style="${STATIC_H2}">Pricing</h2>`
+    + `<p style="line-height:1.6;margin:0">Email <a href="mailto:orgs@deftbrain.com?subject=Pilot%20pricing%20request&body=Hello%2C%0A%0AWe%20would%20like%20to%20learn%20more%20about%20a%2090-day%20DeftBrain%20pilot%20for%20our%20organization.%20Would%20you%20kindly%20send%20us%20a%20code%20to%20view%20pricing%3F%0A%0AOrganization%3A%0AWho%20we%20serve%3A%0AApproximate%20number%20of%20people%3A%0A%0AThank%20you%20for%20your%20time.%0A%0AKind%20regards%2C%0A">orgs@DeftBrain.com</a> from your institution’s address. We will send you a code to <a href="/organizations/pricing">access pricing information</a>.</p>`
     + `<p style="line-height:1.6;margin:1rem 0 0"><a href="/tools">Explore all DeftBrain tools</a> · <a href="mailto:Org@deftbrain.com?subject=DeftBrain%20for%20Organizations">Bring DeftBrain to your organization</a></p>`
     + `</main>`;
 }
