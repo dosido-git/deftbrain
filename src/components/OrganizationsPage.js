@@ -63,6 +63,7 @@ const PILOT_GROUPS = [
   ]],
   ['Add', [
     ['Your help line details at the end of every result for anyone who arrives through your page', `${EX}help-line`],
+    ["Extra room for your shared network, so many people using DeftBrain from your building won't hit the daily limit", null], // nothing to show; set up with their IT team after signing
   ]],
   ['Prepare', [
     ['Custom emails, scripts and social media posts for you to send', `${EX}emails`],
@@ -221,10 +222,11 @@ export default function OrganizationsPage({ allTools = [] }) {
             <dl className="org-pilot-groups">{PILOT_GROUPS.map(([verb, items]) => (
               <React.Fragment key={verb}>
                 <dt>{verb}:</dt>
-                <dd><ul>{items.map(([text, to]) => <li key={text}><a href={to} target="_blank" rel="noopener noreferrer">{text}<span className="sr-only"> (opens in a new tab)</span></a></li>)}</ul></dd>
+                <dd><ul>{items.map(([text, to]) => <li key={text}>{to ? <a href={to} target="_blank" rel="noopener noreferrer">{text}<span className="sr-only"> (opens in a new tab)</span></a> : text}</li>)}</ul></dd>
               </React.Fragment>
             ))}</dl>
             <p className="org-pilot-credit">The pilot fee counts in full toward your first full year.</p>
+            <p className="org-pilot-exit">If you stop, your page forwards to DeftBrain's public site, so no handout or poster ever leads nowhere.</p>
           </div>
         </div>
       </section>
