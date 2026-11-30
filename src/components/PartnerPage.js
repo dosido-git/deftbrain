@@ -45,6 +45,8 @@ export default function PartnerPage({ allTools = [] }) {
   if (!partner) return <NotFound />;
   if (partner.retired) return <Navigate to="/tools" replace />; // ended partnership: keep printed links alive
   const tools = partner.tools.map(id => byId[id]).filter(Boolean);
+  // The partner's number near the top too, so it shows without scrolling past the tools.
+  const quick = partner.serviceLine?.phone || (partner.contacts || []).find(c => c.phone)?.phone;
 
   return (
     <main className="org-page partner-page" style={partner.accent ? { '--partner': partner.accent } : undefined}>
@@ -72,6 +74,12 @@ export default function PartnerPage({ allTools = [] }) {
         <h1>{partner.packageTitle}</h1>
         <p className="partner-intro">{partner.intro}</p>
         <p className="partner-privacy"><span aria-hidden="true">🔒</span> Free and private, no account needed. {partner.name} sees only overall usage counts, never what you type. Please don't enter account numbers or passwords.</p>
+
+        {quick && (
+          <p className="partner-quickhelp">
+            <span aria-hidden="true">📞</span> Questions? Call {partner.name} at <a href={`tel:${quick.replace(/[^\d+]/g, '')}`}>{quick}</a>
+          </p>
+        )}
 
         <div className="partner-grid">{tools.map(t => <ToolMiniCard key={t.id} tool={t} />)}</div>
 
