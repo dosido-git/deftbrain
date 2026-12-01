@@ -59,8 +59,8 @@ const PILOT_GROUPS = [
   ['Create', [
     ['A partner home page at DeftBrain.com/for/your-name with your branding & contact info', '/for/example-cu'],
     ['Website cards to display on your sites, posts, emails and newsletters', `${EX}website-cards`],
-    ['A metrics page with monthly totals of visits and tools used', '/api/partner-report/sample?partner=example-cu'],
-    ['For consortia, a combined metrics page across all members', '/api/partner-report/sample?partner=example-union'],
+    ['A metrics page with monthly totals of visits and tools used', '/for/example-cu/metrics'],
+    ['For consortia, a combined metrics page across all members', '/for/example-union/metrics'],
   ]],
   ['Add', [
     ['Your help line details at the end of every DeftBrain result for anyone who arrives through your page', `${EX}help-line`],

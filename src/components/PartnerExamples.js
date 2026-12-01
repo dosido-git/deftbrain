@@ -85,7 +85,7 @@ export default function PartnerExamples({ allTools = [] }) {
         <section id="metrics" className="px-item" tabIndex={-1}>
           <h2>Your metrics page</h2>
           <p>Monthly totals of visits and tools used, opened with your own report code. Totals only: nobody’s questions or answers.</p>
-          <p><a className="org-btn org-btn-primary" href={`/api/partner-report/sample?partner=${SAMPLE}`} target="_blank" rel="noopener noreferrer">See a sample report ↗</a></p>
+          <p><Link className="org-btn org-btn-primary" to={`/for/${SAMPLE}/metrics`}>See a sample report →</Link></p>
         </section>
 
         <section id="help-line" className="px-item" tabIndex={-1}>

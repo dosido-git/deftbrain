@@ -1977,7 +1977,7 @@ router.post('/partner-report', rateLimit(PARTNER_REPORT_LIMITS, 'partner-report:
   logMetric('partner_report_access', { ok: true, partner: id });
   const report = buildPartnerReport(readMetrics(), id, { partner: partnerRec, from: range.from, to: range.to, categoryOf: topicOf });
   const toolTitles = Object.fromEntries(TOOL_CATALOG.map(t => [t.id, t.title]));
-  res.json({ name: report.name, from: report.from, to: report.to, html: renderPartnerReportHTML(report, { toolTitles }), funderHtml: renderFunderSummaryHTML(report) });
+  res.json({ name: report.name, from: report.from, to: report.to, report, html: renderPartnerReportHTML(report, { toolTitles }), funderHtml: renderFunderSummaryHTML(report) });
 });
 
 // GET /api/partner-report/sample?partner=<id>[&view=funder] — a full report
@@ -1992,6 +1992,7 @@ router.get('/partner-report/sample', rateLimit(METRIC_LIMITS, 'partner-sample:')
     const owner = partnerRec.parentId ? resolvePartner(partnerRec.parentId) : partnerRec;
     const { events, from, to } = sampleEvents(owner);
     const report = buildPartnerReport(events, id, { partner: { ...partnerRec, ...sampleTerms(from) }, from, to, categoryOf: topicOf });
+    if (req.query.format === 'json') return res.set('Cache-Control', 'public, max-age=3600').json(report);
     const toolTitles = Object.fromEntries(TOOL_CATALOG.map(t => [t.id, t.title]));
     const html = req.query.view === 'funder' ? renderFunderSummaryHTML(report) : renderPartnerReportHTML(report, { toolTitles });
     res.set('Cache-Control', 'public, max-age=3600').set('X-Robots-Tag', 'noindex').type('html').send(markSample(html));

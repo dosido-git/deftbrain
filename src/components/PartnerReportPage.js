@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
@@ -36,6 +36,7 @@ export default function PartnerReportPage() {
   const [status, setStatus] = useState('idle'); // idle | checking | wrong | closed | failed
   const resultRef = useRef(null);
   const codeRef = useRef(null);
+  const navigate = useNavigate();
 
   const open = async () => {
     if (!code.trim() || status === 'checking') return;
@@ -46,7 +47,10 @@ export default function PartnerReportPage() {
         body: JSON.stringify({ code: code.trim(), month }),
       });
       if (res.ok) {
-        setReport(await res.json());
+        const data = await res.json();
+        // The report opens inside the organization's own page (PartnerMetrics.js).
+        if (data.report) { navigate(`/for/${data.report.partner}/metrics`, { state: { report: data.report, funderHtml: data.funderHtml } }); return; }
+        setReport(data);
         setStatus('idle');
         setTimeout(() => resultRef.current?.focus(), 120);
         return;

@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, NavLink, Navigate, useParams } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { useNoindex } from '../hooks/useNoindex';
@@ -102,6 +102,7 @@ export default function PartnerPage({ allTools = [] }) {
 export function PartnerBar({ partner, isDark, toggleTheme }) {
   // The partner's colour (accent): the top band, the help box and the footer line (owner, 2026-11-29).
   return (
+    <>
     <header className="partner-bar">
       <div className="org-shell partner-bar-inner">
         <div className="partner-brand">
@@ -118,6 +119,24 @@ export function PartnerBar({ partner, isDark, toggleTheme }) {
         </div>
       </div>
     </header>
+    <PartnerMenu partner={partner} />
+    </>
+  );
+}
+
+// The organization's own menu, under the band (owner, 2026-11-30): every page
+// made for it. The sample partner also has its finished pilot materials.
+const SAMPLE_EXAMPLES = 'example-cu';
+function PartnerMenu({ partner }) {
+  const home = `/for/${partner.id}`;
+  const items = [[home, 'Home'], [`${home}/metrics`, 'Usage report']];
+  if (partner.id === SAMPLE_EXAMPLES) items.push(['/partners/examples', 'Pilot materials']);
+  return (
+    <nav className="partner-menu" aria-label={`${partner.name} pages`}>
+      <ul className="org-shell">{items.map(([to, label]) => (
+        <li key={to}><NavLink end to={to}>{label}</NavLink></li>
+      ))}</ul>
+    </nav>
   );
 }
 

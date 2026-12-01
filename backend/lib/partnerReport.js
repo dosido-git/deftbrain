@@ -111,7 +111,8 @@ function buildPartnerReport(events, partnerId, { partner = {}, from, to, fromDay
   const landing = `/for/${partnerId}`;
   // A consortium's report covers its own page and every member's (2026-11-27).
   const members = partner.members && typeof partner.members === 'object' ? partner.members : null;
-  const isMine = l => l === landing || (members && typeof l === 'string' && l.startsWith(`${landing}/`));
+  // The usage report's own page (/for/<id>/metrics) is staff reading numbers, not a visit.
+  const isMine = l => typeof l === 'string' && !/\/metrics$/.test(l) && (l === landing || (members && l.startsWith(`${landing}/`)));
   const mine = events.filter(e => e && e.kind === 'event' && isMine(e.landing) && measureOf(e));
   const months = mine.map(e => monthOf(e.at)).filter(Boolean).sort();
   // A pilot's midpoint and final reports follow its own dates, not calendar
@@ -382,13 +383,12 @@ ${table('Tool', tools, [['started', 'Uses']], x => toolTitles[x.label] || x.labe
 ${r.byMember ? `<h2>By member</h2>
 ${table('Member', r.byMember, [['visits', 'Visits'], ['started', 'Tool uses']])}` : ''}
 <h2>What people came for</h2>
-${r.sensitive ? '<p>Not shown for this package (reported as a whole).</p>' : (r.byTopic || []).length ? table('Topic', r.byTopic, [['started', 'Tool uses']], x => x.trend ? `${x.label} (${x.trend})` : x.label) : '<p>No tools used in this period.</p>'}
+${r.sensitive ? '<p>Not shown for this package (reported as a whole).</p>' : (r.byTopic || []).length ? table('Category', r.byTopic, [['started', 'Tool uses']], x => x.trend ? `${x.label} (${x.trend})` : x.label) : '<p>No tools used in this period.</p>'}
 ${(r.byTopic || []).some(x => x.trend) ? `<p class="sub" style="margin-top:6px">Rising or falling compares ${monthName(r.to)} with the month before, where both months have at least ${r.minGroup}.</p>` : ''}
 <h2>Busiest days</h2>
 ${table('Day (UTC)', r.byWeekday || [], [['visits', 'Visits']])}
 <h2>Where visits came from</h2>
 ${r.byLink.length ? table('Link', r.byLink, [['visits', 'Visits']]) : '<p>No visits in this period.</p>'}
-<p class="note">Totals only. Any group of 1 to ${r.minGroup - 1} is shown as “fewer than 20”, and where one hidden number could be worked out from a total, a second is hidden too. Every other number is rounded to the nearest 5. This report never includes what anyone typed or was shown, names, email or IP addresses. Months are calendar months in UTC. Prepared by DeftBrain.</p>
 </body></html>`;
 }
 

@@ -554,8 +554,8 @@ What it costs: one contract for every local. [Price from your DeftBrain quote.]`
         <h2 id="sc-reports">3. Reports</h2>
         <p className="pc-section-lead">Each member opens its own report with a report code at <Link to="/partners/report">deftbrain.com/partners/report</Link>; the consortium's code covers every member. These samples use fictional usage.</p>
         <div className="pc-cards">
-          <article><span aria-hidden="true">📊</span><h3>Consortium report</h3><p>All members together, plus a table by member.</p><a href={sample(`partner=${SAMPLE_ID}`)} target="_blank" rel="noopener noreferrer">Open sample ↗</a></article>
-          {m1 && <article><span aria-hidden="true">📈</span><h3>A member's report</h3><p>{m1.name} sees only its own numbers.</p><a href={sample(`partner=${encodeURIComponent(m1.id)}`)} target="_blank" rel="noopener noreferrer">Open sample ↗</a></article>}
+          <article><span aria-hidden="true">📊</span><h3>Consortium report</h3><p>All members together, plus a table by member.</p><Link to={`/for/${SAMPLE_ID}/metrics`}>Open sample →</Link></article>
+          {m1 && <article><span aria-hidden="true">📈</span><h3>A member's report</h3><p>{m1.name} sees only its own numbers.</p><Link to={`/for/${m1.id}/metrics`}>Open sample →</Link></article>}
           <article><span aria-hidden="true">🧾</span><h3>One page for funders and boards</h3><p>Reach, completion and topics, with how the numbers were counted.</p><a href={sample(`partner=${SAMPLE_ID}&view=funder`)} target="_blank" rel="noopener noreferrer">Open sample ↗</a></article>
         </div>
       </section>
