@@ -16,6 +16,7 @@ import { SectionGroup } from './CategoryStyle';
 import { PRINT_HEADER_LOGO, PRINT_FOOTER_BRAND } from '../utils/printBranding';
 import PartnerContacts from './PartnerContacts';
 import { usePartner } from '../hooks/usePartner';
+import { PartnerChrome } from './PartnerPage';
 import { toolTagline } from '../utils/toolTagline';
 
 const categorySlug = (name) => CATEGORY_META.find(cm => cm.name === name)?.slug;
@@ -172,7 +173,8 @@ const ToolPageWrapperInner = ({ children, tool, toolId }) => {
   return (
     <div data-print-wrapper data-site-style="home" data-print-handout="" {...(sv ? { 'data-scheme': '' } : {})} style={sv || undefined} className={`min-h-screen ${colors.bg} ${colors.text} font-sans transition-colors duration-200${isDark ? ' tp-dark' : ''}`}>
       
-      <SiteHeader isDark={isDark} onToggleTheme={toggleTheme} />
+      {/* A visit that came through an organization's page keeps its band and menu (owner, 2026-11-30). */}
+      {partner ? <PartnerChrome partner={partner} /> : <SiteHeader isDark={isDark} onToggleTheme={toggleTheme} />}
 
       {/* lg:gap-y-0 — the header is its own grid item now, so the 32px row gap
           landed between the action bar and the tool card, where there used to

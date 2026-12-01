@@ -25,6 +25,7 @@ import PartnerPage from './components/PartnerPage';
 import PartnerCenter from './components/PartnerCenter';
 import PartnerExamples from './components/PartnerExamples';
 import PartnerMetrics from './components/PartnerMetrics';
+import PartnerAdmin from './components/PartnerAdmin';
 import ChooseTools from './components/ChooseTools';
 import { SiteTailDemo } from './components/PublicProductDemo';
 import RouteFocus from './components/RouteFocus';
@@ -65,6 +66,10 @@ export default function App() {
                 <Route path="/for/:partnerId/:memberId" element={<PartnerPage allTools={tools} />} />
                 <Route path="/for/:partnerId/metrics" element={<PartnerMetrics allTools={tools} />} />
                 <Route path="/for/:partnerId/:memberId/metrics" element={<PartnerMetrics allTools={tools} />} />
+                <Route path="/for/:partnerId/admin" element={<PartnerAdmin allTools={tools} />} />
+                <Route path="/for/:partnerId/admin/:item" element={<PartnerAdmin allTools={tools} />} />
+                <Route path="/for/:partnerId/:memberId/admin" element={<PartnerAdmin allTools={tools} />} />
+                <Route path="/for/:partnerId/:memberId/admin/:item" element={<PartnerAdmin allTools={tools} />} />
                 <Route path="/partners" element={<PartnerCenter allTools={tools} />} />
                 <Route path="/partners/report" element={<PartnerReportPage />} />
                 <Route path="/partners/examples" element={<PartnerExamples allTools={tools} />} />

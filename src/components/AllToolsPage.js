@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
+import { usePartner } from '../hooks/usePartner';
+import { PartnerChrome } from './PartnerPage';
 import { isPlainClick } from './HomeIntro';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
@@ -89,6 +91,7 @@ const categoryFromParam = v => (v && CATEGORY_META.find(c => c.slug === v || c.n
 const categorySlug = name => CATEGORY_META.find(c => c.name === name)?.slug || name;
 
 export default function AllToolsPage({ allTools = [] }) {
+  const partner = usePartner();
   const [params, setParams] = useSearchParams();
   const initialQ = params.get('q') || '';
   const initialCategory = categoryFromParam(params.get('category'));
@@ -228,6 +231,7 @@ export default function AllToolsPage({ allTools = [] }) {
     <main className="at-page">
       {/* The shared site header (SiteHeader.js, 2026-10-04). Categories
           scrolls to this page's own category picker below. */}
+      {partner ? <PartnerChrome partner={partner} /> : (
       <SiteHeader
         isDark={isDark}
         onToggleTheme={toggleTheme}
@@ -235,6 +239,7 @@ export default function AllToolsPage({ allTools = [] }) {
         current="/tools"
         onCategories={() => document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
       />
+      )}
 
       <section className="at-hero at-shell">
         {/* The search box moved to the site header (2026-10-23); its "All

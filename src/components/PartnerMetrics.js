@@ -6,6 +6,7 @@ import { useNoindex } from '../hooks/useNoindex';
 import { resolvePartner } from '../hooks/usePartner';
 import { PartnerBar, PartnerFooter } from './PartnerPage';
 import NotFound from './NotFound';
+import { adminCode } from './PartnerAdmin';
 import './OrganizationsPage.css';
 import './PartnerPage.css';
 
@@ -139,7 +140,12 @@ export default function PartnerMetrics({ allTools = [] }) {
   const byId = useMemo(() => Object.fromEntries(allTools.map(x => [x.id, x.title])), [allTools]);
   const [sample, setSample] = useState(null);
   const [failed, setFailed] = useState(false);
-  const given = state && state.report && state.report.partner === partnerId ? state : null;
+  const fromState = state && state.report && state.report.partner === partnerId ? state : null;
+  // Signed in to Admin: the report opens here with the same code, one finished month at a time.
+  const [mine, setMine] = useState(null);
+  const [month, setMonth] = useState(() => new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() - 1, 1)).toISOString().slice(0, 7));
+  const code = partner && !partner.sample ? adminCode(partnerId) : '';
+  const given = mine || fromState;
 
   useDocumentHead({ title: partner ? `${partner.name} — usage report` : 'Page not found', description: 'Usage report', canonicalPath: `/for/${partnerId}/metrics` });
   useNoindex();
@@ -154,7 +160,16 @@ export default function PartnerMetrics({ allTools = [] }) {
       .then(setSample, () => setFailed(true));
   }, [partnerId]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (!code) return;
+    setMine(null);
+    fetch('/api/partner-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, month }) })
+      .then(res => (res.ok ? res.json() : Promise.reject()))
+      .then(d => setMine({ report: d.report, funderHtml: d.funderHtml }), () => setFailed(true));
+  }, [code, month]);
+
   if (!partner || partner.retired) return <NotFound />;
+  const months = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() - 1 - i, 1)).toISOString().slice(0, 7));
   const report = given ? given.report : sample;
   const period = report && (report.fromDay ? `${report.fromDay} to ${report.toDay}` : report.from === report.to ? monthName(report.from) : `${monthName(report.from)} to ${monthName(report.to)}`);
   const funder = () => {
@@ -176,12 +191,14 @@ export default function PartnerMetrics({ allTools = [] }) {
           <p className="pm-actions">
             <button type="button" className="org-btn org-btn-primary" onClick={() => window.print()}>Print</button>
             {(given ? given.funderHtml : true) && <button type="button" className="org-btn org-btn-outline" onClick={funder}>One-page summary for funders ↗</button>}
-            {given && <Link className="org-text-link" to="/partners/report">Another month →</Link>}
+            {code ? <label className="pm-month">Month <select value={month} onChange={e => setMonth(e.target.value)}>{months.map(m => <option key={m} value={m}>{monthName(m)}</option>)}</select></label>
+              : given && <Link className="org-text-link" to="/partners/report">Another month →</Link>}
           </p>
         )}
         {report ? <PartnerReportView r={report} titleOf={id => byId[id] || id} />
           : partner.sample ? <p className="partner-intro" role="status">{failed ? 'The report didn’t load. Try again in a moment.' : 'Loading the report…'}</p>
-            : <p className="partner-intro">Open your report with your report code: <Link className="org-text-link" to="/partners/report">enter your code →</Link></p>}
+            : code ? <p className="partner-intro" role="status">{failed ? 'The report didn’t load. Try again in a moment.' : 'Loading the report…'}</p>
+              : <p className="partner-intro">Sign in to <Link className="org-text-link" to={`/for/${partnerId}/admin`}>Admin</Link> to see your report.</p>}
       </section>
       <PartnerFooter partner={partner} />
     </main>

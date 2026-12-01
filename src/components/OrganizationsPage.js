@@ -64,7 +64,7 @@ const PILOT_GROUPS = [
   ]],
   ['Add', [
     ['Your help line details at the end of every DeftBrain result for anyone who arrives through your page', `${EX}help-line`],
-    ["Extra bandwidth for your IP ranges to ensure the best experience for your community", null], // nothing to show; set up with their IT team after signing
+    ["Extra bandwidth for your IP ranges to ensure the best experience for your community", `${EX}bandwidth`],
   ]],
   ['Prepare', [
     ['Custom emails, social media and newsletter posts for you to send', `${EX}emails`],

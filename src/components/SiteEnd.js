@@ -10,7 +10,8 @@
  */
 import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
-import { resolvePartner } from '../hooks/usePartner';
+import { resolvePartner, usePartner } from '../hooks/usePartner';
+import { getToolById } from '../data/tools';
 
 const FAILED = 'Something went wrong — try again.';
 // How long "Got it — thank you" shows before the ideas box comes back.
@@ -69,7 +70,11 @@ export default function SiteEnd() {
   // ends on the partner's footer); the newsletter only if that partner opted in
   // (partners.json `newsletter`), labelled as DeftBrain's. The branded examples page shows neither.
   const { pathname } = useLocation();
-  const partnerId = (pathname.match(/^\/for\/([^/]+(?:\/[^/]+)?)/) || [])[1];
+  const pathId = (pathname.match(/^\/for\/([^/]+(?:\/[^/]+)?)/) || [])[1];
+  // A tool or the tool list opened during an organization's visit ends like its page (owner, 2026-11-30).
+  const visit = usePartner();
+  const inVisit = !pathId && visit && (pathname === '/tools' || getToolById(pathname.slice(1)));
+  const partnerId = inVisit ? visit.id : pathId;
   const partner = partnerId ? resolvePartner(partnerId) : null;
   const onPartnerPage = partnerId !== undefined;
   if (pathname === '/partners/examples') return null;

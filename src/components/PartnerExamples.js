@@ -35,6 +35,63 @@ function Text({ text }) {
   return <pre className="px-copy">{text}</pre>;
 }
 
+// Every pilot item, in the order of the Organizations page's list. One item
+// alone is also an Admin page for a real partner (PartnerAdmin.js), so the
+// words and examples are the same in both places. `admin` swaps the sample's
+// sales wording for the partner's own.
+export const ITEM_IDS = ['partner-page', 'website-cards', 'metrics', 'help-line', 'bandwidth', 'emails', 'scripts', 'social', 'reminder', 'newsletter', 'timeline', ...MAILED.map(m => m[0]), 'walkthrough'];
+export const ITEM_TITLES = {
+  'partner-page': 'Your partner home page', 'website-cards': 'Website cards', metrics: 'Your metrics page', 'help-line': 'Your help line at the end of every result',
+  bandwidth: 'Extra bandwidth for your IP ranges', emails: 'Custom emails', scripts: 'Staff scripts', social: 'Social media posts', reminder: 'Week-4 reminder',
+  newsletter: 'Newsletter copy', timeline: 'A timeline', ...Object.fromEntries(MAILED.map(m => [m[0], m[1]])), walkthrough: 'A 30-minute walkthrough with your staff',
+};
+
+export function PilotItem({ id, partner, pkg, k, admin = false, as: H = 'h2' }) {
+  const home = `/for/${partner.id}`;
+  const mailed = MAILED.find(m => m[0] === id);
+  const head = <H>{ITEM_TITLES[id]}</H>;
+  const wrap = inner => <section id={admin ? undefined : id} className="px-item" tabIndex={admin ? undefined : -1}>{admin ? null : head}{inner}</section>;
+  if (mailed) return wrap(<><p>{mailed[2]}. Printed by DeftBrain and mailed to you.</p><Photo id={id} label={mailed[1]} /></>);
+  switch (id) {
+    case 'partner-page': return wrap(<><p>Your name, logo, colors and contact details, with the tools you chose.</p><p><Link className="org-btn org-btn-primary" to={home}>Open {partner.name}’s page →</Link></p></>);
+    case 'website-cards': return wrap(<>
+      <p>A ready-made box for your website, member portal, posts or emails. Your web team adds a photo you have rights to.</p>
+      <div className="px-card" style={{ borderColor: 'var(--partner, var(--line))' }}>
+        <div className="px-card-art" aria-hidden="true">{partner.logo ? <img src={partner.logo} alt="" width="56" height="56" /> : <span>{partner.initials}</span>}</div>
+        <div className="px-card-body"><h3>{pkg.title}</h3><p>{pkg.intro}</p><span className="px-card-btn">Get started →</span><p className="px-card-fine">Free and private, from {partner.name} and DeftBrain</p></div>
+      </div>
+      <Text text={k.card} /></>);
+    case 'metrics': return wrap(<><p>Monthly totals of visits and tools used{admin ? '' : ', opened with your own report code'}. Totals only: nobody’s questions or answers.</p><p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>{admin ? 'Open your usage report →' : 'See a sample report →'}</Link></p></>);
+    case 'help-line': return wrap(<>
+      <p>Anyone who arrives through your page sees this under every result, on screen and in print.{admin ? ' To change it, email orgs@DeftBrain.com.' : ''}</p>
+      <aside className="px-help" aria-label={`Example: talk it through with someone at ${partner.name}`}>
+        <p className="px-help-title">Want to talk it through with someone at {partner.name}?</p>
+        <ul>{partner.contacts.map(ct => (
+          <li key={`${ct.label}${ct.phone || ''}${ct.url || ''}`}>
+            <span aria-hidden="true">{ct.url && !ct.phone ? '🔗 ' : '📞 '}</span>{ct.label}
+            {ct.phone && <> <b>{ct.phone}</b></>}{ct.url && <> <b>{ct.urlText || ct.url.replace(/^https?:\/\//, '')}</b></>}{ct.hours && <> · {ct.hours}</>}
+          </li>
+        ))}</ul>
+      </aside></>);
+    case 'bandwidth': return wrap(<p>Visits from your organization’s own networks get extra capacity, so staff and anyone using your computers never wait in a queue. We set it up with your IT team: send your public IP ranges to <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>);
+    case 'emails': return wrap(<><Text text={k.longEmail} /><h3 className="px-sub">The short version</h3><Text text={k.shortEmail} /></>);
+    case 'scripts': return wrap(<><p>Two sentences a teller, librarian or front-desk colleague can say out loud.</p><Text text={k.script} /></>);
+    case 'social': return wrap(<Text text={k.social} />);
+    case 'reminder': return wrap(<><p>A second message about a month after launch, for anyone who missed the first.</p><Text text={k.reminder} /></>);
+    case 'newsletter': return wrap(<><p>A short item for each month after launch, one tool at a time.</p><Text text={k.blurbs} /></>);
+    case 'timeline': return wrap(<Text text={k.timeline} />);
+    case 'walkthrough': return wrap(<>
+      {admin && <p>To book a time, email <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>}
+      <ol className="px-agenda">
+        <li>What DeftBrain is, and what it isn’t: guidance, not decisions (5 minutes)</li>
+        <li>Your page and your tools, opened live (10 minutes)</li>
+        <li>What to say at the desk, with the staff script (10 minutes)</li>
+        <li>Privacy questions, and where your help line appears (5 minutes)</li>
+      </ol></>);
+    default: return null;
+  }
+}
+
 export default function PartnerExamples({ allTools = [] }) {
   const partner = resolvePartner(SAMPLE);
   const { isDark, toggleTheme } = useTheme();
@@ -59,101 +116,7 @@ export default function PartnerExamples({ allTools = [] }) {
         <h1>What {partner.name} gets in a pilot</h1>
         <p className="partner-intro">Every item, finished, for a made-up credit union and its package, “{pkg.title}”. <Link className="org-text-link" to="/organizations#pilot">Back to the pilot →</Link></p>
 
-        <section id="partner-page" className="px-item" tabIndex={-1}>
-          <h2>Your partner home page</h2>
-          <p>Your name, logo, colors and contact details, with the tools you chose.</p>
-          <p><Link className="org-btn org-btn-primary" to={`/for/${SAMPLE}`}>Open {partner.name}’s page →</Link></p>
-        </section>
-
-        <section id="website-cards" className="px-item" tabIndex={-1}>
-          <h2>Website cards</h2>
-          <p>A ready-made box for your website, member portal, posts or emails. Your web team adds a photo you have rights to.</p>
-          <div className="px-card" style={{ borderColor: 'var(--partner, var(--line))' }}>
-            <div className="px-card-art" aria-hidden="true">
-              {partner.logo ? <img src={partner.logo} alt="" width="56" height="56" /> : <span>{partner.initials}</span>}
-            </div>
-            <div className="px-card-body">
-              <h3>{pkg.title}</h3>
-              <p>{pkg.intro}</p>
-              <span className="px-card-btn">Get started →</span>
-              <p className="px-card-fine">Free and private, from {partner.name} and DeftBrain</p>
-            </div>
-          </div>
-          <Text text={k.card} />
-        </section>
-
-        <section id="metrics" className="px-item" tabIndex={-1}>
-          <h2>Your metrics page</h2>
-          <p>Monthly totals of visits and tools used, opened with your own report code. Totals only: nobody’s questions or answers.</p>
-          <p><Link className="org-btn org-btn-primary" to={`/for/${SAMPLE}/metrics`}>See a sample report →</Link></p>
-        </section>
-
-        <section id="help-line" className="px-item" tabIndex={-1}>
-          <h2>Your help line at the end of every result</h2>
-          <p>Anyone who arrives through your page sees this under every result, on screen and in print.</p>
-          <aside className="px-help" aria-label={`Example: talk it through with someone at ${partner.name}`}>
-            <p className="px-help-title">Want to talk it through with someone at {partner.name}?</p>
-            <ul>{partner.contacts.map(ct => (
-              <li key={`${ct.label}${ct.phone || ''}${ct.url || ''}`}>
-                <span aria-hidden="true">{ct.url && !ct.phone ? '🔗 ' : '📞 '}</span>{ct.label}
-                {ct.phone && <> <b>{ct.phone}</b></>}{ct.url && <> <b>{ct.urlText || ct.url.replace(/^https?:\/\//, '')}</b></>}{ct.hours && <> · {ct.hours}</>}
-              </li>
-            ))}</ul>
-          </aside>
-        </section>
-
-        <section id="emails" className="px-item" tabIndex={-1}>
-          <h2>Custom emails</h2>
-          <Text text={k.longEmail} />
-          <h3 className="px-sub">The short version</h3>
-          <Text text={k.shortEmail} />
-        </section>
-
-        <section id="scripts" className="px-item" tabIndex={-1}>
-          <h2>Staff scripts</h2>
-          <p>Two sentences a teller, librarian or front-desk colleague can say out loud.</p>
-          <Text text={k.script} />
-        </section>
-
-        <section id="social" className="px-item" tabIndex={-1}>
-          <h2>Social media posts</h2>
-          <Text text={k.social} />
-        </section>
-
-        <section id="reminder" className="px-item" tabIndex={-1}>
-          <h2>Week-4 reminder</h2>
-          <p>A second message about a month after launch, for anyone who missed the first.</p>
-          <Text text={k.reminder} />
-        </section>
-
-        <section id="newsletter" className="px-item" tabIndex={-1}>
-          <h2>Newsletter copy</h2>
-          <p>A short item for each month after launch, one tool at a time.</p>
-          <Text text={k.blurbs} />
-        </section>
-
-        <section id="timeline" className="px-item" tabIndex={-1}>
-          <h2>A timeline</h2>
-          <Text text={k.timeline} />
-        </section>
-
-        {MAILED.map(([id, label, note]) => (
-          <section key={id} id={id} className="px-item" tabIndex={-1}>
-            <h2>{label}</h2>
-            <p>{note}. Printed by DeftBrain and mailed to you.</p>
-            <Photo id={id} label={label} />
-          </section>
-        ))}
-
-        <section id="walkthrough" className="px-item" tabIndex={-1}>
-          <h2>A 30-minute walkthrough with your staff</h2>
-          <ol className="px-agenda">
-            <li>What DeftBrain is, and what it isn’t: guidance, not decisions (5 minutes)</li>
-            <li>Your page and your tools, opened live (10 minutes)</li>
-            <li>What to say at the desk, with the staff script (10 minutes)</li>
-            <li>Privacy questions, and where your help line appears (5 minutes)</li>
-          </ol>
-        </section>
+        {ITEM_IDS.map(id => <PilotItem key={id} id={id} partner={partner} pkg={pkg} k={k} />)}
 
         <p className="partner-foot"><Link className="org-text-link" to="/organizations#pilot">Back to the pilot →</Link></p>
       </section>

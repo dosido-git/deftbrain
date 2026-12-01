@@ -1980,6 +1980,24 @@ router.post('/partner-report', rateLimit(PARTNER_REPORT_LIMITS, 'partner-report:
   res.json({ name: report.name, from: report.from, to: report.to, report, html: renderPartnerReportHTML(report, { toolTitles }), funderHtml: renderFunderSummaryHTML(report) });
 });
 
+// POST /api/partner-admin { code, partner } — the organization's Admin sign-in
+// (PartnerAdmin.js, owner 2026-11-30). The password is the partner's report
+// code; a consortium's code also opens each member's admin. 200 or 401 only:
+// the admin pages hold nothing secret, and the numbers stay behind
+// /api/partner-report, which checks the code again.
+router.post('/partner-admin', rateLimit(PARTNER_REPORT_LIMITS, 'partner-admin:'), (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const secret = process.env.PRICING_CODE_SECRET;
+  let entries = [];
+  try { entries = JSON.parse(fs.readFileSync(REPORT_FILE, 'utf8')).codes || []; } catch (_) { /* none */ }
+  if (!secret || !entries.length) return res.status(503).json({ error: 'not_configured' });
+  const want = String((req.body || {}).partner || '');
+  const match = findEntry(String((req.body || {}).code || ''), secret, entries);
+  const ok = match && resolvePartner(want) && (match.partner === want || want.startsWith(`${match.partner}/`));
+  logMetric('partner_admin_access', { ok: Boolean(ok) });
+  return ok ? res.json({ ok: true }) : res.status(401).json({ error: 'wrong_code' });
+});
+
 // GET /api/partner-report/sample?partner=<id>[&view=funder] — a full report
 // from fictional usage, only for sample partners (partners.json sample: true),
 // so prospects see what they would get. No code needed; nothing real in it.

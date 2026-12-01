@@ -1036,9 +1036,10 @@ if (IS_PRODUCTION) {
   // noindex either way: these repeat public tool pages for one audience.
   // /for/<consortium>/<member> too (backend/lib/partners.js).
   const { resolvePartner } = require('./lib/partners');
-  // The partner's usage report page (PartnerMetrics.js); numbers come from the
-  // API, never this HTML. Before the member route, which would read "metrics" as a member.
-  app.get(['/for/:partner/metrics', '/for/:partner/:member/metrics'], (req, res) => {
+  // The partner's usage report and Admin pages (PartnerMetrics.js,
+  // PartnerAdmin.js); numbers come from the API, never this HTML. Before the
+  // member route, which would read "metrics" or "admin" as a member.
+  app.get(['/for/:partner/metrics', '/for/:partner/:member/metrics', '/for/:partner/admin', '/for/:partner/admin/:item', '/for/:partner/:member/admin', '/for/:partner/:member/admin/:item'], (req, res) => {
     res.set('X-Robots-Tag', 'noindex');
     const p = resolvePartner(req.params.member ? `${req.params.partner}/${req.params.member}` : req.params.partner);
     res.status(p && !p.retired ? 200 : 404).sendFile(path.join(__dirname, '..', 'build', 'index.html'));

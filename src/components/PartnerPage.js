@@ -124,19 +124,31 @@ export function PartnerBar({ partner, isDark, toggleTheme }) {
   );
 }
 
-// The organization's own menu, under the band (owner, 2026-11-30): every page
-// made for it. The sample partner also has its finished pilot materials.
-const SAMPLE_EXAMPLES = 'example-cu';
+// The organization's own menu, under the band (owner, 2026-11-30): its home,
+// DeftBrain's tools and guides (which keep this band while the visit lasts),
+// and the administrator's pages. Guides are static pages, so a plain link.
 function PartnerMenu({ partner }) {
   const home = `/for/${partner.id}`;
-  const items = [[home, 'Home'], [`${home}/metrics`, 'Usage report']];
-  if (partner.id === SAMPLE_EXAMPLES) items.push(['/partners/examples', 'Pilot materials']);
   return (
     <nav className="partner-menu" aria-label={`${partner.name} pages`}>
-      <ul className="org-shell">{items.map(([to, label]) => (
-        <li key={to}><NavLink end to={to}>{label}</NavLink></li>
-      ))}</ul>
+      <ul className="org-shell">
+        <li><NavLink end to={home}>Home</NavLink></li>
+        <li><NavLink end to="/tools">Tools</NavLink></li>
+        <li><a href="/guides">Guides</a></li>
+        <li><NavLink to={`${home}/admin`}>Admin</NavLink></li>
+      </ul>
     </nav>
+  );
+}
+
+// The band, menu and footer around a DeftBrain page (a tool, all tools) when
+// the visit came through an organization's page (usePartner; owner 2026-11-30).
+export function PartnerChrome({ partner, children }) {
+  const { isDark, toggleTheme } = useTheme();
+  return (
+    <div className={`org-page partner-page partner-chrome${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
+      {children === 'footer' ? <PartnerFooter partner={partner} /> : <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />}
+    </div>
   );
 }
 
