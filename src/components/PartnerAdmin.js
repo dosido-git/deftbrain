@@ -49,6 +49,8 @@ function SignIn({ partner, onIn }) {
   const ref = useRef(null);
   useEffect(() => { ref.current?.focus({ preventScroll: true }); }, [step]);
 
+  // Return submits a code as soon as it has 6 digits; pasted codes like "123 456" keep all six.
+  const onEnter = e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); if (code.length === 6) run(e); } };
   const run = async e => {
     e.preventDefault();
     if (busy) return;
@@ -80,7 +82,7 @@ function SignIn({ partner, onIn }) {
       )}
       {step === 'code' && (
         <label className="org-quote-wide">The 6-digit code we emailed to {email}
-          <input ref={ref} inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} />
+          <input ref={ref} inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} onKeyDown={onEnter} />
         </label>
       )}
       {step === 'app' && enroll && (
@@ -92,7 +94,7 @@ function SignIn({ partner, onIn }) {
       )}
       {step === 'app' && (
         <label className="org-quote-wide">The 6-digit code from your authenticator app
-          <input ref={ref} inputMode="numeric" autoComplete="one-time-code" maxLength={6} value={code} onChange={e => setCode(e.target.value.replace(/\D/g, ''))} />
+          <input ref={ref} inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} onKeyDown={onEnter} />
         </label>
       )}
       <div className="org-quote-wide org-quote-send">
