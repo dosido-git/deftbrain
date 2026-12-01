@@ -1,4 +1,4 @@
-"""UK Charity Commission + ACNC registers -> uk-reg.tsv / au-reg.tsv (arg nz: NZ Charities Services OData pages -> nz-reg.tsv; arg irs: irs-raw.tsv -> irs-reg.tsv) (name, site, type), biggest income first,
+"""UK Charity Commission + ACNC registers -> uk-reg.tsv / au-reg.tsv (arg nz: NZ Charities Services OData pages -> nz-reg.tsv; arg schools: NCES CCD school directory -> schools.tsv; arg irs: irs-raw.tsv -> irs-reg.tsv) (name, site, type), biggest income first,
 one row per registrable domain, skipping domains any earlier scan covered."""
 import csv, glob, json, re, sys
 csv.field_size_limit(10**9)
@@ -44,5 +44,11 @@ if len(sys.argv) > 1 and sys.argv[1] == 'irs':  # irs-raw.tsv from irs_sites.py
         p = l.rstrip('\n').split('\t')
         if len(p) == 3: rows.append((int(p[0] or 0), re.sub(r"'S\b", "'s", p[1].title()), p[2].lower()))
     write('irs-reg.tsv', rows, 'nonprofit')
+elif len(sys.argv) > 1 and sys.argv[1] == 'schools':  # NCES CCD school directory (orgs/ccd-sch) -> schools.tsv, high schools first
+    rank = {'High': 2, 'Middle': 1}
+    rows = [(rank.get(r['LEVEL'], 0), r['SCH_NAME'].title(), r['WEBSITE'])
+            for r in csv.DictReader(open(glob.glob('orgs/ccd-sch/ccd_sch_*.csv')[0], encoding='latin-1'))
+            if r['WEBSITE'].strip() and r['SY_STATUS_TEXT'] in ('Open', 'New', 'Added', 'Reopened', 'Changed Boundary/Agency')]
+    write('schools.tsv', rows, 'school')
 elif len(sys.argv) > 1 and sys.argv[1] == 'nz': write('nz-reg.tsv', nz, 'nz-charity')  # uk/au already scanning; rebuilding them would reorder
 else: write('uk-reg.tsv', uk, 'uk-charity'); write('au-reg.tsv', au, 'au-charity')
