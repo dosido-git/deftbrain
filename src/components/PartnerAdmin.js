@@ -50,7 +50,7 @@ function SignIn({ partner, onIn }) {
   useEffect(() => { ref.current?.focus({ preventScroll: true }); }, [step]);
 
   // Return submits a code as soon as it has 6 digits; pasted codes like "123 456" keep all six.
-  const onEnter = e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); if (code.length === 6) run(e); } };
+  const onEnter = e => { if (e.key === 'Enter' && !e.nativeEvent.isComposing) { e.preventDefault(); if (code.length === 6) run(e); else setError('Enter all 6 digits.'); } };
   const run = async e => {
     e.preventDefault();
     if (busy) return;
@@ -71,6 +71,18 @@ function SignIn({ partner, onIn }) {
       }
     } catch (_) { setError('Something went wrong. Try again in a moment.'); }
     setBusy(false);
+  };
+  // Back goes to the email step (the code and app steps both start over from there).
+  const back = () => { setStep('email'); setCode(''); setTicket(null); setEnroll(null); setError(''); };
+  const resend = async () => {
+    if (busy) return;
+    setBusy(true); setError(''); setCode('');
+    try {
+      const r = await post('/api/partner-admin/start', { partner: partner.id, email });
+      setError(r.ok ? `We sent a new code to ${email}.` : ERRORS[(await r.json().catch(() => ({}))).error] || ERRORS.send_failed);
+    } catch (_) { setError('Something went wrong. Try again in a moment.'); }
+    setBusy(false);
+    ref.current?.focus({ preventScroll: true });
   };
 
   return (
@@ -101,6 +113,8 @@ function SignIn({ partner, onIn }) {
         <button type="submit" className="org-btn org-btn-primary" disabled={busy || (step === 'email' ? !email.trim() : code.length !== 6)}>
           {busy ? 'Checking…' : step === 'email' ? 'Email me a code' : step === 'code' ? 'Next' : 'Sign in'}
         </button>
+        {step !== 'email' && <button type="button" className="org-btn org-btn-outline" onClick={back} disabled={busy}>Back</button>}
+        {step === 'code' && <button type="button" className="org-pricing-signout" onClick={resend} disabled={busy}>Send a new code</button>}
         <span role="status">{error}</span>
       </div>
       {step === 'email' && <p className="org-quote-wide org-price-small">Only addresses we’ve added for {partner.name} can sign in. Need access, or lost your phone? Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>}
