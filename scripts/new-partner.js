@@ -168,7 +168,7 @@ Note for the admins:
 ---
 Your organization's DeftBrain page is ready: ${page}
 
-To change it, and to see your materials and usage report, sign in at ${page}/admin with this email address. We'll email you a 6-digit code. The first time, you'll also add DeftBrain to an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password or similar); after that, each sign-in asks for the email code and the app code.
+To change it, and to see your materials and usage report, sign in at ${page}/admin with this email address. We'll email you a 6-digit code. The first time, you'll also set up a passkey (your device's fingerprint, face, PIN or password) or, if you prefer, an authenticator app (Google Authenticator, Microsoft Authenticator, 1Password or similar). After that, each sign-in asks for the emailed code and then your passkey or app code. Once signed in, you can add the other one as a backup.
 
 Everything starts from DeftBrain's version, and you can change any of it. Changes to your public page show at once.
 

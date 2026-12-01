@@ -78,5 +78,96 @@ process.env.PRICING_CODE_SECRET = process.env.PRICING_CODE_SECRET || 'test-secre
   assert.strictEqual(v, 3);
   assert.strictEqual((await C.readAll('acme', { publicOnly: true }))['help-line'].contacts[0].label, 'Call us');
 
+  // ── Passkeys, with a software authenticator (ES256, "none" attestation) ──
+  const rp = { rpID: 'deftbrain.com', origin: 'https://deftbrain.com' };
+  const signIn = async (partner, email) => {
+    const c = (await A.startSignIn(partner, email)).code;
+    return A.checkEmailCode(partner, email, c);
+  };
+  // Bob is new: neither method yet, so he may set up either one.
+  await A.addAdmin('acme', 'bob@acme.org');
+  const b1 = await signIn('acme', 'bob@acme.org');
+  assert.deepStrictEqual(b1.methods, { passkey: false, app: false });
+  assert.ok(b1.enroll);
+  const setup = await A.passkeyStart(b1.ticket, rp);
+  assert.strictEqual(setup.mode, 'setup');
+  const dev = authenticator();
+  // A passkey made for another site is refused.
+  assert.deepStrictEqual(await A.passkeyFinish(b1.ticket, dev.register(setup.options, { ...rp, origin: 'https://evil.example' }), rp), { error: 'passkey' });
+  const setup2 = await A.passkeyStart(b1.ticket, rp);
+  const bIn = await A.passkeyFinish(b1.ticket, dev.register(setup2.options, rp), rp);
+  assert.ok(bIn.session && bIn.email === 'bob@acme.org');
+  // Next time: a passkey prompt, and no way to add an app with the emailed code alone.
+  const b2 = await signIn('acme', 'bob@acme.org');
+  assert.deepStrictEqual(b2.methods, { passkey: true, app: false });
+  assert.strictEqual(b2.enroll, null);
+  assert.deepStrictEqual(await A.checkAppCode(b2.ticket, '123456'), { error: 'wrong' });
+  const ask = await A.passkeyStart(b2.ticket, rp);
+  assert.strictEqual(ask.mode, 'signin');
+  // Replaying the earlier prompt's answer fails; the right answer signs in.
+  const stale = dev.sign(setup2.options.challenge, rp);
+  assert.deepStrictEqual(await A.passkeyFinish(b2.ticket, stale, rp), { error: 'passkey' });
+  const ask2 = await A.passkeyStart(b2.ticket, rp);
+  const b2In = await A.passkeyFinish(b2.ticket, dev.sign(ask2.options.challenge, rp), rp);
+  assert.ok(b2In.session);
+  // Signed in, Bob adds the app as a backup.
+  const bReq = { headers: { cookie: `db_admin=${b2In.session}` } };
+  const app = await A.addAppStart(bReq);
+  assert.deepStrictEqual(await A.addAppFinish(bReq, '000000' === A._totpAt(app.enroll.secret, Math.floor(Date.now() / 30000)) ? '111111' : '000000'), { error: 'wrong' });
+  assert.deepStrictEqual(await A.addAppFinish(bReq, A._totpAt(app.enroll.secret, Math.floor(Date.now() / 30000))), { ok: true });
+  assert.deepStrictEqual(await A.methodsOfSession(bReq), { app: true, passkeys: 1 });
+  assert.deepStrictEqual(await A.addAppStart(bReq), { error: 'already' });
+  // Ann has only the app: no passkey prompt at sign-in, but she can add one while signed in.
+  const a1 = await signIn('acme', 'ann@acme.org');
+  assert.deepStrictEqual(await A.passkeyStart(a1.ticket, rp), { error: 'no_passkey' });
+  const aIn = await A.checkAppCode(a1.ticket, A._totpAt(t1.enroll.secret, Math.floor(Date.now() / 30000)));
+  const aReq = { headers: { cookie: `db_admin=${aIn.session}` } };
+  const addOpts = await A.addPasskeyStart(aReq, rp);
+  assert.deepStrictEqual(await A.addPasskeyFinish(aReq, authenticator().register(addOpts.options, rp), rp), { ok: true });
+  assert.deepStrictEqual(await A.addPasskeyFinish(aReq, {}, rp), { error: 'expired' });
+  // The owner's reset clears both.
+  await A.resetAppCode('acme', 'bob@acme.org');
+  assert.deepStrictEqual((await signIn('acme', 'bob@acme.org')).methods, { passkey: false, app: false });
+  assert.strictEqual((await A.listAdmins('acme')).find(x => x.email === 'ann@acme.org').passkeys, 1);
+
   console.log('partner admin: ok');
 })().catch(err => { console.error(err); process.exit(1); });
+
+// A minimal software passkey: enough of WebAuthn to register and sign.
+function authenticator() {
+  const crypto = require('crypto');
+  const { publicKey, privateKey } = crypto.generateKeyPairSync('ec', { namedCurve: 'P-256' });
+  const jwk = publicKey.export({ format: 'jwk' });
+  const id = crypto.randomBytes(16);
+  let count = 0;
+  const b64 = b => Buffer.from(b).toString('base64url');
+  // Just the CBOR the authenticator writes: small maps, ints, text and bytes.
+  const head = (major, n) => (n < 24 ? Buffer.from([(major << 5) | n]) : n < 256 ? Buffer.from([(major << 5) | 24, n]) : Buffer.from([(major << 5) | 25, n >> 8, n & 255]));
+  const cbor = v => {
+    if (typeof v === 'number') return v >= 0 ? head(0, v) : head(1, -1 - v);
+    if (typeof v === 'string') return Buffer.concat([head(3, Buffer.byteLength(v)), Buffer.from(v)]);
+    if (Buffer.isBuffer(v)) return Buffer.concat([head(2, v.length), v]);
+    const entries = v instanceof Map ? [...v] : Object.entries(v);
+    return Buffer.concat([head(5, entries.length), ...entries.flatMap(([k, x]) => [cbor(k), cbor(x)])]);
+  };
+  const authData = (rpID, flags, extra = Buffer.alloc(0)) => {
+    const c = Buffer.alloc(4); c.writeUInt32BE(++count);
+    return Buffer.concat([crypto.createHash('sha256').update(rpID).digest(), Buffer.from([flags]), c, extra]);
+  };
+  const client = (type, challenge, origin) => Buffer.from(JSON.stringify({ type, challenge, origin, crossOrigin: false }));
+  return {
+    register(options, rp) {
+      const cose = cbor(new Map([[1, 2], [3, -7], [-1, 1], [-2, Buffer.from(jwk.x, 'base64url')], [-3, Buffer.from(jwk.y, 'base64url')]]));
+      const len = Buffer.from([0, id.length]);
+      const ad = authData(rp.rpID, 0x45, Buffer.concat([Buffer.alloc(16), len, id, cose])); // user present + verified + credential data
+      const attestationObject = cbor({ fmt: 'none', attStmt: {}, authData: ad });
+      return { id: b64(id), rawId: b64(id), type: 'public-key', clientExtensionResults: {}, response: { clientDataJSON: b64(client('webauthn.create', options.challenge, rp.origin)), attestationObject: b64(attestationObject), transports: ['internal'] } };
+    },
+    sign(challenge, rp) {
+      const ad = authData(rp.rpID, 0x05);
+      const cd = client('webauthn.get', challenge, rp.origin);
+      const signature = crypto.sign('sha256', Buffer.concat([ad, crypto.createHash('sha256').update(cd).digest()]), privateKey);
+      return { id: b64(id), rawId: b64(id), type: 'public-key', clientExtensionResults: {}, response: { clientDataJSON: b64(cd), authenticatorData: b64(ad), signature: b64(signature) } };
+    },
+  };
+}

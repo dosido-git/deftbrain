@@ -74,6 +74,19 @@ CREATE TABLE IF NOT EXISTS partner_content_history (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 CREATE INDEX IF NOT EXISTS partner_content_history_item ON partner_content_history (partner_id, item, version);
+CREATE TABLE IF NOT EXISTS admin_passkeys (
+  id SERIAL PRIMARY KEY,
+  admin_id INTEGER NOT NULL REFERENCES partner_admins(id) ON DELETE CASCADE,
+  cred_id TEXT NOT NULL UNIQUE,
+  public_key TEXT NOT NULL,
+  counter BIGINT NOT NULL DEFAULT 0,
+  transports TEXT,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  last_used TIMESTAMPTZ
+);
+ALTER TABLE admin_tickets ADD COLUMN IF NOT EXISTS challenge TEXT;
+ALTER TABLE admin_sessions ADD COLUMN IF NOT EXISTS challenge TEXT;
+ALTER TABLE admin_sessions ADD COLUMN IF NOT EXISTS pending_secret TEXT;
 `;
 
 async function q(text, params) {

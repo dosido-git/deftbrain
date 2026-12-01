@@ -1,11 +1,15 @@
 // Organization admin: sign-in and editing (owner, 2026-11-30). See
-// backend/lib/partnerAdmin.js (sign-in: emailed code, then an authenticator
-// app) and backend/lib/partnerContent.js (what can be edited and the checks).
+// backend/lib/partnerAdmin.js (sign-in: emailed code, then a passkey or an
+// authenticator app) and backend/lib/partnerContent.js (what can be edited and the checks).
 //
 //   POST   /api/partner-admin/start        { partner, email }  → emails a code
-//   POST   /api/partner-admin/code         { partner, email, code } → { ticket, enroll? }
+//   POST   /api/partner-admin/code         { partner, email, code } → { ticket, methods, enroll? }
 //   POST   /api/partner-admin/app          { ticket, code } → session cookie
-//   GET    /api/partner-admin/me?partner=  → { email } or 401
+//   POST   /api/partner-admin/passkey/start  { ticket } → { mode: signin|setup, options }
+//   POST   /api/partner-admin/passkey/finish { ticket, response } → session cookie
+//   POST   /api/partner-admin/backup/passkey/start | finish { response }  (signed in)
+//   POST   /api/partner-admin/backup/app/start | finish { code }          (signed in)
+//   GET    /api/partner-admin/me?partner=  → { email, methods } or 401
 //   POST   /api/partner-admin/signout
 //   GET    /api/partner-admin/content?partner=        → every saved item (signed in)
 //   PUT    /api/partner-admin/content/:item { partner, data } → saves, live at once
@@ -76,10 +80,61 @@ router.post('/partner-admin/app', rateLimit(STEP_LIMITS, 'padmin-app:'), async (
   try {
     const r = await A.checkAppCode(String((req.body && req.body.ticket) || ''), req.body && req.body.code);
     if (r.error) return res.status(401).json({ error: r.error });
-    A.setCookie(res, r.session, A.MAX_HOURS * 3600);
-    logMetric('partner_admin_signin', { partner: r.partnerId });
-    return res.json({ ok: true, email: r.email, partner: r.partnerId });
+    return signedIn(res, r);
   } catch (err) { return fail(res, err, 'app'); }
+});
+
+// Passkeys work only on the site's own address; rpID covers www and the apex.
+const ORIGINS = new Set((process.env.ADMIN_ORIGINS || 'https://deftbrain.com,https://www.deftbrain.com').split(',').map(s => s.trim()));
+if (process.env.NODE_ENV !== 'production') ORIGINS.add('http://localhost:3000');
+function rpOf(req) {
+  const origin = req.headers.origin;
+  if (!ORIGINS.has(origin)) return null;
+  return { origin, rpID: new URL(origin).hostname.replace(/^www\./, '') };
+}
+const signedIn = (res, r) => {
+  A.setCookie(res, r.session, A.MAX_HOURS * 3600);
+  logMetric('partner_admin_signin', { partner: r.partnerId });
+  return res.json({ ok: true, email: r.email, partner: r.partnerId });
+};
+
+router.post('/partner-admin/passkey/start', rateLimit(STEP_LIMITS, 'padmin-pk:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const rp = rpOf(req);
+  if (!rp) return res.status(400).json({ error: 'origin' });
+  try {
+    const r = await A.passkeyStart(String((req.body && req.body.ticket) || ''), rp);
+    return r.error ? res.status(401).json(r) : res.json(r);
+  } catch (err) { return fail(res, err, 'passkey/start'); }
+});
+router.post('/partner-admin/passkey/finish', rateLimit(STEP_LIMITS, 'padmin-pk:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const rp = rpOf(req);
+  if (!rp) return res.status(400).json({ error: 'origin' });
+  try {
+    const r = await A.passkeyFinish(String((req.body && req.body.ticket) || ''), req.body && req.body.response, rp);
+    return r.error ? res.status(401).json(r) : signedIn(res, r);
+  } catch (err) { return fail(res, err, 'passkey/finish'); }
+});
+
+// A second way in, added while signed in (a passkey, or the app as a backup).
+const BACKUP = {
+  'passkey/start': (req, rp) => A.addPasskeyStart(req, rp),
+  'passkey/finish': (req, rp) => A.addPasskeyFinish(req, req.body && req.body.response, rp),
+  'app/start': req => A.addAppStart(req),
+  'app/finish': req => A.addAppFinish(req, req.body && req.body.code),
+};
+router.post('/partner-admin/backup/:kind/:step', rateLimit(STEP_LIMITS, 'padmin-bk:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const fn = BACKUP[`${req.params.kind}/${req.params.step}`];
+  if (!fn) return res.status(404).json({ error: 'not_found' });
+  const rp = rpOf(req);
+  if (req.params.kind === 'passkey' && !rp) return res.status(400).json({ error: 'origin' });
+  try {
+    const r = await fn(req, rp);
+    if (!r) return res.status(401).json({ error: 'signed_out' });
+    return r.error ? res.status(400).json(r) : res.json(r);
+  } catch (err) { return fail(res, err, 'backup'); }
 });
 
 router.get('/partner-admin/me', rateLimit(EDIT_LIMITS, 'padmin-me:'), async (req, res) => {
@@ -87,7 +142,7 @@ router.get('/partner-admin/me', rateLimit(EDIT_LIMITS, 'padmin-me:'), async (req
   try {
     const s = await A.sessionOf(req);
     if (!A.covers(s, String(req.query.partner || ''))) return res.status(401).json({ error: 'signed_out' });
-    return res.json({ email: s.email });
+    return res.json({ email: s.email, methods: await A.methodsOfSession(req) });
   } catch (err) { return fail(res, err, 'me'); }
 });
 

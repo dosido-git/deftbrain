@@ -6,7 +6,7 @@
 //   node scripts/partner-admins.js list   [partner]
 //   node scripts/partner-admins.js add    <partner> <email>
 //   node scripts/partner-admins.js remove <partner> <email>
-//   node scripts/partner-admins.js reset  <partner> <email>   (lost phone: sets up the app again at next sign-in)
+//   node scripts/partner-admins.js reset  <partner> <email>   (lost phone or key: clears the app and passkeys; set up again at next sign-in)
 //
 // SITE=http://localhost:3001 to use the local backend instead.
 const fs = require('fs');
@@ -30,6 +30,6 @@ if (!key || !['list', 'add', 'remove', 'reset'].includes(action) || (action !== 
     : await fetch(`${site}/api/metrics/partner-admins`, { method: 'POST', headers, body: JSON.stringify({ action, partner, email }) });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) { console.error(`Failed: HTTP ${res.status} ${body.error || ''}`); process.exit(1); }
-  for (const a of body.admins || []) console.log(`${a.partner_id}\t${a.email}\t${a.totp_confirmed ? 'app set up' : 'app not set up yet'}\t${a.last_login ? `last in ${String(a.last_login).slice(0, 10)}` : 'never signed in'}`);
+  for (const a of body.admins || []) console.log(`${a.partner_id}\t${a.email}\t${[a.passkeys ? `${a.passkeys} passkey${a.passkeys > 1 ? 's' : ''}` : '', a.totp_confirmed ? 'app' : ''].filter(Boolean).join(' + ') || 'not set up yet'}\t${a.last_login ? `last in ${String(a.last_login).slice(0, 10)}` : 'never signed in'}`);
   if (!(body.admins || []).length) console.log('No admins.');
 })().catch(err => { console.error(err.message); process.exit(1); });
