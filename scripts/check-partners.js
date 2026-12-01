@@ -27,6 +27,8 @@ for (const [id, p] of Object.entries(PARTNERS)) {
   if (!Array.isArray(p.tools) || !p.tools.length) bad(id, 'tools must be a non-empty list');
   else for (const t of p.tools) if (!TOOLS.has(t)) bad(id, `unknown tool ${t}`);
   checkEmbed(id, p);
+  // domains: where links on the organization's public page may go (backend/lib/partnerContent.js).
+  if (p.domains !== undefined && !(Array.isArray(p.domains) && p.domains.every(d => /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(d)))) bad(id, 'domains must be a list of bare hostnames like example.org');
   if (p.contacts !== undefined) {
     if (!Array.isArray(p.contacts)) bad(id, 'contacts must be a list');
     else p.contacts.forEach((c, i) => {
