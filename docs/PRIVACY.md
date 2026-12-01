@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** November 23, 2026
+**Last updated:** November 30, 2026
 
 This page explains what happens when you use DeftBrain, who else might see what you submit, and what control you have.
 
@@ -62,6 +62,8 @@ Two things on this site work differently from a tool's input and output, and are
 ## Partner pages
 
 Some organizations, such as a credit union or a library, link their members to a DeftBrain page made for them, at an address like deftbrain.com/for/their-name. On those pages the organization sees only overall usage counts, never what anyone types, and Google Analytics does not load. The ideas box and the newsletter appear there only if the organization has agreed, and each says it goes to DeftBrain, not to the organization.
+
+Staff at a partner organization whom the organization names as administrators can sign in to edit its page and materials. For them only, we keep their work email address, an encrypted key for their authenticator app, when they last signed in, and every change they save (so a change can be undone). Signing in sets one cookie, used only to keep them signed in: it ends after an hour without use and after 12 hours in any case. Sign-in codes are sent by email through Resend. Visitors to partner pages never sign in, and nothing here applies to them.
 
 ## The newsletter, if you sign up
 
@@ -197,3 +199,4 @@ For everything else about DeftBrain: [hello@deftbrain.com](mailto:hello@deftbrai
 - 2026-11-08—Updated.
 - 2026-11-13—Described how return visits are measured.
 - 2026-11-23—Added partner pages, Resend, Google Places and Web Risk; corrected Anthropic's retention to 30 days; described how ideas are stored and when they are deleted.
+- 2026-11-30—Described sign-in for partner organizations' administrators.

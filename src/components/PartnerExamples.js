@@ -63,7 +63,7 @@ export function PilotItem({ id, partner, pkg, k, admin = false, as: H = 'h2' }) 
       <Text text={k.card} /></>);
     case 'metrics': return wrap(<><p>Monthly totals of visits and tools used{admin ? '' : ', opened with your own report code'}. Totals only: nobody’s questions or answers.</p><p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>{admin ? 'Open your usage report →' : 'See a sample report →'}</Link></p></>);
     case 'help-line': return wrap(<>
-      <p>Anyone who arrives through your page sees this under every result, on screen and in print.{admin ? ' To change it, email orgs@DeftBrain.com.' : ''}</p>
+      <p>Anyone who arrives through your page sees this under every result, on screen and in print.</p>
       <aside className="px-help" aria-label={`Example: talk it through with someone at ${partner.name}`}>
         <p className="px-help-title">Want to talk it through with someone at {partner.name}?</p>
         <ul>{partner.contacts.map(ct => (

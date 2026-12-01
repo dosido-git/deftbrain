@@ -13,6 +13,8 @@ const { isRealTool, TOOL_CATALOG } = require('../lib/toolCatalog');
 const { monthRange, lastMonth, buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, sampleEvents, sampleTerms, markSample } = require('../lib/partnerReport');
 const { REPORT_FILE, findEntry } = require('../lib/pricingCodes');
 const { resolvePartner, allPartnerIds } = require('../lib/partners');
+const partnerAdmin = require('../lib/partnerAdmin');
+const partnerContent = require('../lib/partnerContent');
 // A tool's topic for partner reports: its first catalog category.
 const TOPIC_OF = Object.fromEntries(TOOL_CATALOG.map(t => [t.id, String(t.category || '').split(', ')[0] || null]));
 const topicOf = id => (id && TOPIC_OF[id]) || null;
@@ -1952,50 +1954,80 @@ router.get('/metrics/partner-report', rateLimit(METRIC_LIMITS, 'metrics-partner:
   res.set('Cache-Control', 'no-store').type('html').send(renderPartnerReportHTML(report, { toolTitles }));
 });
 
-// POST /api/partner-report { code, month? ("2026-10", a finished month; default the last one) } — the same report, opened by
-// the partner itself with its own report code (partner perk, owner
-// 2026-11-27). Codes: backend/data/report-codes.json, hashed with
-// PRICING_CODE_SECRET (scripts/report-code.js). Returns the printable HTML.
+// POST /api/partner-report { partner?, code?, month? ("2026-10", a finished month; default the last one)}
+// — the same report, opened by the partner itself (partner perk, owner
+// 2026-11-27): signed in to its Admin (session cookie, owner 2026-11-30), or
+// with its report code (backend/data/report-codes.json, hashed with
+// PRICING_CODE_SECRET; scripts/report-code.js).
 const PARTNER_REPORT_LIMITS = { perMinute: 5, perDay: 30 };
-router.post('/partner-report', rateLimit(PARTNER_REPORT_LIMITS, 'partner-report:'), (req, res) => {
+router.post('/partner-report', rateLimit(PARTNER_REPORT_LIMITS, 'partner-report:'), async (req, res) => {
   res.set('Cache-Control', 'no-store');
-  const secret = process.env.PRICING_CODE_SECRET;
-  let entries = [];
-  try { entries = JSON.parse(fs.readFileSync(REPORT_FILE, 'utf8')).codes || []; } catch (_) { /* none */ }
-  if (!secret || !entries.length) return res.status(503).json({ error: 'not_configured' });
-  const match = findEntry(String((req.body || {}).code || ''), secret, entries);
-  const id = match && match.partner;
-  const partnerRec = id ? resolvePartner(id) : null;
+  const body = req.body || {};
+  let id = null;
+  try {
+    const s = body.partner ? await partnerAdmin.sessionOf(req) : null;
+    if (partnerAdmin.covers(s, String(body.partner))) id = String(body.partner);
+  } catch (_) { /* no database: the code still works */ }
+  if (!id) {
+    const secret = process.env.PRICING_CODE_SECRET;
+    let entries = [];
+    try { entries = JSON.parse(fs.readFileSync(REPORT_FILE, 'utf8')).codes || []; } catch (_) { /* none */ }
+    if (!body.code && body.partner) return res.status(401).json({ error: 'signed_out' });
+    if (!secret || !entries.length) return res.status(503).json({ error: 'not_configured' });
+    const match = findEntry(String(body.code || ''), secret, entries);
+    id = match && match.partner;
+  }
+  let partnerRec = id ? resolvePartner(id) : null;
   if (!partnerRec) {
     logMetric('partner_report_access', { ok: false });
     return res.status(401).json({ error: 'wrong_code' });
   }
   // Self-serve reports cover one finished calendar month: fixed windows that
   // never overlap, so two reports can't be subtracted to reveal a hidden count.
-  const range = monthRange(req.body.month || lastMonth());
+  const range = monthRange(body.month || lastMonth());
   if (!range) return res.status(400).json({ error: 'bad_month' });
   logMetric('partner_report_access', { ok: true, partner: id });
+  // The tools the organization chose on its own page, if it changed them.
+  try { const own = (await partnerContent.readAll(id, { publicOnly: true }))['partner-page']; if (own && own.tools) partnerRec = { ...partnerRec, tools: own.tools }; } catch (_) { /* defaults */ }
   const report = buildPartnerReport(readMetrics(), id, { partner: partnerRec, from: range.from, to: range.to, categoryOf: topicOf });
   const toolTitles = Object.fromEntries(TOOL_CATALOG.map(t => [t.id, t.title]));
   res.json({ name: report.name, from: report.from, to: report.to, report, html: renderPartnerReportHTML(report, { toolTitles }), funderHtml: renderFunderSummaryHTML(report) });
 });
 
-// POST /api/partner-admin { code, partner } — the organization's Admin sign-in
-// (PartnerAdmin.js, owner 2026-11-30). The password is the partner's report
-// code; a consortium's code also opens each member's admin. 200 or 401 only:
-// the admin pages hold nothing secret, and the numbers stay behind
-// /api/partner-report, which checks the code again.
-router.post('/partner-admin', rateLimit(PARTNER_REPORT_LIMITS, 'partner-admin:'), (req, res) => {
-  res.set('Cache-Control', 'no-store');
-  const secret = process.env.PRICING_CODE_SECRET;
-  let entries = [];
-  try { entries = JSON.parse(fs.readFileSync(REPORT_FILE, 'utf8')).codes || []; } catch (_) { /* none */ }
-  if (!secret || !entries.length) return res.status(503).json({ error: 'not_configured' });
-  const want = String((req.body || {}).partner || '');
-  const match = findEntry(String((req.body || {}).code || ''), secret, entries);
-  const ok = match && resolvePartner(want) && (match.partner === want || want.startsWith(`${match.partner}/`));
-  logMetric('partner_admin_access', { ok: Boolean(ok) });
-  return ok ? res.json({ ok: true }) : res.status(401).json({ error: 'wrong_code' });
+// Owner: organization admins and their edits (x-metrics-key header, like every
+// /api/metrics route). GET lists admins; POST { action: add | remove | reset,
+// partner, email } adds one, removes one, or clears a lost authenticator app.
+router.get('/metrics/partner-admins', rateLimit(METRIC_LIMITS, 'metrics-padmins:'), async (req, res) => {
+  if (!keyMatches(req.get('x-metrics-key'), process.env.METRICS_KEY)) return res.status(404).end();
+  try { return res.json({ admins: await partnerAdmin.listAdmins(req.query.partner ? String(req.query.partner) : null) }); }
+  catch (err) { return res.status(err.code === 'NO_DB' ? 503 : 500).json({ error: err.message }); }
+});
+router.post('/metrics/partner-admins', rateLimit(METRIC_LIMITS, 'metrics-padmins:'), async (req, res) => {
+  if (!keyMatches(req.get('x-metrics-key'), process.env.METRICS_KEY)) return res.status(404).end();
+  const { action, partner, email } = req.body || {};
+  const p = resolvePartner(String(partner || ''));
+  if (!p || !partnerAdmin.EMAIL_RE.test(partnerAdmin.normEmail(email))) return res.status(400).json({ error: 'partner and email' });
+  try {
+    if (action === 'add') await partnerAdmin.addAdmin(p.id, email);
+    else if (action === 'remove') await partnerAdmin.removeAdmin(p.id, email);
+    else if (action === 'reset') await partnerAdmin.resetAppCode(p.id, email);
+    else return res.status(400).json({ error: 'action' });
+    return res.json({ ok: true, admins: await partnerAdmin.listAdmins(p.id) });
+  } catch (err) { return res.status(err.code === 'NO_DB' ? 503 : 500).json({ error: err.message }); }
+});
+// GET ?partner=&item= → versions, newest first; POST { partner, item, version } puts one back.
+router.get('/metrics/partner-content/history', rateLimit(METRIC_LIMITS, 'metrics-pcontent:'), async (req, res) => {
+  if (!keyMatches(req.get('x-metrics-key'), process.env.METRICS_KEY)) return res.status(404).end();
+  try { return res.json({ versions: await partnerContent.history(String(req.query.partner || ''), String(req.query.item || '')) }); }
+  catch (err) { return res.status(err.code === 'NO_DB' ? 503 : 500).json({ error: err.message }); }
+});
+router.post('/metrics/partner-content/restore', rateLimit(METRIC_LIMITS, 'metrics-pcontent:'), async (req, res) => {
+  if (!keyMatches(req.get('x-metrics-key'), process.env.METRICS_KEY)) return res.status(404).end();
+  const { partner, item, version } = req.body || {};
+  try {
+    const v = await partnerContent.restore(String(partner || ''), String(item || ''), Number(version), 'owner');
+    return v ? res.json({ ok: true, version: v }) : res.status(404).json({ error: 'no such version' });
+  } catch (err) { return res.status(err.code === 'NO_DB' ? 503 : 500).json({ error: err.message }); }
 });
 
 // GET /api/partner-report/sample?partner=<id>[&view=funder] — a full report

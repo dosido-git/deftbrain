@@ -1041,7 +1041,9 @@ if (IS_PRODUCTION) {
   // member route, which would read "metrics" or "admin" as a member.
   app.get(['/for/:partner/metrics', '/for/:partner/:member/metrics', '/for/:partner/admin', '/for/:partner/admin/:item', '/for/:partner/:member/admin', '/for/:partner/:member/admin/:item'], (req, res) => {
     res.set('X-Robots-Tag', 'noindex');
-    const p = resolvePartner(req.params.member ? `${req.params.partner}/${req.params.member}` : req.params.partner);
+    // /for/<p>/admin/metrics also matches /for/<p>/<member>/metrics with member "admin".
+    const member = req.params.member === 'admin' ? undefined : req.params.member;
+    const p = resolvePartner(member ? `${req.params.partner}/${member}` : req.params.partner);
     res.status(p && !p.retired ? 200 : 404).sendFile(path.join(__dirname, '..', 'build', 'index.html'));
   });
   app.get(['/for/:partner', '/for/:partner/:member'], (req, res) => {

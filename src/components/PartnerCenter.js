@@ -60,7 +60,7 @@ function Material({ title, note, text }) {
 
 // A QR code drawn as one SVG path, with the standard four-module quiet zone.
 // The encoder is loaded only when the launch kit opens.
-function QrCode({ value, label }) {
+export function QrCode({ value, label, download: canDownload = true }) {
   const [path, setPath] = useState(null);
   const svgRef = useRef(null);
   useEffect(() => {
@@ -91,7 +91,7 @@ function QrCode({ value, label }) {
         <rect width={path.size} height={path.size} fill="#fff" />
         <path d={path.d} fill="#000" />
       </svg>
-      <button type="button" className="pc-qr-download pc-noprint" onClick={download}>Download QR code (SVG)</button>
+      {canDownload && <button type="button" className="pc-qr-download pc-noprint" onClick={download}>Download QR code (SVG)</button>}
     </div>
   );
 }

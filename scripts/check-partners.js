@@ -60,6 +60,7 @@ for (const [id, p] of Object.entries(PARTNERS)) {
   const { resolvePartner: server, allPartnerIds } = require('../backend/lib/partners');
   const src = require('fs').readFileSync(require('path').join(__dirname, '../src/hooks/usePartner.js'), 'utf8')
     .replace(/^import PARTNERS.*$/m, '')
+    .replace(/^import \{ applyOwn, readOwn \}.*$/m, 'const applyOwn = p => p; const readOwn = () => ({});')
     .replace(/^export /gm, '');
   // eslint-disable-next-line no-new-func
   const browser = new Function('PARTNERS', 'sessionStorage', `${src}\nreturn resolvePartner;`)(PARTNERS, { getItem() { return null; }, setItem() {} });

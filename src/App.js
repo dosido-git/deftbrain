@@ -64,10 +64,11 @@ export default function App() {
                 <Route path="/organizations/pricing" element={<OrgPricingPage />} />
                 <Route path="/for/:partnerId" element={<PartnerPage allTools={tools} />} />
                 <Route path="/for/:partnerId/:memberId" element={<PartnerPage allTools={tools} />} />
-                <Route path="/for/:partnerId/metrics" element={<PartnerMetrics allTools={tools} />} />
-                <Route path="/for/:partnerId/:memberId/metrics" element={<PartnerMetrics allTools={tools} />} />
+                {/* Admin first: /for/x/admin/metrics would otherwise read as member "admin"'s report. */}
                 <Route path="/for/:partnerId/admin" element={<PartnerAdmin allTools={tools} />} />
                 <Route path="/for/:partnerId/admin/:item" element={<PartnerAdmin allTools={tools} />} />
+                <Route path="/for/:partnerId/metrics" element={<PartnerMetrics allTools={tools} />} />
+                <Route path="/for/:partnerId/:memberId/metrics" element={<PartnerMetrics allTools={tools} />} />
                 <Route path="/for/:partnerId/:memberId/admin" element={<PartnerAdmin allTools={tools} />} />
                 <Route path="/for/:partnerId/:memberId/admin/:item" element={<PartnerAdmin allTools={tools} />} />
                 <Route path="/partners" element={<PartnerCenter allTools={tools} />} />

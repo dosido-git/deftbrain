@@ -1,0 +1,52 @@
+{
+  "_about": "What an organization's admin can edit on each Admin page (owner, 2026-11-30). Read by the edit forms (src/components/PartnerEdit.js) and by the server's checks (backend/lib/partnerContent.js), so the two never disagree. public: shown on the organization's public pages, so links must go to its own site or DeftBrain. Every field starts from DeftBrain's default.",
+  "items": {
+    "partner-page": {
+      "public": true,
+      "fields": [
+        { "key": "packageTitle", "label": "Page title", "type": "text", "max": 80 },
+        { "key": "intro", "label": "Introduction", "type": "textarea", "max": 400 },
+        { "key": "tools", "label": "Tools shown (up to 10)", "type": "tools", "max": 10 },
+        { "key": "advisor", "label": "Line under the tools (optional)", "type": "text", "max": 200 },
+        { "key": "address", "label": "Address for your footer (one line each)", "type": "lines", "max": 3, "lineMax": 80 },
+        { "key": "serviceLabel", "label": "Footer phone label", "type": "text", "max": 60 },
+        { "key": "servicePhone", "label": "Footer phone number", "type": "phone" },
+        { "key": "accent", "label": "Main color", "type": "color" },
+        { "key": "accent2", "label": "Second color", "type": "color" }
+      ]
+    },
+    "help-line": {
+      "public": true,
+      "fields": [
+        { "key": "contacts", "label": "Ways to reach your organization (up to 4)", "type": "contacts", "max": 4 }
+      ]
+    },
+    "website-cards": {
+      "fields": [
+        { "key": "card", "label": "Website card text", "type": "textarea", "max": 2000 }
+      ]
+    },
+    "emails": {
+      "fields": [
+        { "key": "longEmail", "label": "Full email", "type": "textarea", "max": 5000 },
+        { "key": "shortEmail", "label": "Short email", "type": "textarea", "max": 2000 }
+      ]
+    },
+    "social": { "fields": [{ "key": "social", "label": "Social media post", "type": "textarea", "max": 2000 }] },
+    "scripts": { "fields": [{ "key": "script", "label": "Staff script", "type": "textarea", "max": 2000 }] },
+    "reminder": { "fields": [{ "key": "reminder", "label": "Week-4 reminder", "type": "textarea", "max": 2000 }] },
+    "newsletter": { "fields": [{ "key": "blurbs", "label": "Newsletter copy", "type": "textarea", "max": 5000 }] },
+    "timeline": { "fields": [{ "key": "timeline", "label": "Timeline", "type": "textarea", "max": 5000 }] },
+    "bandwidth": {
+      "fields": [
+        { "key": "ipRanges", "label": "Your public IP ranges (one per line, like 203.0.113.0/24)", "type": "cidrs", "max": 50 },
+        { "key": "itContact", "label": "IT contact (name and email)", "type": "text", "max": 160 }
+      ]
+    },
+    "handouts": { "fields": [{ "key": "quantity", "label": "How many", "type": "number", "max": 5000 }, { "key": "size", "label": "Size (if not 8½\" × 11\")", "type": "text", "max": 60 }, { "key": "shipTo", "label": "Ship to", "type": "textarea", "max": 300 }] },
+    "large-print": { "fields": [{ "key": "quantity", "label": "How many", "type": "number", "max": 5000 }, { "key": "shipTo", "label": "Ship to", "type": "textarea", "max": 300 }] },
+    "posters": { "fields": [{ "key": "quantity", "label": "How many", "type": "number", "max": 500 }, { "key": "size", "label": "Size (if not 11\" × 17\")", "type": "text", "max": 60 }, { "key": "shipTo", "label": "Ship to", "type": "textarea", "max": 300 }] },
+    "cards": { "fields": [{ "key": "quantity", "label": "How many", "type": "number", "max": 5000 }, { "key": "nameOnBack", "label": "Name on the back", "type": "text", "max": 80 }, { "key": "shipTo", "label": "Ship to", "type": "textarea", "max": 300 }] },
+    "walkthrough": { "fields": [{ "key": "times", "label": "Good days and times", "type": "textarea", "max": 300 }, { "key": "attendees", "label": "About how many staff", "type": "number", "max": 500 }, { "key": "notes", "label": "Anything we should know", "type": "textarea", "max": 500 }] }
+  }
+}

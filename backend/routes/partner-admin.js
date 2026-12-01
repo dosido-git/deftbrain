@@ -1,0 +1,161 @@
+// Organization admin: sign-in and editing (owner, 2026-11-30). See
+// backend/lib/partnerAdmin.js (sign-in: emailed code, then an authenticator
+// app) and backend/lib/partnerContent.js (what can be edited and the checks).
+//
+//   POST   /api/partner-admin/start        { partner, email }  → emails a code
+//   POST   /api/partner-admin/code         { partner, email, code } → { ticket, enroll? }
+//   POST   /api/partner-admin/app          { ticket, code } → session cookie
+//   GET    /api/partner-admin/me?partner=  → { email } or 401
+//   POST   /api/partner-admin/signout
+//   GET    /api/partner-admin/content?partner=        → every saved item (signed in)
+//   PUT    /api/partner-admin/content/:item { partner, data } → saves, live at once
+//   DELETE /api/partner-admin/content/:item?partner=  → back to DeftBrain's default
+//   GET    /api/partner-content?partner=   → public items only (no sign-in)
+const express = require('express');
+const { rateLimit } = require('../lib/rateLimiter');
+const { logMetric } = require('../lib/metricsSink');
+const { resolvePartner } = require('../lib/partners');
+const A = require('../lib/partnerAdmin');
+const C = require('../lib/partnerContent');
+const { q } = require('../lib/db');
+
+const router = express.Router();
+const START_LIMITS = { perMinute: 3, perDay: 20 };
+const STEP_LIMITS = { perMinute: 10, perDay: 100 };
+const EDIT_LIMITS = { perMinute: 30, perDay: 500 };
+const OWNER = () => process.env.PARTNER_EDITS_TO || 'orgs@deftbrain.com';
+
+const partnerOf = v => { const p = resolvePartner(String(v || '')); return p && !p.retired && !p.sample ? p : null; };
+function fail(res, err, where) {
+  if (err && (err.code === 'NO_DB' || err.code === 'NO_SECRET')) return res.status(503).json({ error: 'not_configured' });
+  console.error(`[partner-admin] ${where}:`, err && err.message);
+  return res.status(500).json({ error: 'failed' });
+}
+function mail(to, subject, text, replyTo) {
+  const key = process.env.RESEND_API_KEY;
+  if (!key) return Promise.resolve(false);
+  return fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ from: process.env.ALERT_EMAIL_FROM || 'DeftBrain <alerts@deftbrain.com>', to: [to], subject, text, ...(replyTo ? { reply_to: replyTo } : {}) }),
+  }).then(r => r.ok, () => false);
+}
+
+router.post('/partner-admin/start', rateLimit(START_LIMITS, 'padmin-start:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const partner = partnerOf(req.body && req.body.partner);
+  const email = A.normEmail(req.body && req.body.email);
+  if (!partner || !A.EMAIL_RE.test(email)) return res.status(400).json({ error: 'email' });
+  if (!process.env.RESEND_API_KEY) return res.status(503).json({ error: 'not_configured' });
+  try {
+    const got = await A.startSignIn(partner.id, email);
+    if (got) {
+      const sent = await mail(email, `Your DeftBrain sign-in code: ${got.code}`,
+        `Your code to sign in to ${partner.name}'s DeftBrain admin is:\n\n    ${got.code}\n\nIt works for 10 minutes. If you didn't ask for it, you can ignore this email.\n\nDeftBrain · deftbrain.com`);
+      if (!sent) return res.status(502).json({ error: 'send_failed' });
+    }
+    logMetric('partner_admin_start', { known: Boolean(got) });
+    // The same answer whether or not the address is an admin.
+    return res.json({ ok: true });
+  } catch (err) { return fail(res, err, 'start'); }
+});
+
+router.post('/partner-admin/code', rateLimit(STEP_LIMITS, 'padmin-code:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const partner = partnerOf(req.body && req.body.partner);
+  if (!partner) return res.status(400).json({ error: 'partner' });
+  try {
+    const r = await A.checkEmailCode(partner.id, req.body.email, req.body.code);
+    if (r.error) return res.status(401).json({ error: r.error });
+    return res.json(r);
+  } catch (err) { return fail(res, err, 'code'); }
+});
+
+router.post('/partner-admin/app', rateLimit(STEP_LIMITS, 'padmin-app:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const r = await A.checkAppCode(String((req.body && req.body.ticket) || ''), req.body && req.body.code);
+    if (r.error) return res.status(401).json({ error: r.error });
+    A.setCookie(res, r.session, A.MAX_HOURS * 3600);
+    logMetric('partner_admin_signin', { partner: r.partnerId });
+    return res.json({ ok: true, email: r.email, partner: r.partnerId });
+  } catch (err) { return fail(res, err, 'app'); }
+});
+
+router.get('/partner-admin/me', rateLimit(EDIT_LIMITS, 'padmin-me:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try {
+    const s = await A.sessionOf(req);
+    if (!A.covers(s, String(req.query.partner || ''))) return res.status(401).json({ error: 'signed_out' });
+    return res.json({ email: s.email });
+  } catch (err) { return fail(res, err, 'me'); }
+});
+
+router.post('/partner-admin/signout', async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try { await A.endSession(req); } catch (_) { /* gone already */ }
+  A.setCookie(res, '', 0);
+  return res.json({ ok: true });
+});
+
+router.get('/partner-admin/content', rateLimit(EDIT_LIMITS, 'padmin-read:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const partner = partnerOf(req.query.partner);
+  try {
+    const s = await A.sessionOf(req);
+    if (!partner || !A.covers(s, partner.id)) return res.status(401).json({ error: 'signed_out' });
+    return res.json({ items: await C.readAll(partner.id) });
+  } catch (err) { return fail(res, err, 'read'); }
+});
+
+// Domains a public link may use: partners.json `domains` and every admin's email domain.
+async function allowedHosts(partner) {
+  const ids = [partner.id, partner.parentId].filter(Boolean);
+  const r = await q('SELECT DISTINCT split_part(email, \'@\', 2) AS d FROM partner_admins WHERE partner_id = ANY($1)', [ids]);
+  return [...(partner.domains || []), ...r.rows.map(x => x.d)].map(d => String(d).toLowerCase().replace(/^www\./, ''));
+}
+
+async function change(req, res, data) {
+  const partner = partnerOf((req.body && req.body.partner) || req.query.partner);
+  const item = req.params.item;
+  if (!C.EDITABLE[item]) return res.status(404).json({ error: 'item' });
+  const s = await A.sessionOf(req);
+  if (!partner || !A.covers(s, partner.id)) return res.status(401).json({ error: 'signed_out' });
+  let clean = null;
+  if (data !== null) {
+    const r = C.clean(item, data, { allowedHosts: await allowedHosts(partner) });
+    if (r.error) return res.status(400).json({ error: 'invalid', detail: r.error });
+    clean = r.data;
+  }
+  const version = await C.save(partner.id, item, clean, s.email);
+  logMetric('partner_admin_edit', { partner: partner.id, item, reset: data === null });
+  // The owner hears about every change (owner, 2026-11-30: live at once, you're told).
+  mail(OWNER(), `${partner.name} changed "${item}"${data === null ? ' (back to default)' : ''}`,
+    `${s.email} ${data === null ? 'reset' : 'saved'} "${item}" for ${partner.name} (${partner.id}), version ${version}.\n\n${clean ? JSON.stringify(clean, null, 2).slice(0, 6000) : 'Back to DeftBrain\'s default.'}\n\nUndo: POST /api/metrics/partner-content/restore { partner, item, version } with an earlier version.`,
+    s.email).catch(() => {});
+  return res.json({ ok: true, version, data: clean });
+}
+router.put('/partner-admin/content/:item', rateLimit(EDIT_LIMITS, 'padmin-edit:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try { return await change(req, res, (req.body && req.body.data) || {}); } catch (err) { return fail(res, err, 'save'); }
+});
+router.delete('/partner-admin/content/:item', rateLimit(EDIT_LIMITS, 'padmin-edit:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  try { return await change(req, res, null); } catch (err) { return fail(res, err, 'reset'); }
+});
+
+// Public: what the organization changed on its public pages. A minute's cache
+// so an edit shows quickly; no database means DeftBrain's defaults (empty).
+router.get('/partner-content', rateLimit({ perMinute: 120, perDay: 5000 }, 'pcontent:'), async (req, res) => {
+  const partner = partnerOf(req.query.partner);
+  if (!partner) return res.set('Cache-Control', 'public, max-age=300').json({ items: {} });
+  try {
+    const items = await C.readAll(partner.id, { publicOnly: true });
+    return res.set('Cache-Control', 'public, max-age=60').json({ items });
+  } catch (err) {
+    if (err && err.code === 'NO_DB') return res.set('Cache-Control', 'public, max-age=60').json({ items: {} });
+    return fail(res, err, 'public');
+  }
+});
+
+module.exports = router;

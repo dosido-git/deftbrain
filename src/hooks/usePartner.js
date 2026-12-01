@@ -1,4 +1,5 @@
 import PARTNERS from '../data/partners.json';
+import { applyOwn, readOwn } from './usePartnerContent';
 
 // The partner a visit came through (owner, 2026-11-27: partner perks). A visit
 // that starts on a partner's page (/for/<id>, or /for/<consortium>/<member>)
@@ -47,8 +48,10 @@ export function partnerHeader() {
   return p && !p.retired ? { 'X-DB-Partner': p.id } : {};
 }
 
+// With the organization's own edits to its contacts and look (usePartnerContent).
 export function usePartner() {
   let id = null;
   try { id = sessionStorage.getItem(KEY); } catch (_) { /* none */ }
-  return partnerById(id);
+  const p = partnerById(id);
+  return p ? applyOwn(p, readOwn(p.id)) : null;
 }

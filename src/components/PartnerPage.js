@@ -6,6 +6,7 @@ import { useNoindex } from '../hooks/useNoindex';
 import NotFound from './NotFound';
 import { ToolMiniCard } from './OrganizationsPage';
 import { resolvePartner, rememberPartner } from '../hooks/usePartner';
+import { usePartnerContent } from '../hooks/usePartnerContent';
 import './OrganizationsPage.css';
 import './PartnerPage.css';
 
@@ -19,7 +20,8 @@ export default function PartnerPage({ allTools = [] }) {
   // /for/<partner>, or /for/<consortium>/<member> for a member of a consortium.
   const { partnerId: first, memberId } = useParams();
   const partnerId = memberId ? `${first}/${memberId}` : first;
-  const partner = resolvePartner(partnerId);
+  // With the organization's own edits (Admin), kept for the tools this visit opens.
+  const partner = usePartnerContent(resolvePartner(partnerId), { remember: true });
   const { isDark, toggleTheme } = useTheme();
   const byId = useMemo(() => Object.fromEntries(allTools.map(t => [t.id, t])), [allTools]);
 

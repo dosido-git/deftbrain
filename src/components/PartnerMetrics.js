@@ -6,7 +6,6 @@ import { useNoindex } from '../hooks/useNoindex';
 import { resolvePartner } from '../hooks/usePartner';
 import { PartnerBar, PartnerFooter } from './PartnerPage';
 import NotFound from './NotFound';
-import { adminCode } from './PartnerAdmin';
 import './OrganizationsPage.css';
 import './PartnerPage.css';
 
@@ -144,7 +143,9 @@ export default function PartnerMetrics({ allTools = [] }) {
   // Signed in to Admin: the report opens here with the same code, one finished month at a time.
   const [mine, setMine] = useState(null);
   const [month, setMonth] = useState(() => new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() - 1, 1)).toISOString().slice(0, 7));
-  const code = partner && !partner.sample ? adminCode(partnerId) : '';
+  // Signed in to Admin (session cookie): the report opens here. 'out' = not signed in.
+  const [access, setAccess] = useState(partner && !partner.sample && !fromState ? 'checking' : null);
+  const code = access === 'in' || access === 'checking';
   const given = mine || fromState;
 
   useDocumentHead({ title: partner ? `${partner.name} — usage report` : 'Page not found', description: 'Usage report', canonicalPath: `/for/${partnerId}/metrics` });
@@ -163,10 +164,10 @@ export default function PartnerMetrics({ allTools = [] }) {
   useEffect(() => {
     if (!code) return;
     setMine(null);
-    fetch('/api/partner-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code, month }) })
-      .then(res => (res.ok ? res.json() : Promise.reject()))
-      .then(d => setMine({ report: d.report, funderHtml: d.funderHtml }), () => setFailed(true));
-  }, [code, month]);
+    fetch('/api/partner-report', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ partner: partnerId, month }) })
+      .then(res => (res.status === 401 ? (setAccess('out'), null) : res.ok ? res.json() : Promise.reject()))
+      .then(d => { if (d) { setAccess('in'); setMine({ report: d.report, funderHtml: d.funderHtml }); } }, () => setFailed(true));
+  }, [code, month]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!partner || partner.retired) return <NotFound />;
   const months = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() - 1 - i, 1)).toISOString().slice(0, 7));
