@@ -133,6 +133,7 @@
 .pm-month{font-size:14px;color:var(--ink)}.pm-month select{margin-inline-start:6px}
 /* Admin sign-in and editing (PartnerAdmin.js, PartnerEdit.js) */
 .pa-signin input{max-width:360px}
+.pa-signin input.pa-code{display:block;width:10ch;max-width:10ch;font-size:20px;letter-spacing:.15em;text-align:center;font-variant-numeric:tabular-nums}
 .pa-enroll p{margin:0 0 10px}
 .pa-key code{font-size:15px;letter-spacing:.05em;word-break:break-all}
 .pa-mine{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:4px}

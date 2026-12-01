@@ -94,7 +94,7 @@ function SignIn({ partner, onIn }) {
       )}
       {step === 'code' && (
         <label className="org-quote-wide">The 6-digit code we emailed to {email}
-          <input ref={ref} inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} onKeyDown={onEnter} />
+          <input ref={ref} className="pa-code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} onKeyDown={onEnter} />
         </label>
       )}
       {step === 'app' && enroll && (
@@ -106,7 +106,7 @@ function SignIn({ partner, onIn }) {
       )}
       {step === 'app' && (
         <label className="org-quote-wide">The 6-digit code from your authenticator app
-          <input ref={ref} inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} onKeyDown={onEnter} />
+          <input ref={ref} className="pa-code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} onKeyDown={onEnter} />
         </label>
       )}
       <div className="org-quote-wide org-quote-send">
