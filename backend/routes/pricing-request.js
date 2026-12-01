@@ -28,6 +28,7 @@ router.post('/pricing-request', rateLimit(LIMITS, 'pricing-request:'), async (re
   res.set('Cache-Control', 'no-store');
   const { email, types, count } = clean(req.body);
   if (!EMAIL_RE.test(email) || /[\r\n]/.test(email)) return res.status(400).json({ error: 'email' });
+  if (!count) return res.status(400).json({ error: 'count' });
   const key = process.env.RESEND_API_KEY;
   if (!key) return res.status(503).json({ error: 'not_configured' });
   const text = [

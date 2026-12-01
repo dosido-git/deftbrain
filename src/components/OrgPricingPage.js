@@ -188,7 +188,7 @@ export function PricingResult({ access }) {
         </p>
       </div>
       <ul className="org-pricing-notes">{pricing.notes.map(n => <li key={n}>{n}</li>)}</ul>
-      <p className="org-price-small">Prices in {pricing.currency}. Questions? <a className="org-text-link" href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
+      <p className="org-price-small">Questions? <a className="org-text-link" href={`mailto:${CONTACT}`}>{CONTACT}</a></p>
     </div>
   );
 }

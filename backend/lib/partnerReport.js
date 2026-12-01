@@ -20,6 +20,9 @@ const roundShown = v => (v === null || v === undefined ? v : Math.round(v / ROUN
 // Tools in a sensitive package (Partner Center: "reported for the package as a
 // whole, never per experience"). A partner offering any of them gets package
 // totals only: no per-experience rows and no topics.
+const fs = require('fs');
+const path = require('path');
+
 const SENSITIVE_TOOLS = new Set(require('../../src/data/partnerCenter.json').packages.filter(p => p.sensitive).flatMap(p => p.tools));
 
 // The fixed windows a partner can open by itself: whole calendar months that
@@ -84,6 +87,24 @@ function suppressTable(rows, totals) {
     rows.forEach((r, i) => { r[k] = col[i]; });
   }
   return { rows, totals: shown };
+}
+
+// The partner's agreement dates (partners.json, YYYY-MM-DD, all optional):
+// pilotStart, pilotEnd, subscriptionStart, renews. The report is read against
+// them: which months were the pilot, when the subscription began, when it renews.
+const DAY_RE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+function termsOf(p = {}) {
+  const t = {};
+  for (const k of ['pilotStart', 'pilotEnd', 'subscriptionStart', 'renews']) if (DAY_RE.test(String(p[k] || ''))) t[k] = p[k];
+  return Object.keys(t).length ? t : null;
+}
+
+// Fictional dates for a sample report: a 90-day pilot over its first three
+// months, then a yearly subscription from the fourth.
+function sampleTerms(from) {
+  const [y, m] = from.split('-').map(Number);
+  const d = (yy, mm, dd) => new Date(Date.UTC(yy, mm - 1, dd)).toISOString().slice(0, 10);
+  return { pilotStart: d(y, m, 1), pilotEnd: d(y, m + 3, 0), subscriptionStart: d(y, m + 3, 1), renews: d(y + 1, m + 3, 0) };
 }
 
 function buildPartnerReport(events, partnerId, { partner = {}, from, to, fromDay, toDay, categoryOf = () => null } = {}) {
@@ -224,6 +245,10 @@ function buildPartnerReport(events, partnerId, { partner = {}, from, to, fromDay
     byTopic: topics.rows,
     byWeekday: days.rows,
     byMember: memberTable ? memberTable.rows : null,
+    // The partner's own look for the report header and chart (members inherit
+    // the consortium's through resolvePartner).
+    brand: { logo: partner.logo || null, initials: partner.initials || null, accent: partner.accent || null },
+    terms: termsOf(partner),
   };
 }
 
@@ -235,21 +260,106 @@ const periodOf = r => (r.fromDay || r.toDay ? `${r.fromDay || r.from} to ${r.toD
 const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const cell = v => (v === null ? '<td class="hid">fewer than 20</td>' : `<td>${Number(v).toLocaleString('en-US')}</td>`);
 
+// A partner logo is a file under public/partners; it goes into the page as a
+// data URI so the report keeps it when opened as a blob, printed or saved.
+const PUBLIC_DIR = path.join(__dirname, '..', '..', 'public');
+function logoDataUri(logo) {
+  const m = /^\/partners\/[a-z0-9-]+\.(svg|png)$/.exec(String(logo || ''));
+  if (!m) return null;
+  try {
+    const buf = fs.readFileSync(path.join(PUBLIC_DIR, m[0]));
+    return `data:${m[1] === 'svg' ? 'image/svg+xml' : 'image/png'};base64,${buf.toString('base64')}`;
+  } catch (_) { return null; }
+}
+const hexOr = (v, d) => (/^#[0-9a-f]{6}$/i.test(String(v || '')) ? v : d);
+const num = v => (v === null ? 'fewer than 20' : Number(v).toLocaleString('en-US'));
+
+const dayName = d => { const [y, m, dd] = d.split('-').map(Number); return `${MONTHS[m - 1].slice(0, 3)} ${dd}, ${y}`; };
+// Pilot / Subscription for a month (by its first day), or '' outside both.
+function phaseOf(ym, t) {
+  if (!t) return '';
+  const first = `${ym}-01`; const last = `${ym}-31`;
+  if (t.subscriptionStart && first >= t.subscriptionStart) return 'Subscription';
+  if (t.pilotStart && last >= t.pilotStart && (!t.pilotEnd || first <= t.pilotEnd)) return 'Pilot';
+  return '';
+}
+function termsLine(t, asOf) {
+  if (!t) return '';
+  const parts = [];
+  if (t.pilotStart) parts.push(`Pilot ${dayName(t.pilotStart)}${t.pilotEnd ? ` to ${dayName(t.pilotEnd)}` : ''}`);
+  if (t.subscriptionStart) parts.push(`Subscription from ${dayName(t.subscriptionStart)}`);
+  if (t.renews) {
+    const days = Math.round((Date.parse(t.renews) - Date.parse(asOf)) / 86400000);
+    parts.push(`Renews ${dayName(t.renews)}${days > 0 ? ` (${days} days after this report)` : ''}`);
+  }
+  return parts.join(' · ');
+}
+
+// Visits and tool uses by month as grouped bars. A hidden count (fewer than
+// 20) draws no bar and says so; the table under it carries the same numbers.
+function monthChartSVG(rows, accent) {
+  const W = 820; const H = 280; const L = 48; const B = 36; const T = 38;
+  const max = Math.max(20, ...rows.flatMap(x => [x.visits || 0, x.started || 0]));
+  const step = Math.pow(10, Math.floor(Math.log10(max)));
+  const top = Math.ceil(max / step) * step;
+  const y = v => T + (H - T - B) * (1 - v / top);
+  const slot = (W - L) / rows.length; const bw = Math.min(34, slot / 3);
+  const grid = [0, 0.5, 1].map(f => { const v = Math.round(top * f); return `<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="#e7e1d7"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v.toLocaleString('en-US')}</text>`; }).join('');
+  const bar = (v, x, fill) => (v === null
+    ? `<text x="${x + bw / 2}" y="${y(0) - 6}" text-anchor="middle" class="small">&lt;20</text>`
+    : `<rect x="${x}" y="${y(v)}" width="${bw}" height="${y(0) - y(v)}" rx="3" fill="${fill}"/><text x="${x + bw / 2}" y="${y(v) - 5}" text-anchor="middle" class="small">${v.toLocaleString('en-US')}</text>`);
+  const bars = rows.map((x, i) => {
+    const cx = L + slot * i + slot / 2;
+    return bar(x.visits, cx - bw - 2, accent) + bar(x.started, cx + 2, `${accent}80`)
+      + `<text x="${cx}" y="${H - 12}" text-anchor="middle">${esc(x.label)}</text>`;
+  }).join('');
+  // Pilot months sit on a light band; a dashed line marks where the subscription began.
+  let phases = '';
+  rows.forEach((x, i) => {
+    if (!x.phase || (i > 0 && rows[i - 1].phase === x.phase)) return;
+    let j = i; while (j + 1 < rows.length && rows[j + 1].phase === x.phase) j += 1;
+    const x0 = L + slot * i; const x1 = L + slot * (j + 1);
+    if (x.phase === 'Pilot') phases += `<rect x="${x0}" y="${T - 22}" width="${x1 - x0}" height="${H - B - T + 22}" fill="#f2eee7"/>`;
+    else if (i > 0) phases += `<line x1="${x0}" x2="${x0}" y1="${T - 22}" y2="${H - B}" stroke="#5c5650" stroke-dasharray="4 4"/>`;
+    phases += `<text x="${x0 + 8}" y="${T - 6}" class="phase">${x.phase}</text>`;
+  });
+  const label = rows.map(x => `${x.label}${x.phase ? ` (${x.phase.toLowerCase()})` : ''}: ${num(x.visits)} visits, ${num(x.started)} tool uses`).join('; ');
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Visits and tool uses by month. ${esc(label)}">${phases}${grid}${bars}</svg>
+<p class="legend"><span style="background:${accent}"></span>Visits <span style="background:${accent}80"></span>Tool uses</p>`;
+}
+
 function renderPartnerReportHTML(r, { toolTitles = {} } = {}) {
   const table = (head, rows, keys, nameOf = x => x.label) => `<div class="scroll"><table><thead><tr><th>${head}</th>${keys.map(k => `<th>${k[1]}</th>`).join('')}</tr></thead><tbody>${
     rows.map(x => `<tr><td class="name">${esc(nameOf(x))}</td>${keys.map(k => cell(x[k[0]])).join('')}</tr>`).join('')}</tbody></table></div>`;
   const T = r.totals;
-  const tile = (label, v) => `<div class="tile"><b>${v === null ? 'fewer than 20' : Number(v).toLocaleString('en-US')}</b><span>${label}</span></div>`;
+  const brand = r.brand || {};
+  const accent = hexOr(brand.accent, '#18324a');
+  const logo = logoDataUri(brand.logo);
+  const mark = logo ? `<img class="logo" src="${logo}" alt="">`
+    : `<span class="logo badge" style="background:${accent}" aria-hidden="true">${esc(brand.initials || r.name.slice(0, 2).toUpperCase())}</span>`;
+  const tile = (label, v) => `<div class="tile"><b>${num(v)}</b><span>${label}</span></div>`;
+  const months = r.byMonth.map(m => ({ ...m, label: monthName(m.label, true), phase: phaseOf(m.label, r.terms) }));
+  const asOf = r.toDay || `${r.to}-${new Date(Date.UTC(+r.to.slice(0, 4), +r.to.slice(5, 7), 0)).getUTCDate()}`;
+  // Most used tool: the package's tools only, never the "other" catch-all.
+  const top = r.sensitive ? null : r.byExperience.filter(x => x.label !== 'Other DeftBrain experiences' && x.started).sort((a, b) => b.started - a.started)[0];
+  // Most used first; the "other" row stays last.
+  const tools = [...r.byExperience].sort((a, b) => (a.label === 'Other DeftBrain experiences') - (b.label === 'Other DeftBrain experiences') || (b.started || 0) - (a.started || 0)).map(x => ({ ...x, label: x.label === 'Other DeftBrain experiences' ? 'Other DeftBrain tools' : x.label === 'All experiences in the package' ? 'All tools in the package' : x.label }));
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>${esc(r.name)} usage report, ${periodOf(r)}</title>
 <style>
 body{font-family:system-ui,sans-serif;color:#1f2937;max-width:860px;margin:0 auto;padding:28px 20px;background:#fff;line-height:1.5}
-h1{font-family:Georgia,serif;color:#18324a;font-size:30px;margin:0 0 4px}
+header{display:flex;align-items:center;gap:16px;border-bottom:4px solid ${accent};padding-bottom:14px;margin-bottom:18px}
+.logo{width:56px;height:56px;border-radius:12px;flex:none}
+.badge{display:flex;align-items:center;justify-content:center;color:#fff;font:700 20px system-ui,sans-serif}
+h1{font-family:Georgia,serif;color:#18324a;font-size:28px;margin:0;line-height:1.2}
+header p{margin:2px 0 0;color:#5c5650;font-size:14px}
 h2{font-family:Georgia,serif;color:#18324a;font-size:20px;margin:30px 0 10px}
 .sub{color:#5c5650;margin:0 0 20px}
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.tile{border:1px solid #ded7cc;border-radius:10px;padding:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{border:1px solid #ded7cc;border-top:3px solid ${accent};border-radius:10px;padding:12px}
 .tile b{display:block;font-size:24px;color:#18324a}.tile span{font-size:13px;color:#5c5650}
+.chart{width:100%;height:auto;font:15px system-ui,sans-serif;fill:#5c5650}.chart .small{font-size:14px;fill:#1f2937}.chart .phase{font-size:14px;font-weight:600;fill:#18324a}.terms{font-size:14px;color:#18324a;background:#f7f4ef;border-radius:8px;padding:8px 12px;margin:0 0 16px}
+.legend{font-size:13px;color:#5c5650;margin:4px 0 0}.legend span{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 6px -1px 14px}.legend span:first-child{margin-left:0}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 10px;border-bottom:1px solid #e7e1d7;text-align:right}
 th:first-child,td.name{text-align:left}th{background:#f2eee7;color:#18324a}
@@ -257,19 +367,22 @@ td.hid{color:#8a8275;font-style:italic}
 td,th{white-space:nowrap}td.name{white-space:normal;min-width:9em}
 .scroll{overflow-x:auto}
 .note{font-size:13px;color:#5c5650;margin-top:24px;border-top:1px solid #e7e1d7;padding-top:12px}
-@media(max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}h1{font-size:24px}th,td{padding:7px 6px}}
+@media(max-width:640px){.tiles{grid-template-columns:1fr}h1{font-size:22px}th,td{padding:7px 6px}}
+@media print{body{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<h1>${esc(r.name)}: usage report</h1>
-<p class="sub">${periodOf(r)} · visits that started on deftbrain.com/for/${esc(r.partner)}${r.byMember ? ' or a member page under it' : ''}</p>
-<div class="tiles">${tile('Visits', T.visits)}${tile('Visits with activity', T.active)}${tile('Guidance started', T.started)}${tile('Guidance finished', T.finished)}</div>
+<header>${mark}<div><h1>${esc(r.name)}</h1><p>DeftBrain usage report · ${periodOf(r)}</p></div></header>
+<p class="sub">Visits that started on deftbrain.com/for/${esc(r.partner)}${r.byMember ? ' or a member page under it' : ''}, and the tools those visitors used.</p>
+${r.terms ? `<p class="terms">${termsLine(r.terms, asOf)}</p>` : ''}
+<div class="tiles">${tile('Visits', T.visits)}${tile('Tool uses', T.started)}${top ? `<div class="tile"><b style="font-size:18px">${esc(toolTitles[top.label] || top.label)}</b><span>Most used tool</span></div>` : ''}</div>
 <h2>By month</h2>
-${table('Month', r.byMonth.map(m => ({ ...m, label: monthName(m.label, true) })), [['visits', 'Visits'], ['active', 'With activity'], ['started', 'Started'], ['finished', 'Finished']])}
-<h2>By experience</h2>
-${table('Experience', r.byExperience, [['started', 'Started'], ['finished', 'Finished']], x => toolTitles[x.label] || x.label)}${r.sensitive ? '<p class="sub" style="margin-top:6px">This package includes support and wellbeing experiences, so it is reported as a whole: no counts per experience and no topics.</p>' : ''}
+${monthChartSVG(months, accent)}
+${table('Month', months, [['visits', 'Visits'], ['started', 'Tool uses']], x => x.phase ? `${x.label} (${x.phase.toLowerCase()})` : x.label)}
+<h2>Tools used</h2>
+${table('Tool', tools, [['started', 'Uses']], x => toolTitles[x.label] || x.label)}${r.sensitive ? '<p class="sub" style="margin-top:6px">This package includes support and wellbeing tools, so it is reported as a whole: no counts per tool and no topics.</p>' : ''}
 ${r.byMember ? `<h2>By member</h2>
-${table('Member', r.byMember, [['visits', 'Visits'], ['started', 'Started'], ['finished', 'Finished']])}` : ''}
+${table('Member', r.byMember, [['visits', 'Visits'], ['started', 'Tool uses']])}` : ''}
 <h2>What people came for</h2>
-${r.sensitive ? '<p>Not shown for this package (reported as a whole).</p>' : (r.byTopic || []).length ? table('Topic', r.byTopic, [['started', 'Started'], ['finished', 'Finished']], x => x.trend ? `${x.label} (${x.trend})` : x.label) : '<p>No guidance started in this period.</p>'}
+${r.sensitive ? '<p>Not shown for this package (reported as a whole).</p>' : (r.byTopic || []).length ? table('Topic', r.byTopic, [['started', 'Tool uses']], x => x.trend ? `${x.label} (${x.trend})` : x.label) : '<p>No tools used in this period.</p>'}
 ${(r.byTopic || []).some(x => x.trend) ? `<p class="sub" style="margin-top:6px">Rising or falling compares ${monthName(r.to)} with the month before, where both months have at least ${r.minGroup}.</p>` : ''}
 <h2>Busiest days</h2>
 ${table('Day (UTC)', r.byWeekday || [], [['visits', 'Visits']])}
@@ -363,4 +476,4 @@ function sampleEvents(partner, { months = 6, now = new Date() } = {}) {
 // The sample banner goes right after <body> so nobody mistakes it for real usage.
 const markSample = html => html.replace('<body>', '<body><p style="background:#fff4d6;border:1px solid #e3c77a;border-radius:8px;padding:8px 12px;font-size:14px;color:#5c4a12;margin:0 0 18px"><b>Sample report.</b> The organization and every number here are fictional, to show what a partner sees.</p>');
 
-module.exports = { monthRange, lastMonth, buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, sampleEvents, markSample, suppressColumn, MIN_GROUP };
+module.exports = { monthRange, lastMonth, buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, sampleEvents, sampleTerms, markSample, suppressColumn, MIN_GROUP };

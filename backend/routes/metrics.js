@@ -10,7 +10,7 @@ const { reportRenderCrash, reportToolError } = require('../lib/alerts');
 const { LOG_FILE, logMetric } = require('../lib/metricsSink');
 const { deviceInfo } = require('../lib/deviceInfo');
 const { isRealTool, TOOL_CATALOG } = require('../lib/toolCatalog');
-const { monthRange, lastMonth, buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, sampleEvents, markSample } = require('../lib/partnerReport');
+const { monthRange, lastMonth, buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, sampleEvents, sampleTerms, markSample } = require('../lib/partnerReport');
 const { REPORT_FILE, findEntry } = require('../lib/pricingCodes');
 const { resolvePartner, allPartnerIds } = require('../lib/partners');
 // A tool's topic for partner reports: its first catalog category.
@@ -1991,7 +1991,7 @@ router.get('/partner-report/sample', rateLimit(METRIC_LIMITS, 'partner-sample:')
     // A member's sample is cut from its consortium's, so the two agree.
     const owner = partnerRec.parentId ? resolvePartner(partnerRec.parentId) : partnerRec;
     const { events, from, to } = sampleEvents(owner);
-    const report = buildPartnerReport(events, id, { partner: partnerRec, from, to, categoryOf: topicOf });
+    const report = buildPartnerReport(events, id, { partner: { ...partnerRec, ...sampleTerms(from) }, from, to, categoryOf: topicOf });
     const toolTitles = Object.fromEntries(TOOL_CATALOG.map(t => [t.id, t.title]));
     const html = req.query.view === 'funder' ? renderFunderSummaryHTML(report) : renderPartnerReportHTML(report, { toolTitles });
     res.set('Cache-Control', 'public, max-age=3600').set('X-Robots-Tag', 'noindex').type('html').send(markSample(html));

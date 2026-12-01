@@ -92,18 +92,19 @@ function PricingForm() {
   const toggle = t => setTypes(v => (v.includes(t) ? v.filter(x => x !== t) : [...v, t]));
   const [count, setCount] = useState('');
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | bademail | failed
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | bademail | nocount | failed
   const thanksRef = useRef(null);
   const submit = async e => {
     e.preventDefault();
     if (!EMAIL_RE.test(email.trim())) { setStatus('bademail'); return; }
+    if (!(Math.floor(Number(count)) >= 1)) { setStatus('nocount'); return; }
     setStatus('sending');
     try {
       const res = await fetch('/api/pricing-request', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ types, count, email: email.trim() }),
       });
-      if (!res.ok) { setStatus(res.status === 400 ? 'bademail' : 'failed'); return; }
+      if (!res.ok) { setStatus(res.status === 400 ? ((await res.json().catch(() => ({}))).error === 'count' ? 'nocount' : 'bademail') : 'failed'); return; }
       setStatus('sent');
       setTimeout(() => thanksRef.current?.focus(), 120);
     } catch (_) {
@@ -117,8 +118,9 @@ function PricingForm() {
       <fieldset className="org-quote-wide org-quote-types"><legend>Organization type (choose all that apply)</legend>
         {ORG_TYPES.map(t => <label key={t}><input type="checkbox" checked={types.includes(t)} onChange={() => toggle(t)} />{t}</label>)}
       </fieldset>
-      <label className="org-quote-wide org-quote-count">How many organizations or branches?<input type="number" min="1" inputMode="numeric" value={count} onChange={e => setCount(e.target.value)} placeholder="1" /></label>
+      <label className="org-quote-wide org-quote-count">How many organizations or branches?<input type="number" min="1" inputMode="numeric" value={count} onChange={e => { setCount(e.target.value); if (status === 'nocount') setStatus('idle'); }} placeholder="1" required aria-required="true" aria-invalid={status === 'nocount'} /></label>
       {status === 'bademail' && <p className="org-quote-wide org-quote-error" role="alert">Enter your professional email address.</p>}
+      {status === 'nocount' && <p className="org-quote-wide org-quote-error" role="alert">Enter how many organizations or branches.</p>}
       {status === 'failed' && <p className="org-quote-wide org-quote-error" role="alert">That didn’t go through. Try again, or write to <a href="mailto:orgs@deftbrain.com">orgs@DeftBrain.com</a>.</p>}
       <div className="org-quote-wide org-quote-send">
         <button type="submit" className="org-btn org-btn-primary" disabled={status === 'sending'}>{status === 'sending' ? 'Sending…' : 'Submit'}</button>
