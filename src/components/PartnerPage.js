@@ -107,12 +107,13 @@ export function PartnerBar({ partner, isDark, toggleTheme }) {
     <>
     <header className="partner-bar">
       <div className="org-shell partner-bar-inner">
-        <div className="partner-brand">
+        {/* The logo and name go to the organization's home page (owner, 2026-11-30). */}
+        <Link className="partner-brand" to={`/for/${partner.id}`}>
           {partner.logo
             ? <img className="partner-logo" src={partner.logo} alt="" width="80" height="80" />
             : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
           <span className="partner-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</span>
-        </div>
+        </Link>
         <div className="partner-bar-end">
           <Link className="partner-with" to="/">by <b>Deft</b><b className="gold">Brain</b></Link>
           <button type="button" className="org-theme-toggle" onClick={toggleTheme} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
@@ -159,9 +160,11 @@ export function PartnerFooter({ partner }) {
   return (
     <footer className="partner-footer">
       <div className="org-shell partner-footer-inner">
-        {partner.logo
-          ? <img className="partner-footer-logo" src={partner.logo} alt="" width="56" height="56" />
-          : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
+        <Link to={`/for/${partner.id}`} aria-label={`${partner.name} home`} className="partner-footer-home">
+          {partner.logo
+            ? <img className="partner-footer-logo" src={partner.logo} alt="" width="56" height="56" />
+            : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
+        </Link>
         <div>
           <p className="partner-footer-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</p>
           {(partner.address || []).map(line => <p key={line}>{line}</p>)}

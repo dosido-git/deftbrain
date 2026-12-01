@@ -175,3 +175,4 @@
 .org-quote-error a{color:inherit}
 :root[data-theme="dark"] .org-quote-error{color:#fda29b}
 .org-quote-thanks{display:block;font-size:18px;font-weight:700;color:var(--navy);outline:none}
+.org-code-below{margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}

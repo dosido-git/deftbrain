@@ -151,7 +151,7 @@ function organizationsPageHTML() {
     + `<h2 style="${STATIC_H2}">Try a 90-day pilot.</h2>`
     + `<p style="line-height:1.6;margin:0">Select up to 10 tools to showcase for your community. For each organization, or each member of a consortium, we create a partner page, website cards and a monthly metrics page (and, for consortia, a combined metrics page); add your help line to every result and extra bandwidth for your IP ranges; prepare emails, social media and newsletter posts, staff scripts, week-4 reminders and a rollout timeline; send you handouts, large-print handouts, posters and DeftBrain business cards; and walk your staff through it in 30 minutes. The pilot fee counts in full toward your first full year. Your organization sees only overall usage counts, with any group under 20 hidden. Nothing anyone types is shared with you.</p>`
     + `<h2 style="${STATIC_H2}">Pricing</h2>`
-    + `<p style="line-height:1.6;margin:0">Please email <a href="mailto:orgs@deftbrain.com?subject=Pilot%20pricing%20request">orgs@DeftBrain.com</a> from your professional address with your type of organization and how many organizations or branches. We will send you an access code to view pricing information.</p>`
+    + `<p style="line-height:1.6;margin:0">Please complete the form using your professional address. We will send you an access code to view pricing information.</p>`
     + `<p style="line-height:1.6;margin:1rem 0 0"><a href="/tools">Explore all DeftBrain tools</a> · <a href="mailto:Org@deftbrain.com?subject=DeftBrain%20for%20Organizations">Bring DeftBrain to your organization</a></p>`
     + `</main>`;
 }

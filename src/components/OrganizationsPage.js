@@ -244,9 +244,11 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-soft org-pricing" id="pricing" aria-labelledby="org-pricing-title">
         <div className="org-shell">
           {/* Prices are not public (owner, 2026-11-26): they open in this section with an access code (OrgPricingPage.js). */}
-          <div className="org-section-heading wide"><h2 id="org-pricing-title">Pricing</h2><div className="org-pricing-intro"><p>Please complete the form using your professional address. We will send you an access code to view pricing information.</p><PricingGate access={pricing} /></div></div>
+          <div className="org-section-heading wide"><h2 id="org-pricing-title">Pricing</h2><div className="org-pricing-intro"><p>Please complete the form using your professional address. We will send you an access code to view pricing information.</p>{pricing.pricing && <PricingGate access={pricing} />}</div></div>
           <PricingResult access={pricing} />
           {!pricing.pricing && <PricingForm />}
+          {/* The code box comes after the form: you fill in the form first, the code arrives later (owner, 2026-11-30). */}
+          {!pricing.pricing && <div className="org-code-below"><PricingGate access={pricing} /></div>}
         </div>
       </section>
 

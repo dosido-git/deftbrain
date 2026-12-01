@@ -3,7 +3,9 @@
    only (RTL). */
 .partner-bar{border-top:6px solid var(--partner,transparent);border-bottom:1px solid var(--line);background:var(--cream)}
 .partner-bar-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0}
-.partner-brand{display:flex;align-items:center;gap:16px;min-width:0}
+.partner-brand{display:flex;align-items:center;gap:16px;min-width:0;text-decoration:none;color:inherit}
+.partner-brand:hover .partner-name{text-decoration:underline}
+.partner-footer-home{flex:none;display:block}
 .partner-badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--blue);color:var(--blue);font-weight:800;font-size:14px;flex:none}
 .partner-name{font-weight:800;font-size:24px;color:var(--navy)}
 .partner-bar-end{display:flex;align-items:center;gap:14px}
