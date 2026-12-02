@@ -124,7 +124,12 @@ export function SignIn({ partner, onIn }) {
       if (step === 'start') {
         if (await quick() === 'in') return;
       } else if (step === 'email') {
-        const r = await post('/api/partner-admin/start', { partner: pid, email });
+        // Read the field itself: Safari and Firefox can fill it in without a
+        // change event, which left the state empty and the button disabled.
+        const typed = (ref.current?.value || email).trim();
+        setEmail(typed);
+        if (!typed) { setError(ERRORS.email); setBusy(false); return; }
+        const r = await post('/api/partner-admin/start', { partner: pid, email: typed });
         if (r.ok) { setStep('code'); setCode(''); } else setError(ERRORS[(await r.json().catch(() => ({}))).error] || ERRORS.send_failed);
       } else if (step === 'code' || step === 'choose') {
         const r = await post('/api/partner-admin/code', { partner: pid, email, code });
@@ -203,7 +208,7 @@ export function SignIn({ partner, onIn }) {
         <p className="org-quote-wide">This account signs in with a passkey, and this browser can’t use one. Try an up-to-date browser, or email {CONTACT}.</p>
       )}
       <div className="org-quote-wide org-quote-send">
-        <button type="submit" className="org-btn org-btn-primary" disabled={busy || (step === 'start' || step === 'choose' ? false : step === 'email' ? !email.trim() : (step === 'code' || use === 'app') ? code.length !== 6 : !canPasskey)}>
+        <button type="submit" className="org-btn org-btn-primary" disabled={busy || (step === 'start' || step === 'choose' ? false : step === 'email' ? false : (step === 'code' || use === 'app') ? code.length !== 6 : !canPasskey)}>
           {label}
         </button>
         {step !== 'email' && step !== 'start' && <button type="button" className="org-btn org-btn-outline" onClick={back} disabled={busy}>Back</button>}
