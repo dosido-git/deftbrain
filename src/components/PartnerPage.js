@@ -101,7 +101,8 @@ export default function PartnerPage({ allTools = [] }) {
 }
 
 // The partner's band and footer, shared with the branded examples page (PartnerExamples.js).
-export function PartnerBar({ partner, isDark, toggleTheme }) {
+// menuEnd: shown at the right end of the menu (the admin's email and Sign out).
+export function PartnerBar({ partner, isDark, toggleTheme, menuEnd }) {
   // The partner's colour (accent): the top band, the help box and the footer line (owner, 2026-11-29).
   return (
     <>
@@ -122,7 +123,7 @@ export function PartnerBar({ partner, isDark, toggleTheme }) {
         </div>
       </div>
     </header>
-    <PartnerMenu partner={partner} />
+    <PartnerMenu partner={partner} end={menuEnd} />
     </>
   );
 }
@@ -130,7 +131,7 @@ export function PartnerBar({ partner, isDark, toggleTheme }) {
 // The organization's own menu, under the band (owner, 2026-11-30): its home,
 // DeftBrain's tools and guides (which keep this band while the visit lasts),
 // and the administrator's pages. Guides are static pages, so a plain link.
-function PartnerMenu({ partner }) {
+function PartnerMenu({ partner, end }) {
   const home = `/for/${partner.id}`;
   return (
     <nav className="partner-menu" aria-label={`${partner.name} pages`}>
@@ -139,6 +140,7 @@ function PartnerMenu({ partner }) {
         <li><NavLink end to="/tools">Tools</NavLink></li>
         <li><a href="/guides">Guides</a></li>
         <li><NavLink to={`${home}/admin`}>Admin</NavLink></li>
+        {end && <li className="pm-end">{end}</li>}
       </ul>
     </nav>
   );

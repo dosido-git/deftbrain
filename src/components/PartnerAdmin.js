@@ -393,16 +393,12 @@ export default function PartnerAdmin({ allTools = [] }) {
 
   return (
     <main className={`org-page partner-page${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
-      <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
+      <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme}
+        menuEnd={signedIn && !sample ? <>{who} <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></> : null} />
       <section className="org-shell partner-main px-main">
         {sample && <p className="partner-sample">Sample admin — the organization is fictional, so there’s no sign-in, and your changes stay in this browser tab.</p>}
-        {/* Every signed-in page: the way back, and who's signed in with Sign out (owner, 2026-12-02: it was only at the foot of the Admin home). */}
-        {signedIn && (item || !sample) && (
-          <div className="pa-topline">
-            {item ? <Link className="org-text-link pa-crumb" to={base}>← Admin</Link> : <span />}
-            {!sample && <p className="pa-who">Signed in as {who}. <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></p>}
-          </div>
-        )}
+        {/* The admin's email and Sign out sit at the right end of the menu on every signed-in page (owner, 2026-12-02). */}
+        {item && signedIn && <p className="pa-crumb"><Link className="org-text-link" to={base}>← Admin</Link></p>}
         <h1 ref={headRef} tabIndex={-1}>{item && signedIn ? ITEM_TITLES[item] : `${partner.name} admin`}</h1>
         {who === null ? <p className="partner-intro" role="status">Checking…</p>
           : !signedIn ? <SignIn partner={partner} onIn={pid => { if (!pid || covers(pid, partnerId)) { load(); focusHead(); } else navigate(adminPath(pid)); }} />
