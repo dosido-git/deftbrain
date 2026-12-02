@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { useNoindex } from '../hooks/useNoindex';
@@ -22,8 +22,11 @@ import './PartnerCenter.css';
 // 2026-11-30): one page for each thing DeftBrain does for the organization,
 // each with an Edit button. Every page starts from DeftBrain's default and the
 // admin can change it; changes to the public page go live at once.
-// Sign-in: an emailed code, then a passkey or a code from an authenticator app
-// (backend/routes/partner-admin.js). A sample partner opens without signing
+// Sign-in (backend/routes/partner-admin.js): on a device that holds a passkey,
+// one button and the device's screen lock. Otherwise an emailed code, then a
+// passkey or a code from an authenticator app; afterwards the Admin home offers
+// to save a passkey on this device. The same SignIn runs on /partners/sign-in
+// with no partner, where the passkey or the email says which organization. A sample partner opens without signing
 // in, and its edits stay in this browser tab.
 const CONTACT = 'orgs@DeftBrain.com';
 const GROUPS = [
@@ -37,12 +40,21 @@ const post = (url, body) => fetch(url, { method: 'POST', headers: { 'Content-Typ
 const ERRORS = {
   wrong: 'That code didn’t match.', expired: 'That code has expired. Start again.', locked: 'Too many tries. Start again for a new code.',
   passkey: 'That passkey didn’t work. Try again.', no_passkey: 'This account uses an authenticator app.', origin: 'Sign in at deftbrain.com.',
+  unknown_passkey: 'That saved sign-in isn’t for an admin account any more. Sign in with your email instead.',
   not_configured: `Sign-in isn’t open yet. Email ${CONTACT}.`, send_failed: 'The email didn’t send. Try again in a moment.', email: 'Enter your work email address.',
 };
 
 // Can this browser use passkeys? (Every current browser can; very old ones can't.)
 const hasPasskeys = () => typeof window !== 'undefined' && Boolean(window.PublicKeyCredential);
 const passkeyError = e => (e && e.name === 'NotAllowedError' ? 'The passkey prompt closed before it finished. Try again.' : ERRORS.passkey);
+// This browser has used or saved a passkey on this device (not a phone or key),
+// so the Admin home needn't offer to save one.
+const HERE = 'db_admin_passkey_here';
+const markHere = response => { if (response && response.authenticatorAttachment === 'platform') try { localStorage.setItem(HERE, '1'); } catch (_) { /* private mode */ } };
+const savedHere = () => { try { return localStorage.getItem(HERE) === '1'; } catch (_) { return false; } };
+// Where a signed-in admin lands; a consortium admin's session also covers its members' pages.
+export const adminPath = id => `/for/${id}/admin`;
+const covers = (signedInId, pageId) => signedInId === pageId || String(pageId).startsWith(`${signedInId}/`);
 
 // The authenticator app's QR code and key, for setting it up.
 function AppEnroll({ enroll }) {
@@ -55,8 +67,10 @@ function AppEnroll({ enroll }) {
   );
 }
 
-function SignIn({ partner, onIn }) {
-  const [step, setStep] = useState('email'); // email | code | second
+export function SignIn({ partner, onIn }) {
+  const [step, setStep] = useState(() => (hasPasskeys() ? 'start' : 'email')); // start | email | code | choose | second
+  const [pid, setPid] = useState(partner ? partner.id : null); // the organization, once known
+  const [choices, setChoices] = useState([]);
   const [use, setUse] = useState('passkey'); // second step: passkey | app
   const [email, setEmail] = useState('');
   const [code, setCode] = useState('');
@@ -72,7 +86,7 @@ function SignIn({ partner, onIn }) {
   // Which second steps this account may use here: the ones it has, or, the first time, either.
   const canPasskey = hasPasskeys() && methods && (methods.passkey || isNew);
   const canApp = methods && (methods.app || isNew);
-  const restart = err => { setError(ERRORS[err] || ERRORS.wrong); if (err === 'expired' || err === 'locked') { setStep('email'); setCode(''); } };
+  const restart = err => { setError(ERRORS[err] || ERRORS.wrong); if (err === 'expired' || err === 'locked') { setStep('email'); setCode(''); setPid(partner ? partner.id : null); } };
 
   const passkey = async () => {
     const r = await post('/api/partner-admin/passkey/start', { ticket });
@@ -82,8 +96,22 @@ function SignIn({ partner, onIn }) {
     try { response = d.mode === 'signin' ? await startAuthentication({ optionsJSON: d.options }) : await startRegistration({ optionsJSON: d.options }); } catch (e) { return setError(passkeyError(e)); }
     const f = await post('/api/partner-admin/passkey/finish', { ticket, response });
     const fd = await f.json().catch(() => ({}));
-    if (f.ok) { onIn(fd.email); return 'in'; }
+    if (f.ok) { markHere(response); onIn(fd.partner); return 'in'; }
     return restart(fd.error);
+  };
+  // One button: the browser offers the passkeys it holds for this site.
+  const quick = async () => {
+    const r = await post('/api/partner-admin/quick/start', {});
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) return setError(ERRORS[d.error] || ERRORS.passkey);
+    let response;
+    try { response = await startAuthentication({ optionsJSON: d.options }); } catch (e) {
+      return setError(e && e.name === 'NotAllowedError' ? 'No saved sign-in came up. The first time on a device, use your email.' : ERRORS.passkey);
+    }
+    const f = await post('/api/partner-admin/quick/finish', { response });
+    const fd = await f.json().catch(() => ({}));
+    if (f.ok) { markHere(response); onIn(fd.partner); return 'in'; }
+    return setError(ERRORS[fd.error] || ERRORS.passkey);
   };
 
   // Return submits a code as soon as it has 6 digits; pasted codes like "123 456" keep all six.
@@ -93,13 +121,16 @@ function SignIn({ partner, onIn }) {
     if (busy) return;
     setBusy(true); setError('');
     try {
-      if (step === 'email') {
-        const r = await post('/api/partner-admin/start', { partner: partner.id, email });
+      if (step === 'start') {
+        if (await quick() === 'in') return;
+      } else if (step === 'email') {
+        const r = await post('/api/partner-admin/start', { partner: pid, email });
         if (r.ok) { setStep('code'); setCode(''); } else setError(ERRORS[(await r.json().catch(() => ({}))).error] || ERRORS.send_failed);
-      } else if (step === 'code') {
-        const r = await post('/api/partner-admin/code', { partner: partner.id, email, code });
+      } else if (step === 'code' || step === 'choose') {
+        const r = await post('/api/partner-admin/code', { partner: pid, email, code });
         const d = await r.json().catch(() => ({}));
-        if (r.ok) {
+        if (r.ok && d.choose) { setChoices(d.choose); setPid(d.choose[0].id); setStep('choose'); } else if (r.ok) {
+          setPid(d.partner);
           const m = d.methods || { passkey: false, app: !d.enroll };
           setTicket(d.ticket); setEnroll(d.enroll); setMethods(m); setCode('');
           setUse(hasPasskeys() && (m.passkey || (!m.passkey && !m.app)) ? 'passkey' : 'app');
@@ -110,30 +141,41 @@ function SignIn({ partner, onIn }) {
       } else {
         const r = await post('/api/partner-admin/app', { ticket, code });
         const d = await r.json().catch(() => ({}));
-        if (r.ok) { onIn(d.email); return; }
+        if (r.ok) { onIn(d.partner); return; }
         restart(d.error);
       }
     } catch (_) { setError('Something went wrong. Try again in a moment.'); }
     setBusy(false);
   };
   // Back goes to the email step (the later steps all start over from there).
-  const back = () => { setStep('email'); setCode(''); setTicket(null); setEnroll(null); setMethods(null); setError(''); };
+  const back = () => { setStep('email'); setCode(''); setTicket(null); setEnroll(null); setMethods(null); setError(''); setPid(partner ? partner.id : null); };
   const resend = async () => {
     if (busy) return;
     setBusy(true); setError(''); setCode('');
     try {
-      const r = await post('/api/partner-admin/start', { partner: partner.id, email });
+      const r = await post('/api/partner-admin/start', { partner: partner ? partner.id : null, email });
       setError(r.ok ? `We sent a new code to ${email}.` : ERRORS[(await r.json().catch(() => ({}))).error] || ERRORS.send_failed);
     } catch (_) { setError('Something went wrong. Try again in a moment.'); }
     setBusy(false);
     ref.current?.focus({ preventScroll: true });
   };
   const second = step === 'second';
-  const label = busy ? 'Checking…' : step === 'email' ? 'Email me a code' : step === 'code' ? 'Next'
+  const label = busy ? 'Checking…' : step === 'start' ? 'Sign in' : step === 'email' ? 'Email me a code' : step === 'code' || step === 'choose' ? 'Next'
     : use === 'passkey' ? (isNew ? 'Set up a passkey' : 'Sign in with your passkey') : 'Sign in';
 
   return (
     <form className="org-quote org-pricing-gate pa-signin" onSubmit={run}>
+      {step === 'start' && (
+        <p ref={ref} tabIndex={-1} className="org-quote-wide pa-passkey">Press Sign in. Your device asks for its screen lock — your fingerprint, face, PIN or password — and you’re in.</p>
+      )}
+      {step === 'choose' && (
+        <fieldset className="org-quote-wide pa-choose">
+          <legend>Which organization?</legend>
+          {choices.map((org, i) => (
+            <label key={org.id}><input ref={i === 0 ? ref : undefined} type="radio" name="pa-org" value={org.id} checked={pid === org.id} onChange={() => setPid(org.id)} /> {org.name}</label>
+          ))}
+        </fieldset>
+      )}
       {step === 'email' && (
         <label className="org-quote-wide">Your work email
           <input ref={ref} type="email" autoComplete="username" value={email} onChange={e => setEmail(e.target.value)} />
@@ -147,7 +189,7 @@ function SignIn({ partner, onIn }) {
       {second && use === 'passkey' && (
         <p ref={ref} tabIndex={-1} className="org-quote-wide pa-passkey">
           {isNew
-            ? 'First time here: set up a passkey. Your device saves it and asks for its screen lock — your fingerprint, face, PIN or password — each time you sign in. Nothing to type or remember.'
+            ? 'Last step: save your sign-in to this device. Next time you just press Sign in and use your fingerprint, face, PIN or password. Nothing to type or remember.'
             : 'Your device will ask for its screen lock — your fingerprint, face, PIN or password. If your passkey is on your phone, choose the option to use a phone and scan the code it shows.'}
         </p>
       )}
@@ -161,16 +203,17 @@ function SignIn({ partner, onIn }) {
         <p className="org-quote-wide">This account signs in with a passkey, and this browser can’t use one. Try an up-to-date browser, or email {CONTACT}.</p>
       )}
       <div className="org-quote-wide org-quote-send">
-        <button type="submit" className="org-btn org-btn-primary" disabled={busy || (step === 'email' ? !email.trim() : (step === 'code' || use === 'app') ? code.length !== 6 : !canPasskey)}>
+        <button type="submit" className="org-btn org-btn-primary" disabled={busy || (step === 'start' || step === 'choose' ? false : step === 'email' ? !email.trim() : (step === 'code' || use === 'app') ? code.length !== 6 : !canPasskey)}>
           {label}
         </button>
-        {step !== 'email' && <button type="button" className="org-btn org-btn-outline" onClick={back} disabled={busy}>Back</button>}
+        {step !== 'email' && step !== 'start' && <button type="button" className="org-btn org-btn-outline" onClick={back} disabled={busy}>Back</button>}
         {step === 'code' && <button type="button" className="org-pricing-signout" onClick={resend} disabled={busy}>Send a new code</button>}
         <span role="status">{error}</span>
       </div>
-      {second && use === 'passkey' && canApp && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setUse('app'); setError(''); }}>{isNew ? 'Use an authenticator app instead' : 'Use your authenticator app instead'}</button></p>}
+      {step === 'start' && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setStep('email'); setError(''); }}>First time on this device? Sign in with your email</button></p>}
+      {second && use === 'passkey' && canApp && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setUse('app'); setError(''); }}>{isNew ? 'My device can’t do this' : 'Use your authenticator app instead'}</button></p>}
       {second && use === 'app' && canPasskey && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setUse('passkey'); setCode(''); setError(''); }}>{isNew ? 'Set up a passkey instead' : 'Use your passkey instead'}</button></p>}
-      {step === 'email' && <p className="org-quote-wide org-price-small">Only addresses we’ve added for {partner.name} can sign in. Need access, or lost your phone? Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>}
+      {(step === 'email' || step === 'start') && <p className="org-quote-wide org-price-small">Only addresses we’ve added {partner ? `for ${partner.name} ` : ''}can sign in. Need access, or lost your phone? Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>}
     </form>
   );
 }
@@ -182,6 +225,7 @@ function SignInMethods({ methods, onChange }) {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
+  const [here, setHere] = useState(savedHere);
   const codeRef = useRef(null);
   useEffect(() => { if (enroll) setTimeout(() => codeRef.current?.focus(), 120); }, [enroll]);
   if (!methods) return null;
@@ -192,10 +236,13 @@ function SignInMethods({ methods, onChange }) {
       const s = await call('/api/partner-admin/backup/passkey/start', {});
       if (!s.ok) { setNote(s.d.error === 'signed_out' ? 'You’ve been signed out. Sign in again.' : 'That didn’t work. Try again.'); return; }
       let response;
-      try { response = await startRegistration({ optionsJSON: s.d.options }); } catch (e) { setNote(e && e.name === 'InvalidStateError' ? 'This device already has your passkey.' : passkeyError(e)); return; }
+      try { response = await startRegistration({ optionsJSON: s.d.options }); } catch (e) {
+        if (e && e.name === 'InvalidStateError') { try { localStorage.setItem(HERE, '1'); } catch (_) { /* private mode */ } setHere(true); setNote('This device already has your sign-in saved.'); return; }
+        setNote(passkeyError(e)); return;
+      }
       const f = await call('/api/partner-admin/backup/passkey/finish', { response });
-      setNote(f.ok ? 'Passkey added.' : 'That passkey didn’t work. Try again.');
-      if (f.ok) onChange();
+      setNote(f.ok ? 'Saved. Next time on this device, just press Sign in.' : 'That passkey didn’t work. Try again.');
+      if (f.ok) { markHere(response); setHere(savedHere()); onChange(); }
     } catch (_) { setNote('Something went wrong. Try again in a moment.'); } finally { setBusy(false); }
   };
   const startApp = async () => {
@@ -216,7 +263,13 @@ function SignInMethods({ methods, onChange }) {
   return (
     <section className="pa-group pa-methods" aria-labelledby="pa-methods">
       <h2 id="pa-methods">How you sign in</h2>
-      <p>After the emailed code, you use {have || 'a second step'}.{(methods.passkeys ? 0 : 1) + (methods.app ? 0 : 1) === 1 ? ' Adding a second way in means a lost phone or computer won’t lock you out.' : ''}</p>
+      {hasPasskeys() && !here && !enroll && (
+        <p className="pa-edit-row">
+          <button type="button" className="org-btn org-btn-primary" onClick={addPasskey} disabled={busy}>Save sign-in to this device</button>
+          <span className="pa-edit-note">Next time here, just press Sign in and use your fingerprint, face, PIN or password.</span>
+        </p>
+      )}
+      <p>You sign in with {have || 'an emailed code'}.{(methods.passkeys ? 0 : 1) + (methods.app ? 0 : 1) === 1 ? ' Adding a second way in means a lost phone or computer won’t lock you out.' : ''}</p>
       {enroll ? (
         <form className="org-quote pa-signin" onSubmit={confirmApp}>
           <AppEnroll enroll={enroll} />
@@ -230,8 +283,8 @@ function SignInMethods({ methods, onChange }) {
         </form>
       ) : (
         <p className="pa-edit-row">
-          {hasPasskeys() && <button type="button" className="org-btn org-btn-outline" onClick={addPasskey} disabled={busy}>{methods.passkeys ? 'Add a passkey on another device' : 'Add a passkey'}</button>}
-          {!methods.app && <button type="button" className="org-btn org-btn-outline" onClick={startApp} disabled={busy}>Add an authenticator app as a backup</button>}
+          {hasPasskeys() && here && <button type="button" className="org-btn org-btn-outline" onClick={addPasskey} disabled={busy}>Add a passkey on another device</button>}
+          {!methods.app && <button type="button" className="org-pricing-signout" onClick={startApp} disabled={busy}>Add an authenticator app as a backup</button>}
         </p>
       )}
       <p role="status" className="pe-status">{note}</p>
@@ -262,8 +315,10 @@ export default function PartnerAdmin({ allTools = [] }) {
   const [who, setWho] = useState(sample ? 'sample' : null); // null = checking, '' = signed out, email
   const [methods, setMethods] = useState(null);
   const [items, setItems] = useState(() => (sample ? readSampleEdits(partnerId) : {}));
+  const [versions, setVersions] = useState({}); // item → { version, by, at }: what an edit starts from
   const [editing, setEditing] = useState(false);
   const headRef = useRef(null);
+  const navigate = useNavigate();
 
   useDocumentHead({ title: base0 ? `${base0.name} — ${item ? ITEM_TITLES[item] || 'Admin' : 'Admin'}` : 'Page not found', description: 'Administrator pages', canonicalPath: `/for/${partnerId}/admin${item ? `/${item}` : ''}` });
   useNoindex();
@@ -279,6 +334,7 @@ export default function PartnerAdmin({ allTools = [] }) {
     if (!r || !r.ok) { setWho(''); return; }
     const d = await r.json();
     setItems(Object.fromEntries(Object.entries(d.items || {}).map(([k, v]) => [k, v.data])));
+    setVersions(d.versions || {});
     const me = await fetch(`/api/partner-admin/me?partner=${encodeURIComponent(partnerId)}`, { credentials: 'same-origin' }).then(x => (x.ok ? x.json() : {}), () => ({}));
     setWho(me.email || 'signed in');
     setMethods(me.methods || null);
@@ -303,19 +359,26 @@ export default function PartnerAdmin({ allTools = [] }) {
   };
   const focusHead = () => setTimeout(() => { headRef.current?.scrollIntoView({ block: 'start' }); headRef.current?.focus({ preventScroll: true }); }, 120);
   const after = next => { setItems(next); setEditing(false); focusHead(); };
+  const startVer = versions[item] ? versions[item].version : 0;
+  const saved = version => setVersions(v => ({ ...v, [item]: { version, by: who, at: new Date().toISOString() } }));
+  // Someone else at the organization saved this item after this page loaded it.
+  const conflict = d => `${d.by || 'Someone'} saved a change to this ${d.at ? `at ${new Date(d.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })} ` : ''}while you were editing. Copy anything you want to keep, reload the page to see their version, then make your change again.`;
   const save = async data => {
     if (sample) { const next = { ...items, [item]: data }; writeSampleEdits(partnerId, next); after(next); return { ok: true }; }
-    const r = await fetch(`/api/partner-admin/content/${item}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ partner: partnerId, data }) }).catch(() => null);
+    const r = await fetch(`/api/partner-admin/content/${item}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: JSON.stringify({ partner: partnerId, data, base: startVer }) }).catch(() => null);
     const d = r ? await r.json().catch(() => ({})) : {};
-    if (r && r.ok) { after({ ...items, [item]: d.data }); return { ok: true }; }
+    if (r && r.ok) { saved(d.version); after({ ...items, [item]: d.data }); return { ok: true }; }
+    if (r && r.status === 409) return { ok: false, message: conflict(d) };
     if (r && r.status === 401) { setWho(''); return { ok: false, message: 'You’ve been signed out. Sign in again; nothing was saved.' }; }
     return { ok: false, message: d.detail ? `Not saved: ${d.detail.replace(/^\w+: /, '')}.` : 'Not saved. Try again in a moment.' };
   };
   const reset = async () => {
     const next = { ...items }; delete next[item];
     if (sample) { writeSampleEdits(partnerId, next); after(next); return; }
-    const r = await fetch(`/api/partner-admin/content/${item}?partner=${encodeURIComponent(partnerId)}`, { method: 'DELETE', credentials: 'same-origin' }).catch(() => null);
-    if (r && r.ok) after(next);
+    const r = await fetch(`/api/partner-admin/content/${item}?partner=${encodeURIComponent(partnerId)}&base=${startVer}`, { method: 'DELETE', credentials: 'same-origin' }).catch(() => null);
+    const d = r ? await r.json().catch(() => ({})) : {};
+    if (r && r.ok) { saved(d.version); after(next); return { ok: true }; }
+    return { ok: false, message: r && r.status === 409 ? conflict(d) : 'Not changed. Try again in a moment.' };
   };
   const signOut = async () => {
     await post('/api/partner-admin/signout', {}).catch(() => {});
@@ -331,7 +394,7 @@ export default function PartnerAdmin({ allTools = [] }) {
         {item && signedIn && <p className="pa-crumb"><Link className="org-text-link" to={base}>← Admin</Link></p>}
         <h1 ref={headRef} tabIndex={-1}>{item && signedIn ? ITEM_TITLES[item] : `${partner.name} admin`}</h1>
         {who === null ? <p className="partner-intro" role="status">Checking…</p>
-          : !signedIn ? <SignIn partner={partner} onIn={() => { load(); focusHead(); }} />
+          : !signedIn ? <SignIn partner={partner} onIn={pid => { if (!pid || covers(pid, partnerId)) { load(); focusHead(); } else navigate(adminPath(pid)); }} />
             : item ? (
               <>
                 {editing
@@ -342,6 +405,7 @@ export default function PartnerAdmin({ allTools = [] }) {
                         <p className="pa-edit-row">
                           <button type="button" className="org-btn org-btn-primary" onClick={() => setEditing(true)}>Edit</button>
                           <span className="pa-edit-note">{items[item] ? 'Your version' : 'DeftBrain’s default'}{EDITABLE.items[item].public ? ' · changes show on your page at once' : ''}</span>
+                          {versions[item] && versions[item].by && <span className="pa-edit-note">Last changed by {versions[item].by} on {new Date(versions[item].at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</span>}
                         </p>
                       )}
                       {items[item] && <Chosen item={item} data={items[item]} />}

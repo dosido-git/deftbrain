@@ -55,7 +55,7 @@ export default function PartnerPage({ allTools = [] }) {
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
 
       <section className="org-shell partner-main">
-        {partner.sample && <p className="partner-sample">Sample page — the organization and phone number are fictional.</p>}
+        {partner.sample && <p className="partner-sample">Sample page — the organization and phone number are fictional. <Link to="/partners/examples">What else a partner gets →</Link></p>}
         {partner.parentId && <p className="partner-edition">Part of {partner.edition}</p>}
         <h1>{partner.packageTitle}</h1>
         <p className="partner-intro">{partner.intro}</p>

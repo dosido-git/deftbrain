@@ -116,6 +116,21 @@ async function save(partnerId, item, data, by) {
   return version;
 }
 
+// The newest version, kept or reset (a reset leaves no partner_content row).
+// shortcut: check-then-save is not atomic; two saves in the same instant both
+// land (history keeps both). Fine for a few admins per organization.
+async function latest(partnerId, item) {
+  const r = await q('SELECT version, updated_by, updated_at FROM partner_content_history WHERE partner_id = $1 AND item = $2 ORDER BY version DESC LIMIT 1', [partnerId, item]);
+  return r.rows[0] || null;
+}
+
+// The same for every item, for the Admin page: what an editor starts from.
+async function latestAll(partnerId) {
+  const r = await q(`SELECT DISTINCT ON (item) item, version, updated_by, updated_at FROM partner_content_history
+    WHERE partner_id = $1 ORDER BY item, version DESC`, [partnerId]);
+  return Object.fromEntries(r.rows.map(x => [x.item, { version: x.version, by: x.updated_by, at: x.updated_at }]));
+}
+
 async function history(partnerId, item) {
   const r = await q('SELECT version, data, updated_by, updated_at FROM partner_content_history WHERE partner_id = $1 AND item = $2 ORDER BY version DESC LIMIT 50', [partnerId, item]);
   return r.rows;
@@ -128,4 +143,4 @@ async function restore(partnerId, item, version, by) {
   return save(partnerId, item, r.rows[0].data, by);
 }
 
-module.exports = { clean, readAll, save, history, restore, linkOk, EDITABLE };
+module.exports = { clean, readAll, save, latest, latestAll, history, restore, linkOk, EDITABLE };

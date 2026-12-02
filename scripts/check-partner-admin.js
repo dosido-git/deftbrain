@@ -125,6 +125,36 @@ process.env.PRICING_CODE_SECRET = process.env.PRICING_CODE_SECRET || 'test-secre
   const addOpts = await A.addPasskeyStart(aReq, rp);
   assert.deepStrictEqual(await A.addPasskeyFinish(aReq, authenticator().register(addOpts.options, rp), rp), { ok: true });
   assert.deepStrictEqual(await A.addPasskeyFinish(aReq, {}, rp), { error: 'expired' });
+  // Passkey alone (no email): the passkey names Bob and his organization, and
+  // a challenge answers once.
+  const q1 = await A.quickStart(rp);
+  const qIn = await A.quickFinish(dev.sign(q1.options.challenge, rp), rp);
+  assert.ok(qIn.session && qIn.partnerId === 'acme' && qIn.email === 'bob@acme.org');
+  assert.deepStrictEqual(await A.quickFinish(dev.sign(q1.options.challenge, rp), rp), { error: 'passkey' });
+  assert.deepStrictEqual(await A.quickFinish(authenticator().sign((await A.quickStart(rp)).options.challenge, rp), rp), { error: 'unknown_passkey' });
+  assert.deepStrictEqual(await A.quickFinish(dev.sign((await A.quickStart(rp)).options.challenge, { ...rp, origin: 'https://evil.example' }), rp), { error: 'passkey' });
+
+  // No organization named: one admin goes straight on; two get a choice
+  // after the right code, and the same code then signs in to the one chosen.
+  await A.addAdmin('beta', 'cat@acme.org');
+  const c1 = await A.startSignIn(null, 'cat@acme.org');
+  const cOne = await A.checkEmailCode(null, 'cat@acme.org', c1.code);
+  assert.ok(cOne.ticket && cOne.partner === 'beta');
+  await A.addAdmin('acme', 'cat@acme.org');
+  assert.strictEqual(await A.startSignIn(null, 'nobody@acme.org'), null);
+  const c2 = await A.startSignIn(null, 'cat@acme.org');
+  assert.deepStrictEqual(c2.partnerIds, ['acme', 'beta']);
+  assert.deepStrictEqual(await A.checkEmailCode(null, 'cat@acme.org', c2.code === '000000' ? '111111' : '000000'), { error: 'wrong' });
+  assert.deepStrictEqual(await A.checkEmailCode(null, 'cat@acme.org', c2.code), { choose: ['acme', 'beta'] });
+  const cPick = await A.checkEmailCode('beta', 'cat@acme.org', c2.code);
+  assert.ok(cPick.ticket && cPick.partner === 'beta');
+  assert.deepStrictEqual(await A.checkEmailCode('acme', 'cat@acme.org', c2.code), { error: 'expired' });
+
+  // Versions an editor starts from, resets included.
+  assert.strictEqual((await C.latest('acme', 'help-line')).version, 3);
+  assert.strictEqual((await C.latestAll('acme'))['help-line'].version, 3);
+  assert.strictEqual(await C.latest('acme', 'cards'), null);
+
   // The owner's reset clears both.
   await A.resetAppCode('acme', 'bob@acme.org');
   assert.deepStrictEqual((await signIn('acme', 'bob@acme.org')).methods, { passkey: false, app: false });

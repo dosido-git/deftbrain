@@ -2,8 +2,10 @@
 // backend/lib/partnerAdmin.js (sign-in: emailed code, then a passkey or an
 // authenticator app) and backend/lib/partnerContent.js (what can be edited and the checks).
 //
-//   POST   /api/partner-admin/start        { partner, email }  → emails a code
-//   POST   /api/partner-admin/code         { partner, email, code } → { ticket, methods, enroll? }
+//   POST   /api/partner-admin/start        { partner?, email }  → emails a code
+//   POST   /api/partner-admin/code         { partner?, email, code } → { ticket, partner, methods, enroll? }
+//                                           or, with no partner and several, { choose: [{ id, name }] }
+//   POST   /api/partner-admin/quick/start | finish { response } → passkey alone → session cookie
 //   POST   /api/partner-admin/app          { ticket, code } → session cookie
 //   POST   /api/partner-admin/passkey/start  { ticket } → { mode: signin|setup, options }
 //   POST   /api/partner-admin/passkey/finish { ticket, response } → session cookie
@@ -11,9 +13,10 @@
 //   POST   /api/partner-admin/backup/app/start | finish { code }          (signed in)
 //   GET    /api/partner-admin/me?partner=  → { email, methods } or 401
 //   POST   /api/partner-admin/signout
-//   GET    /api/partner-admin/content?partner=        → every saved item (signed in)
-//   PUT    /api/partner-admin/content/:item { partner, data } → saves, live at once
-//   DELETE /api/partner-admin/content/:item?partner=  → back to DeftBrain's default
+//   GET    /api/partner-admin/content?partner=        → every saved item + latest versions (signed in)
+//   PUT    /api/partner-admin/content/:item { partner, data, base? } → saves, live at once
+//   DELETE /api/partner-admin/content/:item?partner=&base=  → back to DeftBrain's default
+//          base = the version the editor started from; a newer one → 409 { by, at }
 //   GET    /api/partner-content?partner=   → public items only (no sign-in)
 const express = require('express');
 const { rateLimit } = require('../lib/rateLimiter');
@@ -45,17 +48,22 @@ function mail(to, subject, text, replyTo) {
   }).then(r => r.ok, () => false);
 }
 
+// No partner: the /partners/sign-in page, where the address says which organization.
+const nameOf = id => (resolvePartner(id) || {}).name || id;
 router.post('/partner-admin/start', rateLimit(START_LIMITS, 'padmin-start:'), async (req, res) => {
   res.set('Cache-Control', 'no-store');
-  const partner = partnerOf(req.body && req.body.partner);
+  const named = req.body && req.body.partner;
+  const partner = named ? partnerOf(named) : null;
   const email = A.normEmail(req.body && req.body.email);
-  if (!partner || !A.EMAIL_RE.test(email)) return res.status(400).json({ error: 'email' });
+  if ((named && !partner) || !A.EMAIL_RE.test(email)) return res.status(400).json({ error: 'email' });
   if (!process.env.RESEND_API_KEY) return res.status(503).json({ error: 'not_configured' });
   try {
-    const got = await A.startSignIn(partner.id, email);
+    const got = await A.startSignIn(partner ? partner.id : null, email);
     if (got) {
+      const ids = partner ? [partner.id] : got.partnerIds;
+      const whose = ids.length === 1 ? `${nameOf(ids[0])}'s` : 'your';
       const sent = await mail(email, `Your DeftBrain sign-in code: ${got.code}`,
-        `Your code to sign in to ${partner.name}'s DeftBrain admin is:\n\n    ${got.code}\n\nIt works for 10 minutes. If you didn't ask for it, you can ignore this email.\n\nDeftBrain · deftbrain.com`);
+        `Your code to sign in to ${whose} DeftBrain admin is:\n\n    ${got.code}\n\nIt works for 10 minutes. If you didn't ask for it, you can ignore this email.\n\nDeftBrain · deftbrain.com`);
       if (!sent) return res.status(502).json({ error: 'send_failed' });
     }
     logMetric('partner_admin_start', { known: Boolean(got) });
@@ -66,11 +74,13 @@ router.post('/partner-admin/start', rateLimit(START_LIMITS, 'padmin-start:'), as
 
 router.post('/partner-admin/code', rateLimit(STEP_LIMITS, 'padmin-code:'), async (req, res) => {
   res.set('Cache-Control', 'no-store');
-  const partner = partnerOf(req.body && req.body.partner);
-  if (!partner) return res.status(400).json({ error: 'partner' });
+  const named = req.body && req.body.partner;
+  const partner = named ? partnerOf(named) : null;
+  if (named && !partner) return res.status(400).json({ error: 'partner' });
   try {
-    const r = await A.checkEmailCode(partner.id, req.body.email, req.body.code);
+    const r = await A.checkEmailCode(partner ? partner.id : null, req.body.email, req.body.code);
     if (r.error) return res.status(401).json({ error: r.error });
+    if (r.choose) return res.json({ choose: r.choose.map(id => ({ id, name: nameOf(id) })) });
     return res.json(r);
   } catch (err) { return fail(res, err, 'code'); }
 });
@@ -117,6 +127,19 @@ router.post('/partner-admin/passkey/finish', rateLimit(STEP_LIMITS, 'padmin-pk:'
   } catch (err) { return fail(res, err, 'passkey/finish'); }
 });
 
+// Passkey alone: no email, no organization named.
+router.post('/partner-admin/quick/:step', rateLimit(STEP_LIMITS, 'padmin-quick:'), async (req, res) => {
+  res.set('Cache-Control', 'no-store');
+  const rp = rpOf(req);
+  if (!rp) return res.status(400).json({ error: 'origin' });
+  try {
+    if (req.params.step === 'start') return res.json(await A.quickStart(rp));
+    if (req.params.step !== 'finish') return res.status(404).json({ error: 'not_found' });
+    const r = await A.quickFinish(req.body && req.body.response, rp);
+    return r.error ? res.status(401).json(r) : signedIn(res, r);
+  } catch (err) { return fail(res, err, 'quick'); }
+});
+
 // A second way in, added while signed in (a passkey, or the app as a backup).
 const BACKUP = {
   'passkey/start': (req, rp) => A.addPasskeyStart(req, rp),
@@ -159,7 +182,7 @@ router.get('/partner-admin/content', rateLimit(EDIT_LIMITS, 'padmin-read:'), asy
   try {
     const s = await A.sessionOf(req);
     if (!partner || !A.covers(s, partner.id)) return res.status(401).json({ error: 'signed_out' });
-    return res.json({ items: await C.readAll(partner.id) });
+    return res.json({ items: await C.readAll(partner.id), versions: await C.latestAll(partner.id) });
   } catch (err) { return fail(res, err, 'read'); }
 });
 
@@ -176,6 +199,12 @@ async function change(req, res, data) {
   if (!C.EDITABLE[item]) return res.status(404).json({ error: 'item' });
   const s = await A.sessionOf(req);
   if (!partner || !A.covers(s, partner.id)) return res.status(401).json({ error: 'signed_out' });
+  // Someone else saved since this editor opened the item: say who, save nothing.
+  const base = (req.body && req.body.base) ?? req.query.base;
+  if (base !== undefined) {
+    const latest = await C.latest(partner.id, item);
+    if (latest && latest.version > Number(base)) return res.status(409).json({ error: 'conflict', by: latest.updated_by, at: latest.updated_at });
+  }
   let clean = null;
   if (data !== null) {
     const r = C.clean(item, data, { allowedHosts: await allowedHosts(partner) });

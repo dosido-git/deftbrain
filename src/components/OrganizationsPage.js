@@ -168,7 +168,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-hero org-shell">
         <div className="org-kicker">DEFTBRAIN FOR ORGANIZATIONS</div>
         <h1>Practical guidance for the people you serve, wherever they seek direction.</h1>
-        <div className="org-actions"><span>No AI expertise required.</span></div>
+        <div className="org-actions"><span>No AI expertise required.</span><a className="org-text-link" href="/for/example-cu">See a sample organization’s page →</a></div>
         <div className="org-moments" aria-label="Examples of everyday questions">
           {MOMENTS.map((m,i) => <div key={m} className={`org-moment m${i+1}`}>“{m}”</div>)}
         </div>

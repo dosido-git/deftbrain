@@ -75,6 +75,11 @@ export default function PartnerEdit({ item, initial, allTools = [], onSave, onRe
     if (!r.ok) setTimeout(() => statusRef.current?.focus(), 50);
   };
 
+  const resetIt = async () => {
+    const r = await onReset();
+    if (r && !r.ok) { setStatus({ state: 'error', message: r.message }); setTimeout(() => statusRef.current?.focus(), 50); }
+  };
+
   return (
     <form ref={formRef} className="pe-form" onSubmit={submit}>
       {spec.fields.map(f => {
@@ -95,7 +100,7 @@ export default function PartnerEdit({ item, initial, allTools = [], onSave, onRe
       <div className="pe-actions">
         <button type="submit" className="org-btn org-btn-primary" disabled={status.state === 'saving'}>{status.state === 'saving' ? 'Saving…' : 'Save'}</button>
         <button type="button" className="org-btn org-btn-outline" onClick={onCancel}>Cancel</button>
-        {canReset && <button type="button" className="org-pricing-signout" onClick={onReset}>Go back to DeftBrain’s default</button>}
+        {canReset && <button type="button" className="org-pricing-signout" onClick={resetIt}>Go back to DeftBrain’s default</button>}
       </div>
       <p ref={statusRef} tabIndex={-1} className="pe-status" role="status">{status.state === 'error' && status.message}</p>
     </form>

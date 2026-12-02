@@ -4,16 +4,16 @@
   "lastmod": "2026-12-01"
  },
  "static:about": {
-  "hash": "3a7f851d6a5b23411c52c8ec8406a6c7f6d09402",
-  "lastmod": "2026-11-28"
+  "hash": "ac45059732e470fb19b39eb254c1b15b0f835ebd",
+  "lastmod": "2026-12-02"
  },
  "static:privacy": {
-  "hash": "0185c0955319bd14694b3c6130c6e27b15340719",
-  "lastmod": "2026-12-01"
+  "hash": "fd16cdcd257a7bcb58ac81b5256cd6e57ed69edd",
+  "lastmod": "2026-12-02"
  },
  "static:terms": {
-  "hash": "7454798bb3c452aa5311242667188aee935bcf7f",
-  "lastmod": "2026-11-28"
+  "hash": "6144618e73732b2dbff3a9d96481593cbf20705f",
+  "lastmod": "2026-12-02"
  },
  "tool:AlternatePath": {
   "hash": "7f13b9938d31ecb49342da8bdeccef395a2fcf89",
@@ -248,8 +248,8 @@
   "lastmod": "2026-10-06"
  },
  "static:organizations": {
-  "hash": "b9012a165fecc9a6800dea3c6a28feda07e4a43d",
-  "lastmod": "2026-12-01"
+  "hash": "ca7ae975cd80b561d4540af465bc37e948b2a447",
+  "lastmod": "2026-12-02"
  },
  "tool:ContractDecoder": {
   "hash": "fc32afe09ed738cad0478183db8d247e3ce22396",
@@ -584,8 +584,8 @@
   "lastmod": "2026-11-28"
  },
  "static:contact": {
-  "hash": "7961d5a912955d9513e7af61be6e25810b3fedee",
-  "lastmod": "2026-11-28"
+  "hash": "2d6665f9ffd90d1ce538a1ace79e42b9a45c9ea0",
+  "lastmod": "2026-12-02"
  },
  "category:ideas-diversions": {
   "hash": "31bd0c9817dcb7ad721b87000ea496c0fcb5565f",

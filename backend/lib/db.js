@@ -87,6 +87,10 @@ CREATE TABLE IF NOT EXISTS admin_passkeys (
 ALTER TABLE admin_tickets ADD COLUMN IF NOT EXISTS challenge TEXT;
 ALTER TABLE admin_sessions ADD COLUMN IF NOT EXISTS challenge TEXT;
 ALTER TABLE admin_sessions ADD COLUMN IF NOT EXISTS pending_secret TEXT;
+CREATE TABLE IF NOT EXISTS admin_challenges (
+  challenge TEXT PRIMARY KEY,
+  expires_at TIMESTAMPTZ NOT NULL
+);
 `;
 
 async function q(text, params) {

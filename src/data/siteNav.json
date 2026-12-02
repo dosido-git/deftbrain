@@ -53,6 +53,10 @@
       "href": "/partners"
     },
     {
+      "label": "Organization Sign-in",
+      "href": "/partners/sign-in"
+    },
+    {
       "label": "About",
       "href": "/about"
     },

@@ -19,6 +19,7 @@ import SharedResult from './components/SharedResult';
 import AllToolsPage from './components/AllToolsPage';
 import WaitNotice from './components/WaitNotice';
 import OrganizationsPage from './components/OrganizationsPage';
+import PartnerSignIn from './components/PartnerSignIn';
 import OrgPricingPage from './components/OrgPricingPage';
 import PartnerReportPage from './components/PartnerReportPage';
 import PartnerPage from './components/PartnerPage';
@@ -73,6 +74,7 @@ export default function App() {
                 <Route path="/for/:partnerId/:memberId/admin/:item" element={<PartnerAdmin allTools={tools} />} />
                 <Route path="/partners" element={<PartnerCenter allTools={tools} />} />
                 <Route path="/partners/report" element={<PartnerReportPage />} />
+                <Route path="/partners/sign-in" element={<PartnerSignIn />} />
                 <Route path="/partners/examples" element={<PartnerExamples allTools={tools} />} />
                 <Route path="/partners/choose-tools" element={<ChooseTools allTools={tools} />} />
                 <Route path="/partners/:section" element={<PartnerCenter allTools={tools} />} />

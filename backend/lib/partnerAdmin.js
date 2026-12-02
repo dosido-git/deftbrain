@@ -1,7 +1,9 @@
 /* global BigInt, globalThis */
 // Organization admin sign-in (owner, 2026-11-30): an emailed 6-digit code, then
 // a passkey (WebAuthn, since 2026-12-01) or a code from an authenticator app
-// (TOTP, RFC 6238). The first sign-in sets up one of the two; the other can be
+// (TOTP, RFC 6238). Since 2026-12-02 a device that already holds a passkey
+// signs in with the passkey alone (quickStart/quickFinish): the browser offers
+// the saved passkey, and the passkey says which admin and organization it is. The first sign-in sets up one of the two; the other can be
 // added as a backup only while signed in, so an emailed code alone never adds a
 // way in to an account that already has one. No passwords. Admins are added by
 // the owner (scripts/partner-admins.js).
@@ -112,21 +114,49 @@ async function listAdmins(partnerId) {
   return r.rows;
 }
 
+// Every organization this address is an admin of (the /partners/sign-in page,
+// where nobody has said which organization).
+async function adminsByEmail(email) {
+  return (await q('SELECT * FROM partner_admins WHERE email = $1 ORDER BY partner_id', [normEmail(email)])).rows;
+}
+
 // ── Step 1: emailed code ────────────────────────────────────────────────────
 // Returns the code to email, or null when there is no such admin (the caller
 // answers the same either way, so nobody can test which emails are admins).
+// With no partnerId, one code goes to every organization the address is an
+// admin of; checkEmailCode then asks which one.
 async function startSignIn(partnerId, email) {
-  const admin = await findAdmin(partnerId, email);
-  if (!admin) return null;
+  const admins = partnerId ? [await findAdmin(partnerId, email)].filter(Boolean) : await adminsByEmail(email);
+  if (!admins.length) return null;
   const code = String(crypto.randomInt(0, 1e6)).padStart(6, '0');
-  await q('DELETE FROM admin_codes WHERE admin_id = $1', [admin.id]);
-  await q(`INSERT INTO admin_codes (admin_id, code_hash, expires_at) VALUES ($1, $2, now() + interval '${CODE_MIN} minutes')`, [admin.id, sha(`${admin.id}:${code}`)]);
-  return { code, admin };
+  for (const admin of admins) {
+    await q('DELETE FROM admin_codes WHERE admin_id = $1', [admin.id]);
+    await q(`INSERT INTO admin_codes (admin_id, code_hash, expires_at) VALUES ($1, $2, now() + interval '${CODE_MIN} minutes')`, [admin.id, sha(`${admin.id}:${code}`)]);
+  }
+  return { code, admin: admins[0], partnerIds: admins.map(a => a.partner_id) };
 }
 
 // Checks the emailed code; on success a short ticket for the app step, plus,
 // the first time, a new secret to add to the authenticator app.
 async function checkEmailCode(partnerId, email, code) {
+  if (!partnerId) {
+    // No organization named: one admin goes straight on; several get a choice,
+    // shown only once the code is right, and the code stays usable for it.
+    const admins = await adminsByEmail(email);
+    if (admins.length === 1) return checkEmailCode(admins[0].partner_id, email, code);
+    if (!admins.length) return { error: 'wrong' };
+    const first = admins[0];
+    const r = await q('SELECT * FROM admin_codes WHERE admin_id = $1 AND expires_at > now()', [first.id]);
+    const row = r.rows[0];
+    if (!row) return { error: 'expired' };
+    if (row.attempts >= MAX_ATTEMPTS) return { error: 'locked' };
+    const given = sha(`${first.id}:${String(code || '').replace(/\s/g, '')}`);
+    if (!crypto.timingSafeEqual(Buffer.from(given), Buffer.from(row.code_hash))) {
+      await q('UPDATE admin_codes SET attempts = attempts + 1 WHERE admin_id = ANY($1)', [admins.map(a => a.id)]);
+      return { error: 'wrong' };
+    }
+    return { choose: admins.map(a => a.partner_id) };
+  }
   const admin = await findAdmin(partnerId, email);
   if (!admin) return { error: 'wrong' };
   const r = await q('SELECT * FROM admin_codes WHERE admin_id = $1 AND expires_at > now()', [admin.id]);
@@ -138,7 +168,8 @@ async function checkEmailCode(partnerId, email, code) {
     await q('UPDATE admin_codes SET attempts = attempts + 1 WHERE id = $1', [row.id]);
     return { error: 'wrong' };
   }
-  await q('DELETE FROM admin_codes WHERE admin_id = $1', [admin.id]);
+  // Used: gone for every organization it was sent for.
+  await q('DELETE FROM admin_codes WHERE admin_id IN (SELECT id FROM partner_admins WHERE email = $1)', [admin.email]);
   const t = token();
   const m = await methodsOf(admin.id);
   // Only an account with neither method may set one up here (see the top).
@@ -148,6 +179,7 @@ async function checkEmailCode(partnerId, email, code) {
   const label = encodeURIComponent(`${ISSUER}:${admin.email}`);
   return {
     ticket: t,
+    partner: admin.partner_id,
     methods: { passkey: m.passkeys > 0, app: m.app },
     enroll: pending ? { secret: pending, uri: `otpauth://totp/${label}?secret=${pending}&issuer=${ISSUER}&algorithm=SHA1&digits=6&period=30` } : null,
   };
@@ -182,13 +214,16 @@ async function checkAppCode(ticket, code) {
 // rp = { rpID, origin }, from the route (the site's own origin only).
 const passkeysOf = async adminId => (await q('SELECT * FROM admin_passkeys WHERE admin_id = $1', [adminId])).rows;
 const asDescriptor = p => ({ id: p.cred_id, transports: p.transports ? p.transports.split(',') : undefined });
-function registrationOptions(adminId, email, existing, rp) {
+// The organization is in the name, so someone who is an admin at two can tell
+// their saved passkeys apart when the browser offers them.
+function registrationOptions(adminId, email, existing, rp, partnerId) {
+  const name = partnerId ? `${email} (${partnerId})` : email;
   return W.generateRegistrationOptions({
-    rpName: ISSUER, rpID: rp.rpID, userName: email, userDisplayName: email,
+    rpName: ISSUER, rpID: rp.rpID, userName: name, userDisplayName: name,
     userID: new TextEncoder().encode(`admin-${adminId}`),
     attestationType: 'none',
     excludeCredentials: existing.map(asDescriptor),
-    authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' },
+    authenticatorSelection: { residentKey: 'required', userVerification: 'preferred' },
   });
 }
 // Verifies a new passkey and stores it; false when it doesn't check out.
@@ -211,7 +246,7 @@ async function passkeyStart(ticket, rp) {
   const m = await methodsOf(row.admin_id);
   let mode; let options;
   if (keys.length) { mode = 'signin'; options = await W.generateAuthenticationOptions({ rpID: rp.rpID, allowCredentials: keys.map(asDescriptor), userVerification: 'preferred' }); }
-  else if (!m.app) { mode = 'setup'; options = await registrationOptions(row.admin_id, row.email, [], rp); }
+  else if (!m.app) { mode = 'setup'; options = await registrationOptions(row.admin_id, row.email, [], rp, row.partner_id); }
   else return { error: 'no_passkey' };
   await q('UPDATE admin_tickets SET challenge = $1 WHERE token_hash = $2', [options.challenge, row.token_hash]);
   return { mode, options };
@@ -241,11 +276,35 @@ async function passkeyFinish(ticket, response, rp) {
   return openSession(row);
 }
 
+// ── Passkey alone, on a device that has one ─────────────────────────────────
+// No email and no organization: the browser offers whichever passkeys it holds
+// for this site, and the one chosen names its admin. A challenge works once.
+async function quickStart(rp) {
+  const options = await W.generateAuthenticationOptions({ rpID: rp.rpID, userVerification: 'preferred' });
+  await q('DELETE FROM admin_challenges WHERE expires_at < now()');
+  await q(`INSERT INTO admin_challenges (challenge, expires_at) VALUES ($1, now() + interval '${TICKET_MIN} minutes')`, [options.challenge]);
+  return { options };
+}
+async function quickFinish(response, rp) {
+  const key = response && typeof response.id === 'string'
+    ? (await q('SELECT p.*, a.partner_id, a.email FROM admin_passkeys p JOIN partner_admins a ON a.id = p.admin_id WHERE p.cred_id = $1', [response.id])).rows[0]
+    : null;
+  if (!key) return { error: 'unknown_passkey' };
+  const used = async c => (await q('DELETE FROM admin_challenges WHERE challenge = $1 AND expires_at > now()', [c])).rowCount === 1;
+  const v = await W.verifyAuthenticationResponse({
+    response, expectedChallenge: used, expectedOrigin: rp.origin, expectedRPID: rp.rpID, requireUserVerification: false,
+    credential: { id: key.cred_id, publicKey: new Uint8Array(Buffer.from(key.public_key, 'base64url')), counter: Number(key.counter), transports: asDescriptor(key).transports },
+  }).catch(() => null);
+  if (!v || !v.verified) return { error: 'passkey' };
+  await q('UPDATE admin_passkeys SET counter = $1, last_used = now() WHERE id = $2', [v.authenticationInfo.newCounter, key.id]);
+  return openSession({ token_hash: null, admin_id: key.admin_id, partner_id: key.partner_id, email: key.email });
+}
+
 // ── Adding a backup while signed in ─────────────────────────────────────────
 async function addPasskeyStart(req, rp) {
   const s = await liveSession(req);
   if (!s) return null;
-  const options = await registrationOptions(s.admin_id, s.email, await passkeysOf(s.admin_id), rp);
+  const options = await registrationOptions(s.admin_id, s.email, await passkeysOf(s.admin_id), rp, s.partner_id);
   await q('UPDATE admin_sessions SET challenge = $1 WHERE token_hash = $2', [options.challenge, s.token_hash]);
   return { options };
 }
@@ -311,7 +370,7 @@ const covers = (s, partnerId) => Boolean(s) && (s.partnerId === partnerId || Str
 
 module.exports = {
   addAdmin, removeAdmin, resetAppCode, listAdmins, startSignIn, checkEmailCode, checkAppCode,
-  passkeyStart, passkeyFinish, addPasskeyStart, addPasskeyFinish, addAppStart, addAppFinish, methodsOfSession,
+  passkeyStart, passkeyFinish, quickStart, quickFinish, addPasskeyStart, addPasskeyFinish, addAppStart, addAppFinish, methodsOfSession,
   sessionOf, endSession, setCookie, covers, normEmail, EMAIL_RE, MAX_HOURS,
   _totpAt: totpAt, _totpOk: totpOk, _base32: base32,
 };
