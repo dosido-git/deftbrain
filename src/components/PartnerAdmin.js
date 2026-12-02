@@ -396,7 +396,13 @@ export default function PartnerAdmin({ allTools = [] }) {
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
       <section className="org-shell partner-main px-main">
         {sample && <p className="partner-sample">Sample admin — the organization is fictional, so there’s no sign-in, and your changes stay in this browser tab.</p>}
-        {item && signedIn && <p className="pa-crumb"><Link className="org-text-link" to={base}>← Admin</Link></p>}
+        {/* Every signed-in page: the way back, and who's signed in with Sign out (owner, 2026-12-02: it was only at the foot of the Admin home). */}
+        {signedIn && (item || !sample) && (
+          <div className="pa-topline">
+            {item ? <Link className="org-text-link pa-crumb" to={base}>← Admin</Link> : <span />}
+            {!sample && <p className="pa-who">Signed in as {who}. <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></p>}
+          </div>
+        )}
         <h1 ref={headRef} tabIndex={-1}>{item && signedIn ? ITEM_TITLES[item] : `${partner.name} admin`}</h1>
         {who === null ? <p className="partner-intro" role="status">Checking…</p>
           : !signedIn ? <SignIn partner={partner} onIn={pid => { if (!pid || covers(pid, partnerId)) { load(); focusHead(); } else navigate(adminPath(pid)); }} />
@@ -430,7 +436,6 @@ export default function PartnerAdmin({ allTools = [] }) {
                   </section>
                 ))}
                 {!sample && <SignInMethods methods={methods} onChange={load} />}
-                {!sample && <p className="pa-who">Signed in as {who}. <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></p>}
               </>
             )}
       </section>
