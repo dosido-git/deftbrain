@@ -10,7 +10,8 @@ import { PartnerBar, PartnerFooter } from './PartnerPage';
 import { PilotItem, ITEM_IDS, ITEM_TITLES } from './PartnerExamples';
 import { QrCode } from './PartnerCenter';
 import PartnerEdit from './PartnerEdit';
-import { kitTexts } from './partnerKitTexts';
+import { kitTexts, cardEmbed } from './partnerKitTexts';
+import { CopyBtn } from './ActionButtons';
 import CENTER from '../data/partnerCenter.json';
 import EDITABLE from '../data/partnerEditable.json';
 import NotFound from './NotFound';
@@ -395,11 +396,12 @@ export default function PartnerAdmin({ allTools = [] }) {
   return (
     <main className={`org-page partner-page${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme}
+        crumb={sample ? <p className="pa-crumb">{item ? <Link className="org-text-link" to={base}>← Admin</Link> : <Link className="org-text-link" to="/organizations#pilot">← Pilot</Link>}</p> : null}
         menuEnd={signedIn && !sample ? <>{who} <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></> : null} />
       <section className="org-shell partner-main px-main">
         {/* The example partner site that /organizations links to (owner, 2026-12-03). */}
         {/* The admin's email and Sign out sit at the right end of the menu on every signed-in page (owner, 2026-12-02). */}
-        {item && signedIn && <p className="pa-crumb"><Link className="org-text-link" to={base}>← Admin</Link></p>}
+        {item && signedIn && !sample && <p className="pa-crumb"><Link className="org-text-link" to={base}>← Admin</Link></p>}
         <h1 ref={headRef} tabIndex={-1}>{item && signedIn ? ITEM_TITLES[item] : `${partner.name} admin`}</h1>
         {who === null ? <p className="partner-intro" role="status">Checking…</p>
           : !signedIn ? <SignIn partner={partner} onIn={pid => { if (!pid || covers(pid, partnerId)) { load(); focusHead(); } else navigate(adminPath(pid)); }} />
@@ -410,8 +412,10 @@ export default function PartnerAdmin({ allTools = [] }) {
                   : (
                     <>
                       {editable && (
-                        <p className="pa-edit-row">
-                          <button type="button" className="org-btn org-btn-primary" onClick={() => setEditing(true)}>Edit</button>
+                        <p className={`pa-edit-row${item === 'website-cards' ? ' pa-edit-side' : ''}`}>
+                          {/* Shown on the example but switched off (owner, 2026-12-03). */}
+                          <button type="button" className="org-btn org-btn-primary" onClick={() => setEditing(true)} disabled={sample} title={sample ? 'Editing is off on the example' : undefined}>Edit</button>
+                          {item === 'website-cards' && <CopyBtn content={cardEmbed(partner, k)} label="Copy embed code" exact />}
                           <span className="pa-edit-note">{items[item] ? 'Your version' : 'DeftBrain’s default'}{EDITABLE.items[item].public ? ' · changes show on your page at once' : ''}</span>
                           {versions[item] && versions[item].by && <span className="pa-edit-note">Last changed by {versions[item].by} on {new Date(versions[item].at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</span>}
                         </p>

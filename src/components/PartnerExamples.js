@@ -23,7 +23,7 @@ const MAILED = [
 ];
 const FORMAT = { handouts: 'handout', 'large-print': 'large', posters: 'poster' };
 // Where each tracked link goes; each place gets its own, so the report shows which worked.
-const CHANNELS = [['Email', 'email'], ['Reminder', 'reminder'], ['Monthly newsletter', 'newsletter'], ['Website or portal', 'website'], ['Social posts', 'social'], ['Printed handout', 'print'], ['Poster or flier', 'poster'], ['Inside your website', 'embed'], ['Staff referrals', 'staff']];
+const CHANNELS = [['Email', 'email'], ['Reminder', 'reminder'], ['Monthly newsletter', 'newsletter'], ['Website card', 'website'], ['Social posts', 'social'], ['Printed handout', 'print'], ['Poster or flier', 'poster'], ['Staff referrals', 'staff']];
 
 function Photo({ id, label }) {
   const [shown, setShown] = useState(false);
@@ -177,15 +177,11 @@ export function PilotItem({ id, partner, pkg, k }) {
   switch (id) {
     case 'partner-page': return wrap(<><p>Your name, logo, colors and contact details, with the tools you chose.</p><p><Link className="org-btn org-btn-primary" to={home}>Open {partner.name}’s page →</Link></p></>);
     case 'website-cards': return wrap(<>
-      <p>A ready-made box for your website, member portal, posts or emails. Your web team adds a photo you have rights to.</p>
-      <div className="px-card" style={{ borderColor: 'var(--partner, var(--line))' }}>
-        <div className="px-card-art" aria-hidden="true">{partner.logo ? <img src={partner.logo} alt="" width="56" height="56" /> : <span>{partner.initials}</span>}</div>
-        <div className="px-card-body"><h3>{pkg.title}</h3><p>{pkg.intro}</p><span className="px-card-btn">Get started →</span><p className="px-card-fine">Free and private, from {partner.name} and DeftBrain</p></div>
-      </div>
-      <Text text={k.card} />
-      <h3 className="px-sub">Inside your website or app</h3>
-      <p>Paste this where your page should appear. Send us the website address first: browsers show it only on sites we have switched on.</p>
-      <Text text={k.embed} /></>);
+      <p>A ready-made box for your website, member portal or emails.</p>
+      <div className="px-card px-card-lg" style={{ borderColor: 'var(--partner, var(--line))' }}>
+        <div className="px-card-art" aria-hidden="true">{partner.logo ? <img src={partner.logo} alt="" width="96" height="96" /> : <span>{partner.initials}</span>}</div>
+        <div className="px-card-body"><h3>{k.cardTitle}</h3><p>{k.cardSentence}</p><span className="px-card-btn">{k.cardButton} →</span><p className="px-card-fine">Free and private, from {partner.name} and DeftBrain</p></div>
+      </div></>);
     case 'metrics': return wrap(<>
       <p>Monthly totals of visits and tools used. Totals only: nobody’s questions or answers.</p>
       <p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>{partner.sample ? 'See the example report →' : 'Open your usage report →'}</Link></p>

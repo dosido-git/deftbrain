@@ -23,7 +23,9 @@
     },
     "website-cards": {
       "fields": [
-        { "key": "card", "label": "Website card text", "type": "textarea", "max": 2000 }
+        { "key": "cardTitle", "label": "Title", "type": "text", "max": 80 },
+        { "key": "cardSentence", "label": "Sentence", "type": "textarea", "max": 300 },
+        { "key": "cardButton", "label": "Button", "type": "text", "max": 30 }
       ]
     },
     "emails": {

@@ -100,7 +100,8 @@ export default function PartnerPage({ allTools = [] }) {
 
 // The partner's band and footer, shared with the Admin pages (PartnerAdmin.js).
 // menuEnd: shown at the right end of the menu (the admin's email and Sign out).
-export function PartnerBar({ partner, isDark, toggleTheme, menuEnd }) {
+// crumb: the back link under the example's note (the Admin pages pass their own).
+export function PartnerBar({ partner, isDark, toggleTheme, menuEnd, crumb }) {
   const inAdmin = useLocation().pathname.includes('/admin');
   // The partner's colour (accent): the top band, the help box and the footer line (owner, 2026-11-29).
   return (
@@ -135,10 +136,13 @@ export function PartnerBar({ partner, isDark, toggleTheme, menuEnd }) {
       </div>
     </header>
     <PartnerMenu partner={partner} end={menuEnd} />
-    {/* The example's one note, on every page of it, just under the menu (owner, 2026-12-03). */}
-    {partner.sample && <p className="partner-sample"><span className="org-shell">Example partner site — {partner.name} is a made-up example. {inAdmin // the admin pages lead back to the pilot; the rest of the example back to its admin (owner, 2026-12-03)
-      ? <Link to="/organizations#pilot">Back to the pilot →</Link>
-      : <Link to={`/for/${partner.id}/admin`}>Back to the example admin page →</Link>}</span></p>}
+    {/* The example's one note on every page of it, just under the menu, with the way back under it (owner, 2026-12-03). */}
+    {partner.sample && (
+      <div className="org-shell partner-sample-wrap">
+        <p className="partner-sample">Example partner site — {partner.name} is a made-up example.</p>
+        {crumb || (!inAdmin && <p className="pa-crumb"><Link className="org-text-link" to={`/for/${partner.id}/admin`}>← Admin</Link></p>)}
+      </div>
+    )}
     </>
   );
 }

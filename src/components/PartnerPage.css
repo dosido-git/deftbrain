@@ -13,8 +13,10 @@
 .partner-with b{color:var(--blue)}
 .partner-with b.gold{color:var(--gold-text, var(--gold))}
 .partner-main{max-width:980px;padding:44px 0 64px}
-.partner-sample{margin:0;padding:8px 0;border-bottom:1px dashed var(--line);background:var(--soft);font-size:13px;color:var(--muted)}
-.partner-sample .org-shell{display:block}
+.partner-sample-wrap{padding-top:16px}
+.partner-sample{display:inline-block;margin:0 0 10px;padding:6px 12px;border:1px dashed var(--line);border-radius:8px;font-size:13px;color:var(--muted)}
+.partner-sample-wrap .pa-crumb{margin:0}
+.partner-sample-wrap + .partner-main{padding-top:18px}
 .partner-sample-report{display:inline-block;margin:0 0 18px;padding:6px 12px;border:1px dashed var(--line);border-radius:8px;font-size:13px;color:var(--muted)}
 .partner-main h1{font-family:Georgia,serif;color:var(--navy);font-size:clamp(32px,4.5vw,48px);line-height:1.08;margin:0 0 14px}
 .partner-intro{font-size:19px;line-height:1.6;color:var(--muted);margin:0 0 22px;max-width:760px}
@@ -42,7 +44,7 @@
 .partner-footer p{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
 .partner-footer .partner-footer-name{font-weight:800;font-size:16px;color:var(--navy)}
 .partner-footer a{color:var(--blue);white-space:nowrap}
-.partner-quickhelp{margin:-12px 0 26px;font-size:16px;font-weight:700;color:var(--navy)}
+.partner-quickhelp{margin:0 0 26px;font-size:16px;font-weight:700;color:var(--navy)}
 .partner-quickhelp a{color:var(--blue);white-space:nowrap}
 /* /partners/examples (PartnerExamples.js): each pilot item, finished for the sample partner. */
 .px-main{max-width:860px}
@@ -241,3 +243,12 @@
 .partner-footer-bottom p{max-width:720px}
 .partner-page.has-accent .partner-footer-bottom{border-top-color:rgba(255,255,255,.3)}
 @media(max-width:640px){.partner-footer-bottom{flex-direction:column;align-items:flex-start}.partner-footer-db{margin-inline-start:0}}
+/* Website cards (2026-12-03): a bigger card; Edit and Copy embed code at the right. */
+.px-card-lg{grid-template-columns:160px 1fr;max-width:680px}
+.px-card-lg .px-card-body{padding:22px 24px}
+.px-card-lg .px-card-body h3{font-size:24px;margin-bottom:8px}
+.px-card-lg .px-card-body p{font-size:17px}
+.px-card-lg .px-card-btn{padding:10px 20px;font-size:15px}
+.pa-edit-row.pa-edit-side{float:inline-end;flex-direction:column;align-items:stretch;width:220px;margin:0 0 16px 24px}
+.pa-edit-row button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:900px){.pa-edit-row.pa-edit-side{float:none;width:auto;margin:0 0 16px}}
