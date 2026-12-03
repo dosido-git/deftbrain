@@ -415,7 +415,7 @@ export default function PartnerAdmin({ allTools = [] }) {
                         <p className={`pa-edit-row${item === 'website-cards' ? ' pa-edit-side' : ''}`}>
                           {/* Shown on the example but switched off (owner, 2026-12-03). */}
                           <button type="button" className="org-btn org-btn-primary" onClick={() => setEditing(true)} disabled={sample} title={sample ? 'Editing is off on the example' : undefined}>Edit</button>
-                          {item === 'website-cards' && <CopyBtn content={cardEmbed(partner, k)} label="Copy embed code" exact />}
+                          {item === 'website-cards' && <><CopyBtn content={cardEmbed(partner, k)} label="Copy embed code: standard" exact /><CopyBtn content={cardEmbed(partner, k, true)} label="Copy embed code: large" exact /></>}
                           <span className="pa-edit-note">{items[item] ? 'Your version' : 'DeftBrain’s default'}{EDITABLE.items[item].public ? ' · changes show on your page at once' : ''}</span>
                           {versions[item] && versions[item].by && <span className="pa-edit-note">Last changed by {versions[item].by} on {new Date(versions[item].at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</span>}
                         </p>

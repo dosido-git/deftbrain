@@ -178,10 +178,15 @@ export function PilotItem({ id, partner, pkg, k }) {
     case 'partner-page': return wrap(<><p>Your name, logo, colors and contact details, with the tools you chose.</p><p><Link className="org-btn org-btn-primary" to={home}>Open {partner.name}’s page →</Link></p></>);
     case 'website-cards': return wrap(<>
       <p>A ready-made box for your website, member portal or emails.</p>
-      <div className="px-card px-card-lg" style={{ borderColor: 'var(--partner, var(--line))' }}>
-        <div className="px-card-art" aria-hidden="true">{partner.logo ? <img src={partner.logo} alt="" width="96" height="96" /> : <span>{partner.initials}</span>}</div>
-        <div className="px-card-body"><h3>{k.cardTitle}</h3><p>{k.cardSentence}</p><span className="px-card-btn">{k.cardButton} →</span><p className="px-card-fine">Free and private, from {partner.name} and DeftBrain</p></div>
-      </div></>);
+      {[['Standard', ''], ['Large', ' px-card-lg']].map(([size, cls]) => (
+        <React.Fragment key={size}>
+          <h3 className="px-sub">{size}</h3>
+          <div className={`px-card${cls}`} style={{ borderColor: 'var(--partner, var(--line))' }}>
+            <div className="px-card-art" aria-hidden="true">{partner.logo ? <img src={partner.logo} alt="" width={cls ? 96 : 64} height={cls ? 96 : 64} /> : <span>{partner.initials}</span>}</div>
+            <div className="px-card-body"><h3>{k.cardTitle}</h3><p>{k.cardSentence}</p><span className="px-card-btn">{k.cardButton} →</span><p className="px-card-fine">Free and private, from {partner.name} and DeftBrain</p></div>
+          </div>
+        </React.Fragment>
+      ))}</>);
     case 'metrics': return wrap(<>
       <p>Monthly totals of visits and tools used. Totals only: nobody’s questions or answers.</p>
       <p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>{partner.sample ? 'See the example report →' : 'Open your usage report →'}</Link></p>

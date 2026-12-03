@@ -30,12 +30,14 @@ export function kitTexts({ pkg, name, slug, helpText = '', phone = '', byId, sam
 // Inline styles only, so it looks the same wherever it lands; the partner's
 // words are escaped.
 const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-export function cardEmbed(partner, k) {
+// large: the bigger of the two sizes (owner, 2026-12-03: both, not one).
+export function cardEmbed(partner, k, large = false) {
+  const z = large ? { w: 680, logo: 96, gap: 24, pad: 24, title: 24, text: 17, btn: '11px 22px' } : { w: 520, logo: 64, gap: 16, pad: 18, title: 19, text: 15, btn: '8px 16px' };
   const accent = partner.accent || '#165b9a';
-  const logo = partner.logo ? `<img src="https://${SITE}${partner.logo}" alt="" width="96" height="96" style="flex:none;display:block">` : '';
-  return `<div style="display:flex;gap:24px;align-items:center;max-width:680px;padding:24px;border:2px solid ${accent};border-radius:16px;background:#fff;color:#1f2a33;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">${logo}<div>`
-    + `<p style="margin:0 0 8px;font-size:24px;font-weight:800;line-height:1.2">${esc(k.cardTitle)}</p>`
-    + `<p style="margin:0 0 16px;font-size:17px;line-height:1.5">${esc(k.cardSentence)}</p>`
-    + `<a href="${k.link('website')}" style="display:inline-block;padding:11px 22px;border-radius:999px;background:${accent};color:#fff;font-weight:800;text-decoration:none">${esc(k.cardButton)} →</a>`
+  const logo = partner.logo ? `<img src="https://${SITE}${partner.logo}" alt="" width="${z.logo}" height="${z.logo}" style="flex:none;display:block">` : '';
+  return `<div style="display:flex;gap:${z.gap}px;align-items:center;max-width:${z.w}px;padding:${z.pad}px;border:2px solid ${accent};border-radius:16px;background:#fff;color:#1f2a33;font-family:system-ui,-apple-system,'Segoe UI',sans-serif">${logo}<div>`
+    + `<p style="margin:0 0 8px;font-size:${z.title}px;font-weight:800;line-height:1.2">${esc(k.cardTitle)}</p>`
+    + `<p style="margin:0 0 14px;font-size:${z.text}px;line-height:1.5">${esc(k.cardSentence)}</p>`
+    + `<a href="${k.link('website')}" style="display:inline-block;padding:${z.btn};border-radius:999px;background:${accent};color:#fff;font-weight:800;text-decoration:none">${esc(k.cardButton)} →</a>`
     + `<p style="margin:12px 0 0;font-size:13px;color:#5c5650">Free and private, from ${esc(partner.name)} and DeftBrain</p></div></div>`;
 }

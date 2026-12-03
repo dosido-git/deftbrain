@@ -249,6 +249,11 @@
 .px-card-lg .px-card-body h3{font-size:24px;margin-bottom:8px}
 .px-card-lg .px-card-body p{font-size:17px}
 .px-card-lg .px-card-btn{padding:10px 20px;font-size:15px}
-.pa-edit-row.pa-edit-side{float:inline-end;flex-direction:column;align-items:stretch;width:220px;margin:0 0 16px 24px}
-.pa-edit-row button:disabled{opacity:.5;cursor:not-allowed}
+.pa-edit-row.pa-edit-side{float:inline-end;flex-direction:column;align-items:stretch;width:290px;margin:0 0 16px 24px}
+.pa-edit-row button:disabled{opacity:1}
+.pa-edit-row button:disabled:hover{transform:none}
 @media(max-width:900px){.pa-edit-row.pa-edit-side{float:none;width:auto;margin:0 0 16px}}
+/* Copy buttons the same size as Edit, outlined so Edit stays the main action. */
+.pa-edit-row.pa-edit-side > button{display:flex;justify-content:center;white-space:nowrap;width:100%;margin:0;padding:15px 23px;border-radius:999px;font-weight:800;font-size:14px;line-height:20px;border:2px solid var(--partner,var(--blue));background:transparent;color:var(--partner,var(--blue))}
+.pa-edit-row.pa-edit-side > button.org-btn{border-color:transparent;color:#fff;background:var(--partner,var(--blue))}
+:root[data-theme="dark"] .pa-edit-row.pa-edit-side > button:not(.org-btn){color:#fff}
