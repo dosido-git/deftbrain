@@ -55,14 +55,7 @@ export default function PartnerPage({ allTools = [] }) {
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
 
       <section className="org-shell partner-main">
-        {partner.sample && <p className="partner-sample">Sample page — the organization, phone number and website are fictional. <Link to="/for/example-cu/admin">What else a partner gets →</Link></p>}
         {partner.parentId && <p className="partner-edition">Part of {partner.edition}</p>}
-        {/* banner: the headline on a band in the organization's colours (owner, 2026-12-03). */}
-        <div className={partner.banner && partner.accent ? 'partner-hero' : undefined}>
-          <h1>{partner.packageTitle}</h1>
-          <p className="partner-intro">{partner.intro}</p>
-        </div>
-        <p className="partner-privacy"><span aria-hidden="true">🔒</span> Free and private, no account needed. {partner.name} sees only overall usage counts, never what you type. Please don't enter account numbers or passwords.</p>
 
         {quick && (
           <p className="partner-quickhelp">
@@ -70,6 +63,8 @@ export default function PartnerPage({ allTools = [] }) {
           </p>
         )}
 
+        {/* One plain line over the tools, no headline or privacy box (owner, 2026-12-03). */}
+        <h1 className="partner-tools-heading">{partner.toolsHeading || partner.packageTitle}</h1>
         <div className="partner-grid">{tools.map(t => <ToolMiniCard key={t.id} tool={t} />)}</div>
 
         {partner.contacts.map(ct => (
@@ -139,6 +134,8 @@ export function PartnerBar({ partner, isDark, toggleTheme, menuEnd }) {
       </div>
     </header>
     <PartnerMenu partner={partner} end={menuEnd} />
+    {/* The example's one note, on every page of it, just under the menu (owner, 2026-12-03). */}
+    {partner.sample && <p className="partner-sample"><span className="org-shell">Example partner site — {partner.name} is a made-up example. <Link to="/organizations#pilot">Back to the pilot →</Link></span></p>}
     </>
   );
 }

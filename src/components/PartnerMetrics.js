@@ -185,7 +185,7 @@ export default function PartnerMetrics({ allTools = [] }) {
     <main className={`org-page partner-page${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
       <section className="org-shell partner-main pm-main">
-        {partner.sample && <p className="partner-sample">Sample report — the organization and every number are fictional.</p>}
+        {partner.sample && <p className="partner-sample-report">Sample report — the organization and every number are fictional.</p>}
         <h1>Usage report</h1>
         {report && <p className="partner-intro">{period} · visits that started on your DeftBrain page, and the tools those visitors used.</p>}
         {report && (

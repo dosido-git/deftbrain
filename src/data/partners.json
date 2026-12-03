@@ -15,7 +15,7 @@
     "logo": "/partners/example-cu.svg",
     "tagline": "Member-owned. Neighbor-run. Since 1952.",
     "website": "https://deftcu.example",
-    "banner": true,
+    "toolsHeading": "Some tool suggestions to help with your finances:",
     "sampleNetworks": [
       ["Main office, 1000 Elm Street", "203.0.113.0/24", "2026-11-03"],
       ["Branches and drive-through", "198.51.100.0/25", "2026-11-03"],
