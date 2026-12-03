@@ -243,17 +243,22 @@
 .partner-footer-bottom p{max-width:720px}
 .partner-page.has-accent .partner-footer-bottom{border-top-color:rgba(255,255,255,.3)}
 @media(max-width:640px){.partner-footer-bottom{flex-direction:column;align-items:flex-start}.partner-footer-db{margin-inline-start:0}}
-/* Website cards (2026-12-03): a bigger card; Edit and Copy embed code at the right. */
-.px-card-lg{grid-template-columns:160px 1fr;max-width:680px}
-.px-card-lg .px-card-body{padding:22px 24px}
-.px-card-lg .px-card-body h3{font-size:24px;margin-bottom:8px}
-.px-card-lg .px-card-body p{font-size:17px}
-.px-card-lg .px-card-btn{padding:10px 20px;font-size:15px}
-.pa-edit-row.pa-edit-side{float:inline-end;flex-direction:column;align-items:stretch;width:290px;margin:0 0 16px 24px}
+/* Website cards (2026-12-03): the standard card with Edit and copy beside it,
+   centred on it; the large one a wide, short banner. */
+.px-card-row{display:flex;flex-wrap:wrap;align-items:center;gap:16px 32px;margin:0 0 14px}
+.px-card-row .px-card{margin:0;flex:1 1 420px}
+.px-card-banner{grid-template-columns:120px 1fr auto;align-items:center;max-width:none}
+.px-card-banner .px-card-art{align-self:stretch}
+.px-card-banner .px-card-body{padding:16px 20px}
+.px-card-banner .px-card-body h3{font-size:22px}
+.px-card-banner .px-card-body p{font-size:16px;margin-bottom:0}
+.px-card-banner .px-card-body .px-card-fine{margin-top:8px}
+.px-card-go{padding:0 28px 0 8px}
+.px-card-banner .px-card-btn{padding:12px 22px;font-size:15px;white-space:nowrap}
+@media(max-width:760px){.px-card-banner{grid-template-columns:1fr}.px-card-go{padding:0 20px 18px}}
+.pa-edit-row.pa-edit-side{flex-direction:column;align-items:stretch;flex:0 0 230px;margin:0}
 .pa-edit-row button:disabled{opacity:1}
 .pa-edit-row button:disabled:hover{transform:none}
-@media(max-width:900px){.pa-edit-row.pa-edit-side{float:none;width:auto;margin:0 0 16px}}
-/* Copy buttons the same size as Edit, outlined so Edit stays the main action. */
-.pa-edit-row.pa-edit-side > button{display:flex;justify-content:center;white-space:nowrap;width:100%;margin:0;padding:15px 23px;border-radius:999px;font-weight:800;font-size:14px;line-height:20px;border:2px solid var(--partner,var(--blue));background:transparent;color:var(--partner,var(--blue))}
+.pa-edit-row.pa-edit-side > button{display:flex;justify-content:center;white-space:nowrap;width:100%;margin:0;padding:9px 16px;border-radius:999px;font-weight:800;font-size:13px;line-height:18px;border:2px solid var(--partner,var(--blue));background:transparent;color:var(--partner,var(--blue))}
 .pa-edit-row.pa-edit-side > button.org-btn{border-color:transparent;color:#fff;background:var(--partner,var(--blue))}
 :root[data-theme="dark"] .pa-edit-row.pa-edit-side > button:not(.org-btn){color:#fff}

@@ -364,6 +364,15 @@ export default function PartnerAdmin({ allTools = [] }) {
     if (id === 'help-line') return { contacts: partner.contacts };
     return { ...Object.fromEntries((EDITABLE.items[id]?.fields || []).map(f => [f.key, k[f.key]])), ...(items[id] || {}) };
   };
+  // Edit (shown on the example but switched off, owner 2026-12-03) and, for website cards, the copy buttons.
+  const editRow = item && EDITABLE.items[item] && (
+    <div className={`pa-edit-row${item === 'website-cards' ? ' pa-edit-side' : ''}`}>
+      <button type="button" className="org-btn org-btn-primary" onClick={() => setEditing(true)} disabled={sample} title={sample ? 'Editing is off on the example' : undefined}>Edit</button>
+      {item === 'website-cards' && <><CopyBtn content={cardEmbed(partner, k)} label="Copy embed code: standard" exact /><CopyBtn content={cardEmbed(partner, k, true)} label="Copy embed code: large" exact /></>}
+      {(items[item] || EDITABLE.items[item].public) && <span className="pa-edit-note">{items[item] ? 'Your version' : ''}{items[item] && EDITABLE.items[item].public ? ' · ' : ''}{EDITABLE.items[item].public ? 'Changes show on your page at once' : ''}</span>}
+      {versions[item] && versions[item].by && <span className="pa-edit-note">Last changed by {versions[item].by} on {new Date(versions[item].at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</span>}
+    </div>
+  );
   const focusHead = () => setTimeout(() => { headRef.current?.scrollIntoView({ block: 'start' }); headRef.current?.focus({ preventScroll: true }); }, 120);
   const after = next => { setItems(next); setEditing(false); focusHead(); };
   const startVer = versions[item] ? versions[item].version : 0;
@@ -411,17 +420,10 @@ export default function PartnerAdmin({ allTools = [] }) {
                   ? <PartnerEdit key={item} item={item} initial={initialFor(item)} allTools={allTools} onSave={save} onReset={reset} onCancel={() => { setEditing(false); focusHead(); }} canReset={Boolean(items[item])} />
                   : (
                     <>
-                      {editable && (
-                        <p className={`pa-edit-row${item === 'website-cards' ? ' pa-edit-side' : ''}`}>
-                          {/* Shown on the example but switched off (owner, 2026-12-03). */}
-                          <button type="button" className="org-btn org-btn-primary" onClick={() => setEditing(true)} disabled={sample} title={sample ? 'Editing is off on the example' : undefined}>Edit</button>
-                          {item === 'website-cards' && <><CopyBtn content={cardEmbed(partner, k)} label="Copy embed code: standard" exact /><CopyBtn content={cardEmbed(partner, k, true)} label="Copy embed code: large" exact /></>}
-                          <span className="pa-edit-note">{items[item] ? 'Your version' : 'DeftBrain’s default'}{EDITABLE.items[item].public ? ' · changes show on your page at once' : ''}</span>
-                          {versions[item] && versions[item].by && <span className="pa-edit-note">Last changed by {versions[item].by} on {new Date(versions[item].at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</span>}
-                        </p>
-                      )}
+                      {editable && item !== 'website-cards' && editRow}
                       {items[item] && <Chosen item={item} data={items[item]} />}
-                      <PilotItem id={item} partner={partner} pkg={{ ...pkg, title: partner.packageTitle, intro: partner.intro }} k={k} />
+                      {/* Website cards: Edit and the copy buttons sit beside the standard card (owner, 2026-12-03). */}
+                      <PilotItem id={item} partner={partner} pkg={{ ...pkg, title: partner.packageTitle, intro: partner.intro }} k={k} side={item === 'website-cards' ? editRow : null} />
                     </>
                   )}
               </>
