@@ -162,7 +162,7 @@ export default function OrganizationsPage({ allTools = [] }) {
     // The panel starts right under the tabs: when its top is already on screen,
     // move focus there without scrolling, so the tabs stay in view for the next pick.
     if (reveal) setTimeout(() => {
-      const el = document.getElementById(key);
+      const el = document.getElementById(`org-panel-${key}`);
       if (!el) return;
       const top = el.getBoundingClientRect().top;
       if (top >= 0 && top < window.innerHeight * 0.6) el.focus({ preventScroll: true });
@@ -231,9 +231,10 @@ export default function OrganizationsPage({ allTools = [] }) {
           <div className="org-section-heading centered"><h2 id="org-who-title">Built for organizations that help people.</h2></div>
           {/* Tabs, one description at a time (owner, 2026-12-03): with all five in a
               row, everyone but employers scrolled past the others to reach the pilot.
-              #<key> in the address opens that tab, so old links still land. */}
+              #<key> in the address opens that tab and lands on the tab itself
+              (the tab carries the id; its description is org-panel-<key>). */}
           <div className="org-tabs" role="tablist" aria-label="Kinds of organization">{AUDIENCES.map((a, i) => (
-            <button key={a.key} ref={el => { tabRefs.current[i] = el; }} type="button" role="tab" id={`org-tab-${a.key}`} aria-controls={a.key}
+            <button key={a.key} ref={el => { tabRefs.current[i] = el; }} type="button" role="tab" id={a.key} aria-controls={`org-panel-${a.key}`}
               aria-selected={a.key === aud} tabIndex={a.key === aud ? 0 : -1} onClick={() => pick(a.key)} onKeyDown={e => onTabKey(e, i)}>
               <span aria-hidden="true">{a.icon}</span>{a.eyebrow}
             </button>
@@ -243,7 +244,7 @@ export default function OrganizationsPage({ allTools = [] }) {
 
       {AUDIENCES.map(a => {
         return (
-          <section key={a.key} id={a.key} tabIndex={-1} hidden={a.key !== aud} role="tabpanel" className="org-section org-aud" aria-labelledby={`org-tab-${a.key}`}>
+          <section key={a.key} id={`org-panel-${a.key}`} tabIndex={-1} hidden={a.key !== aud} role="tabpanel" className="org-section org-aud" aria-labelledby={a.key}>
             <div className="org-shell">
               <span className="org-aud-icon" aria-hidden="true">{a.icon}</span>
               <h2 className="org-kicker" id={`org-aud-${a.key}`}>{a.eyebrow.toUpperCase()}</h2>
