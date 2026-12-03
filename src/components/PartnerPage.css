@@ -172,3 +172,20 @@
 .pe-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
 .pe-status{margin:0;color:#b3261e;font-weight:600}
 :root[data-theme="dark"] .pe-status{color:#f2a49c}
+/* Tagline, number and website in the band (owner, 2026-12-03). */
+.partner-brand-text{display:flex;flex-direction:column;gap:4px;min-width:0}
+.partner-tagline{font-size:15px;font-weight:600;color:var(--muted)}
+.partner-bar-contact{display:flex;flex-direction:column;align-items:flex-end;gap:2px;margin:0;font-size:14px;font-weight:700;white-space:nowrap}
+.partner-bar-contact a{color:var(--navy);text-decoration:none}
+.partner-bar-contact a:hover{text-decoration:underline}
+@media(max-width:760px){.partner-bar-contact,.partner-tagline{display:none}}
+/* The headline on a band in the organization's colours: white on its main colour, a
+   sun of its second colour in the corner. Same in dark mode. */
+.partner-hero{position:relative;overflow:hidden;margin:0 0 26px;padding:40px 40px 36px;border-radius:18px;background:linear-gradient(120deg,var(--partner),color-mix(in srgb,var(--partner) 70%,#000))}
+.partner-hero::after{content:"";position:absolute;inset-inline-end:-70px;bottom:-110px;width:280px;height:280px;border-radius:50%;background:var(--partner2);opacity:.9}
+.partner-hero h1,.partner-hero .partner-intro{position:relative;z-index:1;max-width:640px}
+:root .partner-page.has-accent .partner-main .partner-hero h1{color:#fff}
+.partner-hero .partner-intro{color:rgba(255,255,255,.9);margin:0}
+@media(max-width:640px){.partner-hero{padding:26px 20px 44px}.partner-hero::after{width:120px;height:120px;bottom:-78px;inset-inline-end:-36px}.partner-logo{width:64px;height:64px}}
+.px-bizcard-logo{display:block;margin:0 0 6px}
+.px-paper header{align-items:center}

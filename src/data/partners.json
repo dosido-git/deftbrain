@@ -13,6 +13,14 @@
       "phone": "1-800-555-0100"
     },
     "logo": "/partners/example-cu.svg",
+    "tagline": "Member-owned. Neighbor-run. Since 1952.",
+    "website": "https://deftcu.example",
+    "banner": true,
+    "sampleEdits": {
+      "partner-page": ["Jordan Lee, Member Services", "2026-11-18"],
+      "emails": ["Priya Shah, Marketing", "2026-11-20"],
+      "handouts": ["Jordan Lee, Member Services", "2026-11-24"]
+    },
     "sample": true,
     "packageTitle": "Check before you pay or reply",
     "intro": "Not sure about a text, a bill or a big purchase? Answer a few questions and see what matters, what your options are and what to ask next.",

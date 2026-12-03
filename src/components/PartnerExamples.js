@@ -39,7 +39,7 @@ function PrintPreview({ format, partner, pkg, k }) {
   const poster = format === 'poster';
   return (
     <article className={`pc-handout pc-handout-${format} px-paper`} aria-label={`${poster ? 'Poster' : 'Handout'} preview`}>
-      <header><b className="pc-handout-name">{partner.logo && <img src={partner.logo} alt="" width="36" height="36" />}{partner.name}</b><span>by DeftBrain</span></header>
+      <header><b className="pc-handout-name">{partner.logo && <img src={partner.logo} alt="" width={poster ? 88 : 64} height={poster ? 88 : 64} />}{partner.name}</b><span>by DeftBrain</span></header>
       <h2>{pkg.title}</h2>
       <p className="pc-handout-intro">{pkg.intro}</p>
       {!poster && <>
@@ -70,6 +70,7 @@ function CardPreview({ partner, k }) {
       </div>
       <div className="px-bizcard px-bizcard-back" aria-label="Back of the card">
         <div>
+          {partner.logo && <img className="px-bizcard-logo" src={partner.logo} alt="" width="40" height="40" />}
           <p className="px-bizcard-name">{partner.name}</p>
           <p className="px-bizcard-url">{k.page}</p>
           <p className="px-bizcard-help">{k.help}</p>

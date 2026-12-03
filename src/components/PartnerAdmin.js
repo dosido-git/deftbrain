@@ -320,7 +320,8 @@ export default function PartnerAdmin({ allTools = [] }) {
   const [who, setWho] = useState(sample ? 'sample' : null); // null = checking, '' = signed out, email
   const [methods, setMethods] = useState(null);
   const [items, setItems] = useState(() => (sample ? readSampleEdits(partnerId) : {}));
-  const [versions, setVersions] = useState({}); // item → { version, by, at }: what an edit starts from
+  // item → { version, by, at }: what an edit starts from. The example shows made-up staff edits (sampleEdits).
+  const [versions, setVersions] = useState(() => (sample ? Object.fromEntries(Object.entries(base0.sampleEdits || {}).map(([id, [by, at]]) => [id, { version: 0, by, at: `${at}T12:00:00` }])) : {}));
   const [editing, setEditing] = useState(false);
   const headRef = useRef(null);
   const navigate = useNavigate();
@@ -428,7 +429,7 @@ export default function PartnerAdmin({ allTools = [] }) {
                   <section key={title} className="pa-group" aria-labelledby={`pa-${ids[0]}`}>
                     <h2 id={`pa-${ids[0]}`}>{title}</h2>
                     <ul className="pa-list">{ids.map(id => (
-                      <li key={id}><Link to={`${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}</Link></li>
+                      <li key={id}><Link to={`${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}{versions[id] && versions[id].by && <span className="pa-mine">Changed by {versions[id].by.split(',')[0]} · {new Date(versions[id].at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>}</Link></li>
                     ))}</ul>
                   </section>
                 ))}

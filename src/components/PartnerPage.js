@@ -55,10 +55,13 @@ export default function PartnerPage({ allTools = [] }) {
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
 
       <section className="org-shell partner-main">
-        {partner.sample && <p className="partner-sample">Sample page — the organization and phone number are fictional. <Link to="/for/example-cu/admin">What else a partner gets →</Link></p>}
+        {partner.sample && <p className="partner-sample">Sample page — the organization, phone number and website are fictional. <Link to="/for/example-cu/admin">What else a partner gets →</Link></p>}
         {partner.parentId && <p className="partner-edition">Part of {partner.edition}</p>}
-        <h1>{partner.packageTitle}</h1>
-        <p className="partner-intro">{partner.intro}</p>
+        {/* banner: the headline on a band in the organization's colours (owner, 2026-12-03). */}
+        <div className={partner.banner && partner.accent ? 'partner-hero' : undefined}>
+          <h1>{partner.packageTitle}</h1>
+          <p className="partner-intro">{partner.intro}</p>
+        </div>
         <p className="partner-privacy"><span aria-hidden="true">🔒</span> Free and private, no account needed. {partner.name} sees only overall usage counts, never what you type. Please don't enter account numbers or passwords.</p>
 
         {quick && (
@@ -113,9 +116,21 @@ export function PartnerBar({ partner, isDark, toggleTheme, menuEnd }) {
           {partner.logo
             ? <img className="partner-logo" src={partner.logo} alt="" width="96" height="96" />
             : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
-          <span className="partner-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</span>
+          <span className="partner-brand-text">
+            <span className="partner-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</span>
+            {partner.tagline && <span className="partner-tagline">{partner.tagline}</span>}
+          </span>
         </Link>
         <div className="partner-bar-end">
+          {/* The organization's own number and website, as on its own site (owner, 2026-12-03). */}
+          {(partner.serviceLine || partner.website) && (
+            <p className="partner-bar-contact">
+              {partner.serviceLine && <a href={`tel:${partner.serviceLine.phone.replace(/[^\d+]/g, '')}`}>{partner.serviceLine.phone}</a>}
+              {partner.website && (partner.sample // a made-up address goes nowhere, so the example shows it as text
+                ? <span>{partner.website.replace(/^https?:\/\//, '')}</span>
+                : <a href={partner.website} target="_blank" rel="noopener noreferrer">{partner.website.replace(/^https?:\/\//, '')}</a>)}
+            </p>
+          )}
           <Link className="partner-with" to="/">by <b>Deft</b><b className="gold">Brain</b></Link>
           <button type="button" className="org-theme-toggle" onClick={toggleTheme} aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}>
             <span aria-hidden="true">{isDark ? '☀️' : '🌙'}</span>
