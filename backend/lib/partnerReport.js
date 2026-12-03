@@ -442,15 +442,25 @@ function sampleEvents(partner, { months = 6, now = new Date() } = {}) {
   const weight = pages.map((_, i) => (i === 0 ? 1.4 : 1 / (i + 0.6)));
   const tools = Array.isArray(partner.tools) && partner.tools.length ? partner.tools : ['PlainTalk'];
   const extra = ['PlainTalk', 'DocumentDetective', 'ScamRadar', 'DoctorVisitPrep', 'MoneyDiplomat'];
-  const channels = ['email', 'print', 'website', 'staff', 'social'];
+  // Realistic shape (owner, 2026-12-03): a launch-month spike from the member email,
+  // a dip, a bump from the week-4 reminder, then a steady tail; email and the website
+  // card bring most visits, about one in five arrive with no tracked link, and the
+  // package's first tools get most of the use.
+  const channels = [['email', 0.30], ['website', 0.22], ['print', 0.12], ['staff', 0.10], ['social', 0.06], [null, 0.20]];
+  const pickChannel = () => { let r = rand(); for (const [c, w] of channels) { if ((r -= w) < 0) return c; } return null; };
+  const toolWeight = tools.map((_, i) => 1 / (i + 1) ** 0.9);
+  const toolTotal = toolWeight.reduce((a, b) => a + b, 0);
+  const pickTool = () => { let r = rand() * toolTotal; for (let i = 0; i < tools.length; i++) { if ((r -= toolWeight[i]) < 0) return tools[i]; } return tools[0]; };
+  const curve = [1, 0.55, 0.7, 0.5, 0.45, 0.5];
+  const base = pages.length > 1 ? 260 : 600;
   const out = [];
   const ym = d => `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}`;
   for (let k = months; k >= 1; k--) {
     const month = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - k, 1));
     const days = new Date(Date.UTC(month.getUTCFullYear(), month.getUTCMonth() + 1, 0)).getUTCDate();
-    const growth = 1 + (months - k) * 0.18;
+    const shape = curve[Math.min(months - k, curve.length - 1)];
     pages.forEach((landing, i) => {
-      const visits = Math.round(weight[i] * 260 * growth * (0.85 + rand() * 0.3));
+      const visits = Math.round(weight[i] * base * shape * (0.9 + rand() * 0.2));
       for (let v = 0; v < visits; v++) {
         const day = 1 + Math.floor(rand() * days);
         // weekdays busier than weekends
@@ -458,12 +468,12 @@ function sampleEvents(partner, { months = 6, now = new Date() } = {}) {
         if ([0, 6].includes(at.getUTCDay()) && rand() < 0.45) continue;
         const iso = at.toISOString();
         const slug = landing.slice(5);
-        const r = rand();
-        const ref = r < 0.55 ? `${slug}-${channels[Math.floor(rand() * channels.length)]}` : r < 0.8 ? 'google.com' : undefined;
+        const channel = pickChannel();
+        const ref = channel ? `${slug}-${channel}` : undefined;
         out.push({ kind: 'event', event: 'page_view', at: iso, landing, ref, props: { newSession: true } });
         if (rand() < 0.72) out.push({ kind: 'event', event: 'interact', at: iso, landing });
-        if (rand() < 0.58) {
-          const id = rand() < 0.8 ? tools[Math.floor(rand() * tools.length)] : extra[Math.floor(rand() * extra.length)];
+        if (rand() < 0.55) {
+          const id = rand() < 0.9 ? pickTool() : extra[Math.floor(rand() * extra.length)];
           out.push({ kind: 'event', event: 'tool_run', at: iso, landing, path: `/${id}` });
           if (rand() < 0.78) out.push({ kind: 'event', event: 'tool_complete', at: iso, landing, path: `/${id}` });
         }
