@@ -261,6 +261,7 @@ export default function OrganizationsPage({ allTools = [] }) {
               <h2 className="org-kicker" id={`org-aud-${a.key}`}>{a.eyebrow.toUpperCase()}</h2>
               <div className="org-aud-paras">{a.paras.map((t, k) => <p key={k}>{t}</p>)}</div>
               {/* The home page's Tool Scramble look, smaller; picture preview on hover or keyboard focus only, a tap just opens the tool. */}
+              <p className="org-scramble-label">Suggested tools for your community:</p>
               <div className="org-scramble">{a.tools.map(id => byId[id]).filter(Boolean).map((t, j) => (
                 <Link key={t.id} to={`/${t.id}`} className="org-scramble-item" style={{ '--accent': SCRAMBLE_COLORS[j % SCRAMBLE_COLORS.length], '--scale': SCRAMBLE_SCALE[j % SCRAMBLE_SCALE.length], '--tilt': `${SCRAMBLE_TILT[j % SCRAMBLE_TILT.length]}deg` }}>
                   <span className="org-scramble-name">{t.title}</span>

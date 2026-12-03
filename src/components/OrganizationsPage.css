@@ -181,3 +181,4 @@
 .org-tabs button{font:inherit;font-weight:800;font-size:14px;line-height:1.25}
 .org-tabs button[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:white}
 :root[data-theme="dark"] .org-tabs button[aria-selected="true"]{background:#efeae3;border-color:#efeae3;color:#18181b}
+.org-scramble-label{max-width:900px;margin:0 auto 10px;text-align:center;font-weight:700;font-size:17px;color:var(--navy)}
