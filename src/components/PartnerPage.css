@@ -205,10 +205,6 @@
 .px-post-site{font-size:12px;color:#5c5650;text-transform:uppercase;letter-spacing:.06em}
 .px-post-title{font-weight:800;color:#16222c}
 .px-post-btn{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--partner,#165b9a);color:#fff;font-weight:700}
-.px-news{padding-top:0;overflow:hidden}
-.px-news-band{display:flex;align-items:center;gap:10px;margin:0 -24px 18px;padding:12px 24px;background:var(--partner,#16222c);color:#fff}
-.px-news-band span{margin-inline-start:auto;font-size:13px;opacity:.9}
-.px-news-band img{border-radius:6px}
 .px-news-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#94601a}
 .px-table{width:100%;max-width:760px;border-collapse:collapse;margin:6px 0 22px;font-size:15px;line-height:1.5;color:var(--ink)}
 .px-table th,.px-table td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
@@ -218,3 +214,22 @@
 .px-booked{max-width:520px;margin:0 0 18px;padding:16px 18px;border:2px solid var(--partner,var(--blue));border-radius:12px;background:var(--soft)}
 .px-booked p{margin:0 0 4px;color:var(--ink)}
 .px-booked .px-booked-tag{font-weight:800;color:var(--navy)}
+/* The email frame (Letter): band, logo lockup, colour footer, legal line. */
+.px-letter{padding:0;overflow:hidden;max-width:640px}
+.px-letter-from{margin:0!important;padding:10px 20px;font-size:13px;color:#5c5650;background:#f4f1ec;border-bottom:1px solid #e6e0d7}
+.px-letter-from b{color:#16222c}
+.px-letter-band{height:12px;background:var(--partner,#16222c)}
+.px-letter-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 16px;border-bottom:5px solid #16222c;margin:0 24px}
+.px-letter-brand{display:flex;align-items:center;gap:14px;font-size:24px;line-height:1.1;color:#16222c}
+.px-letter-brand img{flex:none}
+.px-letter-kicker{text-align:end;font-weight:800;font-size:18px;color:var(--partner,#165b9a);line-height:1.3}
+.px-letter-kicker span{font-size:14px;font-weight:600;color:#5c5650}
+.px-letter-body{padding:20px 24px 6px}
+.px-letter-body h3{color:var(--partner,#16222c)}
+.px-letter-foot{margin-top:6px}
+.px-letter-rule{height:6px;margin:0 24px 18px;background:var(--partner2,#c8872e)}
+.px-letter-buttons{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 40px;padding:18px 24px;background:color-mix(in srgb,var(--partner,#16222c) 18%,#fff)}
+.px-letter-buttons span{padding:12px 22px;background:var(--partner,#16222c);color:#fff;font-weight:800;font-size:16px}
+.px-letter-legal{margin:0!important;padding:10px 24px 0;text-align:center;font-size:13px;color:#5c5650;background:#fff}
+.px-letter-legal:last-child{padding-bottom:16px}
+@media(max-width:640px){.px-letter-head{flex-direction:column;align-items:flex-start}.px-letter-kicker{text-align:start}.px-letter-brand{font-size:20px}}

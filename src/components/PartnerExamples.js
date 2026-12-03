@@ -44,17 +44,39 @@ function Para({ text }) {
 function Mark({ partner, size }) {
   return partner.logo ? <img src={partner.logo} alt="" width={size} height={size} /> : <span className="px-mock-badge">{partner.initials}</span>;
 }
-function Mail({ partner, subject, body }) {
+// An organization's own email: its colour band, logo and name at the top; at the
+// foot its logo, buttons on a colour band, and the address and unsubscribe line
+// every mailing list adds (inspired by a library's newsletter, owner 2026-12-03).
+function Letter({ partner, label, kicker, children }) {
   const domain = partner.website ? partner.website.replace(/^https?:\/\//, '') : '';
+  const month = new Date().toLocaleDateString([], { month: 'long', year: 'numeric' });
   return (
-    <article className="px-mock px-mail" aria-label="How the email looks">
-      <div className="px-mail-head">
-        <Mark partner={partner} size={40} />
-        <div><p><b>{partner.name}</b>{domain && <span> &lt;news@{domain}&gt;</span>}</p><p>To: Members</p></div>
-      </div>
+    <article className="px-mock px-letter" aria-label={label}>
+      <p className="px-letter-from"><b>{partner.name}</b>{domain && <> &lt;news@{domain}&gt;</>} · To: Members</p>
+      <div className="px-letter-band" />
+      <header className="px-letter-head">
+        <span className="px-letter-brand"><Mark partner={partner} size={64} /><b>{partner.name}</b></span>
+        <span className="px-letter-kicker">{kicker}<br /><span>{month}</span></span>
+      </header>
+      <div className="px-letter-body">{children}</div>
+      <footer className="px-letter-foot">
+        <div className="px-letter-rule" />
+        <div className="px-letter-buttons">
+          {partner.website && <span>Visit our website</span>}
+          <span>Try it free →</span>
+        </div>
+        <p className="px-letter-legal">{[partner.name, ...(partner.address || [])].join(' | ')}</p>
+        <p className="px-letter-legal"><u>Unsubscribe</u> | <u>Update profile</u></p>
+      </footer>
+    </article>
+  );
+}
+function Mail({ partner, subject, body, kicker = 'Member news' }) {
+  return (
+    <Letter partner={partner} label="How the email looks" kicker={kicker}>
       <h3>{subject}</h3>
       {body.split('\n\n').map(t => <Para key={t} text={t} />)}
-    </article>
+    </Letter>
   );
 }
 function Post({ partner, text, pkg }) {
@@ -70,13 +92,11 @@ function NewsItem({ partner, k }) {
   const t = k.tools[0];
   if (!t) return null;
   return (
-    <article className="px-mock px-news" aria-label="How the newsletter item looks">
-      <div className="px-news-band"><Mark partner={partner} size={32} /><b>{partner.name}</b><span>Member news</span></div>
+    <Letter partner={partner} label="How the newsletter item looks" kicker="Member news">
       <p className="px-news-kicker">New this month</p>
       <h3>{t.title}</h3>
       <p>{t.tagline || t.description} Free and private from {partner.name}, with no account needed.</p>
-      <p><span className="px-post-btn">Try it free →</span></p>
-    </article>
+    </Letter>
   );
 }
 function Timeline({ text }) {
@@ -192,7 +212,7 @@ export function PilotItem({ id, partner, pkg, k }) {
     case 'emails': return wrap(<><Mail partner={partner} subject={k.longEmail.split('\n')[0].replace(/^Subject: /, '')} body={k.longEmail.split('\n\n').slice(1).join('\n\n')} /><h3 className="px-sub">The words, to copy</h3><Text text={k.longEmail} /><h3 className="px-sub">The short version</h3><Text text={k.shortEmail} /></>);
     case 'scripts': return wrap(<><p>Two sentences a teller, librarian or front-desk colleague can say out loud.</p><Text text={k.script} /></>);
     case 'social': return wrap(<><Post partner={partner} text={k.social} pkg={pkg} /><h3 className="px-sub">The words, to copy</h3><Text text={k.social} /></>);
-    case 'reminder': return wrap(<><p>A second message about a month after launch, for anyone who missed the first.</p><Mail partner={partner} subject={`Reminder: ${pkg.title}`} body={k.reminder} /><h3 className="px-sub">The words, to copy</h3><Text text={k.reminder} /></>);
+    case 'reminder': return wrap(<><p>A second message about a month after launch, for anyone who missed the first.</p><Mail partner={partner} subject={`Reminder: ${pkg.title}`} body={k.reminder} kicker="A reminder" /><h3 className="px-sub">The words, to copy</h3><Text text={k.reminder} /></>);
     case 'newsletter': return wrap(<><p>A short item for each month after launch, one tool at a time.</p><NewsItem partner={partner} k={k} /><h3 className="px-sub">Every month’s item, to copy</h3><Text text={k.blurbs} /></>);
     case 'timeline': return wrap(<><Timeline text={k.timeline} /><h3 className="px-sub">The words, to copy</h3><Text text={k.timeline} /></>);
     case 'walkthrough': return wrap(<>
