@@ -274,7 +274,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       })}
 
       <section className="org-section org-shell org-privacy">
-        <div className="org-section-heading"><div className="org-kicker">PRIVACY BY DESIGN</div><h2>Private for them. Useful for you.</h2><p className="org-privacy-lead">What someone asks DeftBrain is their business.</p></div>
+        <div className="org-section-heading"><div className="org-kicker">PRIVACY BY DESIGN</div><h2>Private for them. Informative for you.</h2><p className="org-privacy-lead">What someone asks DeftBrain is their business.</p></div>
         <div className="org-privacy-table"><div><h3>Individual</h3><p>Questions <strong>Private</strong></p><p>Answers <strong>Private</strong></p><p>Tool results <strong>Private</strong></p></div><div><h3>Organization</h3><p>Overall adoption <strong>Aggregate</strong></p><p>Popular categories <strong>Aggregate</strong></p><p>Usage trends <strong>Aggregate</strong></p></div></div>
       </section>
 
