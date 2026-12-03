@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { revealSection } from '../utils/revealSection';
 import SiteHeader from './SiteHeader';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
@@ -146,6 +147,39 @@ export default function OrganizationsPage({ allTools = [] }) {
 
   // Arriving on a #section (and Back to where you were) is RouteFocus's job.
 
+  // The audience tab: from #<key> in the address, else the first.
+  const keyOf = h => (AUDIENCES.some(a => a.key === h) ? h : null);
+  const [aud, setAud] = useState(() => (typeof window !== 'undefined' && keyOf(window.location.hash.slice(1))) || AUDIENCES[0].key);
+  const tabRefs = useRef([]);
+  useEffect(() => {
+    const onHash = () => { const k = keyOf(window.location.hash.slice(1)); if (k) setAud(k); };
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const pick = (key, reveal = true) => {
+    setAud(key);
+    window.history.replaceState(window.history.state, '', `#${key}`);
+    // The panel starts right under the tabs: when its top is already on screen,
+    // move focus there without scrolling, so the tabs stay in view for the next pick.
+    if (reveal) setTimeout(() => {
+      const el = document.getElementById(key);
+      if (!el) return;
+      const top = el.getBoundingClientRect().top;
+      if (top >= 0 && top < window.innerHeight * 0.6) el.focus({ preventScroll: true });
+      else revealSection(el);
+    }, 120);
+  };
+  // ←/→ (mirrored right-to-left), Home and End move along the tabs.
+  const onTabKey = (e, i) => {
+    const rtl = document.documentElement.dir === 'rtl';
+    const step = { ArrowRight: rtl ? -1 : 1, ArrowLeft: rtl ? 1 : -1 }[e.key];
+    const next = step ? (i + step + AUDIENCES.length) % AUDIENCES.length : e.key === 'Home' ? 0 : e.key === 'End' ? AUDIENCES.length - 1 : null;
+    if (next === null) return;
+    e.preventDefault();
+    pick(AUDIENCES[next].key, false);
+    tabRefs.current[next]?.focus();
+  };
+
   const { isDark, toggleTheme } = useTheme();
   const pricing = usePricingAccess();
   // Same head as scripts/prerender.js STATIC_PAGES.organizations — keep in sync.
@@ -195,13 +229,21 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-soft" aria-labelledby="org-who-title">
         <div className="org-shell">
           <div className="org-section-heading centered"><h2 id="org-who-title">Built for organizations that help people.</h2></div>
-          <nav className="org-tabs" aria-label="Kinds of organization">{AUDIENCES.map(a => <a key={a.key} href={`/organizations#${a.key}`}><span aria-hidden="true">{a.icon}</span>{a.eyebrow}</a>)}</nav>
+          {/* Tabs, one description at a time (owner, 2026-12-03): with all five in a
+              row, everyone but employers scrolled past the others to reach the pilot.
+              #<key> in the address opens that tab, so old links still land. */}
+          <div className="org-tabs" role="tablist" aria-label="Kinds of organization">{AUDIENCES.map((a, i) => (
+            <button key={a.key} ref={el => { tabRefs.current[i] = el; }} type="button" role="tab" id={`org-tab-${a.key}`} aria-controls={a.key}
+              aria-selected={a.key === aud} tabIndex={a.key === aud ? 0 : -1} onClick={() => pick(a.key)} onKeyDown={e => onTabKey(e, i)}>
+              <span aria-hidden="true">{a.icon}</span>{a.eyebrow}
+            </button>
+          ))}</div>
         </div>
       </section>
 
-      {AUDIENCES.map((a, i) => {
+      {AUDIENCES.map(a => {
         return (
-          <section key={a.key} id={a.key} tabIndex={-1} className={`org-section org-aud${i % 2 ? ' org-soft' : ''}`} aria-labelledby={`org-aud-${a.key}`}>
+          <section key={a.key} id={a.key} tabIndex={-1} hidden={a.key !== aud} role="tabpanel" className="org-section org-aud" aria-labelledby={`org-tab-${a.key}`}>
             <div className="org-shell">
               <span className="org-aud-icon" aria-hidden="true">{a.icon}</span>
               <h2 className="org-kicker" id={`org-aud-${a.key}`}>{a.eyebrow.toUpperCase()}</h2>
