@@ -63,6 +63,19 @@
 .px-help li{margin:0 0 6px;color:var(--ink)}
 .px-photo{display:block;max-width:100%;border-radius:12px;border:1px solid var(--line)}
 .px-photo-missing{display:inline-block;margin:0;padding:24px 28px;border:1px dashed var(--line);border-radius:12px;color:var(--muted);font-size:14px}
+.px-paper{box-shadow:0 10px 30px rgba(32,43,54,.12);border-radius:4px}
+.px-photo{margin-block-start:18px}
+.px-bizcards{display:flex;flex-wrap:wrap;gap:18px}
+.px-bizcard{width:336px;max-width:100%;aspect-ratio:3.5/2;box-sizing:border-box;padding:18px 20px;background:#fff;color:#1a1a1a;border-radius:6px;box-shadow:0 10px 30px rgba(32,43,54,.12);border:1px solid #e4dfd6}
+.px-bizcard-front{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px}
+.px-bizcard-word{margin:0;font-size:24px;font-weight:800;color:#18324a}.px-bizcard-word span{color:#c8872e}
+.px-bizcard-tag{margin:0;font-size:13px;color:#5c5650}
+.px-bizcard-back{display:flex;align-items:center;justify-content:space-between;gap:14px;border-block-start:6px solid var(--partner,#18324a)}
+.px-bizcard-back p{margin:0 0 4px}
+.px-bizcard-name{font-weight:800;font-size:16px;color:#18324a}
+.px-bizcard-url{font-weight:700;font-size:12px;color:#165b9a;overflow-wrap:anywhere}
+.px-bizcard-help{font-size:12px;color:#5c5650}
+.px-bizcard .pc-qr{width:84px;height:84px}
 .px-agenda{margin:0;padding-inline-start:22px;color:var(--ink);line-height:1.7}
 @media(max-width:640px){.px-card{grid-template-columns:1fr}.px-card-art{padding:14px}}
 /* The partner's own colours (owner, 2026-11-29): accent = main colour, accent2 = second.

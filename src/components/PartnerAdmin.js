@@ -396,7 +396,8 @@ export default function PartnerAdmin({ allTools = [] }) {
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme}
         menuEnd={signedIn && !sample ? <>{who} <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></> : null} />
       <section className="org-shell partner-main px-main">
-        {sample && <p className="partner-sample">Sample admin — the organization is fictional, so there’s no sign-in, and your changes stay in this browser tab.</p>}
+        {/* The example partner site that /organizations links to (owner, 2026-12-03). */}
+        {sample && <p className="partner-sample">Example partner site — {partner.name} is made up. This is what its staff see after signing in: open any item to see it finished, and try Edit (your changes stay in this browser tab). <Link to="/organizations#pilot">Back to the pilot →</Link></p>}
         {/* The admin's email and Sign out sit at the right end of the menu on every signed-in page (owner, 2026-12-02). */}
         {item && signedIn && <p className="pa-crumb"><Link className="org-text-link" to={base}>← Admin</Link></p>}
         <h1 ref={headRef} tabIndex={-1}>{item && signedIn ? ITEM_TITLES[item] : `${partner.name} admin`}</h1>
@@ -416,18 +417,18 @@ export default function PartnerAdmin({ allTools = [] }) {
                         </p>
                       )}
                       {items[item] && <Chosen item={item} data={items[item]} />}
-                      <PilotItem id={item} partner={partner} pkg={{ ...pkg, title: partner.packageTitle, intro: partner.intro }} k={k} admin />
+                      <PilotItem id={item} partner={partner} pkg={{ ...pkg, title: partner.packageTitle, intro: partner.intro }} k={k} />
                     </>
                   )}
               </>
             ) : (
               <>
-                <p className="partner-intro">Everything DeftBrain does for {partner.name}, one page each. Each starts from DeftBrain’s version; open one to change it. Questions: <a className="org-text-link" href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+                <p className="partner-intro">Everything DeftBrain does for {partner.name} in a pilot, one page each. Each starts from DeftBrain’s version; open one to change it. Questions: <a className="org-text-link" href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
                 {GROUPS.map(([title, ids]) => (
                   <section key={title} className="pa-group" aria-labelledby={`pa-${ids[0]}`}>
                     <h2 id={`pa-${ids[0]}`}>{title}</h2>
                     <ul className="pa-list">{ids.map(id => (
-                      <li key={id}><Link to={id === 'metrics' ? `/for/${partnerId}/metrics` : `${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}</Link></li>
+                      <li key={id}><Link to={`${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}</Link></li>
                     ))}</ul>
                   </section>
                 ))}

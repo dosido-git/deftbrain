@@ -1,44 +1,88 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useTheme } from '../hooks/useTheme';
-import { useDocumentHead } from '../hooks/useDocumentHead';
-import { useNoindex } from '../hooks/useNoindex';
-import { resolvePartner } from '../hooks/usePartner';
-import { PartnerBar, PartnerFooter } from './PartnerPage';
-import { kitTexts } from './partnerKitTexts';
-import CENTER from '../data/partnerCenter.json';
+import { QrCode } from './PartnerCenter';
 import './OrganizationsPage.css';
 import './PartnerPage.css';
+import './PartnerCenter.css';
 
-// /partners/examples — every item in the pilot, shown finished for the sample
-// partner (People's Credit Union), in its colors. Each section's id is what the
-// Organizations page's pilot list links to (owner, 2026-11-29). Words come from
-// the launch kit (partnerKitTexts.js), so the two never disagree.
-const SAMPLE = 'example-cu';
+// Every item in the pilot, one page each. The Admin pages show them
+// (PartnerAdmin.js): a real partner's, and the example partner site that the
+// Organizations page links to (/for/example-cu/admin, owner 2026-12-03), where
+// every item is shown finished for a made-up credit union. The words come from
+// partnerKitTexts.js. (The one-page /partners/examples and the launch kit were
+// folded into that example on 2026-12-03; both addresses redirect to it.)
 
-// Photos of the printed pieces we mail: drop a file at public/partners/examples/<id>.webp
-// and it shows; until then the section says the photo is on its way.
+// The printed pieces we mail, shown as page previews built from the same
+// design we print. A photo of the real piece, once dropped at
+// public/partners/examples/<id>.webp, shows under the preview.
 const MAILED = [
   ['handouts', 'Handout', '8½" × 11", or your custom size'],
   ['large-print', 'Large-print handout', 'Every word at 18 points or more'],
   ['posters', 'Poster', 'Suggested 11" × 17"'],
   ['cards', 'Business cards', 'DeftBrain on the front; your name and a QR code to your page on the back'],
 ];
+const FORMAT = { handouts: 'handout', 'large-print': 'large', posters: 'poster' };
+// Where each tracked link goes; each place gets its own, so the report shows which worked.
+const CHANNELS = [['Email', 'email'], ['Reminder', 'reminder'], ['Monthly newsletter', 'newsletter'], ['Website or portal', 'website'], ['Social posts', 'social'], ['Printed handout', 'print'], ['Poster or flier', 'poster'], ['Inside your website', 'embed'], ['Staff referrals', 'staff']];
 
 function Photo({ id, label }) {
-  const [missing, setMissing] = useState(false);
-  if (missing) return <p className="px-photo-missing">Photo of the printed {label.toLowerCase()} coming soon.</p>;
-  return <img className="px-photo" src={`/partners/examples/${id}.webp`} alt={`The printed ${label.toLowerCase()} for People's Credit Union`} loading="lazy" onError={() => setMissing(true)} />;
+  const [shown, setShown] = useState(false);
+  return <img className="px-photo" style={shown ? undefined : { display: 'none' }} src={`/partners/examples/${id}.webp`} alt={`The printed ${label.toLowerCase()}`} loading="lazy" onLoad={() => setShown(true)} />;
 }
 
 function Text({ text }) {
   return <pre className="px-copy">{text}</pre>;
 }
 
-// Every pilot item, in the order of the Organizations page's list. One item
-// alone is also an Admin page for a real partner (PartnerAdmin.js), so the
-// words and examples are the same in both places. `admin` swaps the sample's
-// sales wording for the partner's own.
+// A handout, large-print handout or poster, as it prints.
+function PrintPreview({ format, partner, pkg, k }) {
+  const poster = format === 'poster';
+  return (
+    <article className={`pc-handout pc-handout-${format} px-paper`} aria-label={`${poster ? 'Poster' : 'Handout'} preview`}>
+      <header><b className="pc-handout-name">{partner.logo && <img src={partner.logo} alt="" width="36" height="36" />}{partner.name}</b><span>by DeftBrain</span></header>
+      <h2>{pkg.title}</h2>
+      <p className="pc-handout-intro">{pkg.intro}</p>
+      {!poster && <>
+        <h3>How it works</h3>
+        <ol><li>Go to the address below.</li><li>Choose what’s going on and answer a few questions.</li><li>See what matters, your options and what to ask next.</li></ol>
+        <h3>What’s included</h3>
+        <ul>{k.tools.map(t => <li key={t.id}><b>{t.title}</b> — {t.tagline || t.description}</li>)}</ul>
+      </>}
+      <div className="pc-handout-go">
+        <QrCode value={k.link(poster ? 'poster' : 'print')} label={`QR code that opens ${k.page}`} download={false} />
+        <p className="pc-handout-url">{k.page}</p>
+      </div>
+      <p>Free and private. No account needed. {partner.name} never sees what you type.</p>
+      <p className="pc-handout-help">{k.help}</p>
+      <footer>Guidance to widen your view, not a verdict.</footer>
+    </article>
+  );
+}
+
+// Business cards: DeftBrain on the front, the organization and its QR code on the back.
+function CardPreview({ partner, k }) {
+  return (
+    <div className="px-bizcards">
+      <div className="px-bizcard px-bizcard-front" aria-label="Front of the card">
+        <img src="/pBrain-r.png" alt="" width="44" height="44" />
+        <p className="px-bizcard-word">Deft<span>Brain</span></p>
+        <p className="px-bizcard-tag">Free, private guidance for everyday situations</p>
+      </div>
+      <div className="px-bizcard px-bizcard-back" aria-label="Back of the card">
+        <div>
+          <p className="px-bizcard-name">{partner.name}</p>
+          <p className="px-bizcard-url">{k.page}</p>
+          <p className="px-bizcard-help">{k.help}</p>
+        </div>
+        <QrCode value={k.link('print')} label={`QR code that opens ${k.page}`} download={false} />
+      </div>
+    </div>
+  );
+}
+
+// Every pilot item, in the order of the Organizations page's list. The example
+// partner (partner.sample) gets a few words of its own where a real partner's
+// page would say "book" or "open yours".
 export const ITEM_IDS = ['partner-page', 'website-cards', 'metrics', 'help-line', 'bandwidth', 'emails', 'scripts', 'social', 'reminder', 'newsletter', 'timeline', ...MAILED.map(m => m[0]), 'walkthrough'];
 export const ITEM_TITLES = {
   'partner-page': 'Your partner home page', 'website-cards': 'Website cards', metrics: 'Your metrics page', 'help-line': 'Your help line at the end of every result',
@@ -46,12 +90,14 @@ export const ITEM_TITLES = {
   newsletter: 'Newsletter copy', timeline: 'A timeline', ...Object.fromEntries(MAILED.map(m => [m[0], m[1]])), walkthrough: 'A 30-minute walkthrough with your staff',
 };
 
-export function PilotItem({ id, partner, pkg, k, admin = false, as: H = 'h2' }) {
+export function PilotItem({ id, partner, pkg, k }) {
   const home = `/for/${partner.id}`;
   const mailed = MAILED.find(m => m[0] === id);
-  const head = <H>{ITEM_TITLES[id]}</H>;
-  const wrap = inner => <section id={admin ? undefined : id} className="px-item" tabIndex={admin ? undefined : -1}>{admin ? null : head}{inner}</section>;
-  if (mailed) return wrap(<><p>{mailed[2]}. Printed by DeftBrain and mailed to you.</p><Photo id={id} label={mailed[1]} /></>);
+  const wrap = inner => <section className="px-item">{inner}</section>;
+  if (mailed) return wrap(<>
+    <p>{mailed[2]}. Printed by DeftBrain and mailed to you.</p>
+    {id === 'cards' ? <CardPreview partner={partner} k={k} /> : <PrintPreview format={FORMAT[id]} partner={partner} pkg={pkg} k={k} />}
+    <Photo id={id} label={mailed[1]} /></>);
   switch (id) {
     case 'partner-page': return wrap(<><p>Your name, logo, colors and contact details, with the tools you chose.</p><p><Link className="org-btn org-btn-primary" to={home}>Open {partner.name}’s page →</Link></p></>);
     case 'website-cards': return wrap(<>
@@ -60,8 +106,17 @@ export function PilotItem({ id, partner, pkg, k, admin = false, as: H = 'h2' }) 
         <div className="px-card-art" aria-hidden="true">{partner.logo ? <img src={partner.logo} alt="" width="56" height="56" /> : <span>{partner.initials}</span>}</div>
         <div className="px-card-body"><h3>{pkg.title}</h3><p>{pkg.intro}</p><span className="px-card-btn">Get started →</span><p className="px-card-fine">Free and private, from {partner.name} and DeftBrain</p></div>
       </div>
-      <Text text={k.card} /></>);
-    case 'metrics': return wrap(<><p>Monthly totals of visits and tools used{admin ? '' : ', opened with your own report code'}. Totals only: nobody’s questions or answers.</p><p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>{admin ? 'Open your usage report →' : 'See a sample report →'}</Link></p></>);
+      <Text text={k.card} />
+      <h3 className="px-sub">Inside your website or app</h3>
+      <p>Paste this where your page should appear. Send us the website address first: browsers show it only on sites we have switched on.</p>
+      <Text text={k.embed} /></>);
+    case 'metrics': return wrap(<>
+      <p>Monthly totals of visits and tools used. Totals only: nobody’s questions or answers.</p>
+      <p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>{partner.sample ? 'See the example report →' : 'Open your usage report →'}</Link></p>
+      {partner.sample && <p>A consortium also gets one report across all its members: <Link className="org-text-link" to="/for/example-union/metrics">see the example consortium’s report →</Link></p>}
+      <h3 className="px-sub">Your tracked links</h3>
+      <p>Each place gets its own link, so the report shows which one worked. Nothing in these links identifies a person.</p>
+      <Text text={CHANNELS.map(([label, ch]) => `${label}: ${k.link(ch)}`).join('\n')} /></>);
     case 'help-line': return wrap(<>
       <p>Anyone who arrives through your page sees this under every result, on screen and in print.</p>
       <aside className="px-help" aria-label={`Example: talk it through with someone at ${partner.name}`}>
@@ -81,7 +136,7 @@ export function PilotItem({ id, partner, pkg, k, admin = false, as: H = 'h2' }) 
     case 'newsletter': return wrap(<><p>A short item for each month after launch, one tool at a time.</p><Text text={k.blurbs} /></>);
     case 'timeline': return wrap(<Text text={k.timeline} />);
     case 'walkthrough': return wrap(<>
-      {admin && <p>To book a time, email <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>}
+      <p>{partner.sample ? 'Booked for a time that suits your staff, early in the pilot.' : <>To book a time, email <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</>}</p>
       <ol className="px-agenda">
         <li>What DeftBrain is, and what it isn’t: guidance, not decisions (5 minutes)</li>
         <li>Your page and your tools, opened live (10 minutes)</li>
@@ -90,38 +145,4 @@ export function PilotItem({ id, partner, pkg, k, admin = false, as: H = 'h2' }) 
       </ol></>);
     default: return null;
   }
-}
-
-export default function PartnerExamples({ allTools = [] }) {
-  const partner = resolvePartner(SAMPLE);
-  const { isDark, toggleTheme } = useTheme();
-  const byId = useMemo(() => Object.fromEntries(allTools.map(t => [t.id, t])), [allTools]);
-  useDocumentHead({ title: 'What a pilot includes, shown finished', description: 'Every item in a DeftBrain pilot, filled in for a sample credit union.', canonicalPath: '/partners/examples' });
-  useNoindex();
-  useEffect(() => {
-    document.body.classList.add('db-sand-page');
-    return () => { document.body.classList.remove('db-sand-page'); };
-  }, []);
-
-  const pkg = CENTER.packages.find(p => p.title === partner.packageTitle) || CENTER.packages[0];
-  const firstPhone = partner.contacts.find(c => c.phone);
-  const k = kitTexts({ pkg, name: partner.name, slug: SAMPLE, helpText: firstPhone?.label, phone: firstPhone?.phone, byId, sample: true });
-
-  return (
-    <main className={`org-page partner-page${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
-      <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
-
-      <section className="org-shell partner-main px-main">
-        <p className="partner-sample">Sample — the organization and phone number are fictional.</p>
-        <h1>What {partner.name} gets in a pilot</h1>
-        <p className="partner-intro">Every item, finished, for a made-up credit union and its package, “{pkg.title}”. <Link className="org-text-link" to="/organizations#pilot">Back to the pilot →</Link></p>
-
-        {ITEM_IDS.map(id => <PilotItem key={id} id={id} partner={partner} pkg={pkg} k={k} />)}
-
-        <p className="partner-foot"><Link className="org-text-link" to="/organizations#pilot">Back to the pilot →</Link></p>
-      </section>
-
-      <PartnerFooter partner={partner} />
-    </main>
-  );
 }

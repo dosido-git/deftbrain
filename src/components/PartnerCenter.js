@@ -1,36 +1,33 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import SiteHeader from './SiteHeader';
 import NotFound from './NotFound';
-import { CopyBtn, PrintBtn } from './ActionButtons';
+import { CopyBtn } from './ActionButtons';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { useNoindex } from '../hooks/useNoindex';
 import { TOOL_COUNT_LABEL } from '../data/toolCount';
 import CENTER from '../data/partnerCenter.json';
-import { SITE, kitTexts } from './partnerKitTexts';
+import { SITE } from './partnerKitTexts';
 import { resolvePartner } from '../hooks/usePartner';
 import './OrganizationsPage.css';
 import './PartnerCenter.css';
 
 // Partner Center: /partners and /partners/<page>. Resources for organizations
 // that offer DeftBrain to their people — what a partnership includes, the
-// packages, a launch kit filled in for the partner, the messaging and brand
-// rules, and what the partner page does with data. Pages are listed in
+// packages, the messaging and brand rules, and what the partner page does with data. Pages are listed in
 // src/data/partnerCenter.json, which backend/server.js also reads (200 vs 404).
 // noindex: the sales page is /organizations; these are working materials.
 
 const CONTACT = 'Org@deftbrain.com';
 const SECTIONS = [
   { id: '', label: 'Overview' },
-  { id: 'launch-kit', label: 'Launch kit' },
   { id: 'guidelines', label: 'Guidelines' },
   { id: 'privacy', label: 'Privacy and data' },
   { id: 'sample-consortium', label: 'Sample consortium' },
 ];
 const HEADS = {
   '': { title: 'Partner Center', description: 'What a DeftBrain partnership includes: your own page, ready-to-send launch materials, and usage reports with no individual data.' },
-  'launch-kit': { title: 'Launch kit — Partner Center', description: 'Emails, a website card, a staff script, tracked links and a printable handout, filled in for your organization.' },
   guidelines: { title: 'Guidelines — Partner Center', description: 'How to describe DeftBrain to the people you serve, and the co-branding rules.' },
   privacy: { title: 'Privacy and data — Partner Center', description: 'What a partner page collects, what your organization sees, and which outside services are involved.' },
   'sample-consortium': { title: 'Sample consortium — Partner Center', description: 'Everything a consortium gets, set up for a fictional union: pages, reports, printed materials, letters and forms.' },
@@ -106,7 +103,7 @@ function Overview({ byId }) {
         <h2 id="pc-includes">What a partnership includes</h2>
         <div className="pc-cards">
           <article><span aria-hidden="true">🏠</span><h3>Your own page</h3><p>A co-branded page at {SITE}/for/your-name with the guided experiences you chose, your help line beside them, and the rest of DeftBrain one click away.</p><Link to="/for/example-cu">See a sample page →</Link></article>
-          <article><span aria-hidden="true">📣</span><h3>A launch kit</h3><p>Emails, a website card, a staff script, tracked links and a printable handout, written in plain language and filled in for you.</p><Link to="/partners/launch-kit">Open the launch kit →</Link></article>
+          <article><span aria-hidden="true">📣</span><h3>Launch materials</h3><p>Emails, a website card, a staff script, tracked links and printed handouts, written in plain language and filled in for you.</p><Link to="/for/example-cu/admin">See an example partner site →</Link></article>
           <article><span aria-hidden="true">🔒</span><h3>Privacy you can explain</h3><p>No accounts and no sign-in. Your organization never sees what anyone types, and the page sets no advertising or analytics cookies.</p><Link to="/partners/privacy">Privacy and data →</Link></article>
           <article><span aria-hidden="true">📊</span><h3>Reports without individual data</h3><p>Overall usage counts by month and by experience. Any group under 20 sessions is shown only as “fewer than 20.”</p><Link to="/partners/privacy#report">See a sample report →</Link></article>
         </div>
@@ -158,123 +155,6 @@ function Overview({ byId }) {
         <h2>Ready to talk about a pilot?</h2>
         <p>Tell us who you serve and what they bring to you most. We'll suggest a package and send a sample page.</p>
         <a className="org-btn org-btn-primary" href={`mailto:${CONTACT}?subject=DeftBrain%20partner%20pilot`}>Email us about a pilot →</a>
-      </section>
-    </>
-  );
-}
-
-// ─── Launch kit ──────────────────────────────────────────────
-function initialKit(params) {
-  const id = params.get('partner');
-  // Partners and consortium members (<consortium>/<member>) both prefill the kit.
-  const partner = id ? resolvePartner(id) : null;
-  const fromPartner = partner && CENTER.packages.find(p => p.title === partner.packageTitle);
-  const pkg = pkgById[params.get('package')] || fromPartner || CENTER.packages[0];
-  return {
-    name: partner?.name || '',
-    packageId: pkg.id,
-    slug: partner ? id : '',
-    // First contact with a phone (older records: the single `help` line).
-    helpText: (partner?.contacts || []).find(ct => ct.phone)?.label || partner?.help?.text || '',
-    phone: (partner?.contacts || []).find(ct => ct.phone)?.phone || partner?.help?.phone || '',
-    sample: partner?.sample === true,
-    logo: partner?.logo || '',
-    format: 'handout',
-  };
-}
-
-const slugify = s => s.toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40);
-
-// One picker, shown in the form and again beside the handout; both edit the same state.
-const PackageSelect = ({ value, onChange }) => (
-  <select value={value} onChange={onChange}>{CENTER.packages.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}</select>
-);
-
-function LaunchKit({ byId, params }) {
-  const [kit, setKit] = useState(() => initialKit(params));
-  const set = key => e => setKit(k => ({ ...k, [key]: e.target.value }));
-  const pkg = pkgById[kit.packageId] || CENTER.packages[0];
-  const name = kit.name.trim() || 'Your organization';
-  const slug = kit.slug.trim() || slugify(kit.name) || 'your-organization';
-  const { page, link, help, tools, shortEmail, longEmail, reminder, card, script, social, embed, blurbs, timeline } = kitTexts({ pkg, name, slug, helpText: kit.helpText, phone: kit.phone, byId, sample: kit.sample });
-  const channels = [['Email', 'email'], ['Reminder', 'reminder'], ['Monthly newsletter', 'newsletter'], ['Website or portal', 'website'], ['Social posts', 'social'], ['Printed handout', 'print'], ['Poster or flier', 'poster'], ['Inside your website', 'embed'], ['Staff referrals', 'staff']];
-  const poster = kit.format === 'poster';
-
-  return (
-    <>
-      {kit.sample ? (
-        <div className="pc-example pc-noprint" role="note">
-          <p><b>A finished example.</b> This is the whole kit filled in for {name}, a made-up credit union: every message, link, owner and step a real launch would have. Change any field to see it update.</p>
-          <p className="pc-example-links"><Link to={`/for/${slug}`}>See its member page →</Link><Link to="/partners/launch-kit">Start your own kit →</Link></p>
-        </div>
-      ) : (
-        <p className="org-lede pc-lede pc-noprint">Fill in your details and every item below updates. Copy what you need, change the wording to sound like you, and send it to us for a quick check before it goes out. <Link to="/partners/launch-kit?partner=example-cu">See a finished example →</Link></p>
-      )}
-
-      <form className="pc-form pc-noprint" onSubmit={e => e.preventDefault()} aria-label="Your details">
-        <label>Organization name<input value={kit.name} onChange={set('name')} placeholder="People's Credit Union" autoComplete="organization" /></label>
-        <label>Package<PackageSelect value={kit.packageId} onChange={set('packageId')} /></label>
-        <label>Page address<span className="pc-prefix"><span>{SITE}/for/</span><input value={kit.slug} onChange={e => setKit(k => ({ ...k, slug: e.target.value.split('/').slice(0, 2).map(slugify).join('/')}))} placeholder={slugify(kit.name) || 'your-organization'} /></span></label>
-        <label>Help line sentence<input value={kit.helpText} onChange={set('helpText')} placeholder={`For decisions, talk to ${name}.`} /></label>
-        <label>Phone number (optional)<input value={kit.phone} onChange={set('phone')} placeholder="1-800-555-0100" inputMode="tel" /></label>
-      </form>
-
-      <section className="pc-section pc-noprint" aria-labelledby="pc-messages">
-        <h2 id="pc-messages">Messages</h2>
-        <div className="pc-materials">
-          <Material title="Email or newsletter, short" text={shortEmail} />
-          <Material title="Email or newsletter, long" text={longEmail} />
-          <Material title="Reminder, for week 4" text={reminder} />
-          <Material title="Website or portal card" note="Use any photo you have rights to; keep the words on the page, not baked into the image." text={card} />
-          <Material title="Staff script" note="Two sentences a teller, librarian or front-desk colleague can say out loud." text={script} />
-          <Material title="Social post" note="Works on any platform you use." text={social} />
-          <Material title="Newsletter blurbs, one a month" note="A short item for each month after launch, one tool at a time." text={blurbs} />
-          <Material title="Inside your website or app" note="Paste this where your page should appear. Send us the website address first: browsers show it only on sites we have switched on. The link under it opens the page on its own, for phones or if the frame is blocked." text={embed} />
-        </div>
-      </section>
-
-      <section className="pc-section pc-noprint" aria-labelledby="pc-links">
-        <h2 id="pc-links">Tracked links</h2>
-        <p className="pc-section-lead">Use a different link in each place, so the usage report can show which one worked. Nothing in these links identifies a person.</p>
-        <table className="pc-table">
-          <thead><tr><th scope="col">Where it goes</th><th scope="col">Link</th><th scope="col"><span className="pc-sr">Copy</span></th></tr></thead>
-          <tbody>{channels.map(([label, ch]) => <tr key={ch}><td>{label}</td><td><code>{link(ch)}</code></td><td><CopyBtn content={link(ch)} label="Copy" exact quiet /></td></tr>)}</tbody>
-        </table>
-      </section>
-
-      <section className="pc-section pc-noprint" aria-labelledby="pc-timeline">
-        <h2 id="pc-timeline">Launch timeline</h2>
-        <Material title="Launch calendar" note="Name one owner and an approval date before anything goes out." text={timeline} />
-      </section>
-
-      <section className="pc-section" aria-labelledby="pc-handout-title">
-        <div className="pc-material-head pc-noprint">
-          <h2 id="pc-handout-title">Printable handout and poster</h2>
-          <PrintBtn label={poster ? 'Print poster' : 'Print handout'} />
-        </div>
-        <p className="pc-section-lead pc-noprint">One page, with the address printed in full beside the QR code. The poster is for a wall, a counter or a flier: few words and a QR code large enough to scan from a few steps away, with its own tracked link. Large print sets every word at 18 points or more. To list every tool instead: <a href="/all-tools">every tool on one page</a> (a link you can share), <a href="/all-tools.pdf">printable list (PDF)</a> or <a href="/all-tools-large.pdf">large print (PDF)</a>; we make both with your name and QR code on request.</p>
-        <div className="pc-handout-picks pc-noprint">
-          <label className="pc-handout-pick">Package<PackageSelect value={kit.packageId} onChange={set('packageId')} /></label>
-          <label className="pc-handout-pick">Format<select value={kit.format} onChange={set('format')}><option value="handout">Handout</option><option value="large">Handout, large print</option><option value="poster">Poster or flier</option></select></label>
-        </div>
-        <article className={`pc-handout pc-handout-${kit.format}`} aria-label={poster ? 'Poster preview' : 'Handout preview'}>
-          <header><b className="pc-handout-name">{kit.logo && <img src={kit.logo} alt="" width="36" height="36" />}{name}</b><span>by DeftBrain</span></header>
-          <h2>{pkg.title}</h2>
-          <p className="pc-handout-intro">{pkg.intro}</p>
-          {!poster && <>
-            <h3>How it works</h3>
-            <ol><li>Go to the address below.</li><li>Choose what's going on and answer a few questions.</li><li>See what matters, your options and what to ask next.</li></ol>
-            <h3>What's included</h3>
-            <ul>{tools.map(t => <li key={t.id}><b>{t.title}</b> — {t.tagline || t.description}</li>)}</ul>
-          </>}
-          <div className="pc-handout-go">
-            <QrCode value={link(poster ? 'poster' : 'print')} label={`QR code that opens ${page}`} />
-            <p className="pc-handout-url">{page}</p>
-          </div>
-          <p>Free and private. No account needed. {name} never sees what you type.</p>
-          <p className="pc-handout-help">{help}</p>
-          <footer>Guidance to widen your view, not a verdict.</footer>
-        </article>
       </section>
     </>
   );
@@ -447,7 +327,7 @@ function PackageDetail({ pkg, byId }) {
         <h2 id="pc-pkg-price">Starting with this package</h2>
         <p className="pc-section-lead">{pkg.sensitive ? 'Added to an existing partnership after its first pilot.' : 'Start with a 90-day pilot, credited in full to your first year.'} Each license covers up to two packages. <Link to="/organizations#pricing">See pricing →</Link></p>
         <div className="pc-pkg-actions">
-          <Link className="org-btn org-btn-primary" to={`/partners/launch-kit?package=${pkg.id}`}>Preview its launch kit →</Link>
+          <Link className="org-btn org-btn-primary" to="/for/example-cu/admin">See an example partner site →</Link>
           <a className="org-text-link" href={`mailto:${CONTACT}?subject=${encodeURIComponent(`Package: ${pkg.title}`)}`}>Ask about this package</a>
         </div>
       </section>
@@ -564,7 +444,7 @@ What it costs: one contract for every local. [Price from your DeftBrain quote.]`
         <h2 id="sc-print">4. Printed materials and launch kits</h2>
         <div className="pc-cards">
           <article><span aria-hidden="true">📄</span><h3>Printable list of every tool</h3><p>Two pages, "Provided by" the consortium or the member, with a QR code to their own page.</p><a href="/partners/example-union-all-tools.pdf" target="_blank" rel="noopener noreferrer">Edition PDF ↗</a> · <a href="/partners/example-union-large-all-tools.pdf" target="_blank" rel="noopener noreferrer">Large print ↗</a> · <a href="/partners/example-union-local-101-all-tools.pdf" target="_blank" rel="noopener noreferrer">Local 101 PDF ↗</a> · <a href="/partners/example-union-local-101-large-all-tools.pdf" target="_blank" rel="noopener noreferrer">Local 101 large print ↗</a> · <a href="/partners/example-union-local-202-all-tools.pdf" target="_blank" rel="noopener noreferrer">Local 202 PDF ↗</a> · <a href="/partners/example-union-local-202-large-all-tools.pdf" target="_blank" rel="noopener noreferrer">Local 202 large print ↗</a></article>
-          <article><span aria-hidden="true">🧰</span><h3>Launch kits</h3><p>Emails, a website card, a staff script, tracked links, a handout with a QR code and a timeline, filled in.</p><Link to={`/partners/launch-kit?partner=${SAMPLE_ID}`}>For the consortium →</Link>{m1 && <> · <Link to={`/partners/launch-kit?partner=${encodeURIComponent(m1.id)}`}>For {m1.name} →</Link></>}</article>
+          <article><span aria-hidden="true">🧰</span><h3>Launch materials</h3><p>Emails, a website card, a staff script, tracked links, a handout with a QR code and a timeline, filled in.</p><Link to={`/for/${SAMPLE_ID}/admin`}>For the consortium →</Link>{m1 && <> · <Link to={`/for/${m1.id}/admin`}>For {m1.name} →</Link></>}</article>
         </div>
       </section>
 
@@ -630,14 +510,12 @@ What it costs: one contract for every local. [Price from your DeftBrain quote.]`
   );
 }
 
-const TITLES = { '': 'Everything you need to offer DeftBrain to your community.', 'launch-kit': 'Launch kit', guidelines: 'Guidelines', privacy: 'Privacy and data', 'sample-consortium': 'A sample consortium, fully set up' };
+const TITLES = { '': 'Everything you need to offer DeftBrain to your community.', guidelines: 'Guidelines', privacy: 'Privacy and data', 'sample-consortium': 'A sample consortium, fully set up' };
 
 export default function PartnerCenter({ allTools = [] }) {
   const { section: page = '', pkg: pkgId } = useParams();
   const pkg = pkgId !== undefined && Object.prototype.hasOwnProperty.call(pkgById, pkgId) ? pkgById[pkgId] : null;
   const section = pkgId !== undefined ? 'packages' : page;
-  const [params] = useSearchParams();
-  const kitPartner = params.get('partner') || '';
   const { isDark, toggleTheme } = useTheme();
   const byId = useMemo(() => Object.fromEntries(allTools.map(t => [t.id, t])), [allTools]);
   const known = section === 'packages' ? !!pkg : section === '' || CENTER.pages.includes(section);
@@ -664,7 +542,6 @@ export default function PartnerCenter({ allTools = [] }) {
           {SECTIONS.map(s => <Link key={s.id} to={s.id ? `/partners/${s.id}` : '/partners'} aria-current={s.id === section ? 'page' : undefined}>{s.label}</Link>)}
         </nav>
         {section === '' && <Overview byId={byId} />}
-        {section === 'launch-kit' && <LaunchKit key={kitPartner} byId={byId} params={params} />}
         {section === 'guidelines' && <Guidelines />}
         {section === 'privacy' && <PrivacyData />}
         {section === 'sample-consortium' && <SampleConsortium byId={byId} />}

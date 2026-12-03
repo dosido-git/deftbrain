@@ -1065,11 +1065,10 @@ if (IS_PRODUCTION) {
     res.set('X-Robots-Tag', 'noindex');
     res.sendFile(path.join(__dirname, '..', 'build', 'index.html'));
   });
-  // Pilot examples (PartnerExamples.js) and the tool chooser (ChooseTools.js).
-  app.get(['/partners/examples', '/partners/choose-tools'], (req, res) => {
-    res.set('X-Robots-Tag', 'noindex');
-    res.sendFile(path.join(__dirname, '..', 'build', 'index.html'));
-  });
+  // Retired 2026-12-03: the one-page examples, the launch kit and the tool
+  // chooser are all in the example partner site now (PartnerAdmin.js).
+  app.get(['/partners/examples', '/partners/launch-kit'], (req, res) => res.redirect(301, '/for/example-cu/admin'));
+  app.get('/partners/choose-tools', (req, res) => res.redirect(301, '/for/example-cu/admin/partner-page'));
   app.get(['/partners', '/partners/:page'], (req, res) => {
     res.set('X-Robots-Tag', 'noindex');
     const known = !req.params.page || PARTNER_CENTER.pages.includes(req.params.page);

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { tools } from './data/tools';
 import { ThemeProvider } from './hooks/useTheme';
 import { LocaleProvider } from './hooks/useLocale';
@@ -24,10 +24,8 @@ import OrgPricingPage from './components/OrgPricingPage';
 import PartnerReportPage from './components/PartnerReportPage';
 import PartnerPage from './components/PartnerPage';
 import PartnerCenter from './components/PartnerCenter';
-import PartnerExamples from './components/PartnerExamples';
 import PartnerMetrics from './components/PartnerMetrics';
 import PartnerAdmin from './components/PartnerAdmin';
-import ChooseTools from './components/ChooseTools';
 import { SiteTailDemo } from './components/PublicProductDemo';
 import RouteFocus from './components/RouteFocus';
 
@@ -75,8 +73,10 @@ export default function App() {
                 <Route path="/partners" element={<PartnerCenter allTools={tools} />} />
                 <Route path="/partners/report" element={<PartnerReportPage />} />
                 <Route path="/partners/sign-in" element={<PartnerSignIn />} />
-                <Route path="/partners/examples" element={<PartnerExamples allTools={tools} />} />
-                <Route path="/partners/choose-tools" element={<ChooseTools allTools={tools} />} />
+                {/* Retired 2026-12-03 into the example partner site (also 301s in backend/server.js). */}
+                <Route path="/partners/examples" element={<Navigate replace to="/for/example-cu/admin" />} />
+                <Route path="/partners/launch-kit" element={<Navigate replace to="/for/example-cu/admin" />} />
+                <Route path="/partners/choose-tools" element={<Navigate replace to="/for/example-cu/admin/partner-page" />} />
                 <Route path="/partners/:section" element={<PartnerCenter allTools={tools} />} />
                 <Route path="/partners/packages/:pkg" element={<PartnerCenter allTools={tools} />} />
                 <Route path="/:toolId" element={<ToolRenderer college={college} />} />

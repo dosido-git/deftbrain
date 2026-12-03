@@ -1,6 +1,6 @@
-// The launch kit's wording, filled in for one partner. Shared by the Partner
-// Center's launch kit and the branded examples page (PartnerExamples.js), so the
-// two never say different things.
+// The wording of the pilot's messages, filled in for one partner: the Admin
+// pages (PartnerAdmin.js → PilotItem in PartnerExamples.js) for real partners
+// and for the example partner site.
 export const SITE = 'deftbrain.com';
 
 export function kitTexts({ pkg, name, slug, helpText = '', phone = '', byId, sample = false }) {

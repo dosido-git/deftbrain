@@ -51,35 +51,36 @@ const AUDIENCES = [
     tools:['DifficultTalkCoach','MoneyDiplomat','BragSheetBuilder','ConflictCoach','MeetingHijackStopper','EmailUrgencyTriager','SocialBatteryAdvisor','DoctorVisitPrep','VelvetHammer'] },
 ];
 
-// The 90-day pilot (owner copy, 2026-11-29). Every item links to its finished
-// example for the sample partner (PartnerExamples.js, /partners/examples#id).
+// The 90-day pilot (owner copy, 2026-11-29). No links in the list (owner,
+// 2026-12-03): a prospect reads what a partnership is first, then opens the
+// example partner site under it (EXAMPLE), where every item is finished.
 // Keep the prospect handout in step (docs/marketing/organizations).
-const EX = '/partners/examples#';
+const EXAMPLE = '/for/example-cu/admin';
 const PILOT_GROUPS = [
   ['Create', [
-    ['A partner home page at DeftBrain.com/for/your-name with your branding & contact info', '/for/example-cu'],
-    ['Website cards to display on your sites, posts, emails and newsletters', `${EX}website-cards`],
-    ['A metrics page with monthly totals of visits and tools used', '/for/example-cu/metrics'],
-    ['For consortia, a combined metrics page across all members', '/for/example-union/metrics'],
+    'A partner home page at DeftBrain.com/for/your-name with your branding & contact info, featuring your selection of up to 10 tools that best fit your community’s needs',
+    'Website cards to display on your sites, posts, emails and newsletters',
+    'A metrics page with monthly totals of visits and tools used',
+    'For consortia, a combined metrics page across all members',
   ]],
   ['Add', [
-    ['Your help line details at the end of every DeftBrain result for anyone who arrives through your page', `${EX}help-line`],
-    ["Extra bandwidth for your IP ranges to ensure the best experience for your community", `${EX}bandwidth`],
+    'Your help line details at the end of every DeftBrain result for anyone who arrives through your page',
+    "Extra bandwidth for your IP ranges to ensure the best experience for your community",
   ]],
   ['Prepare', [
-    ['Custom emails, social media and newsletter posts for you to send', `${EX}emails`],
-    ['Scripts for your staff to use', `${EX}scripts`],
-    ['Week-4 email reminders, newsletter copy', `${EX}reminder`],
-    ['A rollout timeline', `${EX}timeline`],
+    'Custom emails, social media and newsletter posts for you to send',
+    'Scripts for your staff to use',
+    'Week-4 email reminders, newsletter copy',
+    'A rollout timeline',
   ]],
   ['Send you', [
-    ['Handouts (8½" × 11" or your custom size)', `${EX}handouts`],
-    ['Large-print handouts', `${EX}large-print`],
-    ['Posters (suggested 11" × 17")', `${EX}posters`],
-    ['DeftBrain business cards with a QR code to your partner page', `${EX}cards`],
+    'Handouts (8½" × 11" or your custom size)',
+    'Large-print handouts',
+    'Posters (suggested 11" × 17")',
+    'DeftBrain business cards with a QR code to your partner page',
   ]],
   ['Schedule', [
-    ['A 30-minute walkthrough with your staff', `${EX}walkthrough`],
+    'A 30-minute walkthrough with your staff',
   ]],
 ];
 
@@ -168,7 +169,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-hero org-shell">
         <div className="org-kicker">DEFTBRAIN FOR ORGANIZATIONS</div>
         <h1>Practical guidance for the people you serve, wherever they seek direction.</h1>
-        <div className="org-actions"><span>No AI expertise required.</span><a className="org-text-link" href="/for/example-cu">See a sample organization’s page →</a></div>
+        <div className="org-actions"><span>No AI expertise required.</span></div>
         <div className="org-moments" aria-label="Examples of everyday questions">
           {MOMENTS.map((m,i) => <div key={m} className={`org-moment m${i+1}`}>“{m}”</div>)}
         </div>
@@ -225,17 +226,17 @@ export default function OrganizationsPage({ allTools = [] }) {
 
       <section className="org-section org-shell org-pilot org-pilot-single" id="pilot">
         <div className="org-pilot-center"><h2>Try a 90-day pilot.</h2>
-          {/* Every pilot link opens in a new tab, so the visitor keeps their place here (owner, 2026-11-29). */}
-          <p className="org-pilot-select"><a className="org-text-link" href="/partners/choose-tools" target="_blank" rel="noopener noreferrer">Select up to 10 tools to showcase for your community →<span className="sr-only"> (opens in a new tab)</span></a></p>
           <div className="org-pilot-body">
             <p className="org-pilot-we">For each organization, or each member of a consortium, we will:</p>
             <dl className="org-pilot-groups">{PILOT_GROUPS.map(([verb, items]) => (
               <React.Fragment key={verb}>
                 <dt>{verb}:</dt>
-                <dd><ul>{items.map(([text, to]) => <li key={text}>{to ? <a href={to} target="_blank" rel="noopener noreferrer">{text}<span className="sr-only"> (opens in a new tab)</span></a> : text}</li>)}</ul></dd>
+                <dd><ul>{items.map(text => <li key={text}>{text}</li>)}</ul></dd>
               </React.Fragment>
             ))}</dl>
             <p className="org-pilot-credit">The pilot fee counts in full toward your first full year.</p>
+            {/* Opens in a new tab, so the visitor keeps their place here (owner, 2026-11-29). */}
+            <p className="org-pilot-example"><a className="org-btn org-btn-primary" href={EXAMPLE} target="_blank" rel="noopener noreferrer">See an example partner site →<span className="sr-only"> (opens in a new tab)</span></a></p>
           </div>
         </div>
       </section>

@@ -40,9 +40,6 @@
 .pc-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:24px 0 0;padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
 .pc-form label{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:600;color:var(--navy)}
 .pc-form input,.pc-form select{font:inherit;font-weight:400;font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:var(--cream);color:var(--ink);min-width:0}
-.pc-prefix{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:8px;background:var(--cream);overflow:hidden}
-.pc-prefix span{padding:10px 0 10px 12px;padding-inline:12px 0;color:var(--muted);font-weight:400;white-space:nowrap}
-.pc-prefix input{border:0;border-radius:0;flex:1;padding-inline-start:2px}
 .pc-materials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .pc-material-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .pc-material-head h3,.pc-material-head h2{margin:0}
@@ -89,8 +86,6 @@
 .pc-qr-download{appearance:none;border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:600;color:#165b9a;text-decoration:underline;cursor:pointer}
 @media(max-width:640px){.pc-handout-go{flex-direction:column;align-items:flex-start}}
 /* Package choice beside the handout (same state as the form at the top). */
-.pc-handout-pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--navy);margin:0 0 4px}
-.pc-handout-pick select{font:inherit;font-weight:400;font-size:15px;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--cream);color:var(--ink);max-width:100%}
 /* One package (/partners/packages/<id>). */
 .pc-back{margin:0 0 14px;font-size:14px}
 .pc-back a{color:var(--blue);font-weight:600}
@@ -108,15 +103,11 @@
 .pc-pkg-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px}
 @media(max-width:900px){.pc-pkg-tools,.pc-facts{grid-template-columns:1fr}}
 /* Finished-example banner on the launch kit. */
-.pc-example{max-width:780px;margin:0 0 8px;padding:14px 16px;border-inline-start:3px solid var(--gold);background:var(--soft);border-radius:0 10px 10px 0}
-.pc-example p{margin:0 0 8px;line-height:1.55}
-.pc-example-links{display:flex;flex-wrap:wrap;gap:18px;margin:0!important}
 .pc-handout-name{display:inline-flex;align-items:center;gap:10px}
 .pc-mailform textarea{font:inherit;font-weight:400;font-size:15px;padding:10px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
 .pc-wide{grid-column:1/-1}
 :root[data-theme="dark"] .pc-mailform textarea{background:#1c1c1f;border-color:#3f3f46;color:inherit}
 /* Handout formats: large print (18pt and up) and a poster with a QR code scannable from a few steps away. */
-.pc-handout-picks{display:flex;flex-wrap:wrap;gap:8px 24px}
 .pc-handout-large{font-size:24px;line-height:1.5}
 .pc-handout-large header b{font-size:28px}
 .pc-handout-large header span,.pc-handout-large footer{font-size:24px}
