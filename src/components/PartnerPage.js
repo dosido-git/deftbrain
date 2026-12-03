@@ -173,17 +173,37 @@ export function PartnerFooter({ partner }) {
   // The partner's own footer: logo, name, address and service line, so the page reads as theirs.
   return (
     <footer className="partner-footer">
-      <div className="org-shell partner-footer-inner">
-        <Link to={`/for/${partner.id}`} aria-label={`${partner.name} home`} className="partner-footer-home">
-          {partner.logo
-            ? <img className="partner-footer-logo" src={partner.logo} alt="" width="72" height="72" />
-            : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
-        </Link>
-        <div>
-          <p className="partner-footer-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</p>
-          {(partner.address || []).map(line => <p key={line}>{line}</p>)}
-          {partner.serviceLine && <p>{partner.serviceLine.label}: <a href={`tel:${partner.serviceLine.phone.replace(/[^\d+]/g, '')}`}>{partner.serviceLine.phone}</a></p>}
+      {/* Hours, closings and rates are optional (owner, 2026-12-03: the example's footer reads like a real one). */}
+      <div className="org-shell partner-footer-grid">
+        <div className="partner-footer-inner">
+          <Link to={`/for/${partner.id}`} aria-label={`${partner.name} home`} className="partner-footer-home">
+            {partner.logo
+              ? <img className="partner-footer-logo" src={partner.logo} alt="" width="72" height="72" />
+              : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
+          </Link>
+          <div>
+            <p className="partner-footer-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</p>
+            {(partner.address || []).map(line => <p key={line}>{line}</p>)}
+            {partner.serviceLine && <p>{partner.serviceLine.label}: <a href={`tel:${partner.serviceLine.phone.replace(/[^\d+]/g, '')}`}>{partner.serviceLine.phone}</a></p>}
+          </div>
         </div>
+        {partner.hours && (
+          <div>
+            <h2 className="partner-footer-h">Hours</h2>
+            {partner.hours.map(([what, when]) => <p key={what}><b>{what}:</b> {when}</p>)}
+            {partner.closed && <p className="partner-footer-closed">{partner.closed}</p>}
+          </div>
+        )}
+        {partner.rates && (
+          <div>
+            <h2 className="partner-footer-h">Rates as of {new Date(`${partner.rates.asOf}T12:00:00`).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</h2>
+            <table className="partner-footer-rates"><tbody>{partner.rates.items.map(([what, rate]) => <tr key={what}><th scope="row">{what}</th><td>{rate}</td></tr>)}</tbody></table>
+            {partner.rates.note && <p className="partner-footer-fine">{partner.rates.note}</p>}
+          </div>
+        )}
+      </div>
+      <div className="org-shell partner-footer-bottom">
+        <p><span aria-hidden="true">🔒</span> Free and private, no account needed. {partner.name} sees only overall usage counts, never what you type. Please don't enter account numbers or passwords.</p>
         <a className="partner-footer-db" href="/">Powered by <b>DeftBrain</b></a>
       </div>
     </footer>

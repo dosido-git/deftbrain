@@ -15,6 +15,20 @@
     "logo": "/partners/example-cu.svg",
     "tagline": "Member-owned. Neighbor-run. Since 1952.",
     "website": "https://deftcu.example",
+    "hours": [
+      ["Lobby", "Mon–Thu 9–5 · Fri 9–6 · Sat 9–noon"],
+      ["Drive-through", "Weekdays from 8 a.m."]
+    ],
+    "closed": "Closed Thursday, Dec 24, Friday, Dec 25 and Friday, Jan 1.",
+    "rates": {
+      "asOf": "2026-12-01",
+      "items": [
+        ["Regular savings", "0.25% APY"],
+        ["12-month certificate", "3.90% APY"],
+        ["New auto loans from", "5.49% APR"]
+      ],
+      "note": "APY: annual percentage yield. APR: annual percentage rate. Rates can change."
+    },
     "toolsHeading": "Some tool suggestions to help with your finances:",
     "sampleNetworks": [
       ["Main office, 1000 Elm Street", "203.0.113.0/24", "2026-11-03"],

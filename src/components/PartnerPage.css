@@ -37,7 +37,7 @@
 .partner-members h2{font-size:18px;margin:0 0 8px}
 .partner-members ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 18px}
 .partner-footer{border-top:4px solid var(--partner,var(--line));background:var(--soft)}
-.partner-footer-inner{display:flex;align-items:center;gap:16px;padding:24px 0 28px}
+.partner-footer-inner{display:flex;align-items:center;gap:16px}
 .partner-footer-logo{width:72px;height:72px;flex:none;display:block}
 .partner-footer p{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
 .partner-footer .partner-footer-name{font-weight:800;font-size:16px;color:var(--navy)}
@@ -227,3 +227,17 @@
 .px-letter-legal:last-child{padding-bottom:16px}
 @media(max-width:640px){.px-letter-head{flex-direction:column;align-items:flex-start}.px-letter-kicker{text-align:start}.px-letter-brand{font-size:20px}}
 .partner-main h1.partner-tools-heading{font-size:clamp(22px,2.6vw,28px);margin:6px 0 16px}
+/* Footer columns: the organization, its hours, its rates; then privacy and Powered by. */
+.partner-footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px 40px;align-items:start;padding:28px 0 20px}
+.partner-footer .partner-footer-h{margin:0 0 6px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.partner-page.has-accent .partner-footer .partner-footer-h{color:#fff}
+.partner-footer .partner-footer-closed{margin-top:6px;font-weight:700}
+.partner-footer-rates{border-collapse:collapse;font-size:14px;line-height:1.6;color:var(--ink)}
+.partner-footer-rates th{text-align:start;font-weight:400;padding-inline-end:16px}
+.partner-footer-rates td{font-weight:800;white-space:nowrap}
+.partner-page.has-accent .partner-footer-rates{color:#fff}
+.partner-footer .partner-footer-fine{margin-top:6px;font-size:12px;opacity:.85}
+.partner-footer-bottom{display:flex;align-items:flex-end;gap:20px;padding:14px 0 24px;border-top:1px solid color-mix(in srgb,currentColor 25%,transparent)}
+.partner-footer-bottom p{max-width:720px}
+.partner-page.has-accent .partner-footer-bottom{border-top-color:rgba(255,255,255,.3)}
+@media(max-width:640px){.partner-footer-bottom{flex-direction:column;align-items:flex-start}.partner-footer-db{margin-inline-start:0}}
