@@ -398,7 +398,7 @@ export default function PartnerAdmin({ allTools = [] }) {
         menuEnd={signedIn && !sample ? <>{who} <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></> : null} />
       <section className="org-shell partner-main px-main">
         {/* The example partner site that /organizations links to (owner, 2026-12-03). */}
-        {sample && <p className="partner-sample">Example partner site — {partner.name} is made up. This is what its staff see after signing in: open any item to see it finished, and try Edit (your changes stay in this browser tab). <Link to="/organizations#pilot">Back to the pilot →</Link></p>}
+        {sample && <p className="partner-sample">Example partner site — {partner.name} is a made-up example. <Link to="/organizations#pilot">Back to the pilot →</Link></p>}
         {/* The admin's email and Sign out sit at the right end of the menu on every signed-in page (owner, 2026-12-02). */}
         {item && signedIn && <p className="pa-crumb"><Link className="org-text-link" to={base}>← Admin</Link></p>}
         <h1 ref={headRef} tabIndex={-1}>{item && signedIn ? ITEM_TITLES[item] : `${partner.name} admin`}</h1>
@@ -424,12 +424,12 @@ export default function PartnerAdmin({ allTools = [] }) {
               </>
             ) : (
               <>
-                <p className="partner-intro">Everything DeftBrain does for {partner.name} in a pilot, one page each. Each starts from DeftBrain’s version; open one to change it. Questions: <a className="org-text-link" href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
+                <p className="partner-intro">Questions: <a className="org-text-link" href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
                 {GROUPS.map(([title, ids]) => (
                   <section key={title} className="pa-group" aria-labelledby={`pa-${ids[0]}`}>
                     <h2 id={`pa-${ids[0]}`}>{title}</h2>
                     <ul className="pa-list">{ids.map(id => (
-                      <li key={id}><Link to={`${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}{versions[id] && versions[id].by && <span className="pa-mine">Changed by {versions[id].by.split(',')[0]} · {new Date(versions[id].at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>}</Link></li>
+                      <li key={id}><Link to={sample && id === 'partner-page' ? `/for/${partnerId}` : sample && id === 'metrics' ? `/for/${partnerId}/metrics` : `${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}{versions[id] && versions[id].by && <span className="pa-mine">Changed by {versions[id].by.split(',')[0]} · {new Date(versions[id].at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>}</Link></li>
                     ))}</ul>
                   </section>
                 ))}

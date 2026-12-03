@@ -34,6 +34,61 @@ function Text({ text }) {
   return <pre className="px-copy">{text}</pre>;
 }
 
+// Each message drawn as it lands (an email, a post, a newsletter item), above
+// the words to copy (owner, 2026-12-03: every item shows the finished piece).
+// Addresses show as link-coloured text, not links: the preview goes nowhere.
+const URL_RE = /(https?:\/\/\S+)/;
+function Para({ text }) {
+  return <p>{text.split(URL_RE).map((bit, i) => (i % 2 ? <span key={bit} className="px-mock-link">{bit.replace(/^https?:\/\//, '')}</span> : bit))}</p>;
+}
+function Mark({ partner, size }) {
+  return partner.logo ? <img src={partner.logo} alt="" width={size} height={size} /> : <span className="px-mock-badge">{partner.initials}</span>;
+}
+function Mail({ partner, subject, body }) {
+  const domain = partner.website ? partner.website.replace(/^https?:\/\//, '') : '';
+  return (
+    <article className="px-mock px-mail" aria-label="How the email looks">
+      <div className="px-mail-head">
+        <Mark partner={partner} size={40} />
+        <div><p><b>{partner.name}</b>{domain && <span> &lt;news@{domain}&gt;</span>}</p><p>To: Members</p></div>
+      </div>
+      <h3>{subject}</h3>
+      {body.split('\n\n').map(t => <Para key={t} text={t} />)}
+    </article>
+  );
+}
+function Post({ partner, text, pkg }) {
+  return (
+    <article className="px-mock px-post" aria-label="How the post looks">
+      <div className="px-mail-head"><Mark partner={partner} size={40} /><div><p><b>{partner.name}</b></p><p>Just now</p></div></div>
+      <Para text={text.replace(URL_RE, '').trim()} />
+      <div className="px-post-card"><div className="px-post-band" /><p className="px-post-site">deftbrain.com</p><p className="px-post-title">{pkg.title}</p><p>{pkg.intro}</p></div>
+    </article>
+  );
+}
+function NewsItem({ partner, k }) {
+  const t = k.tools[0];
+  if (!t) return null;
+  return (
+    <article className="px-mock px-news" aria-label="How the newsletter item looks">
+      <div className="px-news-band"><Mark partner={partner} size={32} /><b>{partner.name}</b><span>Member news</span></div>
+      <p className="px-news-kicker">New this month</p>
+      <h3>{t.title}</h3>
+      <p>{t.tagline || t.description} Free and private from {partner.name}, with no account needed.</p>
+      <p><span className="px-post-btn">Try it free →</span></p>
+    </article>
+  );
+}
+function Timeline({ text }) {
+  return (
+    <table className="px-table"><tbody>{text.split('\n').map(line => {
+      const at = line.indexOf(': ');
+      return <tr key={line}><th scope="row">{line.slice(0, at)}</th><td>{line.slice(at + 2)}</td></tr>;
+    })}</tbody></table>
+  );
+}
+const shortDate = d => new Date(`${d}T12:00:00`).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+
 // A handout, large-print handout or poster, as it prints.
 function PrintPreview({ format, partner, pkg, k }) {
   const poster = format === 'poster';
@@ -129,15 +184,22 @@ export function PilotItem({ id, partner, pkg, k }) {
           </li>
         ))}</ul>
       </aside></>);
-    case 'bandwidth': return wrap(<p>Visits from your organization’s own networks get extra capacity, so staff and anyone using your computers never wait in a queue. We set it up with your IT team: send your public IP ranges to <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>);
-    case 'emails': return wrap(<><Text text={k.longEmail} /><h3 className="px-sub">The short version</h3><Text text={k.shortEmail} /></>);
+    case 'bandwidth': return wrap(<>{partner.sampleNetworks ? <>
+      <p>Visits from these networks get extra capacity, so staff and members on {partner.name}’s computers never wait in a queue.</p>
+      <table className="px-table"><thead><tr><th scope="col">Network</th><th scope="col">IP range</th><th scope="col">Status</th></tr></thead>
+        <tbody>{partner.sampleNetworks.map(([where, range, since]) => <tr key={range}><th scope="row">{where}</th><td><code>{range}</code></td><td>✅ Active since {shortDate(since)}</td></tr>)}</tbody></table>
+    </> : <p>Visits from your organization’s own networks get extra capacity, so staff and anyone using your computers never wait in a queue. We set it up with your IT team: send your public IP ranges to <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>}</>);
+    case 'emails': return wrap(<><Mail partner={partner} subject={k.longEmail.split('\n')[0].replace(/^Subject: /, '')} body={k.longEmail.split('\n\n').slice(1).join('\n\n')} /><h3 className="px-sub">The words, to copy</h3><Text text={k.longEmail} /><h3 className="px-sub">The short version</h3><Text text={k.shortEmail} /></>);
     case 'scripts': return wrap(<><p>Two sentences a teller, librarian or front-desk colleague can say out loud.</p><Text text={k.script} /></>);
-    case 'social': return wrap(<Text text={k.social} />);
-    case 'reminder': return wrap(<><p>A second message about a month after launch, for anyone who missed the first.</p><Text text={k.reminder} /></>);
-    case 'newsletter': return wrap(<><p>A short item for each month after launch, one tool at a time.</p><Text text={k.blurbs} /></>);
-    case 'timeline': return wrap(<Text text={k.timeline} />);
+    case 'social': return wrap(<><Post partner={partner} text={k.social} pkg={pkg} /><h3 className="px-sub">The words, to copy</h3><Text text={k.social} /></>);
+    case 'reminder': return wrap(<><p>A second message about a month after launch, for anyone who missed the first.</p><Mail partner={partner} subject={`Reminder: ${pkg.title}`} body={k.reminder} /><h3 className="px-sub">The words, to copy</h3><Text text={k.reminder} /></>);
+    case 'newsletter': return wrap(<><p>A short item for each month after launch, one tool at a time.</p><NewsItem partner={partner} k={k} /><h3 className="px-sub">Every month’s item, to copy</h3><Text text={k.blurbs} /></>);
+    case 'timeline': return wrap(<><Timeline text={k.timeline} /><h3 className="px-sub">The words, to copy</h3><Text text={k.timeline} /></>);
     case 'walkthrough': return wrap(<>
-      <p>{partner.sample ? 'Booked for a time that suits your staff, early in the pilot.' : <>To book a time, email <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</>}</p>
+      {partner.sampleWalkthrough
+        ? <div className="px-booked"><p className="px-booked-tag">✅ Booked</p>{partner.sampleWalkthrough.map(line => <p key={line}>{line}</p>)}</div>
+        : <p>To book a time, email <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>}
+      <h3 className="px-sub">Agenda</h3>
       <ol className="px-agenda">
         <li>What DeftBrain is, and what it isn’t: guidance, not decisions (5 minutes)</li>
         <li>Your page and your tools, opened live (10 minutes)</li>

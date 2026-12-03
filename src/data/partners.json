@@ -16,6 +16,12 @@
     "tagline": "Member-owned. Neighbor-run. Since 1952.",
     "website": "https://deftcu.example",
     "banner": true,
+    "sampleNetworks": [
+      ["Main office, 1000 Elm Street", "203.0.113.0/24", "2026-11-03"],
+      ["Branches and drive-through", "198.51.100.0/25", "2026-11-03"],
+      ["Member call center", "192.0.2.64/27", "2026-11-10"]
+    ],
+    "sampleWalkthrough": ["Wednesday, December 9, 10:00–10:30 a.m.", "Video call", "14 staff: tellers, call center and branch managers"],
     "sampleEdits": {
       "partner-page": ["Jordan Lee, Member Services", "2026-11-18"],
       "emails": ["Priya Shah, Marketing", "2026-11-20"],

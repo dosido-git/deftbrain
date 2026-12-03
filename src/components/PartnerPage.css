@@ -189,3 +189,32 @@
 @media(max-width:640px){.partner-hero{padding:26px 20px 44px}.partner-hero::after{width:120px;height:120px;bottom:-78px;inset-inline-end:-36px}.partner-logo{width:64px;height:64px}}
 .px-bizcard-logo{display:block;margin:0 0 6px}
 .px-paper header{align-items:center}
+/* Messages drawn as they land (2026-12-03): white "paper" in both themes, like the print previews. */
+.px-mock{max-width:620px;margin:6px 0 22px;padding:22px 24px;background:#fff;color:#1f2a33;border:1px solid #ddd6cc;border-radius:12px;box-shadow:0 10px 30px rgba(32,43,54,.12);font-size:15px;line-height:1.55}
+.px-mock p{margin:0 0 12px;white-space:pre-line}
+.px-mock h3{font-size:19px;margin:0 0 12px;color:#16222c}
+.px-mock-link{color:#165b9a;text-decoration:underline;overflow-wrap:anywhere}
+.px-mock-badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:#16222c;color:#fff;font-weight:800}
+.px-mail-head{display:flex;align-items:center;gap:12px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid #e6e0d7}
+.px-mail-head img{flex:none;border-radius:8px}
+.px-mail-head p{margin:0;font-size:13px;color:#5c5650}
+.px-mail-head p b{font-size:15px;color:#16222c}
+.px-post-card{border:1px solid #ddd6cc;border-radius:10px;overflow:hidden}
+.px-post-card p{margin:0 14px 8px}
+.px-post-band{height:90px;background:linear-gradient(120deg,var(--partner,#165b9a),var(--partner2,#c8872e));margin-bottom:10px}
+.px-post-site{font-size:12px;color:#5c5650;text-transform:uppercase;letter-spacing:.06em}
+.px-post-title{font-weight:800;color:#16222c}
+.px-post-btn{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--partner,#165b9a);color:#fff;font-weight:700}
+.px-news{padding-top:0;overflow:hidden}
+.px-news-band{display:flex;align-items:center;gap:10px;margin:0 -24px 18px;padding:12px 24px;background:var(--partner,#16222c);color:#fff}
+.px-news-band span{margin-inline-start:auto;font-size:13px;opacity:.9}
+.px-news-band img{border-radius:6px}
+.px-news-kicker{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#94601a}
+.px-table{width:100%;max-width:760px;border-collapse:collapse;margin:6px 0 22px;font-size:15px;line-height:1.5;color:var(--ink)}
+.px-table th,.px-table td{text-align:start;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+.px-table tbody th{font-weight:700;color:var(--navy);white-space:nowrap}
+.px-table thead th{font-size:13px;color:var(--muted)}
+@media(max-width:640px){.px-table tbody th{white-space:normal}.px-mock{padding:18px}}
+.px-booked{max-width:520px;margin:0 0 18px;padding:16px 18px;border:2px solid var(--partner,var(--blue));border-radius:12px;background:var(--soft)}
+.px-booked p{margin:0 0 4px;color:var(--ink)}
+.px-booked .px-booked-tag{font-weight:800;color:var(--navy)}
