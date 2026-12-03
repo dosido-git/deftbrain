@@ -248,7 +248,8 @@ function buildPartnerReport(events, partnerId, { partner = {}, from, to, fromDay
     byMember: memberTable ? memberTable.rows : null,
     // The partner's own look for the report header and chart (members inherit
     // the consortium's through resolvePartner).
-    brand: { logo: partner.logo || null, initials: partner.initials || null, accent: partner.accent || null },
+    // The partner's own look and contact lines, for the header and footer of the funders' page.
+    brand: { logo: partner.logo || null, initials: partner.initials || null, accent: partner.accent || null, accent2: partner.accent2 || null, tagline: partner.tagline || null, address: Array.isArray(partner.address) ? partner.address : [], serviceLine: partner.serviceLine || null, website: partner.website || null },
     terms: termsOf(partner),
   };
 }
@@ -346,7 +347,7 @@ function renderPartnerReportHTML(r, { toolTitles = {} } = {}) {
   // Most used first; the "other" row stays last.
   const tools = [...r.byExperience].sort((a, b) => (a.label === 'Other DeftBrain experiences') - (b.label === 'Other DeftBrain experiences') || (b.started || 0) - (a.started || 0)).map(x => ({ ...x, label: x.label === 'Other DeftBrain experiences' ? 'Other DeftBrain tools' : x.label === 'All experiences in the package' ? 'All tools in the package' : x.label }));
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
-<title>${esc(r.name)} usage report, ${periodOf(r)}</title>
+<title>${esc(r.name)} Usage Summary, ${periodOf(r)}</title>
 <style>
 body{font-family:system-ui,sans-serif;color:#1f2937;max-width:860px;margin:0 auto;padding:28px 20px;background:#fff;line-height:1.5}
 header{display:flex;align-items:center;gap:16px;border-bottom:4px solid ${accent};padding-bottom:14px;margin-bottom:18px}
@@ -371,7 +372,7 @@ td,th{white-space:nowrap}td.name{white-space:normal;min-width:9em}
 @media(max-width:640px){.tiles{grid-template-columns:1fr}h1{font-size:22px}th,td{padding:7px 6px}}
 @media print{body{padding:0}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
-<header>${mark}<div><h1>${esc(r.name)}</h1><p>DeftBrain usage report · ${periodOf(r)}</p></div></header>
+<header>${mark}<div><h1>${esc(r.name)}</h1><p>DeftBrain Usage Summary · ${periodOf(r)}</p></div></header>
 <p class="sub">Visits that started on deftbrain.com/for/${esc(r.partner)}${r.byMember ? ' or a member page under it' : ''}, and the tools those visitors used.</p>
 ${r.terms ? `<p class="terms">${termsLine(r.terms, asOf)}</p>` : ''}
 <div class="tiles">${tile('Visits', T.visits)}${tile('Tool uses', T.started)}${top ? `<div class="tile"><b style="font-size:18px">${esc(toolTitles[top.label] || top.label)}</b><span>Most used tool</span></div>` : ''}</div>
@@ -401,6 +402,15 @@ function renderFunderSummaryHTML(r) {
   const n = v => (v === null ? 'fewer than 20' : Number(v).toLocaleString('en-US'));
   const rate = T.started && T.finished !== null && T.started !== null ? `${Math.round((T.finished / T.started) * 100)}%` : null;
   const topics = (r.byTopic || []).filter(x => x.started !== null && x.started > 0).slice(0, 5);
+  // The organization's own header and footer (owner, 2026-12-03): it is their report to their funders.
+  const brand = r.brand || {};
+  const accent = hexOr(brand.accent, '#18324a');
+  const accent2 = hexOr(brand.accent2, accent);
+  const logo = logoDataUri(brand.logo);
+  const mark = logo ? `<img src="${logo}" alt="" width="64" height="64">`
+    : `<span class="badge" style="background:${accent}" aria-hidden="true">${esc(brand.initials || r.name.slice(0, 2).toUpperCase())}</span>`;
+  const contact = [...(brand.address || []), brand.serviceLine && brand.serviceLine.phone ? `${brand.serviceLine.label || 'Phone'}: ${brand.serviceLine.phone}` : null,
+    brand.website ? String(brand.website).replace(/^https?:\/\//, '') : null].filter(Boolean);
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>${esc(r.name)}: summary for funders, ${periodOf(r)}</title>
 <style>
@@ -413,8 +423,14 @@ h2{font-family:Georgia,serif;color:#18324a;font-size:18px;margin:26px 0 8px}
 .big b{display:block;font-size:24px;color:#18324a}.big span{font-size:13px;color:#5c5650}
 ul{margin:0;padding-left:1.2rem}
 .note{font-size:13px;color:#5c5650;margin-top:24px;border-top:1px solid #e7e1d7;padding-top:12px}
+.org-head{display:flex;align-items:center;gap:14px;border-top:8px solid ${accent};border-bottom:3px solid ${accent2};padding:14px 0;margin:0 0 22px}
+.org-head img{flex:none}.org-head b{display:block;font-size:22px;color:${accent}}.org-head span{font-size:14px;color:#5c5650}
+.badge{display:inline-grid;place-items:center;width:56px;height:56px;border-radius:12px;color:#fff;font-weight:800}
+.org-foot{margin-top:28px;padding:14px 18px;background:${accent};border-top:4px solid ${accent2};color:#fff;font-size:13px;line-height:1.6;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.org-foot b{font-size:15px}
 @media print{body{padding:0}}
 </style></head><body>
+<header class="org-head">${mark}<div><b>${esc(r.name)}</b>${brand.tagline ? `<span>${esc(brand.tagline)}</span>` : ''}</div></header>
 <h1>${esc(r.name)}: what DeftBrain provided</h1>
 <p class="sub">${periodOf(r)} · summary for funders, boards and annual reports</p>
 <div class="big">
@@ -428,6 +444,7 @@ ${r.sensitive ? '<p>Reported for the package as a whole, to protect the privacy 
 <p>DeftBrain is free, private, guided help for everyday situations: bills and paperwork, health visits, work and money decisions, difficult conversations. People answer a few questions and see what matters, what their options are and what to ask next. No account is needed, and the help is available in 13 languages, at any hour.</p>
 <h2>How these numbers were counted</h2>
 <p class="note" style="margin-top:0;border:0;padding:0">A visit is a browser session that started on ${esc(r.name)}'s DeftBrain page. Activity is counted for the whole session, including help the visitor opened after leaving that page. Any number from 1 to ${r.minGroup - 1} is shown as "fewer than 20", and where one hidden number could be worked out from a total, a second is hidden too; other numbers are rounded to the nearest 5. DeftBrain never records or reports what anyone typed or was shown, names, email or IP addresses. Months are calendar months in UTC. Prepared by DeftBrain from its own first-party usage counts.</p>
+<footer class="org-foot"><div><b>${esc(r.name)}</b>${contact.map(l => `<br>${esc(l)}`).join('')}</div><div style="align-self:flex-end">Powered by DeftBrain</div></footer>
 </body></html>`;
 }
 

@@ -27,7 +27,7 @@ const SECTIONS = [
   { id: 'sample-consortium', label: 'Sample consortium' },
 ];
 const HEADS = {
-  '': { title: 'Partner Center', description: 'What a DeftBrain partnership includes: your own page, ready-to-send launch materials, and usage reports with no individual data.' },
+  '': { title: 'Partner Center', description: 'What a DeftBrain partnership includes: your own page, ready-to-send launch materials, and a Usage Summary with no individual data.' },
   guidelines: { title: 'Guidelines — Partner Center', description: 'How to describe DeftBrain to the people you serve, and the co-branding rules.' },
   privacy: { title: 'Privacy and data — Partner Center', description: 'What a partner page collects, what your organization sees, and which outside services are involved.' },
   'sample-consortium': { title: 'Sample consortium — Partner Center', description: 'Everything a consortium gets, set up for a fictional union: pages, reports, printed materials, letters and forms.' },
@@ -115,7 +115,7 @@ function Overview({ byId }) {
           <li><b>Choose a package.</b> Pick the situations the people you serve bring to you most. We confirm the experiences, the help line and the languages with you.</li>
           <li><b>We build your page.</b> Your name, your intro and your help line, on a page we set up and you review before launch.</li>
           <li><b>You launch it.</b> Send the emails, place the website card and hand out the flyer. Every word is yours to approve first.</li>
-          <li><b>Review together.</b> Look at the usage report, see what people used, and decide what to keep or change.</li>
+          <li><b>Review together.</b> Look at the Usage Summary, see what people used, and decide what to keep or change.</li>
         </ol>
       </section>
 
@@ -388,7 +388,7 @@ What we ask of each local:
   2. Share your page in your next newsletter, on your website and at your next meeting.
   3. Put the printed list of tools on the hall's notice board.
 
-Each local receives a monthly usage report (totals only) and the consortium receives one report covering every local.
+Each local receives a monthly Usage Summary (totals only) and the consortium receives one covering every local.
 
 In solidarity,
 [Name]
@@ -398,9 +398,9 @@ In solidarity,
 ☐ Local name as it should appear on the page
 ☐ Who members should contact (label, phone, web link, hours), or use the union hall's
 ☐ Page checked and approved by the local
-☐ Report code received (for the local's own usage report)
+☐ Report code received (for the local's own Usage Summary)
 ☐ Launch: newsletter item, website card, notice-board list, staff/steward script
-☐ Month 3: review the usage report with the consortium`;
+☐ Month 3: review the Usage Summary with the consortium`;
   const board = `${edition}: summary for the executive board
 
 What it is: free, private guided help for members' everyday situations (contracts, work problems, bills, health visits, hard conversations), on a page in our name, with every local's own contacts built in.

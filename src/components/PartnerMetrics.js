@@ -149,7 +149,7 @@ export default function PartnerMetrics({ allTools = [] }) {
   const code = access === 'in' || access === 'checking';
   const given = mine || fromState;
 
-  useDocumentHead({ title: partner ? `${partner.name} — usage summary` : 'Page not found', description: 'Usage summary', canonicalPath: `/for/${partnerId}/metrics` });
+  useDocumentHead({ title: partner ? `${partner.name} — Usage Summary` : 'Page not found', description: 'Usage Summary', canonicalPath: `/for/${partnerId}/metrics` });
   useNoindex();
   useEffect(() => {
     document.body.classList.add('db-sand-page');
@@ -186,7 +186,7 @@ export default function PartnerMetrics({ allTools = [] }) {
     <main className={`org-page partner-page${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
       <section className="org-shell partner-main pm-main">
-        <h1>Usage summary</h1>
+        <h1>Usage Summary</h1>
         {report && <p className="partner-intro">{period} visits to your DeftBrain page, and the tools used.</p>}
         {report && (
           <p className="pm-actions">

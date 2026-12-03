@@ -72,8 +72,8 @@ const PILOT_GROUPS = [
   ['Create', [
     'A partner home page at DeftBrain.com/for/your-name with your branding & contact info, featuring your selection of up to 10 tools that best fit your community’s needs',
     'Website cards to display on your sites, posts, emails and newsletters',
-    'A metrics page with monthly totals of visits and tools used',
-    'For consortia, a combined metrics page across all members',
+    'A Usage Summary with monthly totals of visits and tools used',
+    'For consortia, a combined Usage Summary across all members',
   ]],
   ['Add', [
     'Your help line details at the end of every DeftBrain result for anyone who arrives through your page',

@@ -22,7 +22,7 @@ const finishedMonths = (now = new Date()) => Array.from({ length: 12 }, (_, i) =
 
 export default function PartnerReportPage() {
   const { isDark, toggleTheme } = useTheme();
-  useDocumentHead({ title: 'Partner usage report', description: 'Usage report for DeftBrain partners, by report code.', canonicalPath: '/partners/report' });
+  useDocumentHead({ title: 'Partner Usage Summary', description: 'Usage Summary for DeftBrain partners, by report code.', canonicalPath: '/partners/report' });
   useNoindex();
   useEffect(() => {
     document.body.classList.add('db-sand-page');
@@ -79,7 +79,7 @@ export default function PartnerReportPage() {
       <section className="org-section org-shell">
         <div className="org-section-heading">
           <div className="org-kicker">DEFTBRAIN FOR ORGANIZATIONS</div>
-          <h1 className="org-aud-title">{report ? `Usage report: ${report.name}` : 'Usage report'}</h1>
+          <h1 className="org-aud-title">{report ? `Usage Summary: ${report.name}` : 'Usage Summary'}</h1>
           {report
             ? <button type="button" className="org-pricing-signout" onClick={close}>Close report</button>
             : <p>Partners: enter your report code to see how your community is using DeftBrain. Totals only; we never see or report what anyone types.</p>}
@@ -112,7 +112,7 @@ export default function PartnerReportPage() {
               <button type="button" className="org-btn org-btn-primary" onClick={() => printable(report.html)}>Open printable report ↗</button>
               {report.funderHtml && <button type="button" className="org-btn org-btn-outline" onClick={() => printable(report.funderHtml)}>One-page summary for funders ↗</button>}
             </p>
-            <iframe title={`Usage report: ${report.name}`} srcDoc={report.html} sandbox="" style={{ width: '100%', minHeight: '1400px', border: '1px solid var(--line)', borderRadius: '14px', background: '#fff' }} />
+            <iframe title={`Usage Summary: ${report.name}`} srcDoc={report.html} sandbox="" style={{ width: '100%', minHeight: '1400px', border: '1px solid var(--line)', borderRadius: '14px', background: '#fff' }} />
           </div>
         )}
 

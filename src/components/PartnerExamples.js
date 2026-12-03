@@ -161,7 +161,7 @@ function CardPreview({ partner, k }) {
 // page would say "book" or "open yours".
 export const ITEM_IDS = ['partner-page', 'website-cards', 'metrics', 'help-line', 'bandwidth', 'emails', 'scripts', 'social', 'reminder', 'newsletter', 'timeline', ...MAILED.map(m => m[0]), 'walkthrough'];
 export const ITEM_TITLES = {
-  'partner-page': 'Your partner home page', 'website-cards': 'Website cards', metrics: 'Your metrics page', 'help-line': 'Your help line at the end of every result',
+  'partner-page': 'Your partner home page', 'website-cards': 'Website cards', metrics: 'Your Usage Summary', 'help-line': 'Your help line at the end of every result',
   bandwidth: 'Extra bandwidth for your IP ranges', emails: 'Custom emails', scripts: 'Staff scripts', social: 'Social media posts', reminder: 'Week-4 reminder',
   newsletter: 'Newsletter copy', timeline: 'A timeline', ...Object.fromEntries(MAILED.map(m => [m[0], m[1]])), walkthrough: 'A 30-minute walkthrough with your staff',
 };
@@ -196,7 +196,7 @@ export function PilotItem({ id, partner, pkg, k, side }) {
       </div></>);
     case 'metrics': return wrap(<>
       <p>Monthly totals of visits and tools used. Totals only: nobody’s questions or answers.</p>
-      <p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>{partner.sample ? 'See the example report →' : 'Open your usage report →'}</Link></p>
+      <p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>{partner.sample ? 'See the example Usage Summary →' : 'Open your Usage Summary →'}</Link></p>
       {partner.sample && <p>A consortium also gets one report across all its members: <Link className="org-text-link" to="/for/example-union/metrics">see the example consortium’s report →</Link></p>}
       <h3 className="px-sub">Your tracked links</h3>
       <p>Each place gets its own link, so the report shows which one worked. Nothing in these links identifies a person.</p>
