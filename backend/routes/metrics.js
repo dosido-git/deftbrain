@@ -2041,7 +2041,10 @@ router.get('/partner-report/sample', rateLimit(METRIC_LIMITS, 'partner-sample:')
     // A member's sample is cut from its consortium's, so the two agree.
     const owner = partnerRec.parentId ? resolvePartner(partnerRec.parentId) : partnerRec;
     const { events, from, to } = sampleEvents(owner);
-    const report = buildPartnerReport(events, id, { partner: { ...partnerRec, ...sampleTerms(from) }, from, to, categoryOf: topicOf });
+    // The pilot dates span the six fictional months; the summary shows the last three (owner, 2026-12-03).
+    const [ty, tm] = to.split('-').map(Number);
+    const from3 = new Date(Date.UTC(ty, tm - 3, 1)).toISOString().slice(0, 7);
+    const report = buildPartnerReport(events, id, { partner: { ...partnerRec, ...sampleTerms(from) }, from: from3 < from ? from : from3, to, categoryOf: topicOf });
     if (req.query.format === 'json') return res.set('Cache-Control', 'public, max-age=3600').json(report);
     const toolTitles = Object.fromEntries(TOOL_CATALOG.map(t => [t.id, t.title]));
     const html = req.query.view === 'funder' ? renderFunderSummaryHTML(report) : renderPartnerReportHTML(report, { toolTitles });

@@ -81,6 +81,15 @@ function Table({ head, rows, cols }) {
   );
 }
 
+// "Pilot … · Subscription from … · Renews … (N days from today)" for the Admin home.
+export function termsText(t, today = new Date().toISOString().slice(0, 10)) {
+  if (!t) return '';
+  const daysLeft = t.renews ? Math.round((Date.parse(t.renews) - Date.parse(today)) / 86400000) : 0;
+  return [t.pilotStart && `Pilot ${dayName(t.pilotStart)}${t.pilotEnd ? ` to ${dayName(t.pilotEnd)}` : ''}`,
+    t.subscriptionStart && `Subscription from ${dayName(t.subscriptionStart)}`,
+    t.renews && `Renews ${dayName(t.renews)}${daysLeft > 0 ? ` (${daysLeft} days from today)` : ''}`].filter(Boolean).join(' · ');
+}
+
 export function PartnerReportView({ r, titleOf }) {
   const T = r.totals;
   const t = r.terms;
@@ -89,17 +98,9 @@ export function PartnerReportView({ r, titleOf }) {
     .sort((a, b) => (a.label === OTHER) - (b.label === OTHER) || (b.started || 0) - (a.started || 0))
     .map(x => ({ ...x, name: x.label === OTHER ? 'Other DeftBrain tools' : x.label === ALL ? 'All tools in the package' : titleOf(x.label) }));
   const top = r.sensitive ? null : tools.find(x => x.label !== OTHER && x.started);
-  const asOf = r.toDay || `${r.to}-${new Date(Date.UTC(+r.to.slice(0, 4), +r.to.slice(5, 7), 0)).getUTCDate()}`;
-  const daysLeft = t?.renews ? Math.round((Date.parse(t.renews) - Date.parse(asOf)) / 86400000) : 0;
+  // The pilot and renewal dates live on the Admin home (termsText), not here (owner, 2026-12-03).
   return (
     <>
-      {t && (
-        <p className="pm-terms">
-          {[t.pilotStart && `Pilot ${dayName(t.pilotStart)}${t.pilotEnd ? ` to ${dayName(t.pilotEnd)}` : ''}`,
-            t.subscriptionStart && `Subscription from ${dayName(t.subscriptionStart)}`,
-            t.renews && `Renews ${dayName(t.renews)}${daysLeft > 0 ? ` (${daysLeft} days after this report)` : ''}`].filter(Boolean).join(' · ')}
-        </p>
-      )}
       <div className="pm-tiles">
         <div><b>{num(T.visits)}</b><span>Visits</span></div>
         <div><b>{num(T.started)}</b><span>Tool uses</span></div>
@@ -148,7 +149,7 @@ export default function PartnerMetrics({ allTools = [] }) {
   const code = access === 'in' || access === 'checking';
   const given = mine || fromState;
 
-  useDocumentHead({ title: partner ? `${partner.name} — usage report` : 'Page not found', description: 'Usage report', canonicalPath: `/for/${partnerId}/metrics` });
+  useDocumentHead({ title: partner ? `${partner.name} — usage summary` : 'Page not found', description: 'Usage summary', canonicalPath: `/for/${partnerId}/metrics` });
   useNoindex();
   useEffect(() => {
     document.body.classList.add('db-sand-page');
@@ -172,7 +173,7 @@ export default function PartnerMetrics({ allTools = [] }) {
   if (!partner || partner.retired) return <NotFound />;
   const months = Array.from({ length: 12 }, (_, i) => new Date(Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth() - 1 - i, 1)).toISOString().slice(0, 7));
   const report = given ? given.report : sample;
-  const period = report && (report.fromDay ? `${report.fromDay} to ${report.toDay}` : report.from === report.to ? monthName(report.from) : `${monthName(report.from)} to ${monthName(report.to)}`);
+  const period = report && (report.fromDay ? `${report.fromDay} to ${report.toDay}` : report.from === report.to ? monthName(report.from) : report.from.slice(0, 4) === report.to.slice(0, 4) ? `${monthName(report.from).split(' ')[0]}–${monthName(report.to)}` : `${monthName(report.from)} to ${monthName(report.to)}`);
   const funder = () => {
     if (!given) return window.open(`/api/partner-report/sample?partner=${encodeURIComponent(partnerId)}&view=funder`, '_blank', 'noopener');
     const url = URL.createObjectURL(new Blob([given.funderHtml], { type: 'text/html' }));
@@ -185,9 +186,8 @@ export default function PartnerMetrics({ allTools = [] }) {
     <main className={`org-page partner-page${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme} />
       <section className="org-shell partner-main pm-main">
-        {partner.sample && <p className="partner-sample-report">Sample report — the organization and every number are fictional.</p>}
-        <h1>Usage report</h1>
-        {report && <p className="partner-intro">{period} · visits that started on your DeftBrain page, and the tools those visitors used.</p>}
+        <h1>Usage summary</h1>
+        {report && <p className="partner-intro">{period} visits to your DeftBrain page, and the tools used.</p>}
         {report && (
           <p className="pm-actions">
             <button type="button" className="org-btn org-btn-primary" onClick={() => window.print()}>Print</button>

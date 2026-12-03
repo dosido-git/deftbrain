@@ -12,6 +12,7 @@ import { QrCode } from './PartnerCenter';
 import PartnerEdit from './PartnerEdit';
 import { kitTexts, cardEmbed } from './partnerKitTexts';
 import { CopyBtn } from './ActionButtons';
+import { termsText } from './PartnerMetrics';
 import CENTER from '../data/partnerCenter.json';
 import EDITABLE from '../data/partnerEditable.json';
 import NotFound from './NotFound';
@@ -324,6 +325,13 @@ export default function PartnerAdmin({ allTools = [] }) {
   // item → { version, by, at }: what an edit starts from. The example shows made-up staff edits (sampleEdits).
   const [versions, setVersions] = useState(() => (sample ? Object.fromEntries(Object.entries(base0.sampleEdits || {}).map(([id, [by, at]]) => [id, { version: 0, by, at: `${at}T12:00:00` }])) : {}));
   const [editing, setEditing] = useState(false);
+  // Pilot and renewal dates (owner, 2026-12-03: on Admin, not the usage summary). The example's are
+  // the fictional ones its sample summary uses; a real partner's come from partners.json.
+  const [terms, setTerms] = useState(() => (base0 && !sample && base0.pilotStart ? { pilotStart: base0.pilotStart, pilotEnd: base0.pilotEnd, subscriptionStart: base0.subscriptionStart, renews: base0.renews } : null));
+  useEffect(() => {
+    if (!sample) return;
+    fetch(`/api/partner-report/sample?partner=${encodeURIComponent(partnerId)}&format=json`).then(r => (r.ok ? r.json() : null)).then(d => d && setTerms(d.terms), () => {});
+  }, [partnerId, sample]);
   const headRef = useRef(null);
   const navigate = useNavigate();
 
@@ -429,6 +437,7 @@ export default function PartnerAdmin({ allTools = [] }) {
               </>
             ) : (
               <>
+                {terms && <p className="pm-terms">{termsText(terms)}</p>}
                 <p className="partner-intro">Questions: <a className="org-text-link" href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
                 {GROUPS.map(([title, ids]) => (
                   <section key={title} className="pa-group" aria-labelledby={`pa-${ids[0]}`}>
