@@ -221,12 +221,12 @@ export function PilotItem({ id, partner, pkg, k, side }) {
       <table className="px-table"><thead><tr><th scope="col">Network</th><th scope="col">IP range</th><th scope="col">Status</th></tr></thead>
         <tbody>{partner.sampleNetworks.map(([where, range, since]) => <tr key={range}><th scope="row">{where}</th><td><code>{range}</code></td><td>✅ Active since {shortDate(since)}</td></tr>)}</tbody></table>
     </> : <p>Visits from your organization’s own networks get extra capacity, so staff and anyone using your computers never wait in a queue. We set it up with your IT team: send your public IP ranges to <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>}</>);
-    case 'emails': return wrap(<><Mail partner={partner} subject={k.longEmail.split('\n')[0].replace(/^Subject: /, '')} body={k.longEmail.split('\n\n').slice(1).join('\n\n')} /><h3 className="px-sub">The words, to copy</h3><Text text={k.longEmail} /><h3 className="px-sub">The short version</h3><Text text={k.shortEmail} /></>);
+    case 'emails': return wrap(<><Mail partner={partner} subject={k.longEmail.split('\n')[0].replace(/^Subject: /, '')} body={k.longEmail.split('\n\n').slice(1).join('\n\n')} /><h3 className="px-sub">The short version</h3><Text text={k.shortEmail} /></>);
     case 'scripts': return wrap(<><p>Two sentences your front-line staff can say out loud.</p><Text text={k.script} /></>);
-    case 'social': return wrap(<><Post partner={partner} text={k.social} pkg={pkg} /><h3 className="px-sub">The words, to copy</h3><Text text={k.social} /></>);
-    case 'reminder': return wrap(<><p>A second message about a month after launch, for anyone who missed the first.</p><Mail partner={partner} subject={`Reminder: ${pkg.title}`} body={k.reminder} kicker="A reminder" /><h3 className="px-sub">The words, to copy</h3><Text text={k.reminder} /></>);
-    case 'newsletter': return wrap(<><p>A short item for each month after launch, one tool at a time.</p><NewsItem partner={partner} k={k} /><h3 className="px-sub">Every month’s item, to copy</h3><Text text={k.blurbs} /></>);
-    case 'timeline': return wrap(<><Timeline text={k.timeline} /><h3 className="px-sub">The words, to copy</h3><Text text={k.timeline} /></>);
+    case 'social': return wrap(<><Post partner={partner} text={k.social} pkg={pkg} /></>);
+    case 'reminder': return wrap(<><p>A second message about a month after launch, for anyone who missed the first.</p><Mail partner={partner} subject={`Reminder: ${pkg.title}`} body={k.reminder} kicker="A reminder" /></>);
+    case 'newsletter': return wrap(<><p>A short item for each month after launch, one tool at a time.</p><NewsItem partner={partner} k={k} /><h3 className="px-sub">One tool a month</h3><ol className="px-months">{k.tools.map((t, i) => <li key={t.id}><b>Month {i + 1}:</b> {t.title}</li>)}</ol></>);
+    case 'timeline': return wrap(<><Timeline text={k.timeline} /></>);
     case 'walkthrough': return wrap(<>
       {partner.sampleWalkthrough
         ? <div className="px-booked"><p className="px-booked-tag">✅ Booked</p>{partner.sampleWalkthrough.map(line => <p key={line}>{line}</p>)}</div>

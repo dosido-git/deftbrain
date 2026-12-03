@@ -275,3 +275,6 @@
 .px-steps li{position:relative;padding:22px 14px 0 0;border-top:3px solid var(--partner,var(--navy));font-size:14px;line-height:1.45;color:var(--ink)}
 .px-steps li b{display:block;color:var(--navy);margin-bottom:4px}
 .px-step-n{position:absolute;top:-15px;inset-inline-start:0;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--partner,var(--navy));color:#fff;font-weight:800;font-size:13px}
+/* Edit with Copy buttons under it, at the top of a text item. */
+.pa-edit-row.pa-edit-stack{width:230px;margin:0 0 18px}
+.px-months{margin:0 0 20px;padding-inline-start:0;list-style:none;columns:2 220px;font-size:15px;line-height:1.8;color:var(--ink)}

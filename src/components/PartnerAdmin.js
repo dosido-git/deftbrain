@@ -314,6 +314,9 @@ function Chosen({ item, data }) {
 
 // Items whose Edit sits at the right of what it edits, centred on it (owner, 2026-12-03).
 const SIDE_EDIT = ['website-cards', 'help-line'];
+// Items whose words a partner pastes into its own email or social tools: a Copy button under Edit
+// replaces the plain-text block (owner, 2026-12-03). [label, key in the kit texts]
+const COPY_TEXT = { emails: [['Copy email', 'longEmail'], ['Copy short version', 'shortEmail']], social: [['Copy post', 'social']], reminder: [['Copy reminder', 'reminder']], newsletter: [['Copy all months', 'blurbs']], timeline: [['Copy timeline', 'timeline']], scripts: [['Copy script', 'script']] };
 
 export default function PartnerAdmin({ allTools = [] }) {
   const { partnerId: first, memberId, item } = useParams();
@@ -377,8 +380,9 @@ export default function PartnerAdmin({ allTools = [] }) {
   };
   // Edit (shown on the example but switched off, owner 2026-12-03) and, for website cards, the copy buttons.
   const editRow = item && EDITABLE.items[item] && (
-    <div className={`pa-edit-row${SIDE_EDIT.includes(item) ? ' pa-edit-side' : ''}`}>
+    <div className={`pa-edit-row${SIDE_EDIT.includes(item) ? ' pa-edit-side' : COPY_TEXT[item] ? ' pa-edit-side pa-edit-stack' : ''}`}>
       <button type="button" className="org-btn org-btn-primary" onClick={() => setEditing(true)} disabled={sample} title={sample ? 'Editing is off on the example' : undefined}>Edit</button>
+      {(COPY_TEXT[item] || []).map(([label, key]) => <CopyBtn key={key} content={k[key]} label={label} exact />)}
       {item === 'website-cards' && <><CopyBtn content={cardEmbed(partner, k)} label="Copy embed code: standard" exact /><CopyBtn content={cardEmbed(partner, k, true)} label="Copy embed code: large" exact /></>}
       {(items[item] || EDITABLE.items[item].public) && <span className="pa-edit-note">{items[item] ? 'Your version' : ''}{items[item] && EDITABLE.items[item].public ? ' · ' : ''}{EDITABLE.items[item].public ? 'Changes show on your page at once' : ''}</span>}
       {versions[item] && versions[item].by && <span className="pa-edit-note">Last changed by {versions[item].by} on {new Date(versions[item].at).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</span>}
