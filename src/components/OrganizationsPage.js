@@ -23,7 +23,8 @@ const MOMENTS = [
 const SHOWCASE_IDS = ['MarkupDetective','ConflictCoach','DecoderRing','UpsellShield','DoctorVisitTranslator','ComplaintEscalationWriter','TripRecon','Mend'];
 
 // Each `key` is also the section's id, so outreach can link straight to it
-// (deftbrain.com/organizations#libraries). Owner copy 2026-11-29; the libraries text is a draft awaiting owner review.
+// (deftbrain.com/organizations#libraries). Owner copy 2026-11-29; the libraries text is a draft awaiting owner review,
+// as are health care and unions (added 2026-12-03 from the consortia shortlist).
 const AUDIENCES = [
   { key:'credit-unions', icon:'🏦', eyebrow:'Banks and credit unions',
     paras:['Important financial decisions are usually made far from the branch: weighing dealer add-ons, comparing repair quotes, wondering why an alert says an account is locked.',
@@ -40,11 +41,21 @@ const AUDIENCES = [
       'DeftBrain supports academic communities in the places that are easy to overlook: time, relationships, home and daily life, and much more.',
       'Offer students, faculty and staff practical guidance for life’s awkward, confusing and curious moments, with your counseling center or help desk a click away.'],
     tools:['LeaseTrapDetector','ConceptCoach','MentalHealthNavigator','RoommateCourt','TaskAvalancheBreaker','FocusPocus','SkillGapMap','ArgueSmarter','LaundroMat'] },
+  { key:'health', icon:'🏥', eyebrow:'Health care',
+    paras:['A visit raises questions that keep coming after the patient leaves: what the doctor meant, what to ask next time, how to read a bill or a benefits statement.',
+      'DeftBrain helps patients and members get ready for appointments, understand what they were told and sort out the paperwork around their care. It’s guidance for the conversation, not medical advice.',
+      'Hospitals, health centers and health plans can offer it with your nurse line or member services a click or a call away.'],
+    tools:['DoctorVisitPrep','DoctorVisitTranslator','ProcedureProbe','MentalHealthNavigator','BillRescue','PlainTalk','ResearchDecoder','GriefGuide','SleepArchitect'] },
   { key:'community', icon:'🏘️', eyebrow:'Community organizations',
     paras:['Community organizations are often expected to do everything.',
       `Few can do it all. DeftBrain fills the gaps with ${TOOL_COUNT_LABEL} ways to work through everyday situations: a confusing bill, a lease to sign, a scam that looks real, a doctor’s visit to get ready for.`,
       'DeftBrain is there whenever it’s needed, with your organization’s helpline close by.'],
     tools:['PaperworkPath','RentersDepositSaver','TicketTackler','ScamRadar','WhatsThatMean','DoctorVisitTranslator','ComplaintEscalationWriter','BillRescue','PlainTalk'] },
+  { key:'unions', icon:'🤝', eyebrow:'Unions',
+    paras:['Members turn to their union for more than the contract: a raise to ask for, a hard conversation at work, a lease to sign, a bill that doesn’t add up.',
+      'DeftBrain gives members a private place to think things through first, so they arrive at the conversation, the purchase or the form knowing their options.',
+      'Your union’s name is on it, so members know who provided it, with your steward or member hotline close by.'],
+    tools:['DifficultTalkCoach','ConflictCoach','ContractDecoder','MoneyDiplomat','BillRescue','LeaseTrapDetector','PaperworkPath','ScamRadar','SkillGapMap'] },
   { key:'employers', icon:'🏢', eyebrow:'Employers',
     paras:['Unresolved challenges at home can have an outsize effect on work.',
       'DeftBrain is an always-available resource you can offer alongside existing benefits. It helps employees smooth out the wrinkles in their lives, so they can bring more focus to work.',
