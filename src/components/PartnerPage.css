@@ -263,3 +263,8 @@
 .pa-edit-row.pa-edit-side > button{display:flex;justify-content:center;white-space:nowrap;width:100%;margin:0;padding:9px 16px;border-radius:999px;font-weight:800;font-size:13px;line-height:18px;border:2px solid var(--partner,var(--blue));background:transparent;color:var(--partner,var(--blue))}
 .pa-edit-row.pa-edit-side > button.org-btn{border-color:transparent;color:#fff;background:var(--partner,var(--blue))}
 :root[data-theme="dark"] .pa-edit-row.pa-edit-side > button:not(.org-btn){color:#fff}
+/* Usage Summary in two columns when there is room (2026-12-03). */
+.pm-cols{display:grid;grid-template-columns:1fr;gap:0 40px;align-items:start}
+@media(min-width:860px){.pm-cols{grid-template-columns:1fr 1fr}}
+.pm-cols section{min-width:0}
+@media print{.pm-cols{grid-template-columns:1fr 1fr}}

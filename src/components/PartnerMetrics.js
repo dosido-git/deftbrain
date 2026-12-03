@@ -107,26 +107,34 @@ export function PartnerReportView({ r, titleOf }) {
         {top && <div><b className="pm-tile-name">{top.name}</b><span>Most used tool</span></div>}
       </div>
 
-      <h2>By month</h2>
-      <MonthChart rows={months} />
-      <Table head="Month" rows={months.map(m => ({ ...m, name: m.phase ? `${m.label} (${m.phase.toLowerCase()})` : m.label }))} cols={[['visits', 'Visits'], ['started', 'Tool uses']]} />
-
-      <h2>Tools used</h2>
-      <Table head="Tool" rows={tools} cols={[['started', 'Uses']]} />
-      {r.sensitive && <p className="partner-intro">This package includes support and wellbeing tools, so it is reported as a whole: no counts per tool and no categories.</p>}
-
-      {r.byMember && (<><h2>By member</h2><Table head="Member" rows={r.byMember} cols={[['visits', 'Visits'], ['started', 'Tool uses']]} /></>)}
-
-      <h2>What people came for</h2>
-      {r.sensitive ? <p className="partner-intro">Not shown for this package (reported as a whole).</p>
-        : r.byTopic.length ? <Table head="Category" rows={r.byTopic.map(x => ({ ...x, name: x.trend ? `${x.label} (${x.trend})` : x.label }))} cols={[['started', 'Tool uses']]} />
-          : <p className="partner-intro">No tools used in this period.</p>}
-
-      <h2>Busiest days</h2>
-      <Table head="Day (UTC)" rows={r.byWeekday} cols={[['visits', 'Visits']]} />
-
-      <h2>Where visits came from</h2>
-      {r.byLink.length ? <Table head="Link" rows={r.byLink} cols={[['visits', 'Visits']]} /> : <p className="partner-intro">No visits in this period.</p>}
+      {/* Two columns wherever the page is wide enough (owner, 2026-12-03). */}
+      <div className="pm-cols">
+        <section>
+          <h2>By month</h2>
+          <MonthChart rows={months} />
+          <Table head="Month" rows={months.map(m => ({ ...m, name: m.phase ? `${m.label} (${m.phase.toLowerCase()})` : m.label }))} cols={[['visits', 'Visits'], ['started', 'Tool uses']]} />
+        </section>
+        <section>
+          <h2>Tools used</h2>
+          <Table head="Tool" rows={tools} cols={[['started', 'Uses']]} />
+          {r.sensitive && <p className="partner-intro">This package includes support and wellbeing tools, so it is reported as a whole: no counts per tool and no categories.</p>}
+        </section>
+        {r.byMember && <section><h2>By member</h2><Table head="Member" rows={r.byMember} cols={[['visits', 'Visits'], ['started', 'Tool uses']]} /></section>}
+        <section>
+          <h2>What people came for</h2>
+          {r.sensitive ? <p className="partner-intro">Not shown for this package (reported as a whole).</p>
+            : r.byTopic.length ? <Table head="Category" rows={r.byTopic.map(x => ({ ...x, name: x.trend ? `${x.label} (${x.trend})` : x.label }))} cols={[['started', 'Tool uses']]} />
+              : <p className="partner-intro">No tools used in this period.</p>}
+        </section>
+        <section>
+          <h2>Where visits came from</h2>
+          {r.byLink.length ? <Table head="Link" rows={r.byLink} cols={[['visits', 'Visits']]} /> : <p className="partner-intro">No visits in this period.</p>}
+        </section>
+        <section>
+          <h2>Busiest days</h2>
+          <Table head="Day (UTC)" rows={r.byWeekday} cols={[['visits', 'Visits']]} />
+        </section>
+      </div>
     </>
   );
 }
