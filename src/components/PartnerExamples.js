@@ -99,12 +99,13 @@ function NewsItem({ partner, k }) {
     </Letter>
   );
 }
+// Left to right, numbered, wrapping into rows (owner, 2026-12-03).
 function Timeline({ text }) {
   return (
-    <table className="px-table"><tbody>{text.split('\n').map(line => {
+    <ol className="px-steps">{text.split('\n').map((line, i) => {
       const at = line.indexOf(': ');
-      return <tr key={line}><th scope="row">{line.slice(0, at)}</th><td>{line.slice(at + 2)}</td></tr>;
-    })}</tbody></table>
+      return <li key={line}><span className="px-step-n" aria-hidden="true">{i + 1}</span><b>{line.slice(0, at)}</b><span>{line.charAt(at + 2).toUpperCase()}{line.slice(at + 3)}</span></li>;
+    })}</ol>
   );
 }
 const shortDate = d => new Date(`${d}T12:00:00`).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
@@ -119,7 +120,7 @@ function PrintPreview({ format, partner, pkg, k }) {
       <p className="pc-handout-intro">{pkg.intro}</p>
       {!poster && <>
         <h3>How it works</h3>
-        <ol><li>Go to the address below.</li><li>Choose what’s going on and answer a few questions.</li><li>See what matters, your options and what to ask next.</li></ol>
+        <ol><li>Go to the address below.</li><li>Pick the tool that fits your situation and answer a few questions.</li><li>Get guidance for your situation and options to consider.</li></ol>
         <h3>What’s included</h3>
         <ul>{k.tools.map(t => <li key={t.id}><b>{t.title}</b> — {t.tagline || t.description}</li>)}</ul>
       </>}
@@ -203,6 +204,7 @@ export function PilotItem({ id, partner, pkg, k, side }) {
       <Text text={CHANNELS.map(([label, ch]) => `${label}: ${k.link(ch)}`).join('\n')} /></>);
     case 'help-line': return wrap(<>
       <p>Anyone who arrives through your page sees this under every result, on screen and in print.</p>
+      <div className="px-card-row">
       <aside className="px-help" aria-label={`Example: talk it through with someone at ${partner.name}`}>
         <p className="px-help-title">Want to talk it through with someone at {partner.name}?</p>
         <ul>{partner.contacts.map(ct => (
@@ -211,14 +213,16 @@ export function PilotItem({ id, partner, pkg, k, side }) {
             {ct.phone && <> <b>{ct.phone}</b></>}{ct.url && <> <b>{ct.urlText || ct.url.replace(/^https?:\/\//, '')}</b></>}{ct.hours && <> · {ct.hours}</>}
           </li>
         ))}</ul>
-      </aside></>);
+      </aside>
+      {side}
+      </div></>);
     case 'bandwidth': return wrap(<>{partner.sampleNetworks ? <>
       <p>Visits from these networks get extra capacity, so staff and members on {partner.name}’s computers never wait in a queue.</p>
       <table className="px-table"><thead><tr><th scope="col">Network</th><th scope="col">IP range</th><th scope="col">Status</th></tr></thead>
         <tbody>{partner.sampleNetworks.map(([where, range, since]) => <tr key={range}><th scope="row">{where}</th><td><code>{range}</code></td><td>✅ Active since {shortDate(since)}</td></tr>)}</tbody></table>
     </> : <p>Visits from your organization’s own networks get extra capacity, so staff and anyone using your computers never wait in a queue. We set it up with your IT team: send your public IP ranges to <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>}</>);
     case 'emails': return wrap(<><Mail partner={partner} subject={k.longEmail.split('\n')[0].replace(/^Subject: /, '')} body={k.longEmail.split('\n\n').slice(1).join('\n\n')} /><h3 className="px-sub">The words, to copy</h3><Text text={k.longEmail} /><h3 className="px-sub">The short version</h3><Text text={k.shortEmail} /></>);
-    case 'scripts': return wrap(<><p>Two sentences a teller, librarian or front-desk colleague can say out loud.</p><Text text={k.script} /></>);
+    case 'scripts': return wrap(<><p>Two sentences your front-line staff can say out loud.</p><Text text={k.script} /></>);
     case 'social': return wrap(<><Post partner={partner} text={k.social} pkg={pkg} /><h3 className="px-sub">The words, to copy</h3><Text text={k.social} /></>);
     case 'reminder': return wrap(<><p>A second message about a month after launch, for anyone who missed the first.</p><Mail partner={partner} subject={`Reminder: ${pkg.title}`} body={k.reminder} kicker="A reminder" /><h3 className="px-sub">The words, to copy</h3><Text text={k.reminder} /></>);
     case 'newsletter': return wrap(<><p>A short item for each month after launch, one tool at a time.</p><NewsItem partner={partner} k={k} /><h3 className="px-sub">Every month’s item, to copy</h3><Text text={k.blurbs} /></>);

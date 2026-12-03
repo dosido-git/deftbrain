@@ -11,7 +11,7 @@ export function kitTexts({ pkg, name, slug, helpText = '', phone = '', byId, sam
   const toolLines = tools.map(t => `• ${t.title}: ${t.tagline || t.description}`).join('\n');
 
   const shortEmail = `${pkg.intro}\n\n${name} now offers free, private guidance from DeftBrain. No account needed, and we never see what you type.\n\nStart here: ${link('email')}\n\n${help}`;
-  const longEmail = `Subject: New from ${name}: ${pkg.title}\n\n${pkg.intro}\n\n${name} now offers free, private guidance from DeftBrain. You answer a few questions and see what matters, what your options are and what to ask next. It takes a few minutes, there's no account to create, and ${name} never sees what you type.\n\nWhat's included:\n${toolLines}\n\nStart here: ${link('email')}\n\nIt's a starting point, not a decision. ${help}`;
+  const longEmail = `Subject: New from ${name}: ${pkg.title}\n\n${pkg.intro}\n\n${name} now offers free, private guidance from DeftBrain. It takes a few minutes, there's no account to create, and ${name} never sees what you type.\n\nWhat's included:\n${toolLines}\n\nStart here: ${link('email')}\n\nIt's a starting point, not a decision. ${help}`;
   const reminder = `A reminder from ${name}: ${pkg.title}.\n\n${pkg.intro} It's free and private, with no account needed.\n\n${link('reminder')}`;
   const script = `"If you're not sure about this, there's a free guide on our website called '${pkg.title}'. It asks a few questions and helps you see your options, and we never see what you type."\n\nThen point them to ${page}.`;
   const social = `${pkg.intro} ${name} now offers free, private guidance from DeftBrain, with no account needed. ${link('social')}`;

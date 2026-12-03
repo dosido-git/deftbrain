@@ -312,6 +312,9 @@ function Chosen({ item, data }) {
   );
 }
 
+// Items whose Edit sits at the right of what it edits, centred on it (owner, 2026-12-03).
+const SIDE_EDIT = ['website-cards', 'help-line'];
+
 export default function PartnerAdmin({ allTools = [] }) {
   const { partnerId: first, memberId, item } = useParams();
   const partnerId = memberId ? `${first}/${memberId}` : first;
@@ -374,7 +377,7 @@ export default function PartnerAdmin({ allTools = [] }) {
   };
   // Edit (shown on the example but switched off, owner 2026-12-03) and, for website cards, the copy buttons.
   const editRow = item && EDITABLE.items[item] && (
-    <div className={`pa-edit-row${item === 'website-cards' ? ' pa-edit-side' : ''}`}>
+    <div className={`pa-edit-row${SIDE_EDIT.includes(item) ? ' pa-edit-side' : ''}`}>
       <button type="button" className="org-btn org-btn-primary" onClick={() => setEditing(true)} disabled={sample} title={sample ? 'Editing is off on the example' : undefined}>Edit</button>
       {item === 'website-cards' && <><CopyBtn content={cardEmbed(partner, k)} label="Copy embed code: standard" exact /><CopyBtn content={cardEmbed(partner, k, true)} label="Copy embed code: large" exact /></>}
       {(items[item] || EDITABLE.items[item].public) && <span className="pa-edit-note">{items[item] ? 'Your version' : ''}{items[item] && EDITABLE.items[item].public ? ' · ' : ''}{EDITABLE.items[item].public ? 'Changes show on your page at once' : ''}</span>}
@@ -428,10 +431,10 @@ export default function PartnerAdmin({ allTools = [] }) {
                   ? <PartnerEdit key={item} item={item} initial={initialFor(item)} allTools={allTools} onSave={save} onReset={reset} onCancel={() => { setEditing(false); focusHead(); }} canReset={Boolean(items[item])} />
                   : (
                     <>
-                      {editable && item !== 'website-cards' && editRow}
+                      {editable && !SIDE_EDIT.includes(item) && editRow}
                       {items[item] && <Chosen item={item} data={items[item]} />}
                       {/* Website cards: Edit and the copy buttons sit beside the standard card (owner, 2026-12-03). */}
-                      <PilotItem id={item} partner={partner} pkg={{ ...pkg, title: partner.packageTitle, intro: partner.intro }} k={k} side={item === 'website-cards' ? editRow : null} />
+                      <PilotItem id={item} partner={partner} pkg={{ ...pkg, title: partner.packageTitle, intro: partner.intro }} k={k} side={SIDE_EDIT.includes(item) ? editRow : null} />
                     </>
                   )}
               </>

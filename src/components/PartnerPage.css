@@ -268,3 +268,10 @@
 @media(min-width:860px){.pm-cols{grid-template-columns:1fr 1fr}}
 .pm-cols section{min-width:0}
 @media print{.pm-cols{grid-template-columns:1fr 1fr}}
+/* Help line: the box with Edit beside it. */
+.px-card-row .px-help{flex:1 1 420px;margin:0}
+/* Visual timeline: numbered steps left to right, wrapping into rows. */
+.px-steps{list-style:none;margin:10px 0 24px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:22px 0}
+.px-steps li{position:relative;padding:22px 14px 0 0;border-top:3px solid var(--partner,var(--navy));font-size:14px;line-height:1.45;color:var(--ink)}
+.px-steps li b{display:block;color:var(--navy);margin-bottom:4px}
+.px-step-n{position:absolute;top:-15px;inset-inline-start:0;display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:var(--partner,var(--navy));color:#fff;font-weight:800;font-size:13px}

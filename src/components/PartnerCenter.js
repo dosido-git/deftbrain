@@ -144,7 +144,7 @@ function Overview({ byId }) {
         <div className="pc-faq">
           <h3>Does it cost our people anything?</h3><p>No. It's free to them, with no account and no sign-in.</p>
           <h3>What do we see?</h3><p>Overall usage counts only: visits, experiences started and finished, by month. Never what anyone typed or what they were shown.</p>
-          <h3>Is this advice?</h3><p>No. It helps people see what matters, what their options are and what to ask next. Each page points to your own help line for decisions.</p>
+          <h3>Is this advice?</h3><p>No. It gives people guidance for their situation and suggests options to consider. Each page points to your own help line for decisions.</p>
           <h3>Which languages?</h3><p>Materials are in English. Another language can be added when every experience in your package has been checked in it.</p>
           <h3>What if we stop?</h3><p>Take down your DeftBrain links (emails, web pages, handouts, posters) within 30 days. Your page address then forwards to DeftBrain's public pages, so printed handouts never lead nowhere.</p>
           <h3>How do people report a problem?</h3><p>Every page links to a short form, and you can always write to <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>
@@ -171,7 +171,7 @@ function Guidelines() {
           <thead><tr><th scope="col">Say</th><th scope="col">Avoid</th></tr></thead>
           <tbody>
             <tr><td>Guidance; helps you understand, prepare, compare and see your options</td><td>AI, chatbot, prompt, model, or “powered by AI” as the headline</td></tr>
-            <tr><td>“See what matters and what to ask next”</td><td>“Tells you what to do,” “the right answer,” “your next step”</td></tr>
+            <tr><td>“Guidance for your situation and options to consider”</td><td>“Tells you what to do,” “the right answer,” “your next step”</td></tr>
             <tr><td>“Free and private; {'{'}your organization{'}'} sees only overall usage”</td><td>“Anonymous” or “confidential” without the plain explanation</td></tr>
             <tr><td>“A starting point; for decisions, talk to {'{'}your help line{'}'}”</td><td>Promises of outcomes: money saved, scams stopped, disputes won</td></tr>
             <tr><td>“{TOOL_COUNT_LABEL} guided experiences” or “over 500 guides”</td><td>Exact counts</td></tr>
@@ -254,7 +254,7 @@ function PrivacyData() {
       </section>
       <section className="pc-section" aria-labelledby="report">
         <h2 id="report">Sample report</h2>
-        <p className="pc-section-lead">Fictional numbers for the “Check before you pay or reply” package, one month.</p>
+        <p className="pc-section-lead">Fictional numbers for the “A second look before you pay, sign or reply” package, one month.</p>
         <table className="pc-table pc-num">
           <thead><tr><th scope="col">Experience</th><th scope="col">Started</th><th scope="col">Finished</th></tr></thead>
           <tbody>{rows.map(([t, s, f]) => <tr key={t}><td>{t}</td><td>{s ?? 'fewer than 20'}</td><td>{f ?? 'fewer than 20'}</td></tr>)}</tbody>

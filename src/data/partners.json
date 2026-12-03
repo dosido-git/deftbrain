@@ -42,8 +42,8 @@
       "handouts": ["Jordan Lee, Member Services", "2026-11-24"]
     },
     "sample": true,
-    "packageTitle": "Check before you pay or reply",
-    "intro": "Not sure about a text, a bill or a big purchase? Answer a few questions and see what matters, what your options are and what to ask next.",
+    "packageTitle": "A second look before you pay, sign or reply",
+    "intro": "Not sure about a text, a bill or a big purchase? Answer a few questions and DeftBrain provides guidance for your situation and suggests options to consider.",
     "tools": [
       "ScamRadar",
       "BillRescue",
@@ -80,7 +80,7 @@
     "memberWord": "local",
     "accent": "#b3261e",
     "packageTitle": "Help with work, money and paperwork",
-    "intro": "Not sure about a contract, a problem at work or a bill? Answer a few questions and see what matters, what your options are and what to ask next.",
+    "intro": "Not sure about a contract, a problem at work or a bill? Answer a few questions and DeftBrain provides guidance for your situation and suggests options to consider.",
     "tools": [
       "ContractDecoder",
       "ConflictCoach",
