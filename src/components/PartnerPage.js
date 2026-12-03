@@ -67,14 +67,20 @@ export default function PartnerPage({ allTools = [] }) {
         <h1 className="partner-tools-heading">{partner.toolsHeading || partner.packageTitle}</h1>
         <div className="partner-grid">{tools.map(t => <ToolMiniCard key={t.id} tool={t} />)}</div>
 
-        {partner.contacts.map(ct => (
-          <p className="partner-help" key={`${ct.label}${ct.phone || ''}${ct.url || ''}`}>
-            <span aria-hidden="true">{ct.url && !ct.phone ? '🔗' : '📞'}</span> {ct.label}
-            {ct.phone && <> <a href={`tel:${ct.phone.replace(/[^\d+]/g, '')}`}>{ct.phone}</a></>}
-            {ct.url && <> <a href={ct.url} target="_blank" rel="noopener noreferrer">{ct.urlText || ct.url.replace(/^https?:\/\//, '')}</a></>}
-            {ct.hours && <> · {ct.hours}</>}
-          </p>
-        ))}
+        {/* The same box as under every result (owner, 2026-12-03). */}
+        {partner.contacts.length > 0 && (
+          <aside className="px-help partner-help-box" aria-labelledby="partner-help-title">
+            <p className="px-help-title" id="partner-help-title">Want to talk it through with someone at {partner.name}?</p>
+            <ul>{partner.contacts.map(ct => (
+              <li key={`${ct.label}${ct.phone || ''}${ct.url || ''}`}>
+                <span aria-hidden="true">{ct.url && !ct.phone ? '🔗 ' : '📞 '}</span>{ct.label}
+                {ct.phone && <> <a href={`tel:${ct.phone.replace(/[^\d+]/g, '')}`}>{ct.phone}</a></>}
+                {ct.url && <> <a href={ct.url} target="_blank" rel="noopener noreferrer">{ct.urlText || ct.url.replace(/^https?:\/\//, '')}</a></>}
+                {ct.hours && <> · {ct.hours}</>}
+              </li>
+            ))}</ul>
+          </aside>
+        )}
 
         {partner.isConsortium && Object.keys(partner.members).length > 0 && (
           <nav className="partner-members" aria-labelledby="partner-members-title">

@@ -23,8 +23,9 @@
 .partner-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 /* Short picture strips: the name and purpose do the choosing (owner, 2026-11-29). Phones keep the side-by-side card. */
 @media(min-width:641px){.partner-grid .org-tool-card img{aspect-ratio:2/1}}
-.partner-help{margin:30px 0 0;padding:16px 18px;border:2px solid var(--partner,var(--blue));border-radius:12px;font-size:17px;font-weight:700;color:var(--navy)}
-.partner-help a{color:var(--blue);white-space:nowrap;text-decoration:underline}
+.partner-help-box{margin:30px 0 0;max-width:760px;font-size:17px}
+.partner-help-box li a{color:var(--ink);font-weight:800;white-space:nowrap;text-decoration:none}
+.partner-help-box li a:hover{text-decoration:underline}
 .partner-more{display:inline-block;margin-top:26px}
 .partner-foot{margin:40px 0 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px;line-height:1.7;color:var(--muted)}
 .partner-foot a{color:inherit}
