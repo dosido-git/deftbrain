@@ -111,7 +111,7 @@ export function PartnerBar({ partner, isDark, toggleTheme, menuEnd }) {
         {/* The logo and name go to the organization's home page (owner, 2026-11-30). */}
         <Link className="partner-brand" to={`/for/${partner.id}`}>
           {partner.logo
-            ? <img className="partner-logo" src={partner.logo} alt="" width="80" height="80" />
+            ? <img className="partner-logo" src={partner.logo} alt="" width="96" height="96" />
             : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
           <span className="partner-name">{partner.isConsortium && partner.edition ? partner.edition : partner.name}</span>
         </Link>
@@ -164,7 +164,7 @@ export function PartnerFooter({ partner }) {
       <div className="org-shell partner-footer-inner">
         <Link to={`/for/${partner.id}`} aria-label={`${partner.name} home`} className="partner-footer-home">
           {partner.logo
-            ? <img className="partner-footer-logo" src={partner.logo} alt="" width="56" height="56" />
+            ? <img className="partner-footer-logo" src={partner.logo} alt="" width="72" height="72" />
             : <span className="partner-badge" aria-hidden="true">{partner.initials}</span>}
         </Link>
         <div>

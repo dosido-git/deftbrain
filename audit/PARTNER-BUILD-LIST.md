@@ -108,7 +108,7 @@ the rest. Items needing the owner (E4, G4, H*) wait.
 
 ## J. Pilot offer and sales page (owner, 2026-11-29/30)
 - [x] J1. Pilot list on /organizations: each item links to a finished example for the
-  sample partner (People's Credit Union) at /partners/examples; words shared with the
+  sample partner (Deft Credit Union) at /partners/examples; words shared with the
   launch kit (src/components/partnerKitTexts.js).
 - [x] J2. Tool chooser at /partners/choose-tools: a ready-made package of 10 or up to 10
   tools one by one, sent by email.

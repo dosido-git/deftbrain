@@ -281,7 +281,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <section className="org-section org-shell org-pilot org-pilot-single" id="pilot">
         <div className="org-pilot-center"><h2>Try a 90-day pilot.</h2>
           <div className="org-pilot-body">
-            <p className="org-pilot-we">For each organization, or each member of a consortium, we will:</p>
+            <p className="org-pilot-we">For each organization, or each member of a consortium, we:</p>
             <dl className="org-pilot-groups">{PILOT_GROUPS.map(([verb, items]) => (
               <React.Fragment key={verb}>
                 <dt>{verb}:</dt>

@@ -7,7 +7,7 @@
 .partner-brand:hover .partner-name{text-decoration:underline}
 .partner-footer-home{flex:none;display:block}
 .partner-badge{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;border:1px solid var(--blue);color:var(--blue);font-weight:800;font-size:14px;flex:none}
-.partner-name{font-weight:800;font-size:24px;color:var(--navy)}
+.partner-name{font-weight:800;font-size:28px;line-height:1.15;color:var(--navy)}
 .partner-bar-end{display:flex;align-items:center;gap:14px}
 .partner-with{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
 .partner-with b{color:var(--blue)}
@@ -27,8 +27,8 @@
 .partner-foot a{color:inherit}
 @media(max-width:1000px){.partner-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.partner-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.partner-grid{grid-template-columns:1fr}.partner-name{font-size:18px}.partner-main{padding-top:28px}.partner-logo{width:56px;height:56px}}
-.partner-logo{width:80px;height:80px;flex:none;display:block}
+@media(max-width:640px){.partner-grid{grid-template-columns:1fr}.partner-name{font-size:20px}.partner-main{padding-top:28px}.partner-logo{width:64px;height:64px}}
+.partner-logo{width:96px;height:96px;flex:none;display:block}
 /* Consortium editions (2026-11-27): a member's page names its consortium, and
    the consortium's page lists its members. */
 .partner-edition{margin:0 0 4px;font-size:14px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -37,7 +37,7 @@
 .partner-members ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:6px 18px}
 .partner-footer{border-top:4px solid var(--partner,var(--line));background:var(--soft)}
 .partner-footer-inner{display:flex;align-items:center;gap:16px;padding:24px 0 28px}
-.partner-footer-logo{width:56px;height:56px;flex:none;display:block}
+.partner-footer-logo{width:72px;height:72px;flex:none;display:block}
 .partner-footer p{margin:0;font-size:14px;line-height:1.6;color:var(--ink)}
 .partner-footer .partner-footer-name{font-weight:800;font-size:16px;color:var(--navy)}
 .partner-footer a{color:var(--blue);white-space:nowrap}

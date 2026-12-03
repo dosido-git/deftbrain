@@ -1,6 +1,6 @@
 {
   "example-cu": {
-    "name": "People's Credit Union",
+    "name": "Deft Credit Union",
     "initials": "PC",
     "accent": "#0f5c63",
     "accent2": "#f2b84b",
@@ -30,7 +30,7 @@
     ],
     "contacts": [
       {
-        "label": "Think it's fraud? Call People's Credit Union first.",
+        "label": "Think it's fraud? Call Deft Credit Union first.",
         "phone": "1-800-555-0100",
         "hours": "24 hours"
       },
