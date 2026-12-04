@@ -278,3 +278,4 @@
 /* Edit with Copy buttons under it, at the top of a text item. */
 .pa-edit-row.pa-edit-stack{width:230px;margin:0 0 18px}
 .px-months{margin:0 0 20px;padding-inline-start:0;list-style:none;columns:2 220px;font-size:15px;line-height:1.8;color:var(--ink)}
+.pm-table thead th{border-bottom:2px solid var(--partner,var(--navy));color:var(--navy)}
