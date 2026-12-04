@@ -18,6 +18,8 @@
 //   DELETE /api/partner-admin/content/:item?partner=&base=  → back to DeftBrain's default
 //          base = the version the editor started from; a newer one → 409 { by, at }
 //   GET    /api/partner-content?partner=   → public items only (no sign-in)
+//   GET    /api/partner-logo?partner=&v=   → the organization's uploaded logo
+const crypto = require('crypto');
 const express = require('express');
 const { rateLimit } = require('../lib/rateLimiter');
 const { logMetric } = require('../lib/metricsSink');
@@ -235,11 +237,28 @@ router.get('/partner-content', rateLimit({ perMinute: 120, perDay: 5000 }, 'pcon
   if (!partner) return res.set('Cache-Control', 'public, max-age=300').json({ items: {} });
   try {
     const items = await C.readAll(partner.id, { publicOnly: true });
+    // An uploaded logo goes out as its own address (cached, and usable in embed code), not inline.
+    const page = items['partner-page'];
+    if (page && page.logo) items['partner-page'] = { ...page, logo: logoUrl(partner.id, page.logo) };
     return res.set('Cache-Control', 'public, max-age=60').json({ items });
   } catch (err) {
     if (err && err.code === 'NO_DB') return res.set('Cache-Control', 'public, max-age=60').json({ items: {} });
     return fail(res, err, 'public');
   }
+});
+
+// Public: an organization's uploaded logo. The address carries a hash of the
+// picture, so a new upload is a new address and this one can be cached a day.
+const logoUrl = (id, dataUri) => `/api/partner-logo?partner=${encodeURIComponent(id)}&v=${crypto.createHash('sha1').update(dataUri).digest('hex').slice(0, 10)}`;
+router.get('/partner-logo', rateLimit({ perMinute: 120, perDay: 5000 }, 'plogo:'), async (req, res) => {
+  const partner = partnerOf(req.query.partner);
+  if (!partner) return res.status(404).end();
+  try {
+    const page = (await C.readAll(partner.id, { publicOnly: true }))['partner-page'];
+    const m = page && /^data:(image\/(?:png|jpeg|webp));base64,(.+)$/.exec(page.logo || '');
+    if (!m) return res.status(404).end();
+    return res.set({ 'Content-Type': m[1], 'Cache-Control': 'public, max-age=86400', 'X-Content-Type-Options': 'nosniff' }).send(Buffer.from(m[2], 'base64'));
+  } catch (err) { return res.status(err && err.code === 'NO_DB' ? 404 : 500).end(); }
 });
 
 module.exports = router;

@@ -203,7 +203,7 @@ export function PartnerFooter({ partner }) {
         {partner.hours && (
           <div>
             <h2 className="partner-footer-h">Hours</h2>
-            {partner.hours.map(([what, when]) => <p key={what}><b>{what}:</b> {when}</p>)}
+            {partner.hours.map(([what, when]) => <p key={what + when}>{what && <b>{what}:</b>} {when}</p>)}
             {partner.closed && <p className="partner-footer-closed">{partner.closed}</p>}
           </div>
         )}

@@ -166,6 +166,7 @@
 .pe-form input[type="number"]{max-width:140px}
 .pe-form textarea{line-height:1.5;resize:vertical}
 .pe-color{display:flex;align-items:center;gap:10px}.pe-color input{width:48px;height:34px;border:1px solid var(--line);border-radius:6px;background:none;padding:2px}
+.pe-image{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.pe-image img{width:72px;height:72px;object-fit:contain;border:1px solid var(--line);border-radius:8px;background:#fff}
 .pe-contacts{display:grid;gap:12px}
 .pe-contact{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:0}
 .pe-contact legend{font-weight:700;font-size:14px;color:var(--navy);padding:0 4px}

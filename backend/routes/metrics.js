@@ -1988,7 +1988,11 @@ router.post('/partner-report', rateLimit(PARTNER_REPORT_LIMITS, 'partner-report:
   if (!range) return res.status(400).json({ error: 'bad_month' });
   logMetric('partner_report_access', { ok: true, partner: id });
   // The tools the organization chose on its own page, if it changed them.
-  try { const own = (await partnerContent.readAll(id, { publicOnly: true }))['partner-page']; if (own && own.tools) partnerRec = { ...partnerRec, tools: own.tools }; } catch (_) { /* defaults */ }
+  // What the organization changed on its own page: tools, and the header and footer its funder page shows.
+  try {
+    const own = (await partnerContent.readAll(id, { publicOnly: true }))['partner-page'];
+    if (own) partnerRec = partnerContent.applyOwnPage(partnerRec, own);
+  } catch (_) { /* defaults */ }
   const report = buildPartnerReport(readMetrics(), id, { partner: partnerRec, from: range.from, to: range.to, categoryOf: topicOf });
   const toolTitles = Object.fromEntries(TOOL_CATALOG.map(t => [t.id, t.title]));
   res.json({ name: report.name, from: report.from, to: report.to, report, html: renderPartnerReportHTML(report, { toolTitles }), funderHtml: renderFunderSummaryHTML(report) });

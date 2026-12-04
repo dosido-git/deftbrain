@@ -266,6 +266,7 @@ const cell = v => (v === null ? '<td class="hid">fewer than 20</td>' : `<td>${Nu
 // data URI so the report keeps it when opened as a blob, printed or saved.
 const PUBLIC_DIR = path.join(__dirname, '..', '..', 'public');
 function logoDataUri(logo) {
+  if (/^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(String(logo || ''))) return logo; // an uploaded logo, checked when saved
   const m = /^\/partners\/[a-z0-9-]+\.(svg|png)$/.exec(String(logo || ''));
   if (!m) return null;
   try {

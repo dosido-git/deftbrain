@@ -33,7 +33,9 @@ const esc = v => String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(
 // large: a wide, short banner with the button at the end (owner, 2026-12-03).
 export function cardEmbed(partner, k, large = false) {
   const accent = partner.accent || '#165b9a';
-  const logo = size => (partner.logo ? `<img src="https://${SITE}${partner.logo}" alt="" width="${size}" height="${size}" style="flex:none;display:block">` : '');
+  // An upload the Admin page holds inline is served from its own address; embed code needs that.
+  const src = /^data:/.test(partner.logo || '') ? `/api/partner-logo?partner=${encodeURIComponent(partner.id)}` : partner.logo;
+  const logo = size => (src ? `<img src="https://${SITE}${src.replace(/&/g, '&amp;')}" alt="" width="${size}" height="${size}" style="flex:none;display:block">` : '');
   const button = pad => `<a href="${k.link('website')}" style="display:inline-block;padding:${pad};border-radius:999px;background:${accent};color:#fff;font-weight:800;text-decoration:none;white-space:nowrap">${esc(k.cardButton)} →</a>`;
   const fine = `<p style="margin:10px 0 0;font-size:13px;color:#5c5650">Free and private, from ${esc(partner.name)} and DeftBrain</p>`;
   const box = w => `display:flex;flex-wrap:wrap;align-items:center;max-width:${w}px;border:2px solid ${accent};border-radius:16px;background:#fff;color:#1f2a33;font-family:system-ui,-apple-system,'Segoe UI',sans-serif`;

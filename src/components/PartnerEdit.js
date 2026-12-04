@@ -46,6 +46,27 @@ function ToolsField({ value, onChange, max, allTools }) {
   );
 }
 
+// A logo upload: read in the browser as a data URI; the server checks type and size again.
+function ImageField({ id, value, max, onChange, onError }) {
+  const pick = e => {
+    const file = e.target.files && e.target.files[0];
+    e.target.value = '';
+    if (!file) return;
+    if (!/^image\/(png|jpeg|webp)$/.test(file.type)) { onError('Please choose a PNG, JPEG or WebP picture.'); return; }
+    if (file.size > max) { onError(`That picture is ${Math.round(file.size / 1000)} KB; the limit is ${Math.round(max / 1000)} KB.`); return; }
+    const r = new FileReader();
+    r.onload = () => onChange(String(r.result));
+    r.readAsDataURL(file);
+  };
+  return (
+    <span className="pe-image">
+      {value && <img src={value} alt="Current logo" width="72" height="72" />}
+      <input id={id} type="file" accept="image/png,image/jpeg,image/webp" onChange={pick} />
+      {/^data:/.test(value || '') && <button type="button" className="org-pricing-signout" onClick={() => onChange('')}>Use the logo DeftBrain set up</button>}
+    </span>
+  );
+}
+
 export default function PartnerEdit({ item, initial, allTools = [], onSave, onReset, onCancel, canReset }) {
   const spec = EDITABLE.items[item];
   const [form, setForm] = useState(() => {
@@ -85,6 +106,7 @@ export default function PartnerEdit({ item, initial, allTools = [], onSave, onRe
       {spec.fields.map(f => {
         const id = `pe-${item}-${f.key}`;
         if (f.type === 'contacts') return <div key={f.key} className="pe-field"><span className="pe-label">{f.label}</span><ContactsField value={form[f.key]} max={f.max} onChange={v => set(f.key, v)} /></div>;
+        if (f.type === 'image') return <div key={f.key} className="pe-field"><label className="pe-label" htmlFor={id}>{f.label}</label><ImageField id={id} value={form[f.key]} max={f.max} onChange={v => set(f.key, v)} onError={m => setStatus({ state: 'error', message: m })} /></div>;
         if (f.type === 'tools') return <div key={f.key} className="pe-field"><span className="pe-label">{f.label}</span><ToolsField value={form[f.key]} max={f.max} allTools={allTools} onChange={v => set(f.key, v)} /></div>;
         return (
           <div key={f.key} className="pe-field">
@@ -93,7 +115,7 @@ export default function PartnerEdit({ item, initial, allTools = [], onSave, onRe
               ? <textarea id={id} value={form[f.key]} maxLength={f.type === 'textarea' ? f.max : undefined} rows={f.type === 'textarea' ? Math.min(16, Math.max(3, String(form[f.key]).split('\n').length + 1)) : 4} onChange={e => set(f.key, e.target.value)} />
               : f.type === 'color'
                 ? <span className="pe-color"><input id={id} type="color" value={form[f.key] || '#18324a'} onChange={e => set(f.key, e.target.value)} /> <code>{form[f.key] || 'DeftBrain default'}</code></span>
-                : <input id={id} type={f.type === 'number' ? 'number' : f.type === 'phone' ? 'tel' : 'text'} min={f.type === 'number' ? 0 : undefined} max={f.type === 'number' ? f.max : undefined} maxLength={f.type === 'text' ? f.max : undefined} value={form[f.key]} onChange={e => set(f.key, e.target.value)} />}
+                : <input id={id} type={f.type === 'number' ? 'number' : f.type === 'phone' ? 'tel' : f.type === 'link' ? 'url' : 'text'} min={f.type === 'number' ? 0 : undefined} max={f.type === 'number' ? f.max : undefined} maxLength={f.type === 'text' ? f.max : undefined} value={form[f.key]} onChange={e => set(f.key, e.target.value)} />}
           </div>
         );
       })}

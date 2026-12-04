@@ -23,6 +23,14 @@ function linkOk(url, allowed) {
   return [...allowed, 'deftbrain.com'].some(d => h === d || h.endsWith(`.${d}`));
 }
 
+// What the file's first bytes say it is (the data URI's own label is not trusted).
+function imageType(b) {
+  if (b.length > 8 && b[0] === 0x89 && b.toString('latin1', 1, 4) === 'PNG') return 'png';
+  if (b.length > 3 && b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return 'jpeg';
+  if (b.length > 12 && b.toString('latin1', 0, 4) === 'RIFF' && b.toString('latin1', 8, 12) === 'WEBP') return 'webp';
+  return null;
+}
+
 // Checks and cleans one item's data. Returns { data } or { error: 'field: why' }.
 function clean(item, input, { allowedHosts = [] } = {}) {
   const spec = EDITABLE[item];
@@ -86,6 +94,20 @@ function clean(item, input, { allowedHosts = [] } = {}) {
         }
         out[f.key] = rows; break;
       }
+      case 'link': {
+        const u = oneLine(v, 300);
+        if (spec.public ? !linkOk(u, allowedHosts) : !/^https:\/\//.test(u)) return { error: `${f.key}: must start with https:// and go to your own website` };
+        out[f.key] = u; break;
+      }
+      case 'image': {
+        // Only an upload (a data URI) is kept; the default logo's path comes back unchanged and is skipped.
+        const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(v));
+        if (!m) { if (/^data:/.test(String(v))) return { error: `${f.key}: a PNG, JPEG or WebP picture` }; break; }
+        const buf = Buffer.from(m[2], 'base64');
+        if (buf.length > f.max) return { error: `${f.key}: at most ${Math.round(f.max / 1000)} KB` };
+        if (imageType(buf) !== m[1]) return { error: `${f.key}: a PNG, JPEG or WebP picture` };
+        out[f.key] = `data:image/${m[1]};base64,${buf.toString('base64')}`; break;
+      }
       default: return { error: `${f.key}: unknown field type` };
     }
   }
@@ -143,4 +165,13 @@ async function restore(partnerId, item, version, by) {
   return save(partnerId, item, r.rows[0].data, by);
 }
 
-module.exports = { clean, readAll, save, latest, latestAll, history, restore, linkOk, EDITABLE };
+// A partner record with its own partner-page edit laid over it (the funder
+// page's header and footer). Mirrors applyOwn in src/hooks/usePartnerContent.js.
+function applyOwnPage(partner, page) {
+  const out = { ...partner };
+  for (const k of ['tools', 'logo', 'tagline', 'website', 'closed', 'address', 'accent', 'accent2']) if (page[k] !== undefined) out[k] = page[k];
+  if (page.serviceLabel || page.servicePhone) out.serviceLine = { label: page.serviceLabel || (partner.serviceLine || {}).label || 'Call us', phone: page.servicePhone || (partner.serviceLine || {}).phone || '' };
+  return out;
+}
+
+module.exports = { applyOwnPage, clean, readAll, save, latest, latestAll, history, restore, linkOk, EDITABLE };

@@ -61,6 +61,17 @@ process.env.PRICING_CODE_SECRET = process.env.PRICING_CODE_SECRET || 'test-secre
   assert.ok(!C.clean('help-line', { contacts: [{ label: 'x', url: 'https://deftbrain.com/BillRescue' }] }, { allowedHosts: ['acme.org'] }).error);
   assert.ok(C.clean('help-line', { contacts: [{ label: 'x', url: ['javascript', 'alert(1)'].join(':') }] }, { allowedHosts: ['acme.org'] }).error);
   assert.ok(C.clean('partner-page', { accent: 'red' }).error);
+  // Logo uploads: real PNG kept, a mislabelled or SVG one refused, the default path skipped; website on own domain only.
+  const png = Buffer.from('89504e470d0a1a0a0000000d49484452', 'hex').toString('base64');
+  assert.ok(C.clean('partner-page', { logo: `data:image/png;base64,${png}` }).data.logo);
+  assert.ok(C.clean('partner-page', { logo: `data:image/jpeg;base64,${png}` }).error);
+  assert.ok(C.clean('partner-page', { logo: 'data:image/svg+xml;base64,PHN2Zz4=' }).error);
+  assert.ok(C.clean('partner-page', { logo: `data:image/png;base64,${Buffer.alloc(300001, 0x89).toString('base64')}` }).error);
+  assert.strictEqual(C.clean('partner-page', { logo: '/partners/acme.svg' }).data.logo, undefined);
+  assert.ok(!C.clean('partner-page', { website: 'https://www.acme.org' }, { allowedHosts: ['acme.org'] }).error);
+  assert.ok(C.clean('partner-page', { website: 'https://evil.example' }, { allowedHosts: ['acme.org'] }).error);
+  assert.deepStrictEqual(C.clean('partner-page', { hours: 'Lobby: Mon–Fri 9–5\n\nSat 9–noon' }).data.hours, ['Lobby: Mon–Fri 9–5', 'Sat 9–noon']);
+  assert.strictEqual(C.applyOwnPage({ name: 'x' }, { tagline: 't' }).tagline, 't');
   assert.ok(C.clean('partner-page', { tools: ['NotATool'] }).error);
   assert.ok(C.clean('bandwidth', { ipRanges: '203.0.113.0/24\n10.0.0.999' }).error);
   assert.deepStrictEqual(C.clean('bandwidth', { ipRanges: '203.0.113.0/24, 2001:db8::/32' }).data.ipRanges, ['203.0.113.0/24', '2001:db8::/32']);
