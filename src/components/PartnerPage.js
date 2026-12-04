@@ -6,7 +6,7 @@ import { useNoindex } from '../hooks/useNoindex';
 import NotFound from './NotFound';
 import { ToolMiniCard } from './OrganizationsPage';
 import { resolvePartner, rememberPartner } from '../hooks/usePartner';
-import { usePartnerContent } from '../hooks/usePartnerContent';
+import { usePartnerContent, useIsAdmin } from '../hooks/usePartnerContent';
 import './OrganizationsPage.css';
 import './PartnerPage.css';
 
@@ -22,6 +22,7 @@ export default function PartnerPage({ allTools = [] }) {
   const partnerId = memberId ? `${first}/${memberId}` : first;
   // With the organization's own edits (Admin), kept for the tools this visit opens.
   const partner = usePartnerContent(resolvePartner(partnerId), { remember: true });
+  const isAdmin = useIsAdmin(partner && !partner.sample ? partner.id : null);
   const { isDark, toggleTheme } = useTheme();
   const byId = useMemo(() => Object.fromEntries(allTools.map(t => [t.id, t])), [allTools]);
 
@@ -61,6 +62,16 @@ export default function PartnerPage({ allTools = [] }) {
           <p className="partner-quickhelp">
             <span aria-hidden="true">📞</span> Questions? Call {partner.name} at <a href={`tel:${quick.replace(/[^\d+]/g, '')}`}>{quick}</a>
           </p>
+        )}
+
+        {/* Edit on the page itself, for its admins; shown but switched off on the example (owner, 2026-12-04). */}
+        {(partner.sample || isAdmin) && (
+          <div className="pa-edit-row partner-page-edit">
+            {partner.sample
+              ? <button type="button" className="org-btn org-btn-primary" disabled title="Editing is off on the example">Edit this page</button>
+              : <Link className="org-btn org-btn-primary" to={`/for/${partner.id}/admin/partner-page?edit=1`}>Edit this page</Link>}
+            <span className="pa-edit-note">Only your admins see this. Changes show here at once.</span>
+          </div>
         )}
 
         {/* One plain line over the tools, no headline or privacy box (owner, 2026-12-03). */}

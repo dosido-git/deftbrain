@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { useNoindex } from '../hooks/useNoindex';
 import { resolvePartner } from '../hooks/usePartner';
-import { applyOwn, readSampleEdits, writeSampleEdits } from '../hooks/usePartnerContent';
+import { applyOwn, readSampleEdits, writeSampleEdits, markAdmin } from '../hooks/usePartnerContent';
 import { PartnerBar, PartnerFooter } from './PartnerPage';
 import { PilotItem, ITEM_IDS, ITEM_TITLES } from './PartnerExamples';
 import { QrCode } from './PartnerCenter';
@@ -347,7 +347,13 @@ export default function PartnerAdmin({ allTools = [] }) {
     document.body.classList.add('db-sand-page');
     return () => { document.body.classList.remove('db-sand-page'); };
   }, []);
+  // Edit on the home page opens this form (?edit=1) and comes back there after (owner, 2026-12-04).
+  const [params] = useSearchParams();
+  const fromHome = item === 'partner-page' && params.get('edit') === '1';
   useEffect(() => { setEditing(false); }, [item]);
+  useEffect(() => { if (fromHome && who && who !== 'sample') setEditing(true); }, [fromHome, who]);
+  // The home page shows Edit only in a browser an admin signed in from.
+  useEffect(() => { if (!sample && who !== null) markAdmin(partnerId, Boolean(who)); }, [who, partnerId, sample]);
 
   // Signed in? Then load everything the organization has saved.
   const load = async () => {
@@ -432,7 +438,7 @@ export default function PartnerAdmin({ allTools = [] }) {
             : item ? (
               <>
                 {editing
-                  ? <PartnerEdit key={item} item={item} initial={initialFor(item)} allTools={allTools} onSave={save} onReset={reset} onCancel={() => { setEditing(false); focusHead(); }} canReset={Boolean(items[item])} />
+                  ? <PartnerEdit key={item} item={item} initial={initialFor(item)} allTools={allTools} onSave={async d => { const r = await save(d); if (r.ok && fromHome) navigate(`/for/${partnerId}`); return r; }} onReset={reset} onCancel={() => { if (fromHome) navigate(`/for/${partnerId}`); else { setEditing(false); focusHead(); } }} canReset={Boolean(items[item])} />
                   : (
                     <>
                       {editable && !SIDE_EDIT.includes(item) && editRow}
@@ -450,7 +456,7 @@ export default function PartnerAdmin({ allTools = [] }) {
                   <section key={title} className="pa-group" aria-labelledby={`pa-${ids[0]}`}>
                     <h2 id={`pa-${ids[0]}`}>{title}</h2>
                     <ul className="pa-list">{ids.map(id => (
-                      <li key={id}><Link to={sample && id === 'metrics' ? `/for/${partnerId}/metrics` : `${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}{versions[id] && versions[id].by && <span className="pa-mine">Changed by {versions[id].by.split(',')[0]} · {new Date(versions[id].at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>}</Link></li>
+                      <li key={id}><Link to={sample && id === 'partner-page' ? `/for/${partnerId}` : sample && id === 'metrics' ? `/for/${partnerId}/metrics` : `${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}{versions[id] && versions[id].by && <span className="pa-mine">Changed by {versions[id].by.split(',')[0]} · {new Date(versions[id].at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>}</Link></li>
                     ))}</ul>
                   </section>
                 ))}

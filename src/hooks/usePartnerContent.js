@@ -21,6 +21,26 @@ export function applyOwn(partner, items = {}) {
   return out;
 }
 
+// A hint that an admin signed in from this browser, so the public page asks
+// the server (never trusts the hint) before showing Edit.
+const adminKey = id => `db-padmin:${id}`;
+export function markAdmin(id, on) {
+  try { if (on) localStorage.setItem(adminKey(id), '1'); else localStorage.removeItem(adminKey(id)); } catch (_) { /* private mode */ }
+}
+export function useIsAdmin(id) {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    let hint = false;
+    try { hint = localStorage.getItem(adminKey(id)) === '1'; } catch (_) { /* private mode */ }
+    if (!id || !hint) return undefined;
+    let live = true;
+    fetch(`/api/partner-admin/me?partner=${encodeURIComponent(id)}`, { credentials: 'same-origin' })
+      .then(r => { if (live) { setOk(r.ok); if (r.status === 401) markAdmin(id, false); } }, () => {});
+    return () => { live = false; };
+  }, [id]);
+  return ok;
+}
+
 export function readSampleEdits(id) {
   try { return JSON.parse(sessionStorage.getItem(sampleKey(id)) || '{}'); } catch (_) { return {}; }
 }
