@@ -450,7 +450,7 @@ export default function PartnerAdmin({ allTools = [] }) {
                   <section key={title} className="pa-group" aria-labelledby={`pa-${ids[0]}`}>
                     <h2 id={`pa-${ids[0]}`}>{title}</h2>
                     <ul className="pa-list">{ids.map(id => (
-                      <li key={id}><Link to={sample && id === 'partner-page' ? `/for/${partnerId}` : sample && id === 'metrics' ? `/for/${partnerId}/metrics` : `${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}{versions[id] && versions[id].by && <span className="pa-mine">Changed by {versions[id].by.split(',')[0]} · {new Date(versions[id].at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>}</Link></li>
+                      <li key={id}><Link to={sample && id === 'metrics' ? `/for/${partnerId}/metrics` : `${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}{versions[id] && versions[id].by && <span className="pa-mine">Changed by {versions[id].by.split(',')[0]} · {new Date(versions[id].at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>}</Link></li>
                     ))}</ul>
                   </section>
                 ))}
