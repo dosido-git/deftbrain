@@ -312,6 +312,23 @@ function Chosen({ item, data }) {
   );
 }
 
+// The partner page: every field Edit can change, with what the page shows now (owner, 2026-12-05).
+function PageNow({ data, byId }) {
+  const show = (f, v) => {
+    if (v === undefined || v === null || v === '' || (Array.isArray(v) && !v.length)) return <span className="pa-now-empty">Not set</span>;
+    if (f.type === 'image') return <img src={v} alt="Your logo" width="56" height="56" className="pa-now-logo" />;
+    if (f.type === 'color') return <span className="pa-now-color"><span style={{ background: v }} aria-hidden="true" /> {v}</span>;
+    if (f.type === 'tools') return v.map(id => byId[id]?.title || id).join(', ');
+    if (Array.isArray(v)) return v.map(l => <span key={l} className="pa-now-line">{l}</span>);
+    return String(v);
+  };
+  return (
+    <dl className="pa-chosen pa-now">{EDITABLE.items['partner-page'].fields.map(f => (
+      <React.Fragment key={f.key}><dt>{f.label.replace(/ \(.*\)$/, '')}</dt><dd>{show(f, data[f.key])}</dd></React.Fragment>
+    ))}</dl>
+  );
+}
+
 // Items whose Edit sits at the right of what it edits, centred on it (owner, 2026-12-03).
 const SIDE_EDIT = ['website-cards', 'help-line'];
 // Items whose words a partner pastes into its own email or social tools: a Copy button under Edit
@@ -443,6 +460,7 @@ export default function PartnerAdmin({ allTools = [] }) {
                     <>
                       {editable && !SIDE_EDIT.includes(item) && editRow}
                       {items[item] && <Chosen item={item} data={items[item]} />}
+                      {item === 'partner-page' && <PageNow data={initialFor(item)} byId={byId} />}
                       {/* Website cards: Edit and the copy buttons sit beside the standard card (owner, 2026-12-03). */}
                       <PilotItem id={item} partner={partner} pkg={{ ...pkg, title: partner.packageTitle, intro: partner.intro }} k={k} side={SIDE_EDIT.includes(item) ? editRow : null} />
                     </>

@@ -281,3 +281,4 @@
 .px-months{margin:0 0 20px;padding-inline-start:0;list-style:none;columns:2 220px;font-size:15px;line-height:1.8;color:var(--ink)}
 .pm-table thead th{border-bottom:2px solid var(--partner,var(--navy));color:var(--navy)}
 .partner-page-edit{margin:0 0 14px}
+.pa-now dd{display:flex;flex-direction:column;gap:2px}.pa-now-empty{color:var(--muted,#6b6b6b);font-style:italic}.pa-now-logo{width:56px;height:56px;object-fit:contain}.pa-now-color{display:inline-flex;align-items:center;gap:8px}.pa-now-color span{width:18px;height:18px;border-radius:4px;border:1px solid var(--line)}
