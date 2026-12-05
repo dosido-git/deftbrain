@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { startAuthentication, startRegistration } from '@simplewebauthn/browser';
-import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTheme } from '../hooks/useTheme';
 import { useDocumentHead } from '../hooks/useDocumentHead';
 import { useNoindex } from '../hooks/useNoindex';
@@ -387,6 +387,8 @@ export default function PartnerAdmin({ allTools = [] }) {
   useEffect(() => { if (base0 && !sample) load(); }, [partnerId]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (!base0 || base0.retired || (item && !ITEM_IDS.includes(item))) return <NotFound />;
+  // The home page's form opens only from the home page's Edit (owner, 2026-12-05); a typed address goes to the page.
+  if (item === 'partner-page' && (!fromHome || sample)) return <Navigate to={`/for/${partnerId}`} replace />;
   const partner = applyOwn(base0, items);
   const base = `/for/${partnerId}/admin`;
   const pkg = CENTER.packages.find(p => p.title === base0.packageTitle) || CENTER.packages[0];
