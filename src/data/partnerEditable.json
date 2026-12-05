@@ -17,6 +17,7 @@
         { "key": "footerHeading", "label": "Extra footer section: heading (optional, like Rates as of Dec 1)", "type": "text", "max": 60 },
         { "key": "footerLines", "label": "Extra footer section: lines (one each, like Regular savings: 0.25% APY)", "type": "lines", "max": 6, "lineMax": 80 },
         { "key": "footerNote", "label": "Extra footer section: fine print (optional)", "type": "text", "max": 200 },
+        { "key": "badges", "label": "Footer badges (up to 4: insurance marks, funders, social media)", "type": "badges", "max": 4, "each": 100000 },
         { "key": "address", "label": "Address for your footer (one line each)", "type": "lines", "max": 3, "lineMax": 80 },
         { "key": "serviceLabel", "label": "Footer phone label", "type": "text", "max": 60 },
         { "key": "servicePhone", "label": "Footer phone number", "type": "phone" },

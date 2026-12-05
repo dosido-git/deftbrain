@@ -31,6 +31,16 @@ function imageType(b) {
   return null;
 }
 
+// An uploaded picture (data URI): type by its bytes, size limit. Returns { src } or { error }.
+function picture(v, max) {
+  const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(v));
+  if (!m) return { error: 'a PNG, JPEG or WebP picture' };
+  const buf = Buffer.from(m[2], 'base64');
+  if (buf.length > max) return { error: `at most ${Math.round(max / 1000)} KB each` };
+  if (imageType(buf) !== m[1]) return { error: 'a PNG, JPEG or WebP picture' };
+  return { src: `data:image/${m[1]};base64,${buf.toString('base64')}` };
+}
+
 // Checks and cleans one item's data. Returns { data } or { error: 'field: why' }.
 function clean(item, input, { allowedHosts = [] } = {}) {
   const spec = EDITABLE[item];
@@ -101,12 +111,28 @@ function clean(item, input, { allowedHosts = [] } = {}) {
       }
       case 'image': {
         // Only an upload (a data URI) is kept; the default logo's path comes back unchanged and is skipped.
-        const m = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/=]+)$/.exec(String(v));
-        if (!m) { if (/^data:/.test(String(v))) return { error: `${f.key}: a PNG, JPEG or WebP picture` }; break; }
-        const buf = Buffer.from(m[2], 'base64');
-        if (buf.length > f.max) return { error: `${f.key}: at most ${Math.round(f.max / 1000)} KB` };
-        if (imageType(buf) !== m[1]) return { error: `${f.key}: a PNG, JPEG or WebP picture` };
-        out[f.key] = `data:image/${m[1]};base64,${buf.toString('base64')}`; break;
+        if (!/^data:/.test(String(v))) break;
+        const r = picture(v, f.max);
+        if (r.error) return { error: `${f.key}: ${r.error}` };
+        out[f.key] = r.src; break;
+      }
+      case 'badges': {
+        // Pictures for the footer (insurance marks, funders, social): an upload or one of DeftBrain's own files.
+        const list = Array.isArray(v) ? v : [];
+        if (list.length > f.max) return { error: `${f.key}: at most ${f.max}` };
+        const rows = [];
+        for (const b of list) {
+          if (!b || !b.src) continue;
+          let src = String(b.src);
+          if (/^data:/.test(src)) { const r = picture(src, f.each); if (r.error) return { error: `${f.key}: ${r.error}` }; src = r.src; }
+          else if (!/^\/partners\/[a-z0-9-]+\.(svg|png)$/.test(src)) return { error: `${f.key}: upload a picture` };
+          const row = { src, alt: oneLine(b.alt, 80) };
+          if (!row.alt) return { error: `${f.key}: describe each picture in a few words` };
+          // Badges point to the issuer (ncua.gov, a funder's site), so any https link; the page opens it with noopener.
+          if (b.url) { row.url = oneLine(b.url, 300); if (!/^https:\/\/[^\s/]+\.[^\s]+$/.test(row.url)) return { error: `${f.key}: links must start with https://` }; }
+          rows.push(row);
+        }
+        out[f.key] = rows; break;
       }
       default: return { error: `${f.key}: unknown field type` };
     }

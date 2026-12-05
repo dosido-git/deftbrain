@@ -287,3 +287,6 @@
 .pa-edit-off.is-shaking{animation:pa-shake .36s ease-in-out}
 @keyframes pa-shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
 @media (prefers-reduced-motion:reduce){.pa-edit-off.is-shaking{animation:none}}
+.partner-footer-badges{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;padding-top:4px;padding-bottom:4px}
+.partner-footer-badges li{margin:0}.partner-footer-badges img{display:block;height:48px;width:auto;max-width:180px;background:#fff;border-radius:6px}
+.pa-now-badges{display:flex;flex-wrap:wrap;gap:8px}.pa-now-badges img{height:36px;width:auto}

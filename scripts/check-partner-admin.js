@@ -71,6 +71,11 @@ process.env.PRICING_CODE_SECRET = process.env.PRICING_CODE_SECRET || 'test-secre
   assert.ok(!C.clean('partner-page', { website: 'https://www.acme.org' }, { allowedHosts: ['acme.org'] }).error);
   assert.ok(C.clean('partner-page', { website: 'https://evil.example' }, { allowedHosts: ['acme.org'] }).error);
   assert.deepStrictEqual(C.clean('partner-page', { hours: 'Lobby: Mon–Fri 9–5\n\nSat 9–noon' }).data.hours, ['Lobby: Mon–Fri 9–5', 'Sat 9–noon']);
+  // Footer badges: upload or own file, a description each, https links only.
+  assert.ok(C.clean('partner-page', { badges: [{ src: `data:image/png;base64,${png}`, alt: 'Federally insured', url: 'https://www.ncua.gov' }, { src: '/partners/acme.svg', alt: 'Funder' }] }).data.badges.length === 2);
+  assert.ok(C.clean('partner-page', { badges: [{ src: `data:image/png;base64,${png}` }] }).error);
+  assert.ok(C.clean('partner-page', { badges: [{ src: 'https://evil.example/x.png', alt: 'x' }] }).error);
+  assert.ok(C.clean('partner-page', { badges: [{ src: '/partners/acme.svg', alt: 'x', url: ['javascript', 'alert(1)'].join(':') }] }).error);
   assert.strictEqual(C.applyOwnPage({ name: 'x' }, { tagline: 't' }).tagline, 't');
   assert.ok(C.clean('partner-page', { tools: ['NotATool'] }).error);
   assert.ok(C.clean('bandwidth', { ipRanges: '203.0.113.0/24\n10.0.0.999' }).error);

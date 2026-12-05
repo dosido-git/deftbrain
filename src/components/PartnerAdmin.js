@@ -319,6 +319,7 @@ function PageNow({ data, byId }) {
     if (f.type === 'image') return <img src={v} alt="Your logo" width="56" height="56" className="pa-now-logo" />;
     if (f.type === 'color') return <span className="pa-now-color"><span style={{ background: v }} aria-hidden="true" /> {v}</span>;
     if (f.type === 'tools') return v.map(id => byId[id]?.title || id).join(', ');
+    if (f.type === 'badges') return <span className="pa-now-badges">{v.map(b => <img key={b.src} src={b.src} alt={b.alt} height="36" />)}</span>;
     if (Array.isArray(v)) return v.map(l => <span key={l} className="pa-now-line">{l}</span>);
     return String(v);
   };
@@ -397,7 +398,7 @@ export default function PartnerAdmin({ allTools = [] }) {
 
   // What the form starts from: the saved edit, else what the page shows by default.
   const initialFor = id => {
-    if (id === 'partner-page') return { toolsHeading: partner.toolsHeading || partner.packageTitle, logo: partner.logo, tagline: partner.tagline, website: partner.website, hours: (partner.hours || []).map(([a, b]) => (a ? `${a}: ${b}` : b)), closed: partner.closed, footerHeading: partner.footerHeading, footerLines: partner.footerLines, footerNote: partner.footerNote, packageTitle: partner.packageTitle, intro: partner.intro, tools: partner.tools, advisor: partner.advisor, address: partner.address, serviceLabel: partner.serviceLine?.label, servicePhone: partner.serviceLine?.phone, accent: partner.accent, accent2: partner.accent2 };
+    if (id === 'partner-page') return { toolsHeading: partner.toolsHeading || partner.packageTitle, logo: partner.logo, tagline: partner.tagline, website: partner.website, hours: (partner.hours || []).map(([a, b]) => (a ? `${a}: ${b}` : b)), closed: partner.closed, footerHeading: partner.footerHeading, footerLines: partner.footerLines, footerNote: partner.footerNote, badges: partner.badges, packageTitle: partner.packageTitle, intro: partner.intro, tools: partner.tools, advisor: partner.advisor, address: partner.address, serviceLabel: partner.serviceLine?.label, servicePhone: partner.serviceLine?.phone, accent: partner.accent, accent2: partner.accent2 };
     if (id === 'help-line') return { contacts: partner.contacts };
     return { ...Object.fromEntries((EDITABLE.items[id]?.fields || []).map(f => [f.key, k[f.key]])), ...(items[id] || {}) };
   };

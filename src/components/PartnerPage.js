@@ -236,6 +236,14 @@ export function PartnerFooter({ partner }) {
           </div>
         )}
       </div>
+      {/* The partner's own badges: insurance marks, funders, social media (owner, 2026-12-05). */}
+      {partner.badges?.length > 0 && (
+        <ul className="org-shell partner-footer-badges">{partner.badges.map(b => (
+          <li key={b.src}>{b.url && !partner.sample
+            ? <a href={b.url} target="_blank" rel="noopener noreferrer nofollow"><img src={b.src} alt={b.alt} height="48" /></a>
+            : <img src={b.src} alt={b.alt} height="48" />}</li>
+        ))}</ul>
+      )}
       <div className="org-shell partner-footer-bottom">
         <p><span aria-hidden="true">🔒</span> Free and private, no account needed. {partner.name} sees only overall usage counts, never what you type. Please don't enter account numbers or passwords.</p>
         <a className="partner-footer-db" href="/">Powered by <b>DeftBrain</b></a>

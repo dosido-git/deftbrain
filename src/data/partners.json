@@ -20,6 +20,7 @@
       ["Drive-through", "Weekdays from 8 a.m."]
     ],
     "closed": "Closed Thursday, Dec 24, Friday, Dec 25 and Friday, Jan 1.",
+    "badges": [{ "src": "/partners/example-cu-insured.svg", "alt": "Federally insured by NCUA" }, { "src": "/partners/example-cu-housing.svg", "alt": "Equal Housing Opportunity" }, { "src": "/partners/example-cu-funder.svg", "alt": "Supported by the Riverbend Community Fund" }],
     "footerHeading": "Rates as of Dec 1, 2026",
     "footerLines": ["Regular savings: 0.25% APY", "12-month certificate: 3.90% APY", "New auto loans from: 5.49% APR"],
     "footerNote": "APY: annual percentage yield. APR: annual percentage rate. Rates can change.",

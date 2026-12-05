@@ -47,7 +47,7 @@ function ToolsField({ value, onChange, max, allTools }) {
 }
 
 // A logo upload: read in the browser as a data URI; the server checks type and size again.
-function ImageField({ id, value, max, onChange, onError }) {
+function ImageField({ id, value, max, onChange, onError, noReset = false }) {
   const pick = e => {
     const file = e.target.files && e.target.files[0];
     e.target.value = '';
@@ -60,10 +60,29 @@ function ImageField({ id, value, max, onChange, onError }) {
   };
   return (
     <span className="pe-image">
-      {value && <img src={value} alt="Current logo" width="72" height="72" />}
+      {value && <img src={value} alt="Chosen now" width="72" height="72" />}
       <input id={id} type="file" accept="image/png,image/jpeg,image/webp" onChange={pick} />
-      {/^data:/.test(value || '') && <button type="button" className="org-pricing-signout" onClick={() => onChange('')}>Use the logo DeftBrain set up</button>}
+      {!noReset && /^data:/.test(value || '') && <button type="button" className="org-pricing-signout" onClick={() => onChange('')}>Use the logo DeftBrain set up</button>}
     </span>
+  );
+}
+
+// Footer badges: a picture, a few words describing it (read aloud), and an optional link.
+function BadgesField({ value, onChange, max, each, onError }) {
+  const set = (i, k, v) => onChange(value.map((r, j) => (j === i ? { ...r, [k]: v } : r)));
+  return (
+    <div className="pe-contacts">
+      {value.map((b, i) => (
+        <fieldset key={i} className="pe-contact">
+          <legend>Badge {i + 1}</legend>
+          <ImageField id={`pe-badge-${i}`} value={b.src} max={each} onChange={v => set(i, 'src', v)} onError={onError} noReset />
+          <label>What it shows (read aloud to screen-reader users)<input type="text" value={b.alt || ''} maxLength={80} onChange={e => set(i, 'alt', e.target.value)} /></label>
+          <label>Link (optional, https://)<input type="url" value={b.url || ''} maxLength={300} onChange={e => set(i, 'url', e.target.value)} /></label>
+          <button type="button" className="org-pricing-signout" onClick={() => onChange(value.filter((_, j) => j !== i))}>Remove this badge</button>
+        </fieldset>
+      ))}
+      {value.length < max && <button type="button" className="org-btn org-btn-outline" onClick={() => onChange([...value, { src: '', alt: '', url: '' }])}>Add a badge</button>}
+    </div>
   );
 }
 
@@ -74,7 +93,7 @@ export default function PartnerEdit({ item, initial, allTools = [], onSave, onRe
     for (const x of spec.fields) {
       const v = initial[x.key];
       f[x.key] = x.type === 'lines' || x.type === 'cidrs' ? (Array.isArray(v) ? v.join('\n') : v || '')
-        : x.type === 'contacts' || x.type === 'tools' ? (Array.isArray(v) ? v : [])
+        : x.type === 'contacts' || x.type === 'tools' || x.type === 'badges' ? (Array.isArray(v) ? v : [])
           : v ?? '';
     }
     return f;
@@ -91,6 +110,7 @@ export default function PartnerEdit({ item, initial, allTools = [], onSave, onRe
     setStatus({ state: 'saving' });
     const data = { ...form };
     if (data.contacts) data.contacts = data.contacts.filter(c => c.label || c.phone || c.url);
+    if (data.badges) data.badges = data.badges.filter(b => b.src);
     const r = await onSave(data);
     setStatus(r.ok ? { state: 'idle' } : { state: 'error', message: r.message });
     if (!r.ok) setTimeout(() => statusRef.current?.focus(), 50);
@@ -107,6 +127,7 @@ export default function PartnerEdit({ item, initial, allTools = [], onSave, onRe
         const id = `pe-${item}-${f.key}`;
         if (f.type === 'contacts') return <div key={f.key} className="pe-field"><span className="pe-label">{f.label}</span><ContactsField value={form[f.key]} max={f.max} onChange={v => set(f.key, v)} /></div>;
         if (f.type === 'image') return <div key={f.key} className="pe-field"><label className="pe-label" htmlFor={id}>{f.label}</label><ImageField id={id} value={form[f.key]} max={f.max} onChange={v => set(f.key, v)} onError={m => setStatus({ state: 'error', message: m })} /></div>;
+        if (f.type === 'badges') return <div key={f.key} className="pe-field"><span className="pe-label">{f.label}</span><BadgesField value={form[f.key]} max={f.max} each={f.each} onChange={v => set(f.key, v)} onError={m => setStatus({ state: 'error', message: m })} /></div>;
         if (f.type === 'tools') return <div key={f.key} className="pe-field"><span className="pe-label">{f.label}</span><ToolsField value={form[f.key]} max={f.max} allTools={allTools} onChange={v => set(f.key, v)} /></div>;
         return (
           <div key={f.key} className="pe-field">
