@@ -397,7 +397,7 @@ export default function PartnerAdmin({ allTools = [] }) {
 
   // What the form starts from: the saved edit, else what the page shows by default.
   const initialFor = id => {
-    if (id === 'partner-page') return { toolsHeading: partner.toolsHeading || partner.packageTitle, logo: partner.logo, tagline: partner.tagline, website: partner.website, hours: (partner.hours || []).map(([a, b]) => (a ? `${a}: ${b}` : b)), closed: partner.closed, packageTitle: partner.packageTitle, intro: partner.intro, tools: partner.tools, advisor: partner.advisor, address: partner.address, serviceLabel: partner.serviceLine?.label, servicePhone: partner.serviceLine?.phone, accent: partner.accent, accent2: partner.accent2 };
+    if (id === 'partner-page') return { toolsHeading: partner.toolsHeading || partner.packageTitle, logo: partner.logo, tagline: partner.tagline, website: partner.website, hours: (partner.hours || []).map(([a, b]) => (a ? `${a}: ${b}` : b)), closed: partner.closed, footerHeading: partner.footerHeading, footerLines: partner.footerLines, footerNote: partner.footerNote, packageTitle: partner.packageTitle, intro: partner.intro, tools: partner.tools, advisor: partner.advisor, address: partner.address, serviceLabel: partner.serviceLine?.label, servicePhone: partner.serviceLine?.phone, accent: partner.accent, accent2: partner.accent2 };
     if (id === 'help-line') return { contacts: partner.contacts };
     return { ...Object.fromEntries((EDITABLE.items[id]?.fields || []).map(f => [f.key, k[f.key]])), ...(items[id] || {}) };
   };

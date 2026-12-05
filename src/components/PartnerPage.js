@@ -206,7 +206,7 @@ export function PartnerFooter({ partner }) {
   // The partner's own footer: logo, name, address and service line, so the page reads as theirs.
   return (
     <footer className="partner-footer">
-      {/* Hours, closings and rates are optional (owner, 2026-12-03: the example's footer reads like a real one). */}
+      {/* Hours, closings and the extra section are optional, and the partner edits all of them (owner, 2026-12-05). */}
       <div className="org-shell partner-footer-grid">
         <div className="partner-footer-inner">
           <Link to={`/for/${partner.id}`} aria-label={`${partner.name} home`} className="partner-footer-home">
@@ -227,11 +227,12 @@ export function PartnerFooter({ partner }) {
             {partner.closed && <p className="partner-footer-closed">{partner.closed}</p>}
           </div>
         )}
-        {partner.rates && (
+        {/* The partner's own extra section (rates, events…), lines as "label: value" (owner, 2026-12-05). */}
+        {partner.footerLines?.length > 0 && (
           <div>
-            <h2 className="partner-footer-h">Rates as of {new Date(`${partner.rates.asOf}T12:00:00`).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })}</h2>
-            <table className="partner-footer-rates"><tbody>{partner.rates.items.map(([what, rate]) => <tr key={what}><th scope="row">{what}</th><td>{rate}</td></tr>)}</tbody></table>
-            {partner.rates.note && <p className="partner-footer-fine">{partner.rates.note}</p>}
+            {partner.footerHeading && <h2 className="partner-footer-h">{partner.footerHeading}</h2>}
+            <table className="partner-footer-rates"><tbody>{partner.footerLines.map(l => { const i = l.indexOf(': '); return i > 0 ? <tr key={l}><th scope="row">{l.slice(0, i)}</th><td>{l.slice(i + 2)}</td></tr> : <tr key={l}><td colSpan={2}>{l}</td></tr>; })}</tbody></table>
+            {partner.footerNote && <p className="partner-footer-fine">{partner.footerNote}</p>}
           </div>
         )}
       </div>
