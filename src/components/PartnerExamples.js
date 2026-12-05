@@ -177,7 +177,7 @@ export function PilotItem({ id, partner, pkg, k, side }) {
     {id === 'cards' ? <CardPreview partner={partner} k={k} /> : <PrintPreview format={FORMAT[id]} partner={partner} pkg={pkg} k={k} />}
     <Photo id={id} label={mailed[1]} /></>);
   switch (id) {
-    case 'partner-page': return wrap(<><p>Above: what your page shows now. Edit changes any of it.</p><p><Link className="org-btn org-btn-primary" to={home}>Open {partner.name}’s page →</Link></p></>);
+    case 'partner-page': return wrap(<><p>Your logo, tagline, website, hours, colors, footer and contact details, with the tools you chose.</p><p><Link className="org-btn org-btn-primary" to={home}>Open {partner.name}’s page →</Link></p></>);
     case 'website-cards': return wrap(<>
       <p>Ready-made cards for your website, member portal, newsletter, emails, etc.</p>
       <h3 className="px-sub">Standard</h3>
