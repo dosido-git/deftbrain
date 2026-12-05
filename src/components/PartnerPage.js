@@ -68,7 +68,7 @@ export default function PartnerPage({ allTools = [] }) {
         {(partner.sample || isAdmin) && (
           <div className="pa-edit-row partner-page-edit">
             {partner.sample
-              ? <button type="button" className="org-btn org-btn-primary" disabled title="Editing is off on the example">Edit this page</button>
+              ? <button type="button" className="org-btn org-btn-primary pa-edit-off" aria-disabled="true" title="Editing is off on the example" onClick={shakeOff}>Edit this page</button>
               : <Link className="org-btn org-btn-primary" to={`/for/${partner.id}/admin/partner-page?edit=1`}>Edit this page</Link>}
             <span className="pa-edit-note">Only your admins see this. Changes show here at once.</span>
           </div>
@@ -118,6 +118,15 @@ export default function PartnerPage({ allTools = [] }) {
 // The partner's band and footer, shared with the Admin pages (PartnerAdmin.js).
 // menuEnd: shown at the right end of the menu (the admin's email and Sign out).
 // crumb: the back link under the example's note (the Admin pages pass their own).
+// The example's Edit buttons (owner, 2026-12-05): they look live, carry the example
+// note's dashed ring, show a not-allowed cursor, and shake when clicked.
+export function shakeOff(e) {
+  const b = e.currentTarget;
+  b.classList.remove('is-shaking');
+  void b.offsetWidth; // restart the animation on every click
+  b.classList.add('is-shaking');
+}
+
 export function PartnerBar({ partner, isDark, toggleTheme, menuEnd, crumb }) {
   const inAdmin = useLocation().pathname.includes('/admin');
   // The partner's colour (accent): the top band, the help box and the footer line (owner, 2026-11-29).

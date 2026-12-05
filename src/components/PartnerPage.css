@@ -282,3 +282,8 @@
 .pm-table thead th{border-bottom:2px solid var(--partner,var(--navy));color:var(--navy)}
 .partner-page-edit{margin:0 0 14px}
 .pa-now dd{display:flex;flex-direction:column;gap:2px}.pa-now-empty{color:var(--muted,#6b6b6b);font-style:italic}.pa-now-logo{width:56px;height:56px;object-fit:contain}.pa-now-color{display:inline-flex;align-items:center;gap:8px}.pa-now-color span{width:18px;height:18px;border-radius:4px;border:1px solid var(--line)}
+/* Example-only Edit: the example note's dashed line as a ring, a not-allowed cursor, a shake on click. */
+.pa-edit-off{cursor:not-allowed;outline:1px dashed var(--muted);outline-offset:3px}
+.pa-edit-off.is-shaking{animation:pa-shake .36s ease-in-out}
+@keyframes pa-shake{20%{transform:translateX(-4px)}40%{transform:translateX(4px)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+@media (prefers-reduced-motion:reduce){.pa-edit-off.is-shaking{animation:none}}
