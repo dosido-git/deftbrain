@@ -344,7 +344,7 @@ export default function PartnerAdmin({ allTools = [] }) {
   const sample = Boolean(base0?.sample);
   const [who, setWho] = useState(sample ? 'sample' : null); // null = checking, '' = signed out, email
   const [methods, setMethods] = useState(null);
-  const [items, setItems] = useState(() => (sample ? readSampleEdits(partnerId) : {}));
+  const [items, setItems] = useState(() => (sample ? { ...(base0.sampleContent || {}), ...readSampleEdits(partnerId) } : {}));
   // item → { version, by, at }: what an edit starts from. The example shows made-up staff edits (sampleEdits).
   const [versions, setVersions] = useState(() => (sample ? Object.fromEntries(Object.entries(base0.sampleEdits || {}).map(([id, [by, at]]) => [id, { version: 0, by, at: `${at}T12:00:00` }])) : {}));
   const [editing, setEditing] = useState(false);
@@ -390,14 +390,14 @@ export default function PartnerAdmin({ allTools = [] }) {
   const base = `/for/${partnerId}/admin`;
   const pkg = CENTER.packages.find(p => p.title === base0.packageTitle) || CENTER.packages[0];
   const firstPhone = partner.contacts.find(c => c.phone);
-  const k0 = kitTexts({ pkg: { ...pkg, title: partner.packageTitle, intro: partner.intro, tools: partner.tools }, name: partner.name, slug: partnerId, helpText: firstPhone?.label, phone: firstPhone?.phone, byId, sample });
+  const k0 = kitTexts({ pkg: { ...pkg, title: partner.packageTitle, intro: partner.intro, tools: partner.tools }, name: partner.name, slug: partnerId, helpText: firstPhone?.label, phone: firstPhone?.phone, byId });
   const textOf = Object.fromEntries(['website-cards', 'emails', 'social', 'scripts', 'reminder', 'newsletter', 'timeline'].flatMap(i => EDITABLE.items[i].fields.map(f => [f.key, items[i]?.[f.key]])).filter(([, v]) => v));
   const k = { ...k0, ...textOf };
   const signedIn = Boolean(who);
 
   // What the form starts from: the saved edit, else what the page shows by default.
   const initialFor = id => {
-    if (id === 'partner-page') return { logo: partner.logo, tagline: partner.tagline, website: partner.website, hours: (partner.hours || []).map(([a, b]) => (a ? `${a}: ${b}` : b)), closed: partner.closed, packageTitle: partner.packageTitle, intro: partner.intro, tools: partner.tools, advisor: partner.advisor, address: partner.address, serviceLabel: partner.serviceLine?.label, servicePhone: partner.serviceLine?.phone, accent: partner.accent, accent2: partner.accent2 };
+    if (id === 'partner-page') return { toolsHeading: partner.toolsHeading || partner.packageTitle, logo: partner.logo, tagline: partner.tagline, website: partner.website, hours: (partner.hours || []).map(([a, b]) => (a ? `${a}: ${b}` : b)), closed: partner.closed, packageTitle: partner.packageTitle, intro: partner.intro, tools: partner.tools, advisor: partner.advisor, address: partner.address, serviceLabel: partner.serviceLine?.label, servicePhone: partner.serviceLine?.phone, accent: partner.accent, accent2: partner.accent2 };
     if (id === 'help-line') return { contacts: partner.contacts };
     return { ...Object.fromEntries((EDITABLE.items[id]?.fields || []).map(f => [f.key, k[f.key]])), ...(items[id] || {}) };
   };
@@ -474,7 +474,7 @@ export default function PartnerAdmin({ allTools = [] }) {
                   <section key={title} className="pa-group" aria-labelledby={`pa-${ids[0]}`}>
                     <h2 id={`pa-${ids[0]}`}>{title}</h2>
                     <ul className="pa-list">{ids.map(id => (
-                      <li key={id}><Link to={sample && id === 'partner-page' ? `/for/${partnerId}` : sample && id === 'metrics' ? `/for/${partnerId}/metrics` : `${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}{versions[id] && versions[id].by && <span className="pa-mine">Changed by {versions[id].by.split(',')[0]} · {new Date(versions[id].at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>}</Link></li>
+                      <li key={id}><Link to={id === 'partner-page' ? `/for/${partnerId}` : id === 'metrics' ? `/for/${partnerId}/metrics` : `${base}/${id}`}>{ITEM_TITLES[id]}{items[id] && <span className="pa-mine">Your version</span>}{versions[id] && versions[id].by && <span className="pa-mine">Changed by {versions[id].by.split(',')[0]} · {new Date(versions[id].at).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span>}</Link></li>
                     ))}</ul>
                   </section>
                 ))}

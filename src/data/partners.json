@@ -30,13 +30,15 @@
       "note": "APY: annual percentage yield. APR: annual percentage rate. Rates can change."
     },
     "toolsHeading": "Some tool suggestions to help with your finances:",
-    "sampleNetworks": [
+    "networks": [
       ["Main office, 1000 Elm Street", "203.0.113.0/24", "2026-11-03"],
       ["Branches and drive-through", "198.51.100.0/25", "2026-11-03"],
       ["Member call center", "192.0.2.64/27", "2026-11-10"]
     ],
-    "sampleWalkthrough": ["Wednesday, December 9, 10:00–10:30 a.m.", "Video call", "14 staff: tellers, call center and branch managers"],
+    "walkthroughBooked": ["Wednesday, December 9, 10:00–10:30 a.m.", "Video call", "14 staff: tellers, call center and branch managers"],
+    "sampleContent": { "timeline": { "timeline": "Week 0, Monday: member communications lead approves all copy and where each piece will appear, after compliance signs off on the help line sentence\nWeek 0, Thursday: DeftBrain checks the final wording and the tracked links\nLaunch day (Tuesday, week 1): newsletter goes out with the long email; website card goes live on the Help & Security page; handouts at every branch teller line and drive-through\nWeek 1: branch managers brief tellers and the call center with the staff script at the morning huddle\nWeek 2: social post on the credit union's usual channels\nWeek 4: reminder in the e-statement message area\nEach month, from the 1st: member communications lead opens the monthly Usage Summary\nDay 45 (pilot): midpoint check with DeftBrain; move a handout or swap a tool if the numbers say so\nDay 75 (pilot): renewal conversation, with the usage so far\nDay 90 (pilot): final report; keep, change or stop" } },
     "sampleEdits": {
+      "timeline": ["Priya Shah, Marketing", "2026-11-21"],
       "partner-page": ["Jordan Lee, Member Services", "2026-11-18"],
       "emails": ["Priya Shah, Marketing", "2026-11-20"],
       "handouts": ["Jordan Lee, Member Services", "2026-11-24"]

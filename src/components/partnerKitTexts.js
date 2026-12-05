@@ -3,7 +3,7 @@
 // and for the example partner site.
 export const SITE = 'deftbrain.com';
 
-export function kitTexts({ pkg, name, slug, helpText = '', phone = '', byId, sample = false }) {
+export function kitTexts({ pkg, name, slug, helpText = '', phone = '', byId }) {
   const page = `${SITE}/for/${slug}`;
   const link = ch => `https://${page}?ref=${slug}-${ch}`;
   const help = [helpText.trim() || `For decisions, talk to ${name}.`, phone.trim()].filter(Boolean).join(' ');
@@ -17,10 +17,7 @@ export function kitTexts({ pkg, name, slug, helpText = '', phone = '', byId, sam
   const social = `${pkg.intro} ${name} now offers free, private guidance from DeftBrain, with no account needed. ${link('social')}`;
   // One short blurb a month, one tool each, for a newsletter or e-statement message.
   const blurbs = tools.map((t, i) => `Month ${i + 1}: ${t.title}\n${t.tagline || t.description} Free and private from ${name}, with no account needed. ${link('newsletter')}`).join('\n\n');
-  // The finished example fills in what a real launch would: an owner for each step and where it goes.
-  const timeline = sample
-    ? `Week 0, Monday: member communications lead approves all copy and where each piece will appear, after compliance signs off on the help line sentence\nWeek 0, Thursday: DeftBrain checks the final wording and the tracked links\nLaunch day (Tuesday, week 1): newsletter goes out with the long email; website card goes live on the Help & Security page; handouts at every branch teller line and drive-through\nWeek 1: branch managers brief tellers and the call center with the staff script at the morning huddle\nWeek 2: social post on the credit union's usual channels\nWeek 4: reminder in the e-statement message area\nEach month, from the 1st: member communications lead opens the monthly Usage Summary\nDay 45 (pilot): midpoint check with DeftBrain; move a handout or swap a tool if the numbers say so\nDay 75 (pilot): renewal conversation, with the usage so far\nDay 90 (pilot): final report; keep, change or stop`
-    : `Week 0: approve all copy and where each piece will appear (owner: ____, approved on: ____)\nLaunch day: send the email, publish the website card, put out handouts\nWeek 1: brief front-line staff with the staff script\nWeek 4: send the reminder\nEach month, from the 1st: open your monthly Usage Summary\nDay 45 (pilot): midpoint check with DeftBrain; change where something appears or swap a tool if the numbers say so\nDay 75 (pilot): renewal conversation, with the usage so far\nDay 90 (pilot): final report; keep, change or stop`;
+  const timeline = `Week 0: approve all copy and where each piece will appear (owner: ____, approved on: ____)\nLaunch day: send the email, publish the website card, put out handouts\nWeek 1: brief front-line staff with the staff script\nWeek 4: send the reminder\nEach month, from the 1st: open your monthly Usage Summary\nDay 45 (pilot): midpoint check with DeftBrain; change where something appears or swap a tool if the numbers say so\nDay 75 (pilot): renewal conversation, with the usage so far\nDay 90 (pilot): final report; keep, change or stop`;
   // The website card's three editable lines; the link, logo and "free and private" line are fixed.
   return { page, link, help, tools, shortEmail, longEmail, reminder, cardTitle: pkg.title, cardSentence: pkg.intro, cardButton: 'Get started', script, social, blurbs, timeline };
 }

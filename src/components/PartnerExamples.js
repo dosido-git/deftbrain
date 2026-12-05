@@ -158,8 +158,8 @@ function CardPreview({ partner, k }) {
 }
 
 // Every pilot item, in the order of the Organizations page's list. The example
-// partner (partner.sample) gets a few words of its own where a real partner's
-// page would say "book" or "open yours".
+// partner renders exactly as a real one (owner, 2026-12-05); its filled-in
+// details (networks, walkthroughBooked, sampleContent) are data, not code.
 export const ITEM_IDS = ['partner-page', 'website-cards', 'metrics', 'help-line', 'bandwidth', 'emails', 'scripts', 'social', 'reminder', 'newsletter', 'timeline', ...MAILED.map(m => m[0]), 'walkthrough'];
 export const ITEM_TITLES = {
   'partner-page': 'Your partner home page', 'website-cards': 'Website cards', metrics: 'Your Usage Summary', 'help-line': 'Your help line at the end of every result',
@@ -197,7 +197,7 @@ export function PilotItem({ id, partner, pkg, k, side }) {
       </div></>);
     case 'metrics': return wrap(<>
       <p>Monthly totals of visits and tools used. Totals only: nobody’s questions or answers.</p>
-      <p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>{partner.sample ? 'See the example Usage Summary →' : 'Open your Usage Summary →'}</Link></p>
+      <p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>Open your Usage Summary →</Link></p>
       {partner.sample && <p>A consortium also gets one report across all its members: <Link className="org-text-link" to="/for/example-union/metrics">see the example consortium’s report →</Link></p>}
       <h3 className="px-sub">Your tracked links</h3>
       <p>Each place gets its own link, so the report shows which one worked. Nothing in these links identifies a person.</p>
@@ -216,10 +216,10 @@ export function PilotItem({ id, partner, pkg, k, side }) {
       </aside>
       {side}
       </div></>);
-    case 'bandwidth': return wrap(<>{partner.sampleNetworks ? <>
+    case 'bandwidth': return wrap(<>{partner.networks ? <>
       <p>Visits from these networks get extra capacity, so staff and members on {partner.name}’s computers never wait in a queue.</p>
       <table className="px-table"><thead><tr><th scope="col">Network</th><th scope="col">IP range</th><th scope="col">Status</th></tr></thead>
-        <tbody>{partner.sampleNetworks.map(([where, range, since]) => <tr key={range}><th scope="row">{where}</th><td><code>{range}</code></td><td>✅ Active since {shortDate(since)}</td></tr>)}</tbody></table>
+        <tbody>{partner.networks.map(([where, range, since]) => <tr key={range}><th scope="row">{where}</th><td><code>{range}</code></td><td>✅ Active since {shortDate(since)}</td></tr>)}</tbody></table>
     </> : <p>Visits from your organization’s own networks get extra capacity, so staff and anyone using your computers never wait in a queue. We set it up with your IT team: send your public IP ranges to <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>}</>);
     case 'emails': return wrap(<><Mail partner={partner} subject={k.longEmail.split('\n')[0].replace(/^Subject: /, '')} body={k.longEmail.split('\n\n').slice(1).join('\n\n')} /><h3 className="px-sub">The short version</h3><Text text={k.shortEmail} /></>);
     case 'scripts': return wrap(<><p>Two sentences your front-line staff can say out loud.</p><Text text={k.script} /></>);
@@ -228,8 +228,8 @@ export function PilotItem({ id, partner, pkg, k, side }) {
     case 'newsletter': return wrap(<><p>A short item for each month after launch, one tool at a time.</p><NewsItem partner={partner} k={k} /><h3 className="px-sub">One tool a month</h3><ol className="px-months">{k.tools.map((t, i) => <li key={t.id}><b>Month {i + 1}:</b> {t.title}</li>)}</ol></>);
     case 'timeline': return wrap(<><Timeline text={k.timeline} /></>);
     case 'walkthrough': return wrap(<>
-      {partner.sampleWalkthrough
-        ? <div className="px-booked"><p className="px-booked-tag">✅ Booked</p>{partner.sampleWalkthrough.map(line => <p key={line}>{line}</p>)}</div>
+      {partner.walkthroughBooked
+        ? <div className="px-booked"><p className="px-booked-tag">✅ Booked</p>{partner.walkthroughBooked.map(line => <p key={line}>{line}</p>)}</div>
         : <p>To book a time, email <a className="org-text-link" href="mailto:orgs@DeftBrain.com">orgs@DeftBrain.com</a>.</p>}
       <h3 className="px-sub">Agenda</h3>
       <ol className="px-agenda">
