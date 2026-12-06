@@ -69,7 +69,8 @@ After sending, set `followup_date` on those rows in the sent log so a rerun skip
 
 `python3 linkcheck.py` loads every sent, unbounced prospect page and fills
 `link_placed` (`follow`, `nofollow` for nofollow/ugc/sponsored, `removed` if a
-placed link has gone, blank if not there yet) and `link_checked`. Pages that
+placed link has gone, `fixed elsewhere` if the dead link is off the page
+but no DeftBrain link replaced it, blank if not there yet) and `link_checked`. Pages that
 fail to load are left as they were. It also checks `outreach/earned-links.csv`:
 links found without outreach (Ahrefs, Search Console), added by hand. Run it weekly while replies come in, then
 with the quarterly rescan.

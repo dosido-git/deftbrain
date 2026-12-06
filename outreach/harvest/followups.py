@@ -13,7 +13,7 @@ from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import urlparse
 
 from export import COLS, segment
-from linkcheck import fetch, placed
+from linkcheck import fetch, placed, still_dead_linked
 
 OUT = '/Users/SRsr/Desktop/deftbrain/outreach/'
 min_days = int(sys.argv[1]) if len(sys.argv) > 1 else 7
@@ -26,17 +26,6 @@ def sent_on(s):
     return datetime.date(2000 + y if y < 100 else y, m, d)
 
 
-def still_dead_linked(html, dead):
-    """The page still carries a dead link. Matches the last path segment, so relative
-    hrefs count; hand-logged rows (several URLs, prose, no scheme) count if any URL matches,
-    and rows with no URL to match are kept."""
-    segs = [s for u in re.findall(r'[\w.-]+\.[a-z]{2,}/[^\s;,()]+', dead)
-            for s in [urlparse('//' + u.split('://')[-1]).path.rstrip('/').rsplit('/', 1)[-1]] if len(s) > 5]
-    return not segs or any(s in html for s in segs)
-
-
-assert still_dead_linked('<a href="../old-page/">x</a>', 'https://ex.org/a/old-page/')
-assert not still_dead_linked('<a href="/new">x</a>', 'https://ex.org/old/old-page/')
 assert still_dead_linked('<a href="x">', 'hud.gov/states/ohio/renting/tenantrights and 4 other retired HUD pages') is False
 assert still_dead_linked('', 'retired HUD page')
 
