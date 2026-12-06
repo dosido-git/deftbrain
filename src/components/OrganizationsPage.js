@@ -212,6 +212,7 @@ export default function OrganizationsPage({ allTools = [] }) {
       <SiteHeader isDark={isDark} onToggleTheme={toggleTheme} showCurrency={false} />
 
       <section className="org-hero org-shell">
+        <div className="org-signin"><Link to="/partners/sign-in">Partner sign-in →</Link></div>
         <div className="org-kicker">DEFTBRAIN FOR ORGANIZATIONS</div>
         <h1>Practical guidance for the people you serve, wherever they seek direction.</h1>
         <div className="org-actions"><span>No AI expertise required.</span></div>
