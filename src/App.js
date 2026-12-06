@@ -21,7 +21,6 @@ import WaitNotice from './components/WaitNotice';
 import OrganizationsPage from './components/OrganizationsPage';
 import PartnerSignIn from './components/PartnerSignIn';
 import OrgPricingPage from './components/OrgPricingPage';
-import PartnerReportPage from './components/PartnerReportPage';
 import PartnerPage from './components/PartnerPage';
 import PartnerCenter from './components/PartnerCenter';
 import PartnerMetrics from './components/PartnerMetrics';
@@ -71,7 +70,7 @@ export default function App() {
                 <Route path="/for/:partnerId/:memberId/admin" element={<PartnerAdmin allTools={tools} />} />
                 <Route path="/for/:partnerId/:memberId/admin/:item" element={<PartnerAdmin allTools={tools} />} />
                 <Route path="/partners" element={<PartnerCenter allTools={tools} />} />
-                <Route path="/partners/report" element={<PartnerReportPage />} />
+                <Route path="/partners/report" element={<Navigate replace to="/partners/sign-in" />} />
                 <Route path="/partners/sign-in" element={<PartnerSignIn />} />
                 {/* Retired 2026-12-03 into the example partner site (also 301s in backend/server.js). */}
                 <Route path="/partners/examples" element={<Navigate replace to="/for/example-cu/admin" />} />

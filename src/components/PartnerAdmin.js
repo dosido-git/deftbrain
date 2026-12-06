@@ -196,7 +196,7 @@ export function SignIn({ partner, onIn }) {
       {second && use === 'passkey' && (
         <p ref={ref} tabIndex={-1} className="org-quote-wide pa-passkey">
           {isNew
-            ? 'Last step: save your sign-in to this device. Next time you just press Sign in and use your fingerprint, face, PIN or password. Nothing to type or remember.'
+            ? 'Last step: save your sign-in to this device. Next time just press Sign in and use Face ID, Touch ID, PIN or password.'
             : 'Your device will ask for its screen lock — your fingerprint, face, PIN or password. If your passkey is on your phone, choose the option to use a phone and scan the code it shows.'}
         </p>
       )}
@@ -220,7 +220,7 @@ export function SignIn({ partner, onIn }) {
       {step === 'start' && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setStep('email'); setError(''); }}>First time on this device? Sign in with your email</button></p>}
       {second && use === 'passkey' && canApp && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setUse('app'); setError(''); }}>{isNew ? 'My device can’t do this' : 'Use your authenticator app instead'}</button></p>}
       {second && use === 'app' && canPasskey && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setUse('passkey'); setCode(''); setError(''); }}>{isNew ? 'Set up a passkey instead' : 'Use your passkey instead'}</button></p>}
-      {(step === 'email' || step === 'start') && <p className="org-quote-wide org-price-small">Only addresses we’ve added {partner ? `for ${partner.name} ` : ''}can sign in. Need access, or lost your phone? Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>}
+      {(step === 'email' || step === 'start') && <p className="org-quote-wide org-price-small">Only authorized admins can sign in. Need help? Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>}
     </form>
   );
 }

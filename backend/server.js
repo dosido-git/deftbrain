@@ -1059,12 +1059,8 @@ if (IS_PRODUCTION) {
   // from the same JSON the client reads. noindex: working materials for
   // partners; the indexable sales page is /organizations.
   const PARTNER_CENTER = require('../src/data/partnerCenter.json');
-  // Partner usage report, by report code (PartnerReportPage.js); the report
-  // comes from POST /api/partner-report, never from this HTML.
-  app.get('/partners/report', (req, res) => {
-    res.set('X-Robots-Tag', 'noindex');
-    res.sendFile(path.join(__dirname, '..', 'build', 'index.html'));
-  });
+  // Report codes retired 2026-12-05: usage reports are in each organization's Admin.
+  app.get('/partners/report', (req, res) => res.redirect(301, '/partners/sign-in'));
   // Retired 2026-12-03: the one-page examples, the launch kit and the tool
   // chooser are all in the example partner site now (PartnerAdmin.js).
   app.get(['/partners/examples', '/partners/launch-kit'], (req, res) => res.redirect(301, '/for/example-cu/admin'));

@@ -35,7 +35,9 @@ Status: [ ] not started · [~] in progress · [x] done (commit)
 ## D. Reports partners can open themselves (perks 2, 3; consortia 5)
 - [x] D1. Per-partner report access: a report code per partner (hashed, same
   scheme as pricing codes) and a `/partners/report` page that shows that
-  partner's report without the admin key.
+  partner's report without the admin key. Codes retired 2026-12-05 (owner:
+  metrics for admins only): the report opens only in the signed-in Admin, which
+  has Print and Email (mailto, plain-text summary).
 - [x] D2. "What your people are struggling with": topics by category, busiest days
   (shipped: topics with rising/falling, weekdays; hours of day left out on purpose: too identifying for small partners). Aggregate only, same
   fewer-than-20 suppression as today.
@@ -102,7 +104,7 @@ the rest. Items needing the owner (E4, G4, H*) wait.
   (public/partners/example-union*-all-tools.pdf; regenerate with
   scripts/partner-all-tools.mjs after catalog changes), launch kits, letter to
   members, setup checklist, board summary, and mailto forms (add/update a
-  member, request an experience, request report codes).
+  member, request an experience, request admin access).
 - [x] I2. Organizations page: point "See a sample report" at the live sample
   report and add a "See a sample consortium" link (sales-page copy: owner).
 

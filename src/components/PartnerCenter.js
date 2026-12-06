@@ -235,7 +235,7 @@ function PrivacyData() {
           <li>DeftBrain's own usage counter records page visits and which experiences were started and finished. It sets no cookies and stores no names, typed text or IP addresses.</li>
           <li>The suggestion box and newsletter signup appear only if you agree, and each says it goes to DeftBrain, not to you.</li>
           <li>Your contact details (phone, web link, hours) appear inside the experiences people open from your page. That is a plain link or phone number; nothing is sent to you when someone uses it.</li>
-          <li>You open your report yourself at <a href="/partners/report">deftbrain.com/partners/report</a> with a report code we send you. Each report covers one calendar month that has ended, so no two reports overlap; a new month is ready on the 1st. A pilot's midpoint and final reports, which follow its own dates, come from us.</li>
+          <li>Your admins open your report themselves, signed in to your Admin. Each report covers one calendar month that has ended, so no two reports overlap; a new month is ready on the 1st. A pilot's midpoint and final reports, which follow its own dates, come from us.</li>
         </ul>
       </section>
       <section className="pc-section" aria-labelledby="pc-see">
@@ -432,7 +432,7 @@ What it costs: one contract for every local. [Price from your DeftBrain quote.]`
 
       <section className="pc-section" aria-labelledby="sc-reports">
         <h2 id="sc-reports">3. Reports</h2>
-        <p className="pc-section-lead">Each member opens its own report with a report code at <Link to="/partners/report">deftbrain.com/partners/report</Link>; the consortium's code covers every member. These samples use fictional usage.</p>
+        <p className="pc-section-lead">Each member's admins see its own report in their Admin; the consortium's admins see every member. These samples use fictional usage.</p>
         <div className="pc-cards">
           <article><span aria-hidden="true">📊</span><h3>Consortium report</h3><p>All members together, plus a table by member.</p><Link to={`/for/${SAMPLE_ID}/metrics`}>Open sample →</Link></article>
           {m1 && <article><span aria-hidden="true">📈</span><h3>A member's report</h3><p>{m1.name} sees only its own numbers.</p><Link to={`/for/${m1.id}/metrics`}>Open sample →</Link></article>}
@@ -476,11 +476,11 @@ What it costs: one contract for every local. [Price from your DeftBrain quote.]`
               { name: 'situation', label: 'The situation', sample: 'Members preparing for a grievance meeting.', wide: true, long: true },
               { name: 'who', label: 'Who it is for', sample: 'Members and stewards', wide: true },
             ]} />
-          <MailForm id="sc-f-codes" title="Request report codes" lead="A report code for a member, or a new one if a code was lost." submit="Request codes"
-            subject={() => `${edition}: report codes`}
+          <MailForm id="sc-f-admins" title="Request admin access" lead="An admin for a member, who can then sign in to its Admin and open its report." submit="Request access"
+            subject={() => `${edition}: admin access`}
             fields={[
               { name: 'members', label: 'Which members', sample: 'Local 101, Local 202', wide: true },
-              { name: 'sendto', label: 'Send codes to (name and role)', sample: 'Pat Doe, Communications director', wide: true },
+              { name: 'sendto', label: 'Admin (name, role and work email)', sample: 'Pat Doe, Communications director, pat@local101.example', wide: true },
             ]} />
         </div>
       </section>

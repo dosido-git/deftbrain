@@ -11,7 +11,6 @@ const { LOG_FILE, logMetric } = require('../lib/metricsSink');
 const { deviceInfo } = require('../lib/deviceInfo');
 const { isRealTool, TOOL_CATALOG } = require('../lib/toolCatalog');
 const { monthRange, lastMonth, buildPartnerReport, renderPartnerReportHTML, renderFunderSummaryHTML, sampleEvents, sampleTerms, markSample } = require('../lib/partnerReport');
-const { REPORT_FILE, findEntry } = require('../lib/pricingCodes');
 const { resolvePartner, allPartnerIds } = require('../lib/partners');
 const partnerAdmin = require('../lib/partnerAdmin');
 const partnerContent = require('../lib/partnerContent');
@@ -1956,9 +1955,8 @@ router.get('/metrics/partner-report', rateLimit(METRIC_LIMITS, 'metrics-partner:
 
 // POST /api/partner-report { partner?, code?, month? ("2026-10", a finished month; default the last one)}
 // — the same report, opened by the partner itself (partner perk, owner
-// 2026-11-27): signed in to its Admin (session cookie, owner 2026-11-30), or
-// with its report code (backend/data/report-codes.json, hashed with
-// PRICING_CODE_SECRET; scripts/report-code.js).
+// 2026-11-27): only signed in to its Admin (session cookie). Report codes
+// were retired 2026-12-05 (owner: metrics are for admins only).
 const PARTNER_REPORT_LIMITS = { perMinute: 5, perDay: 30 };
 router.post('/partner-report', rateLimit(PARTNER_REPORT_LIMITS, 'partner-report:'), async (req, res) => {
   res.set('Cache-Control', 'no-store');
@@ -1967,20 +1965,11 @@ router.post('/partner-report', rateLimit(PARTNER_REPORT_LIMITS, 'partner-report:
   try {
     const s = body.partner ? await partnerAdmin.sessionOf(req) : null;
     if (partnerAdmin.covers(s, String(body.partner))) id = String(body.partner);
-  } catch (_) { /* no database: the code still works */ }
-  if (!id) {
-    const secret = process.env.PRICING_CODE_SECRET;
-    let entries = [];
-    try { entries = JSON.parse(fs.readFileSync(REPORT_FILE, 'utf8')).codes || []; } catch (_) { /* none */ }
-    if (!body.code && body.partner) return res.status(401).json({ error: 'signed_out' });
-    if (!secret || !entries.length) return res.status(503).json({ error: 'not_configured' });
-    const match = findEntry(String(body.code || ''), secret, entries);
-    id = match && match.partner;
-  }
+  } catch (_) { /* no database: nobody is signed in */ }
   let partnerRec = id ? resolvePartner(id) : null;
   if (!partnerRec) {
     logMetric('partner_report_access', { ok: false });
-    return res.status(401).json({ error: 'wrong_code' });
+    return res.status(401).json({ error: 'signed_out' });
   }
   // Self-serve reports cover one finished calendar month: fixed windows that
   // never overlap, so two reports can't be subtracted to reveal a hidden count.
