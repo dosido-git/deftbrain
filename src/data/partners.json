@@ -69,39 +69,6 @@
     "suggestions": true,
     "newsletter": false
   },
-  "deftbrain-test-employer": {
-    "name": "DeftBrain Test Employer",
-    "initials": "DTE",
-    "packageTitle": "Everyday paperwork",
-    "intro": "A confusing letter, form or notice? Find out what it says, what it asks of you and where to get help.",
-    "tools": [
-      "PlainTalk",
-      "DocumentDetective",
-      "PaperworkPath",
-      "ScamRadar",
-      "TicketTackler",
-      "ContractDecoder",
-      "WhatsThatMean",
-      "HeartOfTheMatter",
-      "FinalWish",
-      "ComplaintEscalationWriter"
-    ],
-    "contacts": [
-      {
-        "label": "Questions? Ask a librarian.",
-        "phone": "217-555-0100"
-      }
-    ],
-    "domains": [
-      "deftbrain.com"
-    ],
-    "serviceLine": {
-      "label": "Call us",
-      "phone": "217-555-0100"
-    },
-    "suggestions": false,
-    "newsletter": false
-  },
   "mount-daft-hospital": {
     "name": "Mount Daft Hospital",
     "initials": "MDH",
