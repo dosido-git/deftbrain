@@ -436,7 +436,7 @@ export default function PartnerAdmin({ allTools = [] }) {
         {/* The example partner site that /organizations links to (owner, 2026-12-03). */}
         {/* The admin's email and Sign out sit at the right end of the menu on every signed-in page (owner, 2026-12-02). */}
         {item && signedIn && !sample && <p className="pa-crumb"><Link className="org-text-link" to={base}>← Admin</Link></p>}
-        <h1 ref={headRef} tabIndex={-1}>{item && signedIn ? ITEM_TITLES[item] : `${partner.name} admin`}</h1>
+        <h1 ref={headRef} tabIndex={-1}>{item && signedIn ? ITEM_TITLES[item] : `Admin—${partner.name}`}</h1>
         {who === null ? <p className="partner-intro" role="status">Checking…</p>
           : !signedIn ? <SignIn partner={partner} onIn={pid => { if (!pid || covers(pid, partnerId)) { load(); focusHead(); } else navigate(adminPath(pid)); }} />
             : item ? (

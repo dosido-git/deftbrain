@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="Mount Daft Hospital logo">
+  <!-- Original mark for Mount Daft Hospital: a mountain peak with a care cross above it. -->
+  <rect width="96" height="96" rx="24" fill="#1d4e89"/>
+  <rect x="5" y="5" width="86" height="86" rx="19" fill="none" stroke="#a9c8ec" stroke-opacity=".45" stroke-width="2"/>
+  <path fill="#fff" d="M14 76 L40 40 L52 56 L60 46 L82 76 Z"/>
+  <path fill="#1d4e89" d="M40 40 L46 48 L41 46 L37 50 L34 48 Z"/>
+  <path fill="#e85d5d" d="M54 14 H62 V22 H70 V30 H62 V38 H54 V30 H46 V22 H54 Z"/>
+</svg>

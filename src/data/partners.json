@@ -147,5 +147,82 @@
     },
     "suggestions": false,
     "newsletter": false
+  },
+  "mount-daft-hospital": {
+    "name": "Mount Daft Hospital",
+    "initials": "MDH",
+    "accent": "#1d4e89",
+    "accent2": "#e85d5d",
+    "address": [
+      "200 Summit Road",
+      "Daft Falls, CO 80001"
+    ],
+    "serviceLine": {
+      "label": "Main line",
+      "phone": "1-800-555-0142"
+    },
+    "logo": "/partners/mount-daft-hospital.svg",
+    "tagline": "Care at the top of the hill. Since 1961.",
+    "website": "https://mountdafthospital.example",
+    "hours": [
+      [
+        "Emergency department",
+        "Open 24 hours, every day"
+      ],
+      [
+        "Visiting hours",
+        "Daily 8 a.m.–8 p.m."
+      ],
+      [
+        "Patient billing office",
+        "Mon–Fri 8–5"
+      ]
+    ],
+    "closed": "Clinics and the billing office are closed Friday, Dec 25 and Friday, Jan 1. The emergency department stays open.",
+    "footerHeading": "In an emergency",
+    "footerLines": [
+      "Call 911 or go to the nearest emergency department.",
+      "Nurse advice line: 1-800-555-0143, 24 hours"
+    ],
+    "footerNote": "DeftBrain does not give medical advice. For questions about your care, talk to your care team.",
+    "toolsHeading": "Some tool suggestions to help with your care:",
+    "packageTitle": "Health visits",
+    "intro": "Going to an appointment, or trying to make sense of one? Prepare your questions and understand what you were told.",
+    "tools": [
+      "DoctorVisitPrep",
+      "DoctorVisitTranslator",
+      "ProcedureProbe",
+      "SleepArchitect",
+      "LazyWorkoutAdapter",
+      "ResearchDecoder",
+      "PlainTalk",
+      "BrainDumpBuddy",
+      "PetBehaviorDecoder",
+      "MiseEnPlace"
+    ],
+    "contacts": [
+      {
+        "label": "Questions about your care? Call the Mount Daft nurse advice line.",
+        "phone": "1-800-555-0143",
+        "hours": "24 hours"
+      },
+      {
+        "label": "Questions about a bill? Talk to Patient Billing.",
+        "phone": "1-800-555-0144",
+        "hours": "Mon–Fri 8–5"
+      },
+      {
+        "label": "Book or change an appointment.",
+        "url": "https://mountdafthospital.example/appointments",
+        "urlText": "Book online"
+      }
+    ],
+    "advisor": "For decisions about your treatment, talk to your doctor or care team.",
+    "domains": [
+      "mountdafthospital.example",
+      "dosido.net"
+    ],
+    "suggestions": false,
+    "newsletter": false
   }
 }
