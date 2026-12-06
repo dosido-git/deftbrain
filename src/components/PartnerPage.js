@@ -6,7 +6,7 @@ import { useNoindex } from '../hooks/useNoindex';
 import NotFound from './NotFound';
 import { ToolMiniCard } from './OrganizationsPage';
 import { resolvePartner, rememberPartner } from '../hooks/usePartner';
-import { usePartnerContent, useIsAdmin } from '../hooks/usePartnerContent';
+import { usePartnerContent, useIsAdmin, markAdmin } from '../hooks/usePartnerContent';
 import './OrganizationsPage.css';
 import './PartnerPage.css';
 
@@ -129,6 +129,16 @@ export function shakeOff(e) {
 
 export function PartnerBar({ partner, isDark, toggleTheme, menuEnd, crumb }) {
   const inAdmin = useLocation().pathname.includes('/admin');
+  // Sign out on every page of the organization's site, not only in Admin (owner, 2026-12-05).
+  // Admin passes its own menuEnd; elsewhere the bar asks the server whether an admin is signed in.
+  const who = useIsAdmin(menuEnd === undefined && !partner.sample ? partner.id : null);
+  const signOut = async () => {
+    await fetch('/api/partner-admin/signout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: '{}' }).catch(() => {});
+    markAdmin(partner.id, false);
+    window.location.reload(); // drops every signed-in control (Edit buttons, the report) at once
+  };
+  const end = menuEnd !== undefined ? menuEnd
+    : who ? <>{who} <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></> : null;
   // The partner's colour (accent): the top band, the help box and the footer line (owner, 2026-11-29).
   return (
     <>
@@ -161,7 +171,7 @@ export function PartnerBar({ partner, isDark, toggleTheme, menuEnd, crumb }) {
         </div>
       </div>
     </header>
-    <PartnerMenu partner={partner} end={menuEnd} />
+    <PartnerMenu partner={partner} end={end} />
     {/* The example's one note on every page of it, just under the menu, with the way back under it (owner, 2026-12-03). */}
     {partner.sample && (
       <div className="org-shell partner-sample-wrap">

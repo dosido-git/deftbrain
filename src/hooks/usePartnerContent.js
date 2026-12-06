@@ -27,15 +27,17 @@ const adminKey = id => `db-padmin:${id}`;
 export function markAdmin(id, on) {
   try { if (on) localStorage.setItem(adminKey(id), '1'); else localStorage.removeItem(adminKey(id)); } catch (_) { /* private mode */ }
 }
+// Returns the signed-in admin's email ('' when not signed in), so it reads as a boolean too.
 export function useIsAdmin(id) {
-  const [ok, setOk] = useState(false);
+  const [ok, setOk] = useState('');
   useEffect(() => {
     let hint = false;
     try { hint = localStorage.getItem(adminKey(id)) === '1'; } catch (_) { /* private mode */ }
     if (!id || !hint) return undefined;
     let live = true;
     fetch(`/api/partner-admin/me?partner=${encodeURIComponent(id)}`, { credentials: 'same-origin' })
-      .then(r => { if (live) { setOk(r.ok); if (r.status === 401) markAdmin(id, false); } }, () => {});
+      .then(r => (r.ok ? r.json().then(d => d.email || 'signed in') : (r.status === 401 && markAdmin(id, false), '')))
+      .then(who => { if (live) setOk(who); }, () => {});
     return () => { live = false; };
   }, [id]);
   return ok;
