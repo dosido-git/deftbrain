@@ -19,7 +19,7 @@ export function kitTexts({ pkg, name, slug, helpText = '', phone = '', byId }) {
   const blurbs = tools.map((t, i) => `Month ${i + 1}: ${t.title}\n${t.tagline || t.description} Free and private from ${name}, with no account needed. ${link('newsletter')}`).join('\n\n');
   const timeline = `Week 0: approve all copy and where each piece will appear (owner: ____, approved on: ____)\nLaunch day: send the email, publish the website card, put out handouts\nWeek 1: brief front-line staff with the staff script\nWeek 4: send the reminder\nEach month, from the 1st: open your monthly Usage Summary\nDay 45 (pilot): midpoint check with DeftBrain; change where something appears or swap a tool if the numbers say so\nDay 75 (pilot): renewal conversation, with the usage so far\nDay 90 (pilot): final report; keep, change or stop`;
   // The website card's three editable lines; the link, logo and "free and private" line are fixed.
-  return { page, link, help, tools, shortEmail, longEmail, reminder, cardTitle: pkg.title, cardSentence: pkg.intro, cardButton: 'Get started', script, social, blurbs, timeline };
+  return { page, link, help, tools, shortEmail, longEmail, reminder, cardTitle: pkg.title, cardSentence: pkg.intro, cardButton: 'Get started', printTitle: pkg.title, printIntro: pkg.intro, script, social, blurbs, timeline };
 }
 
 // The website card as HTML to paste into a website, portal or email (owner,

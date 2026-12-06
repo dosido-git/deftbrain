@@ -301,9 +301,11 @@ function SignInMethods({ methods, onChange }) {
 
 // What the admin chose for items that are orders or settings, shown above the Edit button.
 const ORDERS = ['bandwidth', 'handouts', 'large-print', 'posters', 'cards', 'walkthrough'];
+const PRINT_TEXT = ['printTitle', 'printIntro'];
 function Chosen({ item, data }) {
   if (!ORDERS.includes(item)) return null;
-  const fields = EDITABLE.items[item].fields.filter(f => data[f.key] !== undefined && data[f.key] !== '');
+  // The printed title and introduction show in the preview itself, not in this list.
+  const fields = EDITABLE.items[item].fields.filter(f => !PRINT_TEXT.includes(f.key) && data[f.key] !== undefined && data[f.key] !== '');
   if (!fields.length) return null;
   return (
     <dl className="pa-chosen">{fields.map(f => (
@@ -448,7 +450,7 @@ export default function PartnerAdmin({ allTools = [] }) {
                       {editable && !SIDE_EDIT.includes(item) && editRow}
                       {items[item] && <Chosen item={item} data={items[item]} />}
                       {/* Website cards: Edit and the copy buttons sit beside the standard card (owner, 2026-12-03). */}
-                      <PilotItem id={item} partner={partner} pkg={{ ...pkg, title: partner.packageTitle, intro: partner.intro }} k={k} side={SIDE_EDIT.includes(item) ? editRow : null} />
+                      <PilotItem id={item} partner={partner} pkg={{ ...pkg, title: items[item]?.printTitle || partner.packageTitle, intro: items[item]?.printIntro || partner.intro }} k={k} side={SIDE_EDIT.includes(item) ? editRow : null} />
                     </>
                   )}
               </>
