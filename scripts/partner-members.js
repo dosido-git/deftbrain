@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Add a consortium's members from a list (owner, 2026-11-27):
-//   node scripts/partner-members.js example-union members.csv
+//   node scripts/partner-members.js <consortium> members.csv
 // CSV header: id,name,contact_label,phone,url,hours   (id optional: made from
 // the name; contact columns optional: the member then uses the consortium's).
 // Each row becomes src/data/partners.json → <consortium>.members.<id>, with its

@@ -8,7 +8,7 @@ import { resolvePartner } from '../hooks/usePartner';
 import { applyOwn, readSampleEdits, writeSampleEdits, markAdmin } from '../hooks/usePartnerContent';
 import { PartnerBar, PartnerFooter, shakeOff } from './PartnerPage';
 import { PilotItem, ITEM_IDS, ITEM_TITLES } from './PartnerExamples';
-import { QrCode } from './PartnerCenter';
+import QrCode from './QrCode';
 import PartnerEdit from './PartnerEdit';
 import { kitTexts, cardEmbed } from './partnerKitTexts';
 import { CopyBtn } from './ActionButtons';
@@ -173,7 +173,7 @@ export function SignIn({ partner, onIn }) {
   return (
     <form className="org-quote org-pricing-gate pa-signin" onSubmit={run}>
       {step === 'start' && (
-        <p ref={ref} tabIndex={-1} className="org-quote-wide pa-passkey">Press Sign in. Your device asks for its screen lock — your fingerprint, face, PIN or password — and you’re in.</p>
+        <p ref={ref} tabIndex={-1} className="sr-only">Press Sign in. Your device asks for its screen lock — your fingerprint, face, PIN or password — and you’re in.</p>
       )}
       {step === 'choose' && (
         <fieldset className="org-quote-wide pa-choose">
@@ -217,10 +217,10 @@ export function SignIn({ partner, onIn }) {
         {step === 'code' && <button type="button" className="org-pricing-signout" onClick={resend} disabled={busy}>Send a new code</button>}
         <span role="status">{error}</span>
       </div>
-      {step === 'start' && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setStep('email'); setError(''); }}>First time on this device? Sign in with your email</button></p>}
+      {step === 'start' && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setStep('email'); setError(''); }}>First time on this device? Sign in with email.</button></p>}
       {second && use === 'passkey' && canApp && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setUse('app'); setError(''); }}>{isNew ? 'My device can’t do this' : 'Use your authenticator app instead'}</button></p>}
       {second && use === 'app' && canPasskey && <p className="org-quote-wide"><button type="button" className="org-pricing-signout" onClick={() => { setUse('passkey'); setCode(''); setError(''); }}>{isNew ? 'Set up a passkey instead' : 'Use your passkey instead'}</button></p>}
-      {(step === 'email' || step === 'start') && <p className="org-quote-wide org-price-small">Only authorized admins can sign in. Need help? Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>}
+      {step === 'email' && <p className="org-quote-wide org-price-small">Only authorized admins can sign in. Need help? Email <a href={`mailto:${CONTACT}`}>{CONTACT}</a>.</p>}
     </form>
   );
 }

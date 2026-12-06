@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { QrCode } from './PartnerCenter';
+import QrCode from './QrCode';
 import './OrganizationsPage.css';
 import './PartnerPage.css';
 import './PartnerCenter.css';
@@ -198,7 +198,6 @@ export function PilotItem({ id, partner, pkg, k, side }) {
     case 'metrics': return wrap(<>
       <p>Monthly totals of visits and tools used. Totals only: nobody’s questions or answers.</p>
       <p><Link className="org-btn org-btn-primary" to={`${home}/metrics`}>Open your Usage Summary →</Link></p>
-      {partner.sample && <p>A consortium also gets one report across all its members: <Link className="org-text-link" to="/for/example-union/metrics">see the example consortium’s report →</Link></p>}
       <h3 className="px-sub">Your tracked links</h3>
       <p>Each place gets its own link, so the report shows which one worked. Nothing in these links identifies a person.</p>
       <Text text={CHANNELS.map(([label, ch]) => `${label}: ${k.link(ch)}`).join('\n')} /></>);

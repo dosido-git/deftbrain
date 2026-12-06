@@ -32,11 +32,12 @@ export function useIsAdmin(id) {
   const [ok, setOk] = useState('');
   useEffect(() => {
     let hint = false;
-    try { hint = localStorage.getItem(adminKey(id)) === '1'; } catch (_) { /* private mode */ }
+    // A consortium admin's sign-in covers its members' pages (<consortium>/<member>) too.
+    try { hint = [id, String(id).split('/')[0]].some(k => localStorage.getItem(adminKey(k)) === '1'); } catch (_) { /* private mode */ }
     if (!id || !hint) return undefined;
     let live = true;
     fetch(`/api/partner-admin/me?partner=${encodeURIComponent(id)}`, { credentials: 'same-origin' })
-      .then(r => (r.ok ? r.json().then(d => d.email || 'signed in') : (r.status === 401 && markAdmin(id, false), '')))
+      .then(r => (r.ok ? r.json().then(d => d.email || 'signed in') : (r.status === 401 && (markAdmin(id, false), markAdmin(String(id).split('/')[0], false)), '')))
       .then(who => { if (live) setOk(who); }, () => {});
     return () => { live = false; };
   }, [id]);

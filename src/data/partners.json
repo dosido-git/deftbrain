@@ -69,52 +69,6 @@
     "suggestions": true,
     "newsletter": false
   },
-  "example-union": {
-    "name": "Example Union",
-    "initials": "EU",
-    "sample": true,
-    "edition": "Example Union Life Navigator",
-    "memberWord": "local",
-    "accent": "#b3261e",
-    "packageTitle": "Help with work, money and paperwork",
-    "intro": "Not sure about a contract, a problem at work or a bill? Answer a few questions and DeftBrain provides guidance for your situation and suggests options to consider.",
-    "tools": [
-      "ContractDecoder",
-      "ConflictCoach",
-      "DifficultTalkCoach",
-      "BillRescue",
-      "SkillGapMap"
-    ],
-    "contacts": [
-      {
-        "label": "Questions about your contract? Call the union hall.",
-        "phone": "1-800-555-0199",
-        "hours": "weekdays 8–6"
-      }
-    ],
-    "suggestions": true,
-    "newsletter": false,
-    "members": {
-      "local-101": {
-        "name": "Example Union Local 101",
-        "initials": "101",
-        "contacts": [
-          {
-            "label": "Talk to your Local 101 steward.",
-            "phone": "1-800-555-0101"
-          },
-          {
-            "label": "Questions about your contract? Call the union hall.",
-            "phone": "1-800-555-0199"
-          }
-        ]
-      },
-      "local-202": {
-        "name": "Example Union Local 202",
-        "initials": "202"
-      }
-    }
-  },
   "deftbrain-test-employer": {
     "name": "DeftBrain Test Employer",
     "initials": "DTE",
@@ -162,7 +116,7 @@
       "phone": "1-800-555-0142"
     },
     "logo": "/partners/mount-daft-hospital.svg",
-    "tagline": "Care at the top of the hill. Since 1961.",
+    "tagline": "Care at the top of the hill!",
     "website": "https://mountdafthospital.example",
     "hours": [
       [

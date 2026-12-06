@@ -134,7 +134,7 @@ export function PartnerBar({ partner, isDark, toggleTheme, menuEnd, crumb }) {
   const who = useIsAdmin(menuEnd === undefined && !partner.sample ? partner.id : null);
   const signOut = async () => {
     await fetch('/api/partner-admin/signout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, credentials: 'same-origin', body: '{}' }).catch(() => {});
-    markAdmin(partner.id, false);
+    markAdmin(partner.id, false); markAdmin(partner.id.split('/')[0], false); // the consortium's hint too
     window.location.reload(); // drops every signed-in control (Edit buttons, the report) at once
   };
   const end = menuEnd !== undefined ? menuEnd

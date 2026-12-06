@@ -22,7 +22,6 @@ import OrganizationsPage from './components/OrganizationsPage';
 import PartnerSignIn from './components/PartnerSignIn';
 import OrgPricingPage from './components/OrgPricingPage';
 import PartnerPage from './components/PartnerPage';
-import PartnerCenter from './components/PartnerCenter';
 import PartnerMetrics from './components/PartnerMetrics';
 import PartnerAdmin from './components/PartnerAdmin';
 import { SiteTailDemo } from './components/PublicProductDemo';
@@ -69,15 +68,15 @@ export default function App() {
                 <Route path="/for/:partnerId/:memberId/metrics" element={<PartnerMetrics allTools={tools} />} />
                 <Route path="/for/:partnerId/:memberId/admin" element={<PartnerAdmin allTools={tools} />} />
                 <Route path="/for/:partnerId/:memberId/admin/:item" element={<PartnerAdmin allTools={tools} />} />
-                <Route path="/partners" element={<PartnerCenter allTools={tools} />} />
+                <Route path="/partners" element={<Navigate replace to="/organizations" />} />
                 <Route path="/partners/report" element={<Navigate replace to="/partners/sign-in" />} />
                 <Route path="/partners/sign-in" element={<PartnerSignIn />} />
                 {/* Retired 2026-12-03 into the example partner site (also 301s in backend/server.js). */}
                 <Route path="/partners/examples" element={<Navigate replace to="/for/example-cu/admin" />} />
                 <Route path="/partners/launch-kit" element={<Navigate replace to="/for/example-cu/admin" />} />
                 <Route path="/partners/choose-tools" element={<Navigate replace to="/for/example-cu/admin/partner-page" />} />
-                <Route path="/partners/:section" element={<PartnerCenter allTools={tools} />} />
-                <Route path="/partners/packages/:pkg" element={<PartnerCenter allTools={tools} />} />
+                <Route path="/partners/:section" element={<Navigate replace to="/organizations" />} />
+                <Route path="/partners/packages/:pkg" element={<Navigate replace to="/organizations" />} />
                 <Route path="/:toolId" element={<ToolRenderer college={college} />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

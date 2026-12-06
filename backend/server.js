@@ -1055,32 +1055,18 @@ if (IS_PRODUCTION) {
     res.status(p ? 200 : 404).sendFile(path.join(__dirname, '..', 'build', 'index.html'));
   });
 
-  // Partner Center (/partners, /partners/<page>; PartnerCenter.js). Pages come
-  // from the same JSON the client reads. noindex: working materials for
-  // partners; the indexable sales page is /organizations.
-  const PARTNER_CENTER = require('../src/data/partnerCenter.json');
-  // Report codes retired 2026-12-05: usage reports are in each organization's Admin.
-  app.get('/partners/report', (req, res) => res.redirect(301, '/partners/sign-in'));
-  // Retired 2026-12-03: the one-page examples, the launch kit and the tool
-  // chooser are all in the example partner site now (PartnerAdmin.js).
-  app.get(['/partners/examples', '/partners/launch-kit'], (req, res) => res.redirect(301, '/for/example-cu/admin'));
-  app.get('/partners/choose-tools', (req, res) => res.redirect(301, '/for/example-cu/admin/partner-page'));
-  app.get(['/partners', '/partners/:page'], (req, res) => {
-    res.set('X-Robots-Tag', 'noindex');
-    const known = !req.params.page || PARTNER_CENTER.pages.includes(req.params.page);
-    res.status(known ? 200 : 404).sendFile(path.join(__dirname, '..', 'build', 'index.html'));
-  });
-  // Organization pricing, by access code (OrgPricingPage.js); the prices come
-  // from POST /api/pricing-access, never from this HTML.
-  app.get('/organizations/pricing', (req, res) => {
+  // Partner Center and its package pages retired 2026-12-05 (owner: partners
+  // choose packages in their Admin after they sign up). Only the sign-in stays.
+  app.get('/partners/sign-in', (req, res) => {
     res.set('X-Robots-Tag', 'noindex');
     res.sendFile(path.join(__dirname, '..', 'build', 'index.html'));
   });
-  app.get('/partners/packages/:pkg', (req, res) => {
-    res.set('X-Robots-Tag', 'noindex');
-    const known = PARTNER_CENTER.packages.some(p => p.id === req.params.pkg);
-    res.status(known ? 200 : 404).sendFile(path.join(__dirname, '..', 'build', 'index.html'));
-  });
+  app.get('/partners/report', (req, res) => res.redirect(301, '/partners/sign-in'));
+  // The example partner site (Deft Credit Union) took over the one-page examples, the launch kit and the tool chooser.
+  app.get(['/partners/examples', '/partners/launch-kit'], (req, res) => res.redirect(301, '/for/example-cu/admin'));
+  app.get('/partners/choose-tools', (req, res) => res.redirect(301, '/for/example-cu/admin/partner-page'));
+  // Files under /partners/ (logos, badges, PDFs) are served by express.static above; anything else goes to /organizations.
+  app.get(['/partners', '/partners/:page', '/partners/packages/:pkg'], (req, res, next) => (/\./.test(req.params.page || '') ? next() : res.redirect(301, '/organizations')));
 
   app.get('*', (req, res) => {
     const slug = req.path.replace(/^\//, '');

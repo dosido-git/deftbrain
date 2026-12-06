@@ -27,8 +27,8 @@ export default function PartnerSignIn() {
       <section className="org-section org-shell">
         <div className="org-section-heading">
           <div className="org-kicker">DEFTBRAIN FOR ORGANIZATIONS</div>
-          <h1 className="org-aud-title">Organization sign-in</h1>
-          <p>For the people who manage an organization’s DeftBrain page.</p>
+          {/* Kicker, Sign in and the email link only (owner, 2026-12-05); the heading stays for screen readers. */}
+          <h1 className="sr-only">Organization sign-in</h1>
         </div>
         <SignIn onIn={pid => navigate(adminPath(pid))} />
       </section>
