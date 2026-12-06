@@ -222,7 +222,15 @@
       "mountdafthospital.example",
       "dosido.net"
     ],
-    "suggestions": false,
-    "newsletter": false
+    "badges": [{"src": "/partners/mount-daft-hospital-trauma.svg", "alt": "Level III Trauma Center", "url": "https://mountdafthospital.example/emergency"}, {"src": "/partners/mount-daft-hospital-smokefree.svg", "alt": "Smoke-free campus"}, {"src": "/partners/mount-daft-hospital-foundation.svg", "alt": "Supported by the Mount Daft Foundation", "url": "https://mountdafthospital.example/foundation"}, {"src": "/partners/mount-daft-hospital-safety.svg", "alt": "Daft County Patient Safety Award 2026"}],
+    "networks": [["Main hospital, 200 Summit Road", "203.0.113.128/25", "2026-12-05"], ["Outpatient clinics", "198.51.100.128/25", "2026-12-05"], ["Patient and visitor Wi-Fi", "192.0.2.128/26", "2026-12-05"]],
+    "walkthroughBooked": ["Wednesday, December 16, 2:00–2:30 p.m.", "Video call", "20 staff: front desk, patient financial services, nurse navigators and the patient portal team"],
+    "embedOrigins": ["https://mountdafthospital.example"],
+    "pilotStart": "2026-12-05",
+    "pilotEnd": "2027-03-04",
+    "subscriptionStart": "2027-03-05",
+    "renews": "2028-03-04",
+    "suggestions": true,
+    "newsletter": true
   }
 }

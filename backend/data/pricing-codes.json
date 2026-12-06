@@ -47,6 +47,12 @@
       "audience": "campuses",
       "added": "2026-11-27",
       "hash": "5e6ac3fab504cd5f3c851382835857057674cdd154d5f449fef38647fca2aea5"
+    },
+    {
+      "org": "Mount Daft Hospital",
+      "audience": "health-care",
+      "added": "2026-12-06",
+      "hash": "010f4a9f7b11818458459d3edf29ce88b827d7b20a112f91ecb4e3e6c1379595"
     }
   ]
 }
