@@ -382,7 +382,7 @@ export default function PartnerAdmin({ allTools = [] }) {
 
   // What the form starts from: the saved edit, else what the page shows by default.
   const initialFor = id => {
-    if (id === 'partner-page') return { toolsHeading: partner.toolsHeading || partner.packageTitle, logo: partner.logo, tagline: partner.tagline, website: partner.website, hours: (partner.hours || []).map(([a, b]) => (a ? `${a}: ${b}` : b)), closed: partner.closed, footerHeading: partner.footerHeading, footerLines: partner.footerLines, footerNote: partner.footerNote, badges: partner.badges, packageTitle: partner.packageTitle, intro: partner.intro, tools: partner.tools, advisor: partner.advisor, address: partner.address, serviceLabel: partner.serviceLine?.label, servicePhone: partner.serviceLine?.phone, accent: partner.accent, accent2: partner.accent2 };
+    if (id === 'partner-page') return { toolsHeading: partner.toolsHeading || partner.packageTitle, hoursHeading: partner.hoursHeading || (partner.hours?.length ? 'Hours' : ''), logo: partner.logo, tagline: partner.tagline, website: partner.website, hours: (partner.hours || []).map(([a, b]) => (a ? `${a}: ${b}` : b)), closed: partner.closed, footerHeading: partner.footerHeading, footerLines: partner.footerLines, footerNote: partner.footerNote, badges: partner.badges, packageTitle: partner.packageTitle, intro: partner.intro, tools: partner.tools, advisor: partner.advisor, address: partner.address, serviceLabel: partner.serviceLine?.label, servicePhone: partner.serviceLine?.phone, accent: partner.accent, accent2: partner.accent2 };
     if (id === 'help-line') return { contacts: partner.contacts };
     return { ...Object.fromEntries((EDITABLE.items[id]?.fields || []).map(f => [f.key, k[f.key]])), ...(items[id] || {}) };
   };
@@ -431,7 +431,7 @@ export default function PartnerAdmin({ allTools = [] }) {
     <main className={`org-page partner-page${partner.accent ? ' has-accent' : ''}`} style={partner.accent ? { '--partner': partner.accent, '--partner2': partner.accent2 || partner.accent } : undefined}>
       <PartnerBar partner={partner} isDark={isDark} toggleTheme={toggleTheme}
         crumb={sample ? <p className="pa-crumb">{item ? <Link className="org-text-link" to={base}>← Admin</Link> : <Link className="org-text-link" to="/organizations#pilot">← Pilot</Link>}</p> : null}
-        menuEnd={signedIn && !sample ? <>{who} <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></> : null} />
+        menuEnd={signedIn && !sample ? <span className="pm-who"><button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button><span className="pm-who-email">{who}</span></span> : null} />
       <section className="org-shell partner-main px-main">
         {/* The example partner site that /organizations links to (owner, 2026-12-03). */}
         {/* The admin's email and Sign out sit at the right end of the menu on every signed-in page (owner, 2026-12-02). */}
@@ -442,7 +442,7 @@ export default function PartnerAdmin({ allTools = [] }) {
             : item ? (
               <>
                 {editing
-                  ? <PartnerEdit key={item} item={item} initial={initialFor(item)} allTools={allTools} onSave={async d => { const r = await save(d); if (r.ok && fromHome) navigate(`/for/${partnerId}`); return r; }} onReset={reset} onCancel={() => { if (fromHome) navigate(`/for/${partnerId}`); else { setEditing(false); focusHead(); } }} canReset={Boolean(items[item])} />
+                  ? <PartnerEdit key={item} item={item} initial={initialFor(item)} defaults={{ logo: base0.logo }} allTools={allTools} onSave={async d => { const r = await save(d); if (r.ok && fromHome) navigate(`/for/${partnerId}`); return r; }} onReset={reset} onCancel={() => { if (fromHome) navigate(`/for/${partnerId}`); else { setEditing(false); focusHead(); } }} canReset={Boolean(items[item])} />
                   : (
                     <>
                       {editable && !SIDE_EDIT.includes(item) && editRow}

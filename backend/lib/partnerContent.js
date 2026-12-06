@@ -195,7 +195,7 @@ async function restore(partnerId, item, version, by) {
 // page's header and footer). Mirrors applyOwn in src/hooks/usePartnerContent.js.
 function applyOwnPage(partner, page) {
   const out = { ...partner };
-  for (const k of ['tools', 'logo', 'tagline', 'website', 'closed', 'address', 'accent', 'accent2']) if (page[k] !== undefined) out[k] = page[k];
+  for (const k of ['tools', 'logo', 'tagline', 'website', 'closed', 'hoursHeading', 'address', 'accent', 'accent2']) if (page[k] !== undefined) out[k] = page[k];
   if (page.serviceLabel || page.servicePhone) out.serviceLine = { label: page.serviceLabel || (partner.serviceLine || {}).label || 'Call us', phone: page.servicePhone || (partner.serviceLine || {}).phone || '' };
   return out;
 }

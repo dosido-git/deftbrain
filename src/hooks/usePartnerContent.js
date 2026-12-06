@@ -13,7 +13,7 @@ export function applyOwn(partner, items = {}) {
   const page = items['partner-page'] || {};
   const help = items['help-line'] || {};
   const out = { ...partner };
-  for (const k of ['toolsHeading', 'packageTitle', 'intro', 'tools', 'advisor', 'address', 'accent', 'accent2', 'logo', 'tagline', 'website', 'closed', 'footerHeading', 'footerLines', 'footerNote', 'badges']) if (page[k] !== undefined) out[k] = page[k];
+  for (const k of ['toolsHeading', 'hoursHeading', 'packageTitle', 'intro', 'tools', 'advisor', 'address', 'accent', 'accent2', 'logo', 'tagline', 'website', 'closed', 'footerHeading', 'footerLines', 'footerNote', 'badges']) if (page[k] !== undefined) out[k] = page[k];
   // Hours are edited as lines ("Lobby: Mon–Fri 9–5"); the footer shows label and times.
   if (page.hours) out.hours = page.hours.map(l => { const i = l.indexOf(': '); return i > 0 ? [l.slice(0, i), l.slice(i + 2)] : ['', l]; });
   if (page.serviceLabel || page.servicePhone) out.serviceLine = { label: page.serviceLabel || partner.serviceLine?.label || 'Call us', phone: page.servicePhone || partner.serviceLine?.phone || '' };

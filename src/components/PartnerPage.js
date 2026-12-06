@@ -138,7 +138,7 @@ export function PartnerBar({ partner, isDark, toggleTheme, menuEnd, crumb }) {
     window.location.reload(); // drops every signed-in control (Edit buttons, the report) at once
   };
   const end = menuEnd !== undefined ? menuEnd
-    : who ? <>{who} <button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button></> : null;
+    : who ? <span className="pm-who"><button type="button" className="org-pricing-signout" onClick={signOut}>Sign out</button><span className="pm-who-email">{who}</span></span> : null;
   // The partner's colour (accent): the top band, the help box and the footer line (owner, 2026-11-29).
   return (
     <>
@@ -230,10 +230,10 @@ export function PartnerFooter({ partner }) {
             {partner.serviceLine && <p>{partner.serviceLine.label}: <a href={`tel:${partner.serviceLine.phone.replace(/[^\d+]/g, '')}`}>{partner.serviceLine.phone}</a></p>}
           </div>
         </div>
-        {partner.hours && (
+        {(partner.hours?.length > 0 || partner.closed) && (
           <div>
-            <h2 className="partner-footer-h">Hours</h2>
-            {partner.hours.map(([what, when]) => <p key={what + when}>{what && <b>{what}:</b>} {when}</p>)}
+            <h2 className="partner-footer-h">{partner.hoursHeading || 'Hours'}</h2>
+            {(partner.hours || []).map(([what, when]) => <p key={what + when}>{what && <b>{what}:</b>} {when}</p>)}
             {partner.closed && <p className="partner-footer-closed">{partner.closed}</p>}
           </div>
         )}

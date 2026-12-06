@@ -162,7 +162,7 @@ function CardPreview({ partner, k }) {
 // details (networks, walkthroughBooked, sampleContent) are data, not code.
 export const ITEM_IDS = ['partner-page', 'website-cards', 'metrics', 'help-line', 'bandwidth', 'emails', 'scripts', 'social', 'reminder', 'newsletter', 'timeline', ...MAILED.map(m => m[0]), 'walkthrough'];
 export const ITEM_TITLES = {
-  'partner-page': 'Your partner home page', 'website-cards': 'Website cards', metrics: 'Your Usage Summary', 'help-line': 'Your help line at the end of every result',
+  'partner-page': 'Edit Home Page', 'website-cards': 'Website cards', metrics: 'Your Usage Summary', 'help-line': 'Your help line at the end of every result',
   bandwidth: 'Extra bandwidth for your IP ranges', emails: 'Custom emails', scripts: 'Staff scripts', social: 'Social media posts', reminder: 'Week-4 reminder',
   newsletter: 'Newsletter copy', timeline: 'A timeline', ...Object.fromEntries(MAILED.map(m => [m[0], m[1]])), walkthrough: 'A 30-minute walkthrough with your staff',
 };
