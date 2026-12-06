@@ -301,7 +301,7 @@ function SignInMethods({ methods, onChange }) {
 
 // What the admin chose for items that are orders or settings, shown above the Edit button.
 const ORDERS = ['bandwidth', 'handouts', 'large-print', 'posters', 'cards', 'walkthrough'];
-const PRINT_TEXT = ['printTitle', 'printIntro'];
+const PRINT_TEXT = ['printTitle', 'printIntro', 'cardFrontTag', 'nameOnBack', 'cardHelp'];
 function Chosen({ item, data }) {
   if (!ORDERS.includes(item)) return null;
   // The printed title and introduction show in the preview itself, not in this list.
@@ -378,7 +378,7 @@ export default function PartnerAdmin({ allTools = [] }) {
   const pkg = CENTER.packages.find(p => p.title === base0.packageTitle) || CENTER.packages[0];
   const firstPhone = partner.contacts.find(c => c.phone);
   const k0 = kitTexts({ pkg: { ...pkg, title: partner.packageTitle, intro: partner.intro, tools: partner.tools }, name: partner.name, slug: partnerId, helpText: firstPhone?.label, phone: firstPhone?.phone, byId });
-  const textOf = Object.fromEntries(['website-cards', 'emails', 'social', 'scripts', 'reminder', 'newsletter', 'timeline'].flatMap(i => EDITABLE.items[i].fields.map(f => [f.key, items[i]?.[f.key]])).filter(([, v]) => v));
+  const textOf = Object.fromEntries(['website-cards', 'emails', 'social', 'scripts', 'reminder', 'newsletter', 'timeline', 'cards'].flatMap(i => EDITABLE.items[i].fields.map(f => [f.key, items[i]?.[f.key]])).filter(([, v]) => v));
   const k = { ...k0, ...textOf };
   const signedIn = Boolean(who);
 

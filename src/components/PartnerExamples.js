@@ -19,7 +19,7 @@ const MAILED = [
   ['handouts', 'Handout', '8½" × 11", or your custom size'],
   ['large-print', 'Large-print handout', 'Every word at 18 points or more'],
   ['posters', 'Poster', 'Suggested 11" × 17"'],
-  ['cards', 'Business cards', 'DeftBrain on the front; your name and a QR code to your page on the back'],
+  ['cards', 'Business cards', 'DeftBrain on the front; your name, your page and a QR code on the back, in your words'],
 ];
 const FORMAT = { handouts: 'handout', 'large-print': 'large', posters: 'poster' };
 // Where each tracked link goes; each place gets its own, so the report shows which worked.
@@ -142,14 +142,14 @@ function CardPreview({ partner, k }) {
       <div className="px-bizcard px-bizcard-front" aria-label="Front of the card">
         <img src="/pBrain-r.png" alt="" width="44" height="44" />
         <p className="px-bizcard-word">Deft<span>Brain</span></p>
-        <p className="px-bizcard-tag">Free, private guidance for everyday situations</p>
+        <p className="px-bizcard-tag">{k.cardFrontTag}</p>
       </div>
       <div className="px-bizcard px-bizcard-back" aria-label="Back of the card">
         <div>
           {partner.logo && <img className="px-bizcard-logo" src={partner.logo} alt="" width="40" height="40" />}
-          <p className="px-bizcard-name">{partner.name}</p>
+          <p className="px-bizcard-name">{k.nameOnBack || partner.name}</p>
           <p className="px-bizcard-url">{k.page}</p>
-          <p className="px-bizcard-help">{k.help}</p>
+          <p className="px-bizcard-help">{k.cardHelp}</p>
         </div>
         <QrCode value={k.link('print')} label={`QR code that opens ${k.page}`} download={false} />
       </div>
