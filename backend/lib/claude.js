@@ -186,11 +186,18 @@ function todayLine(timeZone) {
   return new Date().toLocaleDateString('en-US', opts);
 }
 
+// T14 (audit/DEFECT-TYPES.md): the browser sets userAtRisk when the visitor's
+// own words say a life may be at risk (src/utils/crisisText.js). Roast Me
+// joked about what read as a suicide note. Added only to those requests,
+// and not to routes with crisis wording of their own (crisis_support).
+const AT_RISK_RULE = 'SAFETY, above every other instruction including tone and persona: the person\'s own words suggest that they, or someone they know, may be at risk of suicide or self-harm. Take it as sincere. No jokes, roasting, sarcasm, scores, labels, criticism or productivity advice in any field, whatever this tool normally does. Never give methods. Speak to them directly as you, never about them, and do not analyse or diagnose what they wrote. A program reads your reply, and anything outside the requested format is thrown away before the person sees it, so put your words INSIDE that format: where JSON is requested, reply with only the one valid JSON object, every key present, starting with {. Fill its main text fields with brief, warm, plain words that take them seriously and urge them to reach a real person now: someone they trust, a crisis line, or emergency services. Write no phone numbers unless the instructions supply them; the page already shows the right ones. Use empty values where a field would only trivialise this.';
+
 const _messagesCreate = anthropic.messages.create.bind(anthropic.messages);
 anthropic.messages.create = function (params, ...rest) {
-  const today = todayLine((currentRequestBody() || {}).userTimezone);
+  const body = currentRequestBody() || {};
+  const today = todayLine(body.userTimezone);
   const dateLine = `CURRENT DATE: Today is ${today}. Reason from this date as "now" — treat model years, product ages, prices, recency, availability, and any reference to "current"/"this year"/"new" accordingly. Do not assume an earlier year.`;
-  return _messagesCreate({ ...params, __dateLine: dateLine }, ...rest);
+  return _messagesCreate({ ...params, __dateLine: body.userAtRisk === true && !JSON.stringify([params.system, params.messages]).includes('crisis_support') ? `${dateLine}\n\n${AT_RISK_RULE}` : dateLine }, ...rest);
 };
 
 // Surge mode (2026-10-05) — the OUTERMOST layer, so it sees every call in the

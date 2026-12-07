@@ -833,6 +833,15 @@ app.use('/api', (req, res, next) => {
 // the browser waits and retries (src/hooks/useClaudeAPI.js).
 const { busyMiddleware, surgeStatus } = require('./lib/surge');
 app.use('/api', busyMiddleware);
+
+// T14 (audit/DEFECT-TYPES.md): no comedy for someone whose words say a life may
+// be at risk. The page already shows CrisisBox; it gets no answer card at all.
+const COMEDY = /^\/(roast-me|comeback-cooker|wrong-answers-only|whats-my-vibe)(\/|$)/;
+app.use('/api', (req, res, next) => (
+  req.method === 'POST' && req.body?.userAtRisk === true && COMEDY.test(req.path)
+    ? res.status(422).json({ error: 'If you or someone else may be in danger, please contact someone now.', code: 'at_risk' })
+    : next()
+));
 app.get('/api/health/surge', (req, res) => res.json(surgeStatus()));
 // Quality-audit freshness (lib/auditWatch.js): the date of the newest
 // audit/QUALITY-AUDIT-*.md and whether it is older than the alert limit.

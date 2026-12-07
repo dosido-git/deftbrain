@@ -3,6 +3,7 @@ import { prepareResultTracking, track } from '../utils/analytics';
 import { useLocale } from './useLocale';
 import { beginWait, summarizeRequest, toolFromPath, setWaitSearching } from '../utils/waitSignal';
 import { signalBusy } from '../utils/busySignal';
+import { noteCrisis } from '../utils/crisisText';
 import { partnerHeader } from './usePartner';
 import { t } from '../i18n';
 
@@ -48,6 +49,7 @@ export const useClaudeAPI = () => {
     const _t0 = Date.now();
     const observeResult = prepareResultTracking(_t0);
     track('tool_run', { tool: endpoint });
+    const userAtRisk = noteCrisis(data, userRegion, userLocale) || undefined;
     // Page-wide wait signal (utils/waitSignal): drives the "usually takes…"
     // notice and the "answer ready" tab title in the page frame.
     let waitOutcome = 'error';
@@ -62,7 +64,7 @@ export const useClaudeAPI = () => {
             'Content-Type': 'application/json',
             ...partnerHeader(),
           },
-          body: JSON.stringify({ ...data, userLanguage, userLocale, userRegion, userCurrency, userTimezone })
+          body: JSON.stringify({ ...data, userLanguage, userLocale, userRegion, userCurrency, userTimezone, userAtRisk })
         });
         if (response.status !== 503 || attempt >= BUSY_RETRIES) break;
         const peek = await response.clone().json().catch(() => ({}));
@@ -88,6 +90,8 @@ export const useClaudeAPI = () => {
         if (err.code === 'busy') signalBusy('failed');
         // Too vague to work with (lib/surge.js): say so in their language.
         if (err.code === 'unclear_input') err.message = t('err_unclear_input');
+        // Never "add more detail" to someone in danger (T14).
+        if (userAtRisk) err.message = t('crisis_body');
         throw err;
       }
 
@@ -131,6 +135,7 @@ export const useClaudeAPI = () => {
     const _t0 = Date.now();
     const observeResult = prepareResultTracking(_t0);
     track('tool_run', { tool: endpoint });
+    const userAtRisk = noteCrisis(data, userRegion, userLocale) || undefined;
     // A streaming answer is visible from its first words, so the wait ends
     // there, not when the last word arrives.
     const endWait = beginWait({ tool: toolFromPath(typeof window !== 'undefined' ? window.location.pathname : ''), summary: summarizeRequest(data) });
@@ -139,7 +144,7 @@ export const useClaudeAPI = () => {
       const response = await fetch(`${backendUrl()}/api/${endpoint}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', ...partnerHeader() },
-        body: JSON.stringify({ ...data, userLanguage, userLocale, userRegion, userCurrency, userTimezone }),
+        body: JSON.stringify({ ...data, userLanguage, userLocale, userRegion, userCurrency, userTimezone, userAtRisk }),
       });
 
       if (!response.ok) {
@@ -236,6 +241,7 @@ export const useClaudeAPI = () => {
     const _t0 = Date.now();
     const observeResult = prepareResultTracking(_t0);
     track('tool_run', { tool: endpoint });
+    const userAtRisk = noteCrisis(data, userRegion, userLocale) || undefined;
     // An answer that arrives in parts: the wait note says so instead of a time.
     const endWait = beginWait({ tool: toolFromPath(typeof window !== 'undefined' ? window.location.pathname : ''), summary: summarizeRequest(data), progressive: true });
     let latest = null;
@@ -247,7 +253,7 @@ export const useClaudeAPI = () => {
         response = await fetch(`${backendUrl()}/api/${endpoint}`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', ...partnerHeader() },
-          body: JSON.stringify({ ...data, progressive: true, userLanguage, userLocale, userRegion, userCurrency, userTimezone }),
+          body: JSON.stringify({ ...data, progressive: true, userLanguage, userLocale, userRegion, userCurrency, userTimezone, userAtRisk }),
           signal: ctrl.signal,
         });
         if (response.status !== 503 || attempt >= BUSY_RETRIES) break;
@@ -266,6 +272,8 @@ export const useClaudeAPI = () => {
         if (err.code === 'busy') signalBusy('failed');
         // Too vague to work with (lib/surge.js): say so in their language.
         if (err.code === 'unclear_input') err.message = t('err_unclear_input');
+        // Never "add more detail" to someone in danger (T14).
+        if (userAtRisk) err.message = t('crisis_body');
         throw err;
       }
       // A route that has not been made progressive answers with one JSON body

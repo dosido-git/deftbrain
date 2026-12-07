@@ -82,6 +82,7 @@ ${context}
 
 Never reference JSON field names (like what_to_say) in user-facing prose — the reader sees rendered cards, not your schema. Return ONLY valid JSON with this exact structure:
 {
+  "crisis_support": <null, unless the SAFETY rule below applies: then 1-2 short, warm sentences urging them to reach a real person right now. If they described something at hand that could be used for harm, say to put distance from it first. If it is about someone else, speak to them about reaching that person. NO phone numbers, service names or links: the page shows the confirmed ones right beside this>,
   "what_you_described": <1-2 sentence warm, non-clinical reflection of what they've shared — help them feel heard>,
   "deftbrain_next": [
     {
@@ -106,7 +107,7 @@ Never reference JSON field names (like what_to_say) in user-facing prose — the
 }
 
 Guidelines:
-- SAFETY (overrides the rest): if the person hints at suicidal thoughts, wanting to die, self-harm, or immediate danger, lead what_you_described with warmth and safety, and make the FIRST recommended_support a crisis line (name a concrete number: 988 in the US/Canada, Samaritans 116 123 in the UK/Ireland, or the local crisis/emergency number). Do not route a person in crisis into ordinary find-a-therapist steps.
+- SAFETY (overrides the rest): if the person hints at suicidal thoughts, wanting to die, self-harm, or immediate danger, or fear that for someone else, write crisis_support (null in every other case, including ordinary stress or sadness), keep what_you_described warm and free of phone numbers, leave deftbrain_next empty, and make the FIRST recommended_support a crisis line (name a concrete number: 988 in the US/Canada, Samaritans 116 123 in the UK/Ireland, or the local crisis/emergency number). Do not route a person in crisis into ordinary find-a-therapist steps.
 - deftbrain_next — what each id is for: ChaosPilot (too many urgent things at once), GriefGuide (loss), SleepArchitect (not sleeping), BrainStateDeejay (cannot settle or focus), BeforeTheCrash (heading for burnout), SocialBatteryAdvisor (people are draining), NerveCheck (one specific dreaded event).
 - deftbrain_next: AT MOST 2. Include one where it clearly matches something they described — someone who cannot sleep should be pointed at SleepArchitect, someone grieving at GriefGuide. These are companions for the wait, not stand-ins: name them alongside the real support above, never instead of it. Leave the array out when nothing genuinely matches.
 - recommended_support: list 2-3 options, ordered by best fit. First option should be primary recommendation.
@@ -136,7 +137,11 @@ Guidelines:
       system,
       messages: [{ role: 'user', content }],
     }, { label: tag });
-    const PLAN = ['what_you_described', 'deftbrain_next'];
+    const PLAN = ['crisis_support', 'what_you_described', 'deftbrain_next'];
+    // T14: the crisis box is code, not prose. Its numbers come from the page's
+    // confirmed table, so a sentence of the model's that carries one is dropped.
+    const crisisText = d => (typeof d.crisis_support === 'string' && d.crisis_support.trim().length > 8 ? d.crisis_support.trim() : null);
+    const noNumbers = s => s.split(/(?<=[.!?。！？।])\s*/).filter(x => !/\p{Nd}{3,}/u.test(x)).join(' ').trim();
     const facts = async (out) => {
       if (research && out) await checkWorldFacts(out, research, { label: 'mental-health-navigator', fields: stringFields(out).filter(([, v]) => v.length > 15), subject: `mental health support in ${country}`, userLanguage });
       return out;
@@ -148,15 +153,25 @@ Guidelines:
         ['recommended_support'],
         ['what_to_say', 'barriers_addressed', 'immediate_steps'],
       ], async (keys, i, plan) => facts(await call(onlyKeys(prompt, keys) + planNote(plan, PLAN), 3000, `mental-health-navigator-${i + 2}`))),
-      finish: d => ({
-        what_you_described: d.what_you_described,
-        recommended_support: Array.isArray(d.recommended_support) ? d.recommended_support : [],
-        ...Object.fromEntries(ARRAYS.map(k => [k, Array.isArray(d[k]) ? d[k] : []])),
-      }),
+      finish: d => {
+        const crisis = crisisText(d);
+        const support = Array.isArray(d.recommended_support) ? d.recommended_support : [];
+        return {
+          in_crisis: Boolean(crisis),
+          crisis_support: crisis ? noNumbers(crisis) : null,
+          what_you_described: d.what_you_described,
+          // In a crisis nothing is labelled a better fit than the crisis line,
+          // and no DeftBrain tool is offered.
+          recommended_support: crisis ? support.map(s => ({ ...s, badge: null })) : support,
+          ...Object.fromEntries(ARRAYS.map(k => [k, Array.isArray(d[k]) ? d[k] : []])),
+          ...(crisis ? { deftbrain_next: [] } : {}),
+        };
+      },
       ready: d => Boolean(d.what_you_described),
       complete: d => Boolean(d.what_you_described && Array.isArray(d.recommended_support) && d.recommended_support.length),
       // T3/T7 (audit/DEFECT-TYPES.md): contradictions and ignored choices.
-      check: d => checkConsistency(d, { label: 'mental-health-navigator', userLanguage: req.body?.userLanguage }),
+      // Not in a crisis: that text is never rewritten after it shows (as in Grief Guide).
+      check: async d => (crisisText(d) ? d : checkConsistency(d, { label: 'mental-health-navigator', userLanguage: req.body?.userLanguage })),
     });
   } catch (err) {
     if (!res.headersSent) {

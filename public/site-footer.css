@@ -87,6 +87,21 @@
 .busy-notice-link { border: 0; background: none; padding: 0; font: inherit; font-weight: 600; color: var(--se-btn-hover); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
 .busy-notice-close { position: absolute; top: 8px; inset-inline-end: 10px; border: 0; background: none; font-size: 20px; line-height: 1; color: var(--se-body); cursor: pointer; }
 
+/* CrisisBox (src/components/CrisisBox.js): above every other notice. */
+.crisis-pinned { position: fixed; z-index: 70; inset-inline: 12px; bottom: 12px; display: flex; justify-content: center; pointer-events: none; }
+.crisis-box { position: relative; width: 100%; padding: 16px 18px; border: 2px solid #165b9a; border-radius: 12px; background: #fff; color: #1a2e44; font-size: 16px; line-height: 1.5; text-align: start; }
+.crisis-pinned .crisis-box { max-width: 34rem; max-height: calc(100vh - 24px); overflow-y: auto; padding-inline-end: 48px; box-shadow: 0 10px 30px rgba(20,42,67,.25); pointer-events: auto; }
+.crisis-box p { margin: 0 0 10px; }
+.crisis-box p:last-of-type { margin-bottom: 0; }
+.crisis-box .crisis-title { margin-bottom: 4px; font-size: 18px; font-weight: 700; }
+.crisis-box a { color: #165b9a; text-decoration: underline; text-underline-offset: 2px; }
+.crisis-lines { display: flex; flex-wrap: wrap; gap: 8px; }
+.crisis-lines:empty { display: none; }
+.crisis-box a.crisis-call { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 8px; background: #165b9a; color: #fff; font-weight: 700; text-decoration: none; }
+.crisis-close { position: absolute; top: 2px; inset-inline-end: 2px; width: 44px; height: 44px; border: 0; background: none; font-size: 24px; line-height: 1; color: inherit; cursor: pointer; }
+:root[data-theme="dark"] .crisis-box { background: #18181b; color: #f4f4f5; border-color: #7db8ea; }
+:root[data-theme="dark"] .crisis-box a:not(.crisis-call) { color: #7db8ea; }
+
 /* ── Footer bar ── a port of what src/components/Footer.js used to draw
    (max-w-7xl, brand left, links · copyright right, stacked and centered
    below 640px). `footer.site-footer` beats guide.css's generic footer rule. */

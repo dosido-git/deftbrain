@@ -26,6 +26,7 @@ import PartnerMetrics from './components/PartnerMetrics';
 import PartnerAdmin from './components/PartnerAdmin';
 import { SiteTailDemo } from './components/PublicProductDemo';
 import RouteFocus from './components/RouteFocus';
+import CrisisBox from './components/CrisisBox';
 
 export default function App() {
   const [college] = useState("");
@@ -89,6 +90,7 @@ export default function App() {
             <SiteTailDemo />
             <SiteEnd />
             <BusyNotice />
+            <CrisisBox />
             <Footer />
           </div>
         </BrowserRouter>

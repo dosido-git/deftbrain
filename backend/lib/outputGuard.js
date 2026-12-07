@@ -44,7 +44,7 @@ const INVENTED_CHECK = `10. A DETAIL ABOUT THE VISITOR OR THEIR SITUATION THAT T
 // tends to get lost is the short stuff — "frequency: weekly", "avoid:
 // sudden sounds", "style: disagree_and_commit" — so only short scalar values
 // are listed. Locale plumbing, history and uploads are not choices.
-const NOT_A_CHOICE = /^(user(Language|Locale|Currency|Region|Timezone)|sessionHistory|history|previous.*|image.*|file.*|.*base64.*|.*Data|pdf.*|audio.*|context|text|input)$/i;
+const NOT_A_CHOICE = /^(user(Language|Locale|Currency|Region|Timezone|AtRisk)|sessionHistory|history|previous.*|image.*|file.*|.*base64.*|.*Data|pdf.*|audio.*|context|text|input)$/i;
 function visitorChoices(body) {
   if (!body || typeof body !== 'object') return '';
   const out = [];
@@ -493,7 +493,7 @@ function suppliedText(body, cap = 8000) {
   if (!body || typeof body !== 'object') return '';
   const lines = [];
   for (const [k, v] of Object.entries(body)) {
-    if (/^user(Language|Locale|Currency|Region|Timezone)$/.test(k) || /base64|image|file|pdf|audio|photo|data$/i.test(k)) continue;
+    if (/^user(Language|Locale|Currency|Region|Timezone|AtRisk)$/.test(k) || /base64|image|file|pdf|audio|photo|data$/i.test(k)) continue;
     if (v === null || v === undefined || v === '' || v === false) continue;
     // An upload under an unexpected key: a long run with no spaces is not text.
     if (typeof v === 'string' && v.length > 2000 && !/\s/.test(v.slice(0, 2000))) continue;

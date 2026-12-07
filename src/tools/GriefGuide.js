@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useClaudeAPI } from '../hooks/useClaudeAPI';
 import CheckNote, { checkStatusFor } from '../components/CheckNote';
+import CrisisBox from '../components/CrisisBox';
+import { crisisRegion } from '../utils/crisisText';
 import { useTheme } from '../hooks/useTheme';
 import { usePersistentState } from '../hooks/usePersistentState';
 import { useRegisterActions } from '../components/ActionBarContext';
@@ -168,11 +170,11 @@ function GriefGuide({ tool }) {
         userCurrency,
         userRegion,
       }, {
-        onDraft: d => { setResults({ ...d, _input: { mode, freeform: freeform.trim(), lossType, timeline } }); setCheckStatus('checking'); },
-        onChecked: (d, changed) => { setResults({ ...d, _input: { mode, freeform: freeform.trim(), lossType, timeline } }); setCheckStatus(checkStatusFor(changed)); },
+        onDraft: d => { setResults({ ...d, _input: { mode, freeform: freeform.trim(), lossType, timeline, country: country.trim() } }); setCheckStatus('checking'); },
+        onChecked: (d, changed) => { setResults({ ...d, _input: { mode, freeform: freeform.trim(), lossType, timeline, country: country.trim() } }); setCheckStatus(checkStatusFor(changed)); },
       });
       if (!parsed) return; // replaced by a newer run
-      setResults({ ...parsed, _input: { mode, freeform: freeform.trim(), lossType, timeline } });
+      setResults({ ...parsed, _input: { mode, freeform: freeform.trim(), lossType, timeline, country: country.trim() } });
 
       const lossEntry = LOSS_TYPES.find(l => l.id === lossType);
       const tlEntry   = TIMELINE.find(tl => tl.id === timeline);
@@ -233,11 +235,7 @@ function GriefGuide({ tool }) {
       <div ref={resultsRef} className={sv ? `${ANSWER_CARD} scroll-mt-24 space-y-4`.trim() : `scroll-mt-24 space-y-4 ${c.text}`}>
         {sv && <AnswerHeader title={t('your_answer')} />}
         <CheckNote status={checkStatus} className={c.textMuted} />
-        {results?.crisis_support && (
-          <div className={`${c.danger} border-2 rounded-xl p-5`}>
-            <p className="text-sm font-semibold leading-relaxed">🆘 {results?.crisis_support}</p>
-          </div>
-        )}
+        {results?.crisis_support && <CrisisBox inline message={results.crisis_support} region={crisisRegion(results._input?.country, userRegion, userLocale)} />}
 
         {results._input?.freeform && (
           <div className={`${c.cardAlt} border ${c.border} rounded-xl p-4`}>

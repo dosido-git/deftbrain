@@ -1,6 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useClaudeAPI } from '../hooks/useClaudeAPI';
 import CheckNote, { checkStatusFor } from '../components/CheckNote';
+import CrisisBox from '../components/CrisisBox';
+import { crisisRegion } from '../utils/crisisText';
 import { useTheme } from '../hooks/useTheme';
 import { usePersistentState } from '../hooks/usePersistentState';
 import { useRegisterActions } from '../components/ActionBarContext';
@@ -207,11 +209,11 @@ function MentalHealthNavigator({ tool }) {
         userCurrency,
         userRegion,
       }, {
-        onDraft: d => { setResults({ ...d, _input: { freeform: freeform.trim(), situationAreas } }); setCheckStatus('checking'); },
-        onChecked: (d, changed) => { setResults({ ...d, _input: { freeform: freeform.trim(), situationAreas } }); setCheckStatus(checkStatusFor(changed)); },
+        onDraft: d => { setResults({ ...d, _input: { freeform: freeform.trim(), situationAreas, country: country.trim() } }); setCheckStatus('checking'); },
+        onChecked: (d, changed) => { setResults({ ...d, _input: { freeform: freeform.trim(), situationAreas, country: country.trim() } }); setCheckStatus(checkStatusFor(changed)); },
       });
       if (!parsed) return; // replaced by a newer run
-      setResults({ ...parsed, _input: { freeform: freeform.trim(), situationAreas } });
+      setResults({ ...parsed, _input: { freeform: freeform.trim(), situationAreas, country: country.trim() } });
       const previewText = situationAreas.map(id => { const a = SITUATION_AREAS.find(s => s.id === id); return a ? t(a.labelKey) : null; }).filter(Boolean).join(', ') || t('mhn_nav_completed');
       // PF-25 exception: 50 is a preview-text length, not a history cap (history caps at 5 below).
       setSessionHistory(prev => [{
@@ -229,6 +231,7 @@ function MentalHealthNavigator({ tool }) {
   const buildFullText = useCallback(() => {
     if (!results) return '';
     const lines = [t('mhn_copy_header'), ''];
+    if (results?.in_crisis) lines.push(results.crisis_support || t('crisis_body'), '');
     if (results?.what_you_described) lines.push(results?.what_you_described, '');
     if (results?.recommended_support?.length) {
       lines.push(t('mhn_copy_recommended'));
@@ -395,7 +398,9 @@ function MentalHealthNavigator({ tool }) {
     return (
       <div className={`scroll-mt-24 space-y-4 ${sv ? ANSWER_CARD : ''}`} ref={resultsRef}>
 
-        {sv && <AnswerHeader title={t('your_answer')} />}{/* Persistent safety note (carries crisis resources; visible on results too) */}
+        {sv && <AnswerHeader title={t('your_answer')} />}
+        {results?.in_crisis && <CrisisBox inline message={results.crisis_support} region={crisisRegion(results._input?.country, userRegion, userLocale)} />}
+        {/* Persistent safety note (carries crisis resources; visible on results too) */}
         <div className={`${c.infoBox} border rounded-xl px-4 py-2.5`}>
           <p className="text-xs">{t('mhn_intro')}</p>
         </div>
@@ -415,7 +420,7 @@ function MentalHealthNavigator({ tool }) {
         <CheckNote status={checkStatus} className={c.textMuted} />
         {sv && <ExpandAll />}
         {results?.what_you_described && (
-          <SvSection sv={sv} c={c} icon="🧭" title={t('mhn_what_heard')} className={`border-t ${c.border} pt-5`} heading={<p className={`text-[13px] font-bold ${c.textMuted} mb-2`}>🧭 {t('mhn_what_heard')}</p>}>
+          <SvSection sv={sv} c={c} icon="🧭" title={t('mhn_what_heard')} defaultOpen className={`border-t ${c.border} pt-5`} heading={<p className={`text-[13px] font-bold ${c.textMuted} mb-2`}>🧭 {t('mhn_what_heard')}</p>}>
             <p className={`text-sm ${c.textSecondary}`}>{results?.what_you_described}</p>
           </SvSection>
         )}

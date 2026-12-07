@@ -33,6 +33,7 @@ Instances marked *fixed* were fixed per tool (before this file existed) unless t
 | T11 | Parts written apart drift (second-guess, overlap, thin coverage) | `lib/progressive.js` `planFirst` (one pass chooses the list or the claim, the rest build on it) + `planNote` (treat it as final); repeats that survive: `lib/repeatCheck.js` `trimRepeats` (after display) | **Built 2026-10-16**; repeat check 2026-10-25 on Bill Rescue | sweep open |
 | T12 | Decorative analogy (the effect in costume, no cause) | `lib/analogyCheck.js` `reviewAnalogies` (Sonnet: mechanism / familiar / maps; rewrites failures) | **Built 2026-10-23**; Analogy Engine | 1 (Missing Link) |
 | T13 | Sourced claims drift from their sources (measure, population, period, design; rules the source never tested; summary stronger than the evidence; dead links, wrong dates, mislabelled or interested publishers) | `lib/evidenceFit.js` `checkEvidenceFit` (Sonnet, after display); `lib/publicUrl.js` `checkSourceLink` (link + page date, free); research findings carry measure/population/period/excerpt | **Built 2026-10-27**; Signal vs. Noise | sweep open |
+| T14 | Crisis help buried or late | `components/CrisisBox.js` + `utils/crisisText.js`: confirmed phone lines on screen before any answer, every tool | **Built 2026-12-07**; hints judged by the model in 2 tools |
 
 ---
 
@@ -330,6 +331,21 @@ Limits: it checks that tools run, not that answers are right. 62 endpoints never
 | PlainTalk — simplifications that changed strength, scope or owner ("get smarter", "without warning", "should change", "absent") | **fixed with shared fix** (`checkEvidenceFit` rule 8; Plain Talk checks each translation against the original; originals restored verbatim after checks). Live: most slips caught, not all — "basically absent" survived one run |
 | CultureBriefing — a source listed as June 2026 whose page shows 30 April; two articles from one publisher indistinguishable in the source list (owner's second review, 2026-10-27) | **fixed with shared fix** (`publicUrl.checkSourceLink` returns the page's own title; `customsResearch` keeps no date or title the writer supplied — page values only, re-checked once on every stored pack) |
 | SomeoneSaidItBetter — Our Town's Act III line placed "at a wedding" and reworded ("Does anyone…"); an Eliot sentence cut mid-way shown as complete; a Seneca line about ending one's life offered for quitting; context taken from the research pass's own note (owner's review, 2026-10-27) | **fixed with shared fix** (`quoteResearch.checkOnPage`: each cited page fetched — wording must be on a readable page or the quote is dropped; mid-sentence cuts marked as excerpts and shown with …; the text around the quote is the only context the matching stage and its check may use; capped at 4s, once per packet). Page shows "Wording checked on this page" / "Attribution found; wording not checked", "View source", situation labels |
+
+---
+
+## T14 — Crisis help buried or late
+
+**What goes wrong.** Someone says a life may be at risk, and the help is there but not where they look. Mental Health Navigator wrote "call or text 988" in 2 seconds, inside a closed section; the first open help came at 17. A therapist carried the "Best fit" label over the crisis line, and a sleep tool was offered.
+
+**Shared fix.** `useClaudeAPI` runs the visitor's words through `noteCrisis` (in the browser, never tracked) before the request; `CrisisBox` pins confirmed lines to the screen at once, in all 13 languages. A route that judges hints itself returns `crisis_support`, shown by `<CrisisBox inline>` at the top of the answer. Numbers come from `CRISIS_LINES` (confirmed only); elsewhere, the local emergency number and findahelpline.com.
+
+| Instance | Status |
+|---|---|
+| MentalHealthNavigator — all of the above | **fixed with shared fix** |
+| GriefGuide — message was already first and open | on the shared box (adds tappable lines) |
+| Every other tool — no crisis handling | plain statements **covered by the shared box**; **open**: hints the phrases miss |
+| RoastMe — joked about what read as a suicide note | **fixed with shared fix**: the request carries `userAtRisk`, and `lib/claude.js` adds `AT_RISK_RULE` to those calls only, every tool; the four comedy tools (`COMEDY`, server.js) give no answer at all |
 
 ---
 
