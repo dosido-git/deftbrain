@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) — skipped for owner/dev traffic.
+       Canonical source: scripts/lib/gaSnippet.js (see there for why). -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var op = params.get('operator');
+        if (op === '1') localStorage.setItem('db-operator', '1');
+        else if (op === '0') localStorage.removeItem('db-operator');
+        if (localStorage.getItem('db-operator') === '1') return;
+      } catch (e) {}
+      if (!/(^|\.)deftbrain\.com$/.test(location.hostname)) return;
+      if (location.pathname.indexOf('/for/') === 0) return; // partner pages: no third-party cookies
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0MLY19QEW6';
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-0MLY19QEW6');
+    })();
+  </script>
+  <!-- Theme — the visitor's saved light/dark choice, before first paint.
+       Canonical source: scripts/lib/themeSnippet.js (see there for why). -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme;
+      try { theme = localStorage.getItem('app-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('app-theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tenant Rights Handbooks by State: Official Renter Guides | DeftBrain</title>
+  <meta name="description" content="A working link to the renter handbook for every state, DC and Puerto Rico, with who publishes it and a number to call. Links checked December 8, 2026.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://deftbrain.com/guides/home/tenant-rights-handbooks-by-state">
+
+  <meta property="og:type"        content="article">
+  <meta property="og:title"       content="Tenant Rights Handbooks by State: Official Guides and Who to Call (2026)">
+  <meta property="og:description" content="A working link to the renter handbook for every state, DC and Puerto Rico, with who publishes it and a number to call. Links checked December 8, 2026.">
+  <meta property="og:url"         content="https://deftbrain.com/guides/home/tenant-rights-handbooks-by-state">
+  <meta property="og:site_name"   content="DeftBrain">
+  <meta property="og:image"        content="https://deftbrain.com/og/guides/tenant-rights-handbooks-by-state.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-08">
+  <meta property="article:modified_time"  content="2026-12-08">
+  <meta property="article:section"        content="Home &amp; Daily Life">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Tenant Rights Handbooks by State: Official Renter Guides | DeftBrain">
+  <meta name="twitter:description" content="A working link to the renter handbook for every state, DC and Puerto Rico, with who publishes it and a number to call. Links checked December 8, 2026.">
+  <meta name="twitter:image"       content="https://deftbrain.com/og/guides/tenant-rights-handbooks-by-state.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Tenant Rights Handbooks by State: Official Guides and Who to Call (2026)",
+    "description": "A working link to the renter handbook for every state, DC and Puerto Rico, with who publishes it and a number to call. Links checked December 8, 2026.",
+    "datePublished": "2026-12-08",
+    "dateModified": "2026-12-08",
+    "author": {"@type":"Organization","name":"DeftBrain","url":"https://deftbrain.com"},
+    "publisher": {"@type":"Organization","name":"DeftBrain","url":"https://deftbrain.com"},
+    "mainEntityOfPage": "https://deftbrain.com/guides/home/tenant-rights-handbooks-by-state",
+    "citation": ["https://www.hud.gov/states", "https://accd.vermont.gov/housing/resources-rules/renters-landlords/education-materials", "https://mylrc.sdlegislature.gov/api/Documents/SessionLaw/300761.pdf?Year=2026"]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Tenant Rights Handbooks by State: Official Guides and Who to Call (2026)",
+    "description": "A working link to the renter handbook for every state, DC and Puerto Rico, with who publishes it and a number to call. Links checked December 8, 2026.",
+    "step": [
+      {"@type":"HowToStep","name":"What does a tenant rights handbook cover?","text":"Most explain the lease, security deposits, repairs, the landlord's right to enter, notice to move out, and eviction. Many also list legal aid offices and courts.\n\nThe guides vary a lot. Michigan and Hawaii publish full handbooks. Arizona and Oklahoma publish the text of the law. Nevada's is a short list of offices to call."},
+      {"@type":"HowToStep","name":"Which states don't have an official renter handbook?","text":"We did not find a current state-published guide for Alabama, Indiana, Iowa, Kansas, Mississippi, Nebraska, New Hampshire, New Mexico, Ohio, Oregon, Puerto Rico, South Carolina, Tennessee, Utah, Vermont or West Virginia, so the table links to a nonprofit guide for each. A state agency may still answer questions there.\n\nNew Mexico's guide is written by New Mexico Legal Aid and offered on the state housing agency's website. Vermont's is linked from the state's own page for renters and landlords."},
+      {"@type":"HowToStep","name":"How do you know if a guide is out of date?","text":"Look for a revision date on the cover or the last page. The oldest in the table are South Carolina (2012), South Dakota (2015), Wyoming (2015) and North Carolina (2018). Use those for the basics, then confirm any number or deadline before you act on it.\n\nDeposit rules are among the ones that change. South Dakota's return deadline went from 14 to 21 days in July 2026, long after its guide was printed. Our security deposit laws by state table has the current limits and deadlines."},
+      {"@type":"HowToStep","name":"Who can you call about a problem with your landlord?","text":"A state consumer office can explain the rules and may take a complaint, but it usually can't act as your lawyer. Legal aid can give legal advice if you qualify, which usually depends on income.\n\nIf you have court papers, call legal aid the same day. Eviction deadlines can be only a few days. For housing discrimination, HUD's line is 800-669-9777."},
+      {"@type":"HowToStep","name":"How do you use the handbook in a dispute?","text":"Find the section on your problem and note the law it cites. Put your request to the landlord in writing, name the law, give a date for a reply, and keep a copy. Save photos and messages as you go.\n\nFor a deposit, the record you make at move-in matters most. Renter's Deposit Saver walks you through it room by room and writes the cover letter to your landlord."}
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"DeftBrain","item":"https://deftbrain.com"},
+      {"@type":"ListItem","position":2,"name":"Guides","item":"https://deftbrain.com/guides"},
+      {"@type":"ListItem","position":3,"name":"Home & Daily Life","item":"https://deftbrain.com/guides/home-daily-life"},
+      {"@type":"ListItem","position":4,"name":"Tenant Rights Handbooks by State"}
+    ]
+  }
+  </script>
+
+  <!-- Self-hosted fonts (no third-party request) — see public/fonts/ -->
+  <link rel="stylesheet" href="/fonts/playfair-display/playfair-display.css">
+  <link rel="stylesheet" href="/fonts/dm-sans/dm-sans.css">
+
+  <link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-header-brand" aria-label="DeftBrain home">
+        <img src="/pBrain-r.png" alt="" class="sh-brand-img" height="64">
+        <span class="sh-brand-word">
+          <span class="sh-brand-text">Deft<span>Brain</span></span>
+          <span class="sh-brand-tag"><b>deft</b> <i>(adj.)</i> — skillful, nimble, clever.</span>
+        </span>
+      </a>
+      <div class="site-header-end">
+        <nav class="site-header-nav" aria-label="Primary"><a href="/tools">Tools</a><a href="/#categories">Categories</a><a href="/guides">Guides</a><a href="/organizations">Organizations</a><a href="/about">About</a></nav>
+        <div class="site-header-controls">
+          <button type="button" class="site-header-theme" data-theme-toggle aria-label="Switch between light and dark mode" title="Switch between light and dark mode"></button>
+        </div>
+        <details class="site-header-menu">
+          <summary aria-label="Navigation menu"><span aria-hidden="true">☰</span></summary>
+          <nav aria-label="Mobile navigation"><a href="/tools">Tools</a><a href="/#categories">Categories</a><a href="/guides">Guides</a><a href="/organizations">Organizations</a><a href="/about">About</a>
+            <a href="/#home-problem-search">Find guidance</a>
+            <div class="site-header-menu-settings">
+              <button type="button" class="site-header-theme" data-theme-toggle aria-label="Switch between light and dark mode">Appearance</button>
+            </div>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <div class="site-header-search"><form class="ds-form" role="search" data-deft-search data-tools="4" data-guides="4" action="/tools">
+      <div class="ds-box"><span aria-hidden="true">⌕</span><input class="ds-input" type="search" name="q" autocomplete="off" placeholder="Search" role="combobox" aria-autocomplete="list" aria-label="Search tools and guides" aria-expanded="false" aria-controls="ds-panel" aria-keyshortcuts="Meta+K Control+K"><span class="ds-kbd" aria-hidden="true">⌘K</span></div>
+      <div class="ds-panel" id="ds-panel" role="region" aria-label="Search results" hidden></div>
+    </form>
+    <script src="/search/deft-search.js" defer></script></div>
+  </header>
+  <script>
+  (function(){
+    // Keep --site-header-h (public/site-header.css scroll-padding-top) equal
+    // to the pinned header's height, so jumps land below it, not under it.
+    var h=document.querySelector('.site-header'); if(!h) return;
+    function set(){ document.documentElement.style.setProperty('--site-header-h', h.getBoundingClientRect().height+'px'); }
+    set();
+    if(window.ResizeObserver) new ResizeObserver(set).observe(h); else window.addEventListener('resize', set);
+  })();
+  </script>
+
+
+
+  <main>
+    <div class="container">
+
+      <!-- eyebrow: category name, linked to its hub (see note above renderGuide) -->
+      <div class="eyebrow">
+        <a class="tag" href="/guides/home-daily-life">Home &amp; Daily Life</a>
+        <div class="eyebrow-rule"></div>
+      </div>
+
+      <h1>Tenant Rights Handbooks by State <em>(Official Guides and Who to Call, 2026)</em></h1>
+
+      <p class="deck">The table links to a free tenant rights guide for every state, DC and Puerto Rico. In 36 places a government agency publishes it. In the other 16, the link goes to a legal aid or housing nonprofit. We opened every link on December 8, 2026.</p>
+      <ol class="answer-list">
+        <li>Find your state in the table and open its guide. All of them are free.</li>
+        <li>Check the edition date. A few guides are years old, and the law may have changed since.</li>
+        <li>Call the number listed if the guide doesn&#39;t cover your situation.</li>
+        <li>For deposit limits and deadlines, use our separate state-by-state table.</li>
+      </ol>
+      <table class="answer-table">
+        <caption>Current as of December 8, 2026</caption>
+        <thead><tr><th scope="col">State</th><th scope="col">Guide and publisher</th><th scope="col">Who to call</th></tr></thead>
+        <tbody>
+          <tr><td>Alabama</td><td><a href="https://legalservicesalabama.org/updated-2024-alabama-tenants-handbook/" target="_blank" rel="noopener">Alabama Tenants&#39; Handbook</a> (2024), Legal Services Alabama (nonprofit)</td><td>866-456-4995</td></tr>
+          <tr><td>Alaska</td><td><a href="https://law.alaska.gov/pdf/consumer/LandlordTenant_web.pdf" target="_blank" rel="noopener">The Alaska Landlord and Tenant Act</a> (2024), Department of Law</td><td>888-478-2572 (Alaska Legal Services)</td></tr>
+          <tr><td>Arizona</td><td><a href="https://housing.az.gov/general-public/arizona-residential-landlord-and-tenant-act" target="_blank" rel="noopener">Residential Landlord and Tenant Act</a> (May 2023, the law&#39;s text), Department of Housing</td><td>866-637-5341 (legal aid)</td></tr>
+          <tr><td>Arkansas</td><td><a href="https://arkansasag.gov/divisions/public-protection/homes/landlord-and-tenant-rights/" target="_blank" rel="noopener">Landlord and Tenant Rights</a>, Attorney General</td><td>800-482-8982</td></tr>
+          <tr><td>California</td><td><a href="https://www.dre.ca.gov/publications/ResourceGuidebook/" target="_blank" rel="noopener">Tenant and landlord guidebook</a> (2026), Department of Real Estate</td><td>877-373-4542</td></tr>
+          <tr><td>Colorado</td><td><a href="https://content.leg.colorado.gov/sites/default/files/renters_rights_-_colorado_law_summary.pdf" target="_blank" rel="noopener">Renters&#39; Rights: Colorado Law Summary</a> (November 2024), Legislative Council Staff</td><td>303-837-1313 (Colorado Legal Services)</td></tr>
+          <tr><td>Connecticut</td><td><a href="https://www.jud.ct.gov/Publications/hm031.pdf" target="_blank" rel="noopener">Rights and Responsibilities of Landlords and Tenants</a> (January 2026), Judicial Branch</td><td>800-453-3320 (Statewide Legal Services)</td></tr>
+          <tr><td>Delaware</td><td><a href="https://attorneygeneral.delaware.gov/fraud/cpu/landlord/" target="_blank" rel="noopener">Summary of the Landlord-Tenant Code</a> (October 2026), Department of Justice</td><td>800-220-5424</td></tr>
+          <tr><td>District of Columbia</td><td><a href="https://ota.dc.gov/publication/tenant-bill-rights" target="_blank" rel="noopener">Tenant Bill of Rights</a>, Office of the Tenant Advocate</td><td>202-719-6560</td></tr>
+          <tr><td>Florida</td><td><a href="https://www.fdacs.gov/Consumer-Resources/Landlord-Tenant-Law-in-Florida" target="_blank" rel="noopener">Landlord/Tenant Law in Florida</a>, Department of Agriculture and Consumer Services</td><td>800-435-7352</td></tr>
+          <tr><td>Georgia</td><td><a href="https://dca.georgia.gov/housing-choice-voucher/landlords/georgia-landlord-tenant-handbook" target="_blank" rel="noopener">Georgia Landlord-Tenant Handbook</a> (August 2024), Department of Community Affairs</td><td>833-457-7529 (Georgia Legal Services)</td></tr>
+          <tr><td>Hawaii</td><td><a href="https://cca.hawaii.gov/landlord-tenant-information-center/" target="_blank" rel="noopener">Landlord-Tenant Handbook</a> (November 2024), Landlord-Tenant Information Center</td><td>808-586-2634</td></tr>
+          <tr><td>Idaho</td><td><a href="https://www.ag.idaho.gov/content/uploads/2026/07/LandlordTenant.pdf" target="_blank" rel="noopener">Landlord and Tenant Manual</a> (July 2026), Attorney General</td><td>800-432-3545</td></tr>
+          <tr><td>Illinois</td><td><a href="https://illinoisattorneygeneral.gov/Page-Attachments/LandlordAndTenantRightsLaws.pdf" target="_blank" rel="noopener">Landlord and Tenant Rights and Laws</a> (October 2026), Attorney General</td><td>866-544-7151</td></tr>
+          <tr><td>Indiana</td><td><a href="https://indianalegalservices.org/wp-content/uploads/2026/03/Indiana-Tenants-Rights-Brochure-2026.pdf" target="_blank" rel="noopener">Indiana Tenants&#39; Rights</a> (2026), Indiana Legal Services (nonprofit)</td><td>844-243-8570</td></tr>
+          <tr><td>Iowa</td><td><a href="https://iowalegalaid.org/resource/landlord-and-tenant-law-questions-and-answers/" target="_blank" rel="noopener">Landlord and Tenant Law Questions and Answers</a> (October 2025), Iowa Legal Aid (nonprofit)</td><td>800-532-1275</td></tr>
+          <tr><td>Kansas</td><td><a href="https://www.kansaslegalservices.org/page/1934/tenant-issues-and-rights-kansas-renters" target="_blank" rel="noopener">Tenant Issues and Rights for Kansas Renters</a> (June 2026), Kansas Legal Services (nonprofit)</td><td>316-267-3975</td></tr>
+          <tr><td>Kentucky</td><td><a href="https://www.ag.ky.gov/Resources/Consumer-Resources/Consumers/home/Pages/rental-housing.aspx" target="_blank" rel="noopener">Rental Housing</a>, Attorney General</td><td>502-696-5300</td></tr>
+          <tr><td>Louisiana</td><td><a href="https://aglizmurrill.com/Files/Shared/Documents/MovingInOut.pdf" target="_blank" rel="noopener">Moving In, Moving Out</a>, Attorney General</td><td>800-351-4889</td></tr>
+          <tr><td>Maine</td><td><a href="https://www.maine.gov/ag/consumer-protection/consumer-help-topics/housing/tenant-rights" target="_blank" rel="noopener">Tenant Rights</a> (April 2026), Attorney General</td><td>207-626-8800</td></tr>
+          <tr><td>Maryland</td><td><a href="https://dhcd.maryland.gov/housing/renter-landlord-resources/tenants-bill-rights" target="_blank" rel="noopener">Tenants&#39; Bill of Rights</a> (October 2026), Department of Housing and Community Development</td><td>800-756-0119</td></tr>
+          <tr><td>Massachusetts</td><td><a href="https://www.mass.gov/guides/the-attorney-generals-guide-to-landlord-and-tenant-rights" target="_blank" rel="noopener">Guide to Landlord and Tenant Rights</a> (2025), Attorney General</td><td>617-727-8400</td></tr>
+          <tr><td>Michigan</td><td><a href="https://www.legislature.mi.gov/Publications/tenantlandlord.pdf" target="_blank" rel="noopener">A Practical Guide for Tenants and Landlords</a> (March 2026), Michigan Legislature</td><td>877-765-8388 (Attorney General)</td></tr>
+          <tr><td>Minnesota</td><td><a href="https://www.ag.state.mn.us/Consumer/handbooks/lt/" target="_blank" rel="noopener">Landlords and Tenants: Rights and Responsibilities</a> (July 2025), Attorney General</td><td>800-657-3787</td></tr>
+          <tr><td>Mississippi</td><td><a href="https://www.mslegalservices.org/resource/landlord-tenant-law-in-mississippi" target="_blank" rel="noopener">Landlord-Tenant Law in Mississippi</a>, Mississippi legal aid programs (nonprofit)</td><td>800-898-8731 (north), 800-519-2915 (south)</td></tr>
+          <tr><td>Missouri</td><td><a href="https://ago.mo.gov/wp-content/uploads/Landlord-Tenant-Law-CH.pdf" target="_blank" rel="noopener">Missouri&#39;s Landlord-Tenant Law</a> (September 2025), Attorney General</td><td>800-392-8222</td></tr>
+          <tr><td>Montana</td><td><a href="https://courts.mt.gov/Forms/landlord" target="_blank" rel="noopener">Montana Tenants&#39; Rights and Duties (on this page)</a>, Montana courts</td><td>800-666-6899 (Montana Legal Services)</td></tr>
+          <tr><td>Nebraska</td><td><a href="https://legalaidofnebraska.org/file_download/2595770f-9acb-4623-b5e2-c3b98d5fb01a" target="_blank" rel="noopener">Landlord Tenant Handbook</a>, Legal Aid of Nebraska (nonprofit)</td><td>877-250-2016</td></tr>
+          <tr><td>Nevada</td><td><a href="https://ag.nv.gov/uploadedFiles/agnvgov/Content/Complaints/Tenant&#39;s%20Rights%20Resources%20-%20Updated%209-19-2024.pdf" target="_blank" rel="noopener">Tenant&#39;s Rights Resources</a> (September 2024, a list of who to call), Attorney General</td><td>702-383-6095 (Las Vegas), 775-284-3491 (Reno)</td></tr>
+          <tr><td>New Hampshire</td><td><a href="https://www.603legalaid.org/self-help-articles/housing/tenants/tenants-rights-overview/" target="_blank" rel="noopener">Tenant&#39;s Rights Overview</a>, 603 Legal Aid (nonprofit)</td><td>603-224-3333</td></tr>
+          <tr><td>New Jersey</td><td><a href="https://www.nj.gov/dca/codes/publications/pdf_lti/t_i_r.pdf" target="_blank" rel="noopener">Truth in Renting</a>, Department of Community Affairs</td><td>888-576-5529 (Legal Services of NJ)</td></tr>
+          <tr><td>New Mexico</td><td><a href="https://housingnm.org/individuals-and-families/find-housing/tools-resources/renters-guide" target="_blank" rel="noopener">Renter&#39;s Guide</a> (September 2025), New Mexico Legal Aid (nonprofit)</td><td>833-545-4357</td></tr>
+          <tr><td>New York</td><td><a href="https://ag.ny.gov/publications/residential-tenants-rights-guide" target="_blank" rel="noopener">Residential Tenants&#39; Rights Guide</a>, Attorney General</td><td>800-771-7755</td></tr>
+          <tr><td>North Carolina</td><td><a href="https://ncdoj.gov/protecting-consumers/home-repair-and-products/renting-a-home/" target="_blank" rel="noopener">Renting a Home, with landlord-tenant booklet</a> (booklet from June 2018), Department of Justice</td><td>877-566-7226</td></tr>
+          <tr><td>North Dakota</td><td><a href="https://attorneygeneral.nd.gov/consumer-resources/tenant-rights/" target="_blank" rel="noopener">Tenant Rights</a>, Attorney General</td><td>800-472-2600</td></tr>
+          <tr><td>Ohio</td><td><a href="https://www.ohiolegalhelp.org/topic/ohio-landlord-tenant-law" target="_blank" rel="noopener">Ohio Landlord Tenant Law</a>, Ohio Legal Help (nonprofit)</td><td>Local legal aid listed on the site</td></tr>
+          <tr><td>Oklahoma</td><td><a href="https://oklahoma.gov/content/dam/ok/en/orec/documents/contracts-and-forms-page/2026-contract-forms/Landlord%20and%20Tenant%20Act.pdf" target="_blank" rel="noopener">Landlord and Tenant Act</a> (2026), Real Estate Commission</td><td>888-534-5243 (Legal Aid Services)</td></tr>
+          <tr><td>Oregon</td><td><a href="https://oregonlawhelp.org/media/168" target="_blank" rel="noopener">Landlord-Tenant Law in Oregon</a> (March 2023), Legal Aid Services of Oregon and Oregon Law Center (nonprofit)</td><td>Local offices listed in the guide</td></tr>
+          <tr><td>Pennsylvania</td><td><a href="https://www.attorneygeneral.gov/wp-content/uploads/ConsumerTenant-Landlord-Guide.pdf" target="_blank" rel="noopener">Consumer Guide to Tenant and Landlord Rights</a> (June 2022), Attorney General</td><td>800-441-2555</td></tr>
+          <tr><td>Puerto Rico</td><td><a href="https://ayudalegalpr.org/files/CE6D35A7-B0DD-E05A-5001-17185067F894/attachments/0504A3F4-7715-48DC-96FF-482632CF899C/caja-de-herramientas-para-los-alquileres-dignos_compressed.pdf" target="_blank" rel="noopener">Herramientas para la defensa de alquileres dignos (in Spanish)</a> (May 2023), Ayuda Legal Puerto Rico (nonprofit)</td><td>787-957-3106</td></tr>
+          <tr><td>Rhode Island</td><td><a href="https://housing.ri.gov/data-reports/landlord-tenant-handbook" target="_blank" rel="noopener">Landlord Tenant Handbook</a> (2024), Executive Office of Housing</td><td>800-662-5034 (Rhode Island Legal Services)</td></tr>
+          <tr><td>South Carolina</td><td><a href="https://www.scjustice.org/brochure/landlord-tenant-law-south-carolina/" target="_blank" rel="noopener">Landlord and Tenant Law in South Carolina</a> (October 2012), SC Appleseed (nonprofit)</td><td>888-346-5592 (SC Legal Services)</td></tr>
+          <tr><td>South Dakota</td><td><a href="https://consumer.sd.gov/docs/LLTenGuide_2015-5.5x8.5_online2.pdf" target="_blank" rel="noopener">Landlord Tenant Rights and Responsibilities</a> (2015), Attorney General</td><td>800-300-1986</td></tr>
+          <tr><td>Tennessee</td><td><a href="https://www.help4tn.org/topics/370/renters-homeowners" target="_blank" rel="noopener">Your Rights and Duties as a Renter (two booklets, by county)</a>, Help4TN and Legal Aid Society (nonprofit)</td><td>844-435-7486 (age 60 and over)</td></tr>
+          <tr><td>Texas</td><td><a href="https://www.texasattorneygeneral.gov/consumer-protection/home-real-estate-and-travel/renters-rights" target="_blank" rel="noopener">Renter&#39;s Rights</a>, Attorney General</td><td>800-621-0508</td></tr>
+          <tr><td>Utah</td><td><a href="https://www.utahhousing.org/tenant-toolkit" target="_blank" rel="noopener">Tenant Toolkit</a>, Utah Housing Coalition (nonprofit)</td><td>801-363-1347 (Disability Law Center, fair housing)</td></tr>
+          <tr><td>Vermont</td><td><a href="https://www.cvoeo.org/client_media/files/HAP/Definitive_Guide_To_Renting_In_Vermont-2023-web.pdf" target="_blank" rel="noopener">The Definitive Guide to Renting in Vermont</a> (September 2023), CVOEO and partners (nonprofit)</td><td>800-889-2047 (Vermont Legal Aid)</td></tr>
+          <tr><td>Virginia</td><td><a href="https://www.dhcd.virginia.gov/landlord-tenant-resources" target="_blank" rel="noopener">Statement of Tenant Rights and Responsibilities</a> (July 2026), Department of Housing and Community Development</td><td>866-534-5243 (legal aid)</td></tr>
+          <tr><td>Washington</td><td><a href="https://www.atg.wa.gov/residential-landlord-tenant-resources" target="_blank" rel="noopener">Residential Landlord-Tenant Resources</a>, Attorney General</td><td>800-551-4636</td></tr>
+          <tr><td>West Virginia</td><td><a href="https://legalaidwv.org/renters-rights-west-virginia/" target="_blank" rel="noopener">Renters Rights West Virginia</a>, Legal Aid of West Virginia (nonprofit)</td><td>866-255-4370</td></tr>
+          <tr><td>Wisconsin</td><td><a href="https://datcp.wi.gov/Pages/Publications/LandlordTenantGuide.aspx" target="_blank" rel="noopener">Landlord Tenant Guide</a>, Department of Agriculture, Trade and Consumer Protection</td><td>800-422-7128</td></tr>
+          <tr><td>Wyoming</td><td><a href="https://www.wyocourts.gov/app/uploads/2025/04/Renters-Rights-Handout.pdf" target="_blank" rel="noopener">Renter&#39;s Rights and Duties</a> (August 2015), Wyoming courts</td><td>877-432-9955 (Legal Aid of Wyoming)</td></tr>
+        </tbody>
+      </table>
+
+      <p class="meta-line">Updated December 8, 2026 · By the DeftBrain team</p>
+
+      <p class="lede">Many websites still link to HUD&#39;s old tenant rights pages. When we checked on December 8, 2026, HUD&#39;s national tenant rights address forwarded to a general list of states, and the old Utah tenant rights page was gone. The guides in the table come from the states themselves, or from legal aid and housing groups where we did not find a current state guide.</p>
+      <p class="lede">Cities and counties can add their own rules, and a guide can lag behind the law. This is general information, not legal advice.</p>
+
+      <div class="section-rule"><span>How to do it</span></div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h2>What does a tenant rights handbook cover?</h2>
+          <p>Most explain the lease, security deposits, repairs, the landlord&#39;s right to enter, notice to move out, and eviction. Many also list legal aid offices and courts.</p>
+<p>The guides vary a lot. Michigan and Hawaii publish full handbooks. Arizona and Oklahoma publish the text of the law. Nevada&#39;s is a short list of offices to call.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h2>Which states don&#39;t have an official renter handbook?</h2>
+          <p>We did not find a current state-published guide for Alabama, Indiana, Iowa, Kansas, Mississippi, Nebraska, New Hampshire, New Mexico, Ohio, Oregon, Puerto Rico, South Carolina, Tennessee, Utah, Vermont or West Virginia, so the table links to a nonprofit guide for each. A state agency may still answer questions there.</p>
+<p>New Mexico&#39;s guide is written by New Mexico Legal Aid and offered on the state housing agency&#39;s website. Vermont&#39;s is linked from the state&#39;s own page for renters and landlords.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h2>How do you know if a guide is out of date?</h2>
+          <p>Look for a revision date on the cover or the last page. The oldest in the table are South Carolina (2012), South Dakota (2015), Wyoming (2015) and North Carolina (2018). Use those for the basics, then confirm any number or deadline before you act on it.</p>
+<p>Deposit rules are among the ones that change. South Dakota&#39;s return deadline went from 14 to 21 days in July 2026, long after its guide was printed. Our <a href="/guides/home/security-deposit-laws-by-state">security deposit laws by state</a> table has the current limits and deadlines.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h2>Who can you call about a problem with your landlord?</h2>
+          <p>A state consumer office can explain the rules and may take a complaint, but it usually can&#39;t act as your lawyer. Legal aid can give legal advice if you qualify, which usually depends on income.</p>
+<p>If you have court papers, call legal aid the same day. Eviction deadlines can be only a few days. For housing discrimination, HUD&#39;s line is 800-669-9777.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h2>How do you use the handbook in a dispute?</h2>
+          <p>Find the section on your problem and note the law it cites. Put your request to the landlord in writing, name the law, give a date for a reply, and keep a copy. Save photos and messages as you go.</p>
+<p>For a deposit, the record you make at move-in matters most. <a href="/RentersDepositSaver">Renter&#39;s Deposit Saver</a> walks you through it room by room and writes the cover letter to your landlord.</p>
+        </div>
+      </div>
+
+      <div class="guide-sources">
+        <p class="guide-sources-label">Sources</p>
+        <ul>
+          <li><a href="https://www.hud.gov/states" rel="noopener" target="_blank">HUD: State Information</a></li>
+          <li><a href="https://accd.vermont.gov/housing/resources-rules/renters-landlords/education-materials" rel="noopener" target="_blank">Vermont: Landlord Tenant Education Materials</a></li>
+          <li><a href="https://mylrc.sdlegislature.gov/api/Documents/SessionLaw/300761.pdf?Year=2026" rel="noopener" target="_blank">South Dakota Session Laws 2026, ch. 179 (SDCL § 43-32-24)</a></li>
+        </ul>
+      </div>
+
+      <div class="cta-block" data-glyph="🏦">
+        <div class="cta-eyebrow">Try it now — free</div>
+        <p class="cta-headline">Put your state&#39;s deposit rules to work on move-in day</p>
+        <p>Renter&#39;s Deposit Saver walks you through your apartment room by room, generates a formal condition report and photo shot list, and writes the cover letter to your landlord with your state&#39;s deposit rights cited.</p>
+        <div class="cta-features">
+          <span class="cta-feature">Room-by-room walkthrough guidance</span>
+          <span class="cta-feature">Photo shot list</span>
+          <span class="cta-feature">Formal condition report</span>
+          <span class="cta-feature">Landlord cover letter</span>
+          <span class="cta-feature">State-specific deposit rights</span>
+        </div>
+        <a href="/RentersDepositSaver" class="cta-btn">
+          Open Renter&#39;s Deposit Saver →
+        </a>
+        <span class="cta-subtext">No account required to get started.</span>
+      </div>
+
+      <!-- Cite / link block.
+           Guides are the linkable asset — nobody links a form, people link an
+           explainer they found useful — and the audience that would link is the
+           audience that owns a site. Built on all 552 guides, not just the 112
+           indexable ones, so the other 440 are ready the day indexing widens.
+           Vanilla JS: guides are static HTML, no React on this page. -->
+      <div class="cite-box">
+        <p class="cite-title">Found this useful? Link to it.</p>
+        <p class="cite-url" id="cite-url">https://deftbrain.com/guides/home/tenant-rights-handbooks-by-state</p>
+        <div class="cite-actions">
+          <button type="button" class="cite-btn" data-copy="url">Copy link</button>
+          <button type="button" class="cite-btn" data-copy="html">Copy HTML</button>
+          <button type="button" class="cite-btn" data-copy="cite">Copy citation</button>
+        </div>
+        <p class="cite-note">Free to read, no account, no paywall — link away.</p>
+      </div>
+      <script>
+        (function () {
+          var URL_ = "https://deftbrain.com/guides/home/tenant-rights-handbooks-by-state";
+          var TITLE = "Tenant Rights Handbooks by State: Official Guides and Who to Call (2026)";
+          var MOD = "December 8, 2026";
+          var payload = {
+            url: URL_,
+            html: '<a href="' + URL_ + '">' + TITLE + '</a>',
+            cite: TITLE + '. DeftBrain. Updated ' + MOD + '. ' + URL_
+          };
+          document.querySelectorAll('.cite-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var text = payload[b.getAttribute('data-copy')];
+              var done = function () {
+                var was = b.textContent; b.textContent = 'Copied'; b.classList.add('is-copied');
+                setTimeout(function () { b.textContent = was; b.classList.remove('is-copied'); }, 1600);
+              };
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function () {});
+              } else {
+                // Older Safari / non-secure contexts have no async clipboard.
+                var ta = document.createElement('textarea');
+                ta.value = text; ta.setAttribute('readonly', '');
+                ta.style.position = 'absolute'; ta.style.left = '-9999px';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) {}
+                document.body.removeChild(ta);
+              }
+            });
+          });
+        })();
+      </script>
+
+      <!-- Guide analytics beacon.
+           Guides are STATIC HTML — src/utils/analytics.js only runs inside the
+           React app, and there is no /guides route there, so until now 552
+           pages emitted nothing at all. Two consequences: guide readership was
+           entirely invisible, and sawGuide could never be set, which made
+           "Guide → tool crossover" a stat that could only ever report 0.
+           Mirrors analytics.js exactly — same endpoint, same payload shape,
+           same operator opt-out, same privacy posture (no cookies, no
+           identifier ever leaves the browser; the client reports only a
+           boolean and a coarse recency bucket). -->
+      <script>
+        (function () {
+          try {
+            if (localStorage.getItem('db-operator') === '1') return;
+          } catch (e) { /* storage blocked — still send, just without context */ }
+          // Scripted browsers: twin of isAutomated() in src/utils/analytics.js.
+          try {
+            if (navigator.webdriver === true
+              || (Array.isArray(navigator.languages) && navigator.languages.length === 0)
+              || !window.screen || screen.width === 0 || screen.height === 0) return;
+          } catch (e) {}
+          var now = Date.now(), first = null, returning = false, bucket = 'new';
+          var newSession = false, ref, lang;
+          try {
+            first = parseInt(localStorage.getItem('db-first-seen'), 10) || null;
+            returning = !!first;
+            if (!first) localStorage.setItem('db-first-seen', String(now));
+            var days = first ? Math.floor((now - first) / 86400000) : 0;
+            bucket = !returning ? 'new' : days <= 7 ? '1-7d' : days <= 30 ? '8-30d' : '30d+';
+            if (!sessionStorage.getItem('db-sess')) {
+              sessionStorage.setItem('db-sess', '1');
+              if (returning) sessionStorage.setItem('db-returning', '1');
+              newSession = true;
+            }
+            if (newSession) {
+              sessionStorage.setItem('db-landing', location.pathname);
+              var q = new URLSearchParams(location.search);
+              ref = q.get('utm_source') || q.get('ref') || undefined;
+              if (!ref && document.referrer && document.referrer.indexOf(location.hostname) === -1) {
+                ref = new URL(document.referrer).hostname;
+              }
+              if (ref) sessionStorage.setItem('db-ref', ref);
+            } else {
+              ref = sessionStorage.getItem('db-ref') || undefined;
+            }
+            // This is the flag the crossover stat needs: set here so a tool run
+            // later in the same session can report that a guide came first.
+            sessionStorage.setItem('db-saw-guide', '1');
+            lang = (navigator.language || '').slice(0, 5) || undefined;
+          } catch (e) { /* private mode — send what we have */ }
+          // Previous DeftBrain page, from the same-origin referrer (path only).
+          // Twin of fromPath() in src/utils/analytics.js.
+          var from;
+          try {
+            if (document.referrer) {
+              var ru = new URL(document.referrer);
+              if (ru.hostname === location.hostname && ru.pathname !== location.pathname) from = ru.pathname.slice(0, 160);
+            }
+          } catch (e) {}
+          function sendMetric(payload) {
+            var body = JSON.stringify(payload);
+            try {
+              if (navigator.sendBeacon && navigator.sendBeacon('/api/events', new Blob([body], { type: 'application/json' }))) return;
+              fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+            } catch (e) { /* analytics must never interrupt navigation */ }
+          }
+          var guidePath = "/guides/home/tenant-rights-handbooks-by-state";
+          var revisited = (function recordPageRevisit(path) {
+  try {
+    const tabKey = 'db-revisit:' + path;
+    const recorded = sessionStorage.getItem(tabKey);
+    if (recorded !== null) return undefined;
+
+    const key = 'db-page-history';
+    const history = JSON.parse(localStorage.getItem(key) || '[]');
+    const previous = history.includes(path);
+    localStorage.setItem(key, JSON.stringify(history.filter(entry => entry !== path).slice(-199).concat(path)));
+    sessionStorage.setItem(tabKey, previous ? '1' : '0');
+    return previous || undefined;
+  } catch (_) {
+    return undefined;
+  }
+})(guidePath);
+          var toolLink = document.querySelector('.cta-block .cta-btn');
+          if (toolLink) {
+            var destination = new URL(toolLink.href, location.origin);
+            destination.searchParams.set('from_guide', "/guides/home/tenant-rights-handbooks-by-state");
+            toolLink.href = destination.href;
+            var trackToolClick = function () {
+              var revisitClick;
+              try {
+                var clickKey = 'db-revisit-click:' + guidePath;
+                if (sessionStorage.getItem('db-revisit:' + guidePath) === '1' && !sessionStorage.getItem(clickKey)) {
+                  sessionStorage.setItem(clickKey, '1');
+                  revisitClick = true;
+                }
+              } catch (e) {}
+              sendMetric({
+                event: 'guide_tool_click',
+                path: "/guides/home/tenant-rights-handbooks-by-state",
+                props: { tool: "RentersDepositSaver", revisited: revisitClick }
+              });
+            };
+            toolLink.addEventListener('click', trackToolClick);
+            toolLink.addEventListener('auxclick', function (e) {
+              if (e.button === 1) trackToolClick();
+            });
+          }
+          var human;
+          try { human = sessionStorage.getItem('db-int') === '1' || undefined; } catch (e) {}
+          sendMetric({
+            event: 'page_view',
+            path: location.pathname,
+            landing: newSession ? location.pathname : undefined,
+            ts: now,
+            sawGuide: true,
+            ref: ref,
+            props: { returning: returning, bucket: bucket, newSession: newSession, ref: ref, lang: lang, from: from, guideTool: "RentersDepositSaver", revisited: revisited, human: human }
+          });
+          // A person: first gesture, or 15s of the page being visible (twin of
+          // armInteractSignal in src/utils/analytics.js).
+          var gestures = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+          var visibleMs = 0, since = document.visibilityState === 'visible' ? Date.now() : 0, stayTimer;
+          function markHuman(how) {
+            gestures.forEach(function (type) { window.removeEventListener(type, trackInteraction); });
+            document.removeEventListener('visibilitychange', onVisibility);
+            clearTimeout(stayTimer);
+            try {
+              if (sessionStorage.getItem('db-int')) return;
+              var landing = sessionStorage.getItem('db-landing');
+              var sessReturning = sessionStorage.getItem('db-returning') === '1';
+              sessionStorage.setItem('db-int', '1');
+              sendMetric({ event: 'interact', path: location.pathname, ref: ref, landing: landing,
+                props: { how: how, returning: sessReturning, bucket: sessReturning ? bucket : 'new' } });
+            } catch (e) {}
+          }
+          function trackInteraction(event) {
+            if (!event.isTrusted) return;
+            markHuman('gesture');
+          }
+          function scheduleStay() {
+            clearTimeout(stayTimer);
+            stayTimer = setTimeout(function () { markHuman('stay'); }, Math.max(0, 15000 - visibleMs));
+          }
+          function onVisibility() {
+            if (document.visibilityState === 'visible') { since = Date.now(); scheduleStay(); }
+            else { if (since) visibleMs += Date.now() - since; since = 0; clearTimeout(stayTimer); }
+          }
+          try { if (sessionStorage.getItem('db-int')) return; } catch (e) {}
+          gestures.forEach(function (type) { window.addEventListener(type, trackInteraction, { passive: true }); });
+          document.addEventListener('visibilitychange', onVisibility);
+          if (since) scheduleStay();
+        })();
+      </script>
+
+      <div class="section-rule"><span>Related situations</span></div>
+      <div class="related-grid">
+        <a href="/guides/home/security-deposit-laws-by-state" class="related-card">
+          <div class="rel-cat">Home &amp; Daily Life</div>
+          <div class="rel-title">Security deposit laws by state</div>
+        </a>
+        <a href="/guides/home/can-a-landlord-charge-for-changing-the-locks" class="related-card">
+          <div class="rel-cat">Home &amp; Daily Life</div>
+          <div class="rel-title">Can a landlord charge for changing the locks</div>
+        </a>
+        <a href="/guides/home/can-a-landlord-keep-your-deposit-if-one-tenant-moves-out" class="related-card">
+          <div class="rel-cat">Home &amp; Daily Life</div>
+          <div class="rel-title">Can a landlord keep your deposit if one tenant moves out</div>
+        </a>
+        <a href="/guides/home/how-to-handle-pre-existing-damage-in-a-rental" class="related-card">
+          <div class="rel-cat">Home &amp; Daily Life</div>
+          <div class="rel-title">How to handle pre-existing damage in a rental without inheriting someone else&#39;s charges</div>
+        </a>
+        <a href="/guides/home/what-to-do-when-you-and-your-roommate-arent-speaking" class="related-card">
+          <div class="rel-cat">Home &amp; Daily Life</div>
+          <div class="rel-title">roommate cold war</div>
+        </a>
+      </div>
+      <!-- Up-link to the topic's pillar: the tool category page (owner, 2026-11-20). -->
+      <p class="related-pillar"><a href="/tools/home-daily-life">All Home &amp; Daily Life tools and guides &rarr;</a></p>
+
+
+    </div>
+  </main>
+
+<section class="site-end" aria-label="Ideas and newsletter">
+    <div class="site-end-inner">
+      <div class="site-end-part">
+        <p class="site-end-kicker">&#128161; Missing something?</p>
+        <p class="site-end-text"><strong>Didn&rsquo;t find what you need?</strong> Suggest a tool. We read every suggestion, and the best become new tools.</p>
+        <form class="site-end-form" id="db-idea-form">
+          <label class="sr-only-se" for="db-idea-input">What are you trying to deal with?</label>
+          <input id="db-idea-input" type="text" required maxlength="1000" placeholder="What are you trying to deal with?">
+          <button id="db-idea-btn" type="submit">Send</button>
+        </form>
+        <p class="site-end-msg" id="db-idea-msg" role="status"></p>
+      </div>
+      <div class="site-end-part">
+        <p class="site-end-kicker">&#128238; Newsletter</p>
+        <p class="site-end-text"><strong>One useful tool a month</strong> &mdash; the one worth knowing about before life demands it.</p>
+        <form class="site-end-form" id="db-cap-form">
+          <label class="sr-only-se" for="db-cap-email">Email address</label>
+          <input id="db-cap-email" type="email" required placeholder="you@anywhere.com" autocomplete="email">
+          <button id="db-cap-btn" type="submit">Subscribe</button>
+        </form>
+        <p class="site-end-msg" id="db-cap-msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    function wire(formId, btnId, msgId, label, send, done, resetAfter){
+      var f=document.getElementById(formId); if(!f) return;
+      f.addEventListener('submit', function(e){
+        e.preventDefault();
+        var btn=document.getElementById(btnId), msg=document.getElementById(msgId);
+        btn.disabled=true; btn.textContent='Sending\u2026';
+        send().then(function(x){
+          if(x.ok){
+            f.style.display='none'; msg.textContent=done(x.d);
+            if(resetAfter) setTimeout(function(){ f.reset(); f.style.display=''; msg.textContent=''; btn.disabled=false; btn.textContent=label; }, resetAfter);
+          }
+          else { msg.textContent=(x.d&&x.d.error)||'Something went wrong \u2014 try again.'; btn.disabled=false; btn.textContent=label; }
+        }).catch(function(){ msg.textContent='Something went wrong \u2014 try again.'; btn.disabled=false; btn.textContent=label; });
+      });
+    }
+    function post(url, body){
+      return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+        .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok&&(d.ok!==false),d:d};});});
+    }
+    wire('db-idea-form','db-idea-btn','db-idea-msg','Send',
+      function(){ return post('/api/idea',{problem:document.getElementById('db-idea-input').value.trim(),source:'site-end',path:location.pathname}); },
+      function(){ return '\uD83D\uDE4F Got it \u2014 thank you.'; }, 6000);
+    wire('db-cap-form','db-cap-btn','db-cap-msg','Subscribe',
+      function(){ return post('/api/subscribe',{email:document.getElementById('db-cap-email').value,source:location.pathname}); },
+      function(d){ return d&&d.already ? 'You\u2019re already on the list. Bruce admires the enthusiasm.' : 'Check your inbox \u2014 confirm the email and you\u2019re in.'; });
+  })();
+  </script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a href="/" class="site-footer-brand" aria-label="DeftBrain — home">
+        <img src="/pBrain-r.png" alt="" height="64">
+        <span class="site-footer-word">Deft<span>Brain</span></span>
+      </a>
+      <div class="site-footer-end">
+        <nav class="site-footer-nav" aria-label="Footer"><a href="/tools">All Tools</a><a href="/all-tools">One-Page Tool List</a><a href="/ToolFinder">Find a Tool</a><a href="/guides">Guides</a><a href="/organizations">Organizations</a><a href="/partners/sign-in">Organization Sign-in</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.pinterest.com/DeftBrainHQ/" target="_blank" rel="me noopener noreferrer">Pinterest</a><a href="/about#link-to-deftbrain">Link to DeftBrain</a><a href="/contact">Contact</a></nav>
+        <span class="site-footer-dot" aria-hidden="true">·</span>
+        <span>© 2026 DeftBrain · deftbrain.com</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

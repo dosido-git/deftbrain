@@ -394,7 +394,7 @@ module.exports = {
   },
   "ledes": [
     "The table above gives each state's limit on the deposit, the deadline for returning it, and whether the landlord owes interest, with the law it comes from. Figures were checked against state statutes and official sources and are current as of November 14, 2026. Most deadlines start when the tenancy ends and you've moved out, and several only start once the landlord has your forwarding address in writing.",
-    "Cities and counties can add their own rules, and leases signed before a law changed may follow the old rule. Laws change, so check the statute for your state before you rely on a number. This is general information, not legal advice."
+    "Cities and counties can add their own rules, and leases signed before a law changed may follow the old rule. Laws change, so check the statute for your state before you rely on a number. For repairs, notice and eviction, see your state's [tenant rights handbook](/guides/home/tenant-rights-handbooks-by-state). This is general information, not legal advice."
   ],
   "steps": [
     {
@@ -471,6 +471,6 @@ module.exports = {
     "toolName": "Renter's Deposit Saver"
   },
   "published": "2026-11-14",
-  "modified": "2026-11-19",
+  "modified": "2026-12-08",
   "reviewed": true
 };

@@ -633,8 +633,13 @@ h1            { animation-delay: .10s; }
 .answer-table th, .answer-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .answer-table th { font-weight: 600; color: var(--ink); }
 .answer-table caption { caption-side: top; text-align: start; padding: 0 10px 8px; font-size: 13px; font-weight: 600; color: var(--ink2); }
-.step-body p a, .lede a { color: var(--deft-blue, #165b9a); text-decoration: underline; text-underline-offset: 2px; }
-:root[data-theme="dark"] .step-body p a, :root[data-theme="dark"] .lede a { color: #85afd6; }
+@media (max-width: 600px) {
+  /* Wide tables scroll inside themselves instead of widening the page. */
+  .answer-table { display: block; overflow-x: auto; font-size: 13px; }
+  .answer-table th, .answer-table td { padding: 8px 6px; }
+}
+.step-body p a, .lede a, .answer-table a { color: var(--deft-blue, #165b9a); text-decoration: underline; text-underline-offset: 2px; }
+:root[data-theme="dark"] .step-body p a, :root[data-theme="dark"] .lede a, :root[data-theme="dark"] .answer-table a { color: #85afd6; }
 
 /* Sources (2026-10-08, GEO pass) — quiet, after the steps, before the CTA. */
 .guide-sources { margin: 28px 0 8px; padding-top: 14px; border-top: 1px solid var(--rule, #e7e2d9); }
