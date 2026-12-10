@@ -103,7 +103,7 @@ function checkLink(url) {
   return linkCache.get(url);
 }
 
-const EMAIL_BAD = /admission|alumni|apply@|registrar|bursar|athletic|giving|foundation@|donat|advancement|orientation|earlyaccess|dualenroll|transcript|police|helpdesk|servicedesk|itsupport|noreply|no-reply|donotreply|do-not-reply|privacy|abuse|^jobs|careers|^hr@|recruit|payroll|foia|unsubscribe|example|sentry|wixpress|test@|user@|name@|email@|yourname|\.png|\.jpg|@2x|webinar|^security@|fraud@|dispute|claims@/i;
+const EMAIL_BAD = /admission|alumni|apply@|registrar|bursar|athletic|giving|foundation@|donat|advancement|orientation|earlyaccess|dualenroll|transcript|police|helpdesk|servicedesk|itsupport|noreply|no-reply|donotreply|do-not-reply|privacy|abuse|^jobs|careers|^hr@|recruit|payroll|foia|unsubscribe|example|sentry|wixpress|test@|user@|name@|email@|yourname|\.png|\.jpg|@2x|webinar|^security@|fraud@|phish@|phishing@|spam@|reportphishing|dispute|claims@/i;
 const EMAIL_ROLE = /^(counsel|wellness|health|webmaster|web@|marketing|communications|comms|info|contact|hello|help@|customer|service|library|news|media|press|outreach|general|ask|engage|digital)/i;
 const PERSON = /^[a-z]+([._-]?[a-z]+)?@/;
 function emailsIn(html) {

@@ -9,7 +9,7 @@ def reg(h):
     p = h.split('.')
     if len(p) > 2 and (p[-1] in ('gov', 'us') or (len(p[-1]) == 2 and SLD.match(p[-2]))): return '.'.join(p[-3:])
     return '.'.join(p[-2:])
-BAD=re.compile(r'admission|alumni|apply@|registrar|bursar|athletic|giving|foundation@|donat|advancement|orientation|earlyaccess|dualenroll|transcript|police|helpdesk|servicedesk|itsupport|noreply|no-reply|donotreply|privacy|abuse|^jobs|careers|^hr@|recruit|payroll|foia|unsubscribe|example|sentry|wixpress|test@|user@|name@|email@|yourname|webinar|^security@|fraud@|dispute|claims@|^dns|hostmaster|^tuser|^john|^jane',re.I)
+BAD=re.compile(r'admission|alumni|apply@|registrar|bursar|athletic|giving|foundation@|donat|advancement|orientation|earlyaccess|dualenroll|transcript|police|helpdesk|servicedesk|itsupport|noreply|no-reply|donotreply|privacy|abuse|^jobs|careers|^hr@|recruit|payroll|foia|unsubscribe|example|sentry|wixpress|test@|user@|name@|email@|yourname|webinar|^security@|fraud@|phish@|phishing@|spam@|reportphishing|dispute|claims@|^dns|hostmaster|^tuser|^john|^jane',re.I)
 ROLE=re.compile(r'^(counsel|wellness|health|webmaster|web@|marketing|communications|comms|info|contact|hello|help@|customer|service|library|news|media|press|outreach|general|ask|engage|digital|member)',re.I)
 VALID=re.compile(r"[a-z0-9._%+'-]+@([a-z0-9-]+\.)+[a-z]{2,}")
 deep={d['page']:d for d in json.load(open('deep-noemail.json'))}
