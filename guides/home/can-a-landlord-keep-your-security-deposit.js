@@ -35,11 +35,11 @@ module.exports = {
     },
     {
       "name": "How do you prove damage was there before you moved in?",
-      "body": "If you took photos and a move-in checklist when you moved in, your job is now archeology — pull them up and compare. Stains, scratches, holes, broken fixtures that existed on day one cannot become your responsibility on day 365. If you didn't document, you're working from memory, which is harder but not hopeless: ask the landlord for the previous tenant's move-out documentation or the unit's prior condition reports. Sometimes they don't have one. That's revealing."
+      "body": "If you took photos and a move-in checklist when you moved in, your job is now archeology — pull them up and compare. Stains, scratches, holes, broken fixtures that existed on day one cannot become your responsibility on day 365. If you didn't document, you're working from memory, which is harder but not hopeless: ask the landlord for the previous tenant's move-out documentation or the unit's prior condition reports. Sometimes they don't have one. That's revealing. If you're preparing for your next move, [Renter's Deposit Saver](/RentersDepositSaver) helps you make a room-by-room record of the unit's condition."
     },
     {
       "name": "How do you get your security deposit back from a landlord?",
-      "body": "Start with a written demand letter that lists the disputed charges, cites your state's deposit law, and sets a clear deadline. If that doesn't work, small claims court is designed for disputes like this, and limits and procedures vary by state. Some states add penalties for bad-faith withholding; California, for instance, allows damages of up to twice the deposit on top of the deposit itself. For small amounts you may decide it isn't worth the time, but a letter costs little to send."
+      "body": "Start with a written demand letter that lists the disputed charges, cites your state's deposit law, and sets a clear deadline. Look up the statute and return deadline in the [security deposit laws by state](/guides/home/security-deposit-laws-by-state) table. If that doesn't work, small claims court is designed for disputes like this, and limits and procedures vary by state. Some states add penalties for bad-faith withholding; California, for instance, allows damages of up to twice the deposit on top of the deposit itself. For small amounts you may decide it isn't worth the time, but a letter costs little to send."
     }
   ],
   "sources": [
@@ -71,6 +71,6 @@ module.exports = {
     "toolName": "Lease Trap Detector"
   },
   "published": "2026-04-27",
-  "modified": "2026-11-19",
+  "modified": "2026-12-10",
   "reviewed": true
 };

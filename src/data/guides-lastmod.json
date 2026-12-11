@@ -8,8 +8,8 @@
   "lastmod": "2026-11-18"
  },
  "conversations": {
-  "hash": "d455078f1d0712fca3f0f1512130757c1f2ad757",
-  "lastmod": "2026-11-18"
+  "hash": "04e980600887e679258f6634641cb1581e85f390",
+  "lastmod": "2026-12-11"
  },
  "cooking": {
   "hash": "a2bb45d130204cf132720cdbace72534a9a41c27",
@@ -36,8 +36,8 @@
   "lastmod": "2026-10-24"
  },
  "money": {
-  "hash": "4fc460a74d1a84004094245eceb545e1ea1e250e",
-  "lastmod": "2026-11-18"
+  "hash": "62585b6d0223f8b697d95f8dc86cb0d3ebede180",
+  "lastmod": "2026-12-11"
  },
  "pets": {
   "hash": "75e153c66f08d814011201706d098ac1e2b08055",
@@ -72,16 +72,16 @@
   "lastmod": "2026-10-24"
  },
  "_index": {
-  "hash": "be573a5d13f893d344e3ccabd5fa3c1a3faf4bea",
-  "lastmod": "2026-12-08"
+  "hash": "88c78a32d6b6d0a960fb52cada01cdab14c36a7f",
+  "lastmod": "2026-12-11"
  },
  "_by-tool": {
-  "hash": "55e107d17f3c13baa47dd9a9e9938b8da23c2a87",
-  "lastmod": "2026-12-08"
+  "hash": "53e7993f7573a9df7c03ccfa706bf9e64a88c5ff",
+  "lastmod": "2026-12-11"
  },
  "home-daily-life": {
-  "hash": "f1bd2866d2c6476db89a5b57160d02a103073168",
-  "lastmod": "2026-12-08"
+  "hash": "ee5c1c73acffd67de0661fa1a7d95d488c86418d",
+  "lastmod": "2026-12-11"
  },
  "travel-events": {
   "hash": "15f6f06704792e4be645a379914e713b2924113b",

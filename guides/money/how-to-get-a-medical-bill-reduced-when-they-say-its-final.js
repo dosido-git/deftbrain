@@ -35,7 +35,7 @@ module.exports = {
     },
     {
       "name": "Is a medical billing advocate worth it?",
-      "body": "Medical billing advocates are independent professionals who review and negotiate bills for patients, usually for an hourly fee, a flat fee or a percentage of the savings. For large or complicated bills, their knowledge of coding and hospital programs can pay for itself; for small bills, the fee may not be worth it. Ask how they charge before agreeing. Nonprofits such as the Patient Advocate Foundation offer free case management to people with certain serious or chronic illnesses."
+      "body": "Medical billing advocates are independent professionals who review and negotiate bills for patients, usually for an hourly fee, a flat fee or a percentage of the savings. For large or complicated bills, their knowledge of coding and hospital programs can pay for itself; for small bills, the fee may not be worth it. Ask how they charge before agreeing. Nonprofits such as the Patient Advocate Foundation offer free case management to people with certain serious or chronic illnesses. If you're preparing to call the billing office yourself, [Bill Rescue](/BillRescue) can help you organize questions about the charges and payment options."
     },
     {
       "name": "When should you consider bankruptcy for medical debt?",
@@ -70,6 +70,6 @@ module.exports = {
     "toolName": "Not So Fast!"
   },
   "published": "2026-04-27",
-  "modified": "2026-10-09",
+  "modified": "2026-12-10",
   "reviewed": true
 };
