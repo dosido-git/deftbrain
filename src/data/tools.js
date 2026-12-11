@@ -467,7 +467,7 @@ export const tools = [
 },
 {
   id: "ContractDecoder",
-  searchTitle: "Contract Review | Sign Knowing What You Agreed To",
+  searchTitle: "Free Contract Review in Plain English | No Sign-Up",
   // Preamble — the four questions a new visitor has, in order.
   // `give` states the input burden before the form; see ToolPageWrapper.
   primer: {
@@ -565,7 +565,7 @@ export const tools = [
 },
 {
   id: "ScamRadar",
-  searchTitle: "Is This a Scam | Protect Your Money and Peace of Mind",
+  searchTitle: "Free Scam Checker for Texts and Emails | No Sign-Up",
   modified: "2026-09-11",
   // Preamble — the four questions a new visitor has, in order.
   // `give` states the input burden before the form; see ToolPageWrapper.
@@ -7340,7 +7340,7 @@ tagline: "Take command of your available energy",
 {
   modified: "",
   id: "FakeReviewDetective",
-  searchTitle: "Fake Review Checker | Buy With Confidence",
+  searchTitle: "Free Fake Review Checker | Paste a Product's Reviews",
   // Preamble — the four questions a new visitor has, in order.
   // `give` states the input burden before the form; see ToolPageWrapper.
   primer: {
@@ -7862,7 +7862,7 @@ tagline: "Take command of your available energy",
 {
   modified: "",
   id: "LeaseTrapDetector",
-  searchTitle: "Lease Red Flags | Sign Without Nasty Surprises",
+  searchTitle: "Free Lease Checker | Find Unfair Clauses Before You Sign",
   // Preamble — the four questions a new visitor has, in order.
   // `give` states the input burden before the form; see ToolPageWrapper.
   primer: {
@@ -9782,7 +9782,7 @@ tagline: "Take command of your available energy",
 {
   modified: "",
   id: "RentersDepositSaver",
-  searchTitle: "Move In Checklist for Tenants | Get Your Full Deposit Back",
+  searchTitle: "Free Move-In Checklist | Protect Your Security Deposit",
   // Preamble — the four questions a new visitor has, in order.
   // `give` states the input burden before the form; see ToolPageWrapper.
   primer: {

@@ -1,7 +1,7 @@
 {
  "homepage": {
-  "hash": "ed424de0d9ed27431b6003ab326bbd541ab2f8ff",
-  "lastmod": "2026-12-08"
+  "hash": "bf6a8d63a384bc8d7fde4916309bc0956271e159",
+  "lastmod": "2026-12-11"
  },
  "static:about": {
   "hash": "33948682055367ad38077d0b71d0eb8c5bba6efb",
@@ -64,8 +64,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:FakeReviewDetective": {
-  "hash": "f67a86d8cc625738301b8f95722cd38c0793d7af",
-  "lastmod": "2026-11-18"
+  "hash": "fa3241895652b2039db74afb162468e93f936ec9",
+  "lastmod": "2026-12-11"
  },
  "tool:FinalWish": {
   "hash": "0cc1ca9bea2230df43d479328c259862a6db7d99",
@@ -84,8 +84,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:LeaseTrapDetector": {
-  "hash": "bec1c7bef169aa4081078c4d92aad7463d6bd381",
-  "lastmod": "2026-11-18"
+  "hash": "c8deeaadf6c24d6c90a82d7820534b601ea914ee",
+  "lastmod": "2026-12-11"
  },
  "tool:MarkupDetective": {
   "hash": "fc432564b0d94a8d7822d95c8c85f172d655a140",
@@ -116,8 +116,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:RentersDepositSaver": {
-  "hash": "c25679ce06900e0831393ba87db5c3fad9455e42",
-  "lastmod": "2026-11-18"
+  "hash": "5ee08280e5186ec977abc380db54e17d3bfc81ba",
+  "lastmod": "2026-12-11"
  },
  "tool:RoastMe": {
   "hash": "c78d83967d6b7aaee7c12b3d1f4c38d503dde5af",
@@ -252,12 +252,12 @@
   "lastmod": "2026-12-06"
  },
  "tool:ContractDecoder": {
-  "hash": "fc32afe09ed738cad0478183db8d247e3ce22396",
-  "lastmod": "2026-11-18"
+  "hash": "0af39acd59b90067e0bbf1f1112cd172ca0dadb4",
+  "lastmod": "2026-12-11"
  },
  "tool:ScamRadar": {
-  "hash": "6c60a4506d6f3bf05c928f255545e7d51ce70785",
-  "lastmod": "2026-11-18"
+  "hash": "16f520e7abd21a0e6acaa071f1e2ab831dae614a",
+  "lastmod": "2026-12-11"
  },
  "tool:MoneyDiplomat": {
   "hash": "8596a8aa2c1df09b999e3e888b0b6c8afaab1db2",

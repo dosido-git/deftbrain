@@ -5,7 +5,7 @@
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
   <url>
     <loc>https://deftbrain.com</loc>
-    <lastmod>2026-12-08</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -149,13 +149,13 @@
   </url>
   <url>
     <loc>https://deftbrain.com/ContractDecoder</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://deftbrain.com/ScamRadar</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -635,7 +635,7 @@
   </url>
   <url>
     <loc>https://deftbrain.com/FakeReviewDetective</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -671,7 +671,7 @@
   </url>
   <url>
     <loc>https://deftbrain.com/LeaseTrapDetector</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -797,7 +797,7 @@
   </url>
   <url>
     <loc>https://deftbrain.com/RentersDepositSaver</loc>
-    <lastmod>2026-11-18</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
