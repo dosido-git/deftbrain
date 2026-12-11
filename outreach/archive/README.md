@@ -8,9 +8,9 @@ the replacement.
 
 From the repo root, in your own terminal (it needs normal internet access):
 
-    node outreach/dead-link-finder.mjs
+    node outreach/archive/dead-link-finder.mjs
 
-It reads `outreach/prospects.txt` and writes to `outreach/results/`:
+It reads `outreach/archive/prospects.txt` and writes to `outreach/archive/results/`:
 
 - `prospects-YYYY-MM-DD.csv`: one row per page, sorted by relevant dead
   links: title, last-updated text, newest year on the page, outside-link
