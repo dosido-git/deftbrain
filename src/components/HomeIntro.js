@@ -260,7 +260,7 @@ export default function HomeIntro({ allTools = [], onBrowse }) {
       <div className="db-home-hero-copy">
         <h1 id="home-title">Interactive guidance for life’s awkward, confusing, and curious moments.</h1>
         <p className="db-home-description">Life doesn’t come with instructions.</p>
-        <p className="db-home-reassurance">{TOOL_COUNT_LABEL} free tools <span aria-hidden="true">·</span> No account needed <span aria-hidden="true">·</span> <a href="/privacy">Nothing you type is stored on our servers</a></p>
+        <p className="db-home-reassurance">{TOOL_COUNT_LABEL} free tools <span aria-hidden="true">·</span> No account needed <a href="/privacy">Nothing you type is stored on our servers</a></p>
       </div>
       <div className="db-home-hero-art">
         <img src="/home-scenes/hero-everyday.jpg" alt="A lease, doctor-visit notes, and a difficult text conversation — everyday situations DeftBrain can help with" fetchpriority="high" />
