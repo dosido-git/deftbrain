@@ -258,8 +258,8 @@ export default function HomeIntro({ allTools = [], onBrowse }) {
   return <main className="db-home" id="home-content" data-db-layout="home-2026-11-06">
     <section className="db-home-hero" aria-labelledby="home-title" data-db-section="hero">
       <div className="db-home-hero-copy">
-        <h1 id="home-title">Life doesn’t come with instructions.</h1>
-        <p className="db-home-description">Interactive guidance for life’s awkward, confusing, and curious moments.</p>
+        <h1 id="home-title">Interactive guidance for life’s awkward, confusing, and curious moments.</h1>
+        <p className="db-home-description">Life doesn’t come with instructions.</p>
         <p className="db-home-reassurance">{TOOL_COUNT_LABEL} free tools <span aria-hidden="true">·</span> No account needed <span aria-hidden="true">·</span> <a href="/privacy">Nothing you type is stored on our servers</a></p>
       </div>
       <div className="db-home-hero-art">

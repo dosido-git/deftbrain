@@ -13,7 +13,7 @@
   font-weight: 700;
   color: var(--home-navy);
 }
-.db-home h1 { font-size: clamp(32px, 4vw, 46px); line-height: 1.08; letter-spacing: -.035em; max-width: 15ch; margin: 0; }
+.db-home h1 { font-size: clamp(28px, 2.8vw, 36px); line-height: 1.15; letter-spacing: -.025em; text-wrap: balance; margin: 0; }
 .db-home h2 { font-size: clamp(25px, 2.6vw, 32px); line-height: 1.2; margin: 0; }
 .db-home h3 { font-size: 19px; line-height: 1.25; margin: 0; }
 .db-home a:focus-visible, .db-home button:focus-visible,
@@ -22,7 +22,7 @@
 }
 .db-home-hero { display: grid; grid-template-columns: 1.15fr 1fr; border: 1px solid var(--home-border); border-radius: 16px; overflow: hidden; background: var(--h-surface); }
 .db-home-hero-copy { padding: 32px; }
-.db-home-description { margin: 18px 0 0; font-size: 17px; }
+.db-home-description { margin: 16px 0 0; font-size: 20px; }
 .db-home-reassurance { margin: 18px 0 0; font-size: 14px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .db-home-reassurance a, .db-home-guide-intro a { text-decoration: underline; text-underline-offset: 3px; }
 .db-home-hero-art { position: relative; min-width: 0; background: var(--h-art-bg); }
@@ -109,7 +109,7 @@ button.db-home-text-link { background: none; border: 0; cursor: pointer; font-fa
   .db-home-hero { display: block; border: 0; background: transparent; }
   .db-home-hero-copy { padding: 12px 0 4px; }
   .db-home-hero-art { display: none; }
-  .db-home h1 { font-size: clamp(32px, 7.5vw, 42px); max-width: 17ch; }
+  .db-home h1 { font-size: clamp(27px, 7.2vw, 36px); }
 }
 @media (max-width: 539px) {
   .db-home-finder { padding: 14px; }
