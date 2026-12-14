@@ -255,7 +255,7 @@ export default function HomeIntro({ allTools = [], onBrowse }) {
   // a redesign that reuses a section name ("hero", "closing") starts a clean
   // funnel instead of blending into the old page's. Change it when the page's
   // sections change.
-  return <main className="db-home" id="home-content" data-db-layout="home-2026-11-06">
+  return <main className="db-home" id="home-content" data-db-layout="home-2026-12-14">
     <section className="db-home-hero" aria-labelledby="home-title" data-db-section="hero">
       <div className="db-home-hero-copy">
         <h1 id="home-title">Interactive guidance for life’s awkward, confusing, and curious moments.</h1>
@@ -268,22 +268,6 @@ export default function HomeIntro({ allTools = [], onBrowse }) {
     </section>
 
     <HomeProblemSearch />
-    <section className="db-home-result-example" aria-labelledby="home-example-title" data-db-section="example">
-      <div className="db-home-result-context">
-        <p className="db-home-result-label">Example · You bring</p>
-        <h2 id="home-example-title">“I’m buying a car tomorrow. Last time, they wore me down for 4 hours. The monthly payment seemed manageable—then I realized how much I would actually be paying.”</h2>
-        <Link to="/UpsellShield" className="db-home-text-link">Explore Upsell Shield <span aria-hidden="true">→</span></Link>
-      </div>
-      <div className="db-home-result-excerpt">
-        <p className="db-home-result-label">You get</p>
-        <h3>Always negotiate the “out-the-door” price, not a monthly payment.</h3>
-        <p className="db-home-result-finding">Include taxes, fees, options & add-ons. If financing, ask for the total you’ll repay, including interest, over the full loan term.</p>
-      </div>
-      <div className="db-home-result-script">
-        <p className="db-home-result-label">Something you can say</p>
-        <blockquote>“Before we discuss monthly payments, please show me the total price with taxes and fees, and list optional extras separately.”</blockquote>
-      </div>
-    </section>
     <section className="db-home-section" aria-labelledby="home-situations-title" data-db-section="situations">
       <div className="db-home-section-heading">
         <h2 id="home-situations-title">What’s on your mind?</h2>
