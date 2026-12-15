@@ -51,3 +51,15 @@ Best-effort: pre-pass failure degrades to the hedge rule, never blocks. stripCit
 the pre-pass result and the main response. Verified live: the $6,400 SF deposit now flagged
 "exceeds California's AB 12 one-month cap of $3,200, making it illegal" (~129s total).
 Golden 7/7.
+
+## 2026-12-14/15 — content-first page (commit `adcddab96`)
+
+- Content-first page (owner trial for Search Console indexing): id in `CONTENT_FIRST_TOOLS` (`src/data/toolSchemes.js`), `exampleOutput.leadCount: 3` in `src/data/tools.js`. The page shows the description, the real example open (first three sections, the rest under "See the rest of this run") and the FAQ open. Summary of the whole change: `docs/content-first-pages-2026-12-15.md`.
+- Old example listed the over-cap deposit as a green flag; not reproduced on the current tool.
+- T1: `interest_required` came back false for San Francisco (Admin. Code Ch. 49 requires interest) from memory. Research now covers deposit interest and the pre-move-out inspection (cache `tenant-law:v3`). `unverifiedYesNo` keeps the two yes/no fields only when the research covers the topic and the model settles it (schema allows null); the page hides them otherwise.
+- `checkCitations` replacement now reads "a state statute (section to verify)": keeps the space the match swallowed and any closing parenthesis it ate, capital at a field's start, two in a row merge into "state statutes (sections to verify)".
+- Example replaced with a fresh run (2026-12-14), excerpted; intro now says excerpt.
+
+DO NOT silently reverse:
+- Interest/inspection booleans only when researched and settled; never a forced false.
+- Citation placeholder keeps spacing and parentheses.

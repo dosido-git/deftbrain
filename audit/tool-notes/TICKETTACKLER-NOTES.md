@@ -686,3 +686,8 @@ wording after prompt edits.
 - Rule check writes `why` only for conditions that are not met (the code never read the others). One sample: 615 output tokens / 8.9s vs 500-725 / 10-13s before — not established as a saving.
 - Merging the rule check into the verdict call was NOT done: both calls are output-bound, so it would save only one call's start-up (~2s).
 - Residual: on the camera case Haiku keeps listing a school calendar as something to save — a look-up, not perishable evidence — despite the rule.
+
+## 2026-12-14/15 — content-first page (commit `c6e635588`)
+
+- Content-first page (owner trial for Search Console indexing): id in `CONTENT_FIRST_TOOLS` (`src/data/toolSchemes.js`), `exampleOutput.leadCount: 3` in `src/data/tools.js`. The page shows the description, the real example open (first three sections, the rest under "See the rest of this run") and the FAQ open. Summary of the whole change: `docs/content-first-pages-2026-12-15.md`.
+- Example and FAQ checked (deadline and weekday arithmetic correct); no changes needed.

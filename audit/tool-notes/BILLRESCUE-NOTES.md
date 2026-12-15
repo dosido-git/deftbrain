@@ -46,3 +46,9 @@ assistance programs; block overrides training knowledge; main call ungrounded. M
 also migrated createParseRetry → callClaudeWithRetry (the old local helper read only the
 FIRST text block — search responses interleave several; and the "string-only" limitation
 note was stale). Golden 3/3; live run clean, no cite leaks.
+
+## 2026-12-14/15 — content-first page (commit `d36052ae1`)
+
+- Content-first page (owner trial for Search Console indexing): id in `CONTENT_FIRST_TOOLS` (`src/data/toolSchemes.js`), `exampleOutput.leadCount: 3` in `src/data/tools.js`. The page shows the description, the real example open (first three sections, the rest under "See the rest of this run") and the FAQ open. Summary of the whole change: `docs/content-first-pages-2026-12-15.md`.
+- Example replaced with a fresh run (2026-12-14). The old one said medical debt under a year "cannot be reported" (a credit-bureau policy, not a law) and contradicted its own later section.
+- FAQ: "protects your credit in most systems" softened to "a payment arrangement in writing, kept up, usually keeps the account out of collections".

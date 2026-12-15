@@ -221,3 +221,8 @@ with worked good/bad examples in the schema. Rendered as a ticked list at the
 top of the section, above the detail blocks, so the content finally matches the
 heading. Verified live: "Crew scheduling is generally considered a controllable
 disruption." (15-16 words each, three of them, none asserting a breach.)
+
+## 2026-12-14/15 — content-first page (commit `c6e635588`)
+
+- Content-first page (owner trial for Search Console indexing): id in `CONTENT_FIRST_TOOLS` (`src/data/toolSchemes.js`), `exampleOutput.leadCount: 3` in `src/data/tools.js`. The page shows the description, the real example open (first three sections, the rest under "See the rest of this run") and the FAQ open. Summary of the whole change: `docs/content-first-pages-2026-12-15.md`.
+- Example sample input now includes the "three different explanations" the output refers to; it was in the tool's real example input but dropped from the page summary.

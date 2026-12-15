@@ -47,3 +47,17 @@ analysis + manipulation playbook, same-author fingerprinting, and cross-platform
 2. NO annotation suffixes on `quick_verdict.label` / playbook `name` / `source_name` / `topic`.
 3. `analyze` `max_tokens >= 6000` + `tactics_detected` cap 3-5; `score` `max_tokens 8000`.
 4. `extract` stays raw-`create` + local retry (text output, not JSON) — do not "fix" to callClaudeWithRetry.
+
+## 2026-12-14/15 — content-first page (commit `dbf8a6582`)
+
+- Content-first page (owner trial for Search Console indexing): id in `CONTENT_FIRST_TOOLS` (`src/data/toolSchemes.js`), `exampleOutput.leadCount: 3` in `src/data/tools.js`. The page shows the description, the real example open (first three sections, the rest under "See the rest of this run") and the FAQ open. Summary of the whole change: `docs/content-first-pages-2026-12-15.md`.
+- Generic-praise count judged from the review's shape (`isGenericPraise`), not two stock phrases (T2).
+- Reviews numbered from 1 and shown on each card (`#n`); the model refers to reviews by that number; leading rating marker removed before scoring (`withoutRatingMarker`) (T15).
+- Recommendation planned with `genuine_consensus` (PLAN); `capRecommendation`: a `buy` becomes `wait` when the genuine-only rating is below 3 (T3).
+- Shared `outputGuard` repair no longer duplicates list items (`dropRepeatedItems`).
+- Example replaced with a fresh run (2026-12-14); sections reordered (stats, review scores, recommendation first). FAQ: unsourced percentage removed; link import answer corrected.
+- Known, not fixed: "Received yesterday" is read as the posting date (daysAgo=1).
+
+DO NOT silently reverse:
+- `capRecommendation` (buy needs genuine rating >= 3).
+- Review numbers start at 1 and match the cards.
