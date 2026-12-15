@@ -47,52 +47,55 @@ export const tools = [
     title: "See what Mental Health Navigator gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your situation",
-    intro: "This is the complete, real output from an actual Mental Health Navigator run on the sample situation below — nothing here is invented or shortened.",
+    intro: "Real output from an actual Mental Health Navigator run on the sample situation below — an excerpt of a longer result, nothing reworded.",
     sampleLabel: "Sample situation",
-    sampleText: "I've been having really bad anxiety for the past 6 months, mostly around work. I can't sleep, I overthink everything, and I've started avoiding situations that make me nervous. I'm not sure if I need a therapist or a doctor. I tried talking to my GP once but they just told me to exercise more. (Tagged: Anxiety / worry, Work / career, Sleep problems)",
-    context: "Real run, 2026-09-23 — the tool's own built-in example scenario.",
+    sampleText: "I've been having really bad anxiety for the past 6 months, mostly around work. I can't sleep, I overthink everything, and I've started avoiding situations that make me nervous. I'm not sure if I need a therapist or a doctor. I tried talking to my GP once but they just told me to exercise more. (Tagged: Anxiety / worry, Work / career, Sleep problems. Tried before: GP / primary care doctor, Self-help / books / apps. Barriers: Cost / affordability, Not sure where to start. Country: United States.)",
+    context: "Real run, 2026-12-15 — the tool's own built-in example scenario.",
     sections: [
       {
         label: "What we heard",
         tone: "green",
-        text: "It sounds like the past six months have been genuinely exhausting — the worry, the sleepless nights, the sense that you're constantly bracing for the next thing, and then the frustration of not feeling heard when you did reach out for help. What you're carrying is real, and wanting to figure out the right kind of support takes courage.",
+        text: "Six months of work-related anxiety, broken sleep, and pulling back from things that make you nervous is a lot to carry, and it makes sense that you want real answers. Being brushed off when you did reach out to your GP can make it harder to try again, and wanting a clearer path is a reasonable thing to ask for.",
       },
       {
         label: "Recommended support",
         tone: "neutral",
         items: [
-          "Licensed therapist, CBT or ACT-focused (best fit) — structured talk therapies like CBT or ACT are designed to work with persistent worry, broken sleep, and avoidance. Expect weekly or biweekly 50-minute sessions working through patterns in thinking and behavior. Find one: Psychology Today's therapist finder (psychologytoday.com/us/therapists) — filter by zip code, then Insurance/Fees, and add Anxiety and Workplace Stress as issues; most profiles let you message directly. Other options: Alma or Headway, which verify insurance coverage upfront. Cost: with insurance, a $20–$50 copay per session is common; without insurance, many therapists offer sliding scale starting around $50–$80.",
-          "Employee Assistance Programme, EAP (lowest cost) — since the anxiety is tied closely to work, the employer may already pay for short-term counseling at no cost. Expect 3–8 free sessions with a licensed counselor via a confidential hotline, separate from HR. Find one: check the employee benefits portal or email HR and ask whether the benefits package includes an EAP and what number to call. Cost: typically free, employer-funded.",
-          "Psychiatrist or psychiatric nurse practitioner — if therapy alone doesn't feel like enough after a few months, or sleep deteriorates further, a psychiatrist can evaluate whether medication might help alongside therapy. Expect an initial 45–60 minute evaluation, then shorter follow-ups if medication is part of the plan. Find one: ZocDoc (zocdoc.com) lets you filter by psychiatrist, insurance, and availability, often showing real open slots. Cost: covered by most insurance plans; telehealth can reduce cost and wait time.",
+          "Licensed therapist (CBT or ACT-focused) (best fit): You describe six months of work-related anxiety, overthinking, poor sleep, and avoiding things that make you nervous. Many people dealing with persistent worry and avoidance find CBT and ACT helpful, and a therapist is a direct route to that. Find one: Go to the Psychology Today therapist directory (psychologytoday.com/us/therapists). Enter your zip code, then use the filters for Anxiety, your insurance plan or a sliding-scale fee, and Accepting New Clients, and contact three therapists whose profiles mention CBT or ACT. Cost: Typically $100-$200 per session without insurance. Many plans cover therapy with a copay, often $20-$50. Open Path lists therapists at $40-$70 per session after a one-time membership fee of about $65.",
+          "Employee Assistance Program (EAP) (fastest): Your stress is centered on work and cost is a barrier. An EAP, if your employer offers one, often gives you a few free, confidential counseling sessions without a referral, and it can also help you find a longer-term therapist. Find one: Search your employee benefits portal or HR handbook for EAP, or ask HR where to find it. Call the number listed and say you'd like to use your counseling sessions. Cost: Free to you for the covered sessions. Ask how many are included and whether they can refer you onward if you want to continue.",
+          "Psychiatrist or psychiatric nurse practitioner: You mentioned not being sure whether you need a therapist or a doctor, and your GP visit didn't give you much to go on. A psychiatric prescriber can look at the full picture, including how the sleep trouble and anxiety interact, and tell you whether medication is worth discussing alongside therapy. Find one: Call the behavioral health number on the back of your insurance card and ask for in-network psychiatrists or psychiatric nurse practitioners taking new patients. Waits can be long, so ask to be put on a cancellation list. Cost: Often $200-$500 for an initial visit without insurance, and typically a copay with insurance. Community mental health centers frequently charge based on income.",
+        ],
+      },
+      {
+        label: "Immediate steps",
+        tone: "green",
+        items: [
+          "Check whether your employer offers an EAP. Look on your benefits portal or ask HR something general like, what counseling or wellbeing benefits do we have? It's often free and a quick way to get a first appointment.",
+          "Call the member services number on your insurance card and ask which in-network therapists treat anxiety, and whether telehealth sessions are covered.",
+          "Open Psychology Today's therapist finder or Open Path Collective, filter for anxiety and your budget, and shortlist two or three therapists. Send each one a short message describing what you're dealing with and asking if they work with it, and ask whether they offer a free 15-minute consultation call.",
+          "If you want to give your GP another try, call and book an appointment specifically about anxiety and sleep. You can ask for a longer visit, and say you'd like to talk through options beyond lifestyle changes.",
         ],
       },
       {
         label: "What to say when reaching out",
         tone: "neutral",
         items: [
-          "Hi, I've been dealing with anxiety and sleep problems for about six months, mostly connected to work stress, and I'm looking for someone who can help me work through it.",
-          "I've tried my GP but didn't feel like it got to the root of things — I'm hoping to find a therapist or counselor who works with anxiety and avoidance.",
-          "I'm not sure exactly what I need yet, but I wanted to reach out and ask whether you work with people dealing with work-related anxiety and sleep difficulties.",
+          "Hi, I'm looking for help with anxiety that's been affecting my work and my sleep for about six months, and I've started avoiding things that make me nervous. Do you work with that, and would you be open to a short introductory call?",
+          "When I saw my GP before, the only advice I got was to exercise more. I'd like to go back and ask for a fuller conversation about my anxiety and what treatment options exist, including a referral to a therapist.",
+          "Do you offer sliding scale fees, and do you take my insurance? If not, can you suggest someone who does?",
         ],
       },
       {
         label: "Addressing your barriers",
         tone: "yellow",
-        text: "For cost: start by asking HR about an EAP — it's the most overlooked free resource, and your employer likely already offers it. If not, search Psychology Today with the Sliding Scale filter on, and mention cost directly when you contact a therapist. For not knowing where to start: you only need to take one step — open psychologytoday.com/us/therapists, put in your zip code, and send one message to one person whose profile sounds right.",
-      },
-      {
-        label: "Immediate steps",
-        tone: "green",
         items: [
-          "Today: call or email HR, or log into your benefits portal, and ask one question — does the company have an EAP and what is the number?",
-          "Today or tomorrow: go to psychologytoday.com/us/therapists, filter by your location and anxiety, and send a short message to one therapist whose profile feels right.",
-          "In the next 48 hours: if you want insurance verified upfront before booking, go to headway.co or helloalma.com and enter your insurance details — both show confirmed in-network therapists with real availability.",
-          "Tonight: try Sleep Architect — not as a replacement for support, but because getting even a little more sleep will make every other step easier.",
+          "For cost: ask any therapist you contact whether they offer a sliding scale, meaning a lower fee based on your income. Many private practitioners do, even if it isn't listed on their website. Open Path Collective (openpathcollective.org) lists therapists who charge reduced rates, and you pay a one-time membership fee to access them.",
+          "For cost: if you have health insurance, call the member services number on your card and ask for in-network therapists who treat anxiety. Your employer may also offer an Employee Assistance Program (EAP), which often covers a few free counseling sessions and is confidential. Community mental health centers and university training clinics are other lower-cost options.",
         ],
       },
     ],
     nextStep: "With your own situation, Mental Health Navigator maps what you're going through to the kinds of support most likely to fit, gives you real ways to find and contact them, exact words to use when reaching out, and immediate next steps you can take today.",
-    disclaimer: "This is a real, complete tool run against a realistic sample situation. This tool does not diagnose or treat anything. If things feel overwhelming or unsafe right now, please reach out — US/Canada: call or text 988. UK/Ireland: Samaritans 116 123. Or your local emergency number."
+    disclaimer: "This is a real tool run against a realistic sample situation. This tool does not diagnose or treat anything. If things feel overwhelming or unsafe right now, please reach out — US/Canada: call or text 988. UK/Ireland: Samaritans 116 123. Or your local emergency number."
   },
 
   guide: {
@@ -133,6 +136,7 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
+    leadCount: 3,
     title: "See what GriefGuide gives you",
     expandLabel: "See a real example ↓",
     intro: "Real output from an actual run on the situation below — the full result, nothing reworded.",
@@ -146,11 +150,12 @@ export const tools = [
         text: "You want to acknowledge what your coworker is going through without overstepping a relationship that is collegial rather than close. The concern you named — that she might end up managing your discomfort rather than receiving support — is a real and specific one worth keeping in mind.",
       },
       {
-        label: "Worth knowing",
-        tone: "neutral",
+        label: "Words you could use",
+        tone: "green",
         items: [
-          "A brief, low-demand acknowledgment from a coworker can carry its own kind of weight without requiring closeness. It does not need to be deep to be meaningful.",
-          "Vague offers ('let me know if you need anything') put the work of asking on the person who is grieving. Something specific and optional is easier to say yes or no to.",
+          "I was so sorry to hear about your husband.",
+          "I've been thinking of you this week.",
+          "There's no need to catch up on anything — just let me know whenever you're ready.",
         ],
       },
       {
@@ -163,20 +168,19 @@ export const tools = [
         ],
       },
       {
-        label: "Words you could use",
-        tone: "green",
-        items: [
-          "I was so sorry to hear about your husband.",
-          "I've been thinking of you this week.",
-          "There's no need to catch up on anything — just let me know whenever you're ready.",
-        ],
-      },
-      {
         label: "Best avoided",
         tone: "yellow",
         items: [
           "'He's in a better place' or 'everything happens for a reason' — These redirect from her loss toward a framework she may not share and may not find comforting.",
           "'I can't imagine what you're going through' — It centers your reaction rather than acknowledging hers, and she may feel she now needs to reassure you.",
+        ],
+      },
+      {
+        label: "Worth knowing",
+        tone: "neutral",
+        items: [
+          "A brief, low-demand acknowledgment from a coworker can carry its own kind of weight without requiring closeness. It does not need to be deep to be meaningful.",
+          "Vague offers ('let me know if you need anything') put the work of asking on the person who is grieving. Something specific and optional is easier to say yes or no to.",
         ],
       },
       {
@@ -5694,43 +5698,63 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Brag Sheet Builder gives you",
     expandLabel: "See a real example ↓",
     intro: "Real output from an actual run on a list of seven accomplishments — an excerpt, nothing reworded.",
-    sampleLabel: "One of the accomplishments, as written",
-    sampleText: "Led the migration of our payment processing system from a legacy monolith to a microservices architecture, reducing checkout latency by 38% and eliminating a class of timeout-related support tickets that had been the #1 source of customer complaints.",
-    context: "Real run, 2026-10-07 — senior engineer, B2B SaaS, for a résumé. One of the tool's own built-in examples.",
+    sampleLabel: "The seven accomplishments, as written",
+    sampleText: "1. Led the migration of our payment processing system from a legacy monolith to a microservices architecture, reducing checkout latency by 38% and eliminating a class of timeout-related support tickets that had been the #1 source of customer complaints. 2. Mentored 3 mid-level engineers; two were promoted to senior within 18 months. One specifically credited our weekly 1:1s on technical scoping as the thing that unlocked the promotion. 3. Found and fixed a memory leak in our background job processor that was causing daily 3am pages. Wrote up the postmortem; it became required reading for new infra hires. 4. Drove the decision to standardize on TypeScript across the front-end. Wrote the migration guide, ran two lunch-and-learns. 80% of the codebase converted in 6 months. 5. Negotiated with the security team to ship our SOC 2 Type II certification 6 weeks ahead of the original timeline by parallelizing the audit with our existing infra hardening work. 6. Quietly maintained the on-call rotation tooling for two years — no one noticed because it just worked. Saved the team an estimated 40 hours/quarter in manual scheduling. 7. Pushed back (politely) on a leadership request to ship a feature on a 2-week timeline that needed 6. We ended up shipping in 4 with the right scope. The PM later said it was the highest-NPS launch of the quarter.",
+    context: "Real run, 2026-12-15 — senior engineer, B2B SaaS, for a résumé. One of the tool's own built-in examples.",
     sections: [
       {
-        label: "Rewritten",
+        label: "Rewritten (accomplishment 1)",
         tone: "green",
-        text: "Led end-to-end migration of payment processing system from legacy monolith to microservices architecture, cutting checkout latency 38% and eliminating the #1 category of customer-facing support tickets — timeout errors that had persisted as the top complaint driver.",
-      },
-      {
-        label: "What changed",
-        tone: "neutral",
-        text: "Anchored 'end-to-end' to signal full ownership scope; reframed ticket elimination as a customer experience outcome, not just an ops win; sharpened the causal chain so the reader sees business impact, not just technical change.",
+        text: "Led the migration of the payment processing system from a legacy monolith to a microservices architecture, cutting checkout latency by 38% and eliminating the class of timeout-related support tickets that had been the #1 source of customer complaints [across a team of X engineers over Y months].",
       },
       {
         label: "Why it counts",
         tone: "neutral",
-        text: "You did not just execute a migration — you owned the outcome on both the performance side (38%, a hard number) and the customer experience side (eliminated the #1 complaint category). That is a product-level result delivered by an engineer.",
+        text: "You didn't just ship an architecture change; you removed the single biggest source of customer complaints. The result is measured, and you were the one who led it.",
+      },
+      {
+        label: "Résumé bullets (all seven)",
+        tone: "green",
+        items: [
+          "Led migration of the payment processing system from a legacy monolith to microservices, cutting checkout latency 38% and eliminating the timeout-related ticket class that had been the #1 source of customer complaints",
+          "Mentored 3 mid-level engineers through weekly 1:1s on technical scoping; 2 were promoted to senior within 18 months",
+          "Diagnosed and resolved a memory leak in the background job processor that was triggering daily 3am pages. Wrote up the postmortem, which became required reading for new infra hires.",
+          "Drove the decision to standardize front-end development on TypeScript; wrote the migration guide and ran 2 lunch-and-learns, converting 80% of the codebase in 6 months",
+          "Negotiated with the security team to deliver SOC 2 Type II certification 6 weeks ahead of schedule by parallelizing the audit with existing infrastructure hardening work",
+          "Maintained on-call rotation tooling for 2 years, saving the team an estimated 40 hours per quarter in manual scheduling",
+          "Pushed back on a 2-week delivery request for a feature scoped at 6 weeks and shipped it in 4 with the right scope; the PM later called it the highest-NPS launch of the quarter",
+        ],
+      },
+      {
+        label: "What changed",
+        tone: "neutral",
+        text: "Kept your stated lead role and both results intact; tightened phrasing and added a bracketed slot for team size and duration, which you didn't give.",
+      },
+      {
+        label: "Two more, rewritten",
+        tone: "green",
+        items: [
+          "Accomplishment 2: Mentored 3 mid-level engineers through weekly 1:1s on technical scoping; two were promoted to senior within 18 months, and one specifically credited those sessions as what unlocked the promotion. What changed: Folded the weekly 1:1 method into the opening so the cause comes before the outcome, and kept the mentee's credit as what they said about the sessions.",
+          "Accomplishment 6: Maintained the on-call rotation tooling for two years, saving the team an estimated 40 hours per quarter in manual scheduling. What changed: Removed 'quietly' and the self-deprecating framing, kept your two years of maintenance and the 40-hour figure marked as an estimate, and put the result in the same sentence as the work.",
+        ],
       },
       {
         label: "Numbers worth finding",
         tone: "yellow",
         items: [
-          "Do you know the volume of timeout-related support tickets per week or month before the migration, and how many remained after? Ticket count before and after turns 'eliminated a class of tickets' from a qualitative claim into a quantifiable support cost reduction — and signals scale to a hiring reader.",
-          "How many mid-level engineers are on the team or were in the broader org at the time? And do you know the typical time-to-senior for engineers at your company? If the org average time-to-senior is longer than 18 months, your mentees outpaced it — which reframes your 2-of-3 figure from a raw number into a benchmark-beating result.",
+          "Accomplishment 1: What was the checkout latency before and after (e.g., p95 in ms), and how many timeout-related tickets per month disappeared? Also, roughly how much payment volume runs through this system? A 38% figure is strong but relative. An absolute latency figure, a ticket count, and the revenue or transaction volume behind the system show the scale of what you moved.",
+          "Accomplishment 2: Do you know the team or org size, and did the mentees take on bigger scope after promotion (e.g., owning a service, leading a project)? Is there any retention or performance outcome you can point to? Two promotions in 18 months is a clear result. What the promoted engineers went on to own turns it from a personnel outcome into a team-capacity outcome.",
+          "Accomplishment 3: How long had the 3am pages been happening before you fixed them, how many pages or people were affected, and was there any downstream failure (missed jobs, delayed customer data) that the leak caused? The duration and the number of people woken up show the human cost you removed, and any customer-facing impact shows the business cost.",
         ],
       },
       {
-        label: "Résumé bullets",
-        tone: "green",
-        items: [
-          "Led end-to-end migration of payment processing system from legacy monolith to microservices, cutting checkout latency 38% and eliminating the #1 source of customer support tickets — timeout errors that had persisted as the top complaint category.",
-          "Diagnosed and resolved a recurring production memory leak in the background job processor, eliminating a daily 3am on-call incident pattern; authored the postmortem, adopted as required onboarding reading for new infrastructure hires.",
-        ],
+        label: "If it feels like bragging",
+        tone: "neutral",
+        text: "Each of these has a measurable result or a named outcome behind it, such as a latency drop, two promotions, an audit delivered early, or a launch the PM singled out. Stating them with numbers and without hedging is reporting, not bragging, and the maintenance and pushback items show the kind of judgment that senior-level roles are hired for.",
       },
     ],
     disclaimer: "Check every bullet against what actually happened before you use it — a résumé claim has to survive an interview question.",

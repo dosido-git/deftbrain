@@ -30,6 +30,27 @@ function suppliedFrom(body) {
   }
   return out.join('\n').slice(0, 8000);
 }
+// T3 (audit/DEFECT-TYPES.md): the "from → to" badges must match the rewrite.
+// A live run (2026-12-15) badged "Wrote up → Authored" over a rewrite that kept
+// "Wrote up", a note in parentheses as a verb, and a bracketed claim the visitor
+// never made. Keep a badge only when its "to" is in the rewrite as written and
+// its "from" is in the original.
+function keepRealUpgrades(node) {
+  // Whole words only: "led" must not match inside "enabled".
+  const has = (text, part) => new RegExp(`(^|[^\\p{L}])${String(part || '').trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^\\p{L}])`, 'iu').test(String(text || ''));
+  if (Array.isArray(node)) { node.forEach(keepRealUpgrades); return node; }
+  if (!node || typeof node !== 'object') return node;
+  if (Array.isArray(node.verb_upgrades) && typeof node.improved === 'string') {
+    node.verb_upgrades = node.verb_upgrades.filter(u => u && u.from && u.to
+      && !/[()[\]]/.test(u.to)
+      && u.from.trim().toLowerCase() !== u.to.trim().toLowerCase()
+      && has(node.improved, u.to)
+      && (!node.original || has(node.original, u.from)));
+  }
+  Object.values(node).forEach(v => { if (v && typeof v === 'object') keepRealUpgrades(v); });
+  return node;
+}
+
 async function groundBrag(parsed, body, label) {
   if (isSurging() || !parsed || typeof parsed !== 'object') return parsed;
   const fields = [];
@@ -247,7 +268,7 @@ Write every field with precision — no filler, no padding, no restating what wa
     const transformationsOf = d => chunks.flatMap((_, ci) => d.rewrites?.[ci] || []);
     const assemble = (d) => {
       const { rewrites, ...rest } = d;
-      return { transformations: transformationsOf(d), ...rest };
+      return keepRealUpgrades({ transformations: transformationsOf(d), ...rest });
     };
     return await answer(req, res, {
       label: 'brag-sheet-builder',
@@ -373,7 +394,7 @@ Return ONLY valid JSON:
       return res.status(500).json({ error: 'Could not build your brag sheet. Please try again.' });
     }
     await groundBrag(parsed, req.body, 'brag-sheet-refine');
-    res.json(parsed);
+    res.json(keepRealUpgrades(parsed));
 
   } catch (error) {
     console.error('[BragSheetRefine] Error:', error);
@@ -442,7 +463,7 @@ Write every field with precision — no filler, no padding, no restating what wa
       return res.status(500).json({ error: 'Could not build your brag sheet. Please try again.' });
     }
     await groundBrag(parsed, req.body, 'brag-sheet-tweak');
-    res.json(parsed);
+    res.json(keepRealUpgrades(parsed));
 
   } catch (error) {
     console.error('[BragSheetTweak] Error:', error);
@@ -522,7 +543,7 @@ Return ONLY valid JSON:
       return res.status(500).json({ error: 'Could not build your brag sheet. Please try again.' });
     }
     await groundBrag(parsed, req.body, 'brag-sheet-add-single');
-    res.json(parsed);
+    res.json(keepRealUpgrades(parsed));
 
   } catch (error) {
     console.error('[BragSheetAddSingle] Error:', error);

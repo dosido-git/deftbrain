@@ -1,6 +1,6 @@
 {
  "homepage": {
-  "hash": "3319f709e73d1fea6d47127acee5538d9413f46e",
+  "hash": "f37ccce9c14e1f3bfd33444a485d388e2f8db393",
   "lastmod": "2026-12-15"
  },
  "static:about": {
@@ -32,8 +32,8 @@
   "lastmod": "2026-12-15"
  },
  "tool:BragSheetBuilder": {
-  "hash": "513a2d54d628dd5af7b3e43ac543a038bb15ad08",
-  "lastmod": "2026-11-18"
+  "hash": "f74ee3507796e27de030c71bcac0ede510755aee",
+  "lastmod": "2026-12-15"
  },
  "tool:ChaosPilot": {
   "hash": "c314d1690b707ddd05cb7404ba39a769d818d06e",
@@ -96,7 +96,7 @@
   "lastmod": "2026-11-18"
  },
  "tool:MentalHealthNavigator": {
-  "hash": "c8d970203569902a82246bbfac69da3e201485c7",
+  "hash": "ae08858c5421cc71a408d9f7cc6037f6b0bf1802",
   "lastmod": "2026-12-15"
  },
  "tool:MiseEnPlace": {
@@ -272,8 +272,8 @@
   "lastmod": "2026-12-15"
  },
  "tool:GriefGuide": {
-  "hash": "1abe522e804324415a8b8f5f676545602c6a5fcc",
-  "lastmod": "2026-11-18"
+  "hash": "27c9b0fd276e59a1949e8a5126672215cb8f0cc3",
+  "lastmod": "2026-12-15"
  },
  "tool:CultureBriefing": {
   "hash": "49e11192883719e5293c3c1bd8f8ce11c7efae7d",
