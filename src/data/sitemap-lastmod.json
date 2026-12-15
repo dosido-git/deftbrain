@@ -1,6 +1,6 @@
 {
  "homepage": {
-  "hash": "5c7bed26dbc0f5b7aaeb9b2ec3dd0275499c702c",
+  "hash": "3319f709e73d1fea6d47127acee5538d9413f46e",
   "lastmod": "2026-12-15"
  },
  "static:about": {
@@ -40,8 +40,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:ComplaintEscalationWriter": {
-  "hash": "9877c33011b8bab643ba7bbd4ae859f0f4d2a24e",
-  "lastmod": "2026-11-18"
+  "hash": "031fd7a1a365270297cebc7557b69cf8a9d19387",
+  "lastmod": "2026-12-15"
  },
  "tool:ContextCollapse": {
   "hash": "46171b4b88cfe2213ec8a48f8733855a19a06822",
@@ -60,8 +60,8 @@
   "lastmod": "2026-12-15"
  },
  "tool:DoctorVisitTranslator": {
-  "hash": "11b0c77f79bea68cc6e8068f082369a5ccf354d4",
-  "lastmod": "2026-11-18"
+  "hash": "45615d4310c4b009ca5df9bd7643d9fa8cadddf5",
+  "lastmod": "2026-12-15"
  },
  "tool:FakeReviewDetective": {
   "hash": "fd6f88b999d4357a0c7428f9a42f09a5eec530e6",
@@ -96,8 +96,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:MentalHealthNavigator": {
-  "hash": "42b0fe4f790db3515efa0d53eba62525d7880c57",
-  "lastmod": "2026-11-18"
+  "hash": "c8d970203569902a82246bbfac69da3e201485c7",
+  "lastmod": "2026-12-15"
  },
  "tool:MiseEnPlace": {
   "hash": "7ab3bc7633409e186e68d536c7545afc2a83f699",
@@ -268,8 +268,8 @@
   "lastmod": "2026-12-15"
  },
  "tool:TicketTackler": {
-  "hash": "3d4cca72f12eb01daf0305db0052a80334f422e3",
-  "lastmod": "2026-11-18"
+  "hash": "1b896f96b3afe6459f4448fd4676b0705e3c74c6",
+  "lastmod": "2026-12-15"
  },
  "tool:GriefGuide": {
   "hash": "1abe522e804324415a8b8f5f676545602c6a5fcc",
@@ -284,8 +284,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:PetBehaviorDecoder": {
-  "hash": "5f1539c5cef3688305c9d381a684a7d7f74f6c05",
-  "lastmod": "2026-11-18"
+  "hash": "6fb0779dca41e37e7858d4bed9fee34e54504ab8",
+  "lastmod": "2026-12-15"
  },
  "tool:LaundroMat": {
   "hash": "02d87374347e1810f3198dff59d819343257ccbc",

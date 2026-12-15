@@ -43,6 +43,7 @@ export const tools = [
   headerColor: "#c0d8e8",
   description: "Describe what you're going through and get clear guidance on what type of support fits your situation, how to find it, what it costs, what to say when you reach out, and what you can do in the next 48 hours.",
   exampleOutput: {
+    leadCount: 3,
     title: "See what Mental Health Navigator gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your situation",
@@ -6284,11 +6285,12 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Complaint Escalation Writer gives you",
     expandLabel: "See a real example ↓",
     intro: "Real output from an actual run on the complaint below — an excerpt of a five-stage plan, nothing reworded.",
     sampleLabel: "The complaint",
-    sampleText: "Switched plans in June and was quoted a $45/month rate in writing over chat. Every bill since has been $71. Support says the chat quote 'does not reflect current promotions' and has refused to honor it. This is the fourth billing cycle at the wrong rate. Three chat sessions (transcripts saved), one phone call transferred four times and disconnected, no callback.",
+    sampleText: "Switched plans in June and was quoted a $45/month rate in writing over chat. Every bill since has been $71. Support says the chat quote 'does not reflect current promotions' and has refused to honor it. This is the fourth billing cycle at the wrong rate. Three chat sessions (transcripts saved) where different agents gave three different explanations. One phone call transferred four times and disconnected, no callback despite a promise of one.",
     context: "Real run, 2026-10-07 — a fictional mobile company (“Horizon Mobile”) from the tool's own built-in examples; tone: firm.",
     sections: [
       {
@@ -7275,6 +7277,7 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Pet Behavior Decoder gives you",
     expandLabel: "See a real example ↓",
     intro: "Real output from an actual run on the behavior below — an excerpt of a longer result, nothing reworded.",
@@ -7720,6 +7723,7 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Doctor Visit Translator gives you",
     expandLabel: "See the full real example ↓",
     intro: "Real output from an actual run on the visit notes below. Most of the result is shown; nothing is reworded.",
@@ -10246,6 +10250,7 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Ticket Tackler gives you",
     expandLabel: "See a real example ↓",
     intro: "Real output from an actual run on the ticket below — an excerpt of a longer result, nothing reworded.",
