@@ -23,7 +23,7 @@ export const PROTOTYPE_TOOLS = new Set(['BillRescue', 'SignalVsNoise', 'ScamRada
 // (lead sections visible, the rest one tap away), and the FAQ starts open.
 // Google crawled these pages and declined them; the page it rendered was a
 // form with the real content closed at the foot.
-export const CONTENT_FIRST_TOOLS = new Set(['FakeReviewDetective', 'ScamRadar', 'ContractDecoder', 'BillRescue', 'DoctorVisitPrep', 'QuoteCheck']);
+export const CONTENT_FIRST_TOOLS = new Set(['FakeReviewDetective', 'ScamRadar', 'ContractDecoder', 'BillRescue', 'DoctorVisitPrep', 'QuoteCheck', 'LeaseTrapDetector']);
 
 const SCHEMES = {
   // v3.0 (owner, 2026-10-29; docs/CATEGORY-COLOR-MAP-2.md): one ink per

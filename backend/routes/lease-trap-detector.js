@@ -33,7 +33,7 @@ async function groundTenantLawFacts({ location, wait = true }) {
   // v2 (2026-10-07): added upfront_fees — the audit's Boston lease charged
   // move-in, application and pet fees that Massachusetts bans outright, and the
   // report called them "depends on jurisdiction" because nothing verified them.
-  const cacheKey = `tenant-law:v2:${normalizeKeyPart(location)}`;
+  const cacheKey = `tenant-law:v3:${normalizeKeyPart(location)}`;
   const block = await groundedFacts({
     cacheKey,
     label: 'lease-trap-detector-facts',
@@ -47,10 +47,10 @@ async function groundTenantLawFacts({ location, wait = true }) {
     coldWaitMs: wait ? 45000 : 0,
     userPrompt: `Verify with web_search the CURRENT rules (as of today) for residential tenants in: ${location || "the tenant's stated location"}.
 
-Cover ONLY: (1) security deposit maximum, (2) deposit return deadline, (3) late fee limits, including how many days late rent must be before any fee may be charged, (4) landlord entry notice requirement, (5) repair-and-deduct rights waivability, (6) which charges a landlord may require at or before move-in (application, move-in, pet, key or lock fees, last month's rent) and which are prohibited. Skip any you cannot verify.
+Cover ONLY: (1) security deposit maximum, (2) deposit return deadline, (3) late fee limits, including how many days late rent must be before any fee may be charged, (4) landlord entry notice requirement, (5) repair-and-deduct rights waivability, (6) which charges a landlord may require at or before move-in (application, move-in, pet, key or lock fees, last month's rent) and which are prohibited, (7) whether the landlord must pay interest on the security deposit, including any city or county ordinance for this location, (8) whether the landlord must offer or hold an inspection before move-out. Skip any you cannot verify.
 
 Return ONLY valid JSON:
-{ "jurisdiction": "State/region these rules apply to", "verified": [{ "topic": "deposit_cap | return_deadline | late_fees | entry_notice | repair_rights | upfront_fees", "rule": "The current rule in one sentence with the numeric limit", "statute": "Statute name/number", "effective": "Effective date or 'long-standing'", "source": "ONE bare domain of the single page you actually verified this against — no list, no parenthetical. Prefer an official legislature/court/regulator/government domain when the search found one." }] }`,
+{ "jurisdiction": "State/region these rules apply to", "verified": [{ "topic": "deposit_cap | return_deadline | late_fees | entry_notice | repair_rights | upfront_fees | deposit_interest | move_out_inspection", "rule": "The current rule in one sentence with the numeric limit", "statute": "Statute name/number", "effective": "Effective date or 'long-standing'", "source": "ONE bare domain of the single page you actually verified this against — no list, no parenthetical. Prefer an official legislature/court/regulator/government domain when the search found one." }] }`,
     // `searchResults` is every page web_search actually retrieved (real URLs
     // — see claude.js's extractSearchResults), typically two dozen+ across 5
     // topic searches, most of it SEO/blog content the model never relied on.
@@ -90,7 +90,8 @@ function checkCitations(parsed, lawBlock, userLanguage) {
   const fix = str => {
     let out = str;
     for (const re of [CASE_NAME, SECTION]) {
-      out = out.replace(re, whole => {
+      out = out.replace(re, (whole, ...rest) => {
+        const offset = rest[rest.length - 2];
         if (!/§|\sv\.\s/.test(whole)) return whole;
         const lead = (whole.match(/^(?:Under|In|See|Per|Citing|Following|Like|Unlike|After|Because)\s+/) || [''])[0];
         const m = whole.slice(lead.length);
@@ -98,7 +99,12 @@ function checkCitations(parsed, lawBlock, userLanguage) {
         if (ok(m)) return whole;
         if (!english) return whole;
         stats.swapped++;
-        return `${lead}the state law on this (check the exact section)`;
+        // A field that opened with the citation must still open with a capital.
+        // Keep the space the match swallowed; a field that opened with the citation still opens with a capital.
+        const space = (whole.match(/^\s+/) || [''])[0];
+        // The section pattern can swallow the ")" that closed the sentence's own parenthesis.
+        const closes = Math.max(0, (whole.match(/\)/g) || []).length - (whole.match(/\(/g) || []).length);
+        return `${space}${lead}${lead || offset ? 'a' : 'A'} state statute (section to verify)${')'.repeat(closes)}`;
       });
     }
     return out;
@@ -108,6 +114,15 @@ function checkCitations(parsed, lawBlock, userLanguage) {
     else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) { if (typeof v === 'string') node[k] = fix(v); else walk(v); }
   };
   walk(parsed);
+  if (stats.swapped) {
+    const pair = / state statute \(section to verify\),? and a state statute \(section to verify\)/g;
+    const collapse = str => str.replace(pair, ' state statutes (sections to verify)').replace(/\ba state statutes\b/g, 'state statutes').replace(/\bA state statutes\b/g, 'State statutes');
+    const again = node => {
+      if (Array.isArray(node)) node.forEach((v, i) => { if (typeof v === 'string') node[i] = collapse(v); else again(v); });
+      else if (node && typeof node === 'object') for (const [k, v] of Object.entries(node)) { if (typeof v === 'string') node[k] = collapse(v); else again(v); }
+    };
+    again(parsed);
+  }
   if (stats.seen) console.log(`[lease-trap-detector] citations: ${stats.seen} found, ${stats.swapped} not in the researched facts${english ? ' — replaced' : ' (non-English reply, left as written)'}`);
 }
 
@@ -335,10 +350,10 @@ RESOURCES FOR ${location}:
     "lease_deposit_amount": "what the lease charges (number)",
     "legal_maximum": "maximum allowed by law in ${location} — one sentence",
     "is_over_limit": true/false,
-    "interest_required": true/false,
+    "interest_required": "true, false, or null when the researched rules above do not settle it",
     "return_timeline_days": number,
     "return_timeline_law": "specific statute — one sentence",
-    "walkthrough_required": true/false,
+    "walkthrough_required": "true, false, or null when the researched rules above do not settle it",
     "issues_found": ["deposit-related problems in this lease, including deduction concerns"]
   },
   "unusual_fees": [
@@ -457,6 +472,19 @@ ${criticalRules}`;
     // export prints both numbers in the same block — a model-counted total that
     // disagrees with the list under it reads as a missing card. red_flags is
     // capped at 4 in the same schema, so the model's own count drifts past it.
+    // T1 (audit/DEFECT-TYPES.md): interest and move-out inspection are yes/no
+    // fields the schema forces; with no researched rule behind them the model
+    // answered from memory (San Francisco deposit interest came back "No").
+    // Keep them only when the research covered the topic; the page hides the rest.
+    const unverifiedYesNo = (d) => {
+      const sd = d.security_deposit_analysis;
+      if (!sd) return;
+      const settled = v => v === true || v === false || v === 'true' || v === 'false';
+      if (!/\[deposit_interest\]/.test(verifiedLawBlock) || !settled(sd.interest_required)) delete sd.interest_required;
+      else sd.interest_required = String(sd.interest_required) === 'true';
+      if (!/\[move_out_inspection\]/.test(verifiedLawBlock) || !settled(sd.walkthrough_required)) delete sd.walkthrough_required;
+      else sd.walkthrough_required = String(sd.walkthrough_required) === 'true';
+    };
     const pinCount = (d) => {
       if (Array.isArray(d.red_flags) && d.overall_assessment) d.overall_assessment.major_concerns_count = d.red_flags.length;
     };
@@ -486,7 +514,7 @@ ${criticalRules}`;
             system: withLanguage(systemPrompt, userLanguage) + withLocaleContext(userLocale, userCurrency, userRegion),
             messages: messagesFor(promptFor(g.schema, g.keys)),
           }, { label: `lease-trap-detector-${g.label}` }),
-          apply: (d, out) => { Object.assign(d, out || {}); pinCount(d); },
+          apply: (d, out) => { Object.assign(d, out || {}); pinCount(d); unverifiedYesNo(d); },
         })),
         // Citations are checked in code against the verified law block on
         // every draft, so an unverified section number never shows even briefly.
@@ -861,7 +889,7 @@ router.post('/lease-trap-detector/checklist', rateLimit(DEFAULT_LIMITS), async (
     if (analysisContext?.security_deposit_analysis) {
       const sd = analysisContext.security_deposit_analysis;
       contextLines.push(`Deposit: ${sd.lease_deposit_amount}, return in ${sd.return_timeline_days} days (${sd.return_timeline_law})`);
-      contextLines.push(`Interest required: ${sd.interest_required}, walkthrough required: ${sd.walkthrough_required}`);
+      contextLines.push(`Interest required: ${sd.interest_required ?? "not researched"}, walkthrough required: ${sd.walkthrough_required ?? "not researched"}`);
       if (sd.walkthrough_details) contextLines.push(`Walkthrough: ${sd.walkthrough_details}`);
       if (sd.permitted_deductions?.length) contextLines.push(`Can deduct: ${sd.permitted_deductions.join(', ')}`);
       if (sd.prohibited_deductions?.length) contextLines.push(`Cannot deduct: ${sd.prohibited_deductions.join(', ')}`);

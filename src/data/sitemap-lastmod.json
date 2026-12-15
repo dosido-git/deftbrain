@@ -1,6 +1,6 @@
 {
  "homepage": {
-  "hash": "0fc85c375a3e7d27cd4f3f972d112c3d49d04b01",
+  "hash": "5c7bed26dbc0f5b7aaeb9b2ec3dd0275499c702c",
   "lastmod": "2026-12-15"
  },
  "static:about": {
@@ -84,8 +84,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:LeaseTrapDetector": {
-  "hash": "c8deeaadf6c24d6c90a82d7820534b601ea914ee",
-  "lastmod": "2026-12-11"
+  "hash": "0f21e6cdc69d820dd887e659132bce03b8f6b038",
+  "lastmod": "2026-12-15"
  },
  "tool:MarkupDetective": {
   "hash": "fc432564b0d94a8d7822d95c8c85f172d655a140",

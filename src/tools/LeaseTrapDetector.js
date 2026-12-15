@@ -1135,7 +1135,7 @@ const LeaseTrapDetector = ({ tool }) => {
                         <div className={`p-3 rounded-xl border ${sd.is_over_limit ? c.danger : c.success}`}><p className={`text-xs font-bold ${c.textMuted}`}>{t('ltd_legal_max')}</p><p className={`text-lg font-black ${c.text}`}>{sd.legal_maximum || t('ltd_na')}</p>{sd.is_over_limit && <p className="text-xs font-bold mt-1">{t('ltd_over_limit')}</p>}</div>
                       </div>
                       <div className="grid grid-cols-3 gap-2">
-                        {[{ label: t('ltd_sd_return'), val: `${sd.return_timeline_days} ${t('ltd_days')}`, sub: sd.return_timeline_law }, { label: t('ltd_sd_interest'), val: sd.interest_required ? t('ltd_required') : t('ltd_no') }, { label: t('ltd_sd_walkthrough'), val: sd.walkthrough_required ? t('ltd_required') : t('ltd_no') }].map((item, i) => (
+                        {[{ label: t('ltd_sd_return'), val: `${sd.return_timeline_days} ${t('ltd_days')}`, sub: sd.return_timeline_law }, sd.interest_required !== undefined && { label: t('ltd_sd_interest'), val: sd.interest_required ? t('ltd_required') : t('ltd_no') }, sd.walkthrough_required !== undefined && { label: t('ltd_sd_walkthrough'), val: sd.walkthrough_required ? t('ltd_required') : t('ltd_no') }].filter(Boolean).map((item, i) => (
                           <div key={i} className={`p-2.5 rounded-xl ${c.cardAlt} border`}><p className={`text-xs font-bold ${c.textMuted}`}>{item.label}</p><p className={`text-sm font-bold ${c.text}`}>{item.val}</p>{item.sub && <p className={`text-[9px] ${c.textMuted}`}>{item.sub}</p>}</div>
                         ))}
                       </div>
