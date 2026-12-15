@@ -122,7 +122,7 @@ Guidelines:
 
   try {
     // T1: crisis lines and services from a cached web search — a wrong number here is the worst error this tool can make.
-    const research = country ? researchFacts({ topic: ['mental-health', country], label: 'mental-health-navigator', brief: `Mental health support in ${country}: national crisis and suicide-prevention lines (exact numbers and hours), how to see a therapist or psychiatrist (referral needed or not, public vs private, typical costs or coverage), free and low-cost options, and online services available there.` }) : null;
+    const research = country ? researchFacts({ topic: ['mental-health', 'v2', country], label: 'mental-health-navigator', brief: `Mental health support in ${country}: national crisis and suicide-prevention lines and treatment-referral helplines (exact numbers, hours, and whether each takes calls, texts or chat, with the number for each), how to see a therapist or psychiatrist (referral needed or not, public vs private, typical costs or coverage), free and low-cost options, and online services available there.` }) : null;
     
     // Progressive, plan first (2026-10-18, lib/progressive.js, T11): the
     // reflection and the DeftBrain pointers show first. The support options

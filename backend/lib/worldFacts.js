@@ -92,7 +92,7 @@ ${known || '(nothing)'}
 ANSWER:
 ${fields.map(([p, v]) => `${p}:\n${v}`).join('\n\n')}
 
-List up to ${CLAIM_LIMIT} specific, checkable claims about the real world (a rule, requirement, availability online or in person, deadline, fee, place, route, schedule, or an event in a story and when it happens) that the answer states as fact and that the research above does NOT already confirm or contradict. Most consequential first: a claim a conclusion or a step rests on, or one that would cost the reader if wrong. Skip advice, opinions, and anything vague. If none qualify, return an empty list.
+List up to ${CLAIM_LIMIT} specific, checkable claims about the real world (a rule, requirement, availability online or in person, deadline, fee, place, route, schedule, a phone number or how a service is reached: call, text, chat, hours, or an event in a story and when it happens) that the answer states as fact and that the research above does NOT already confirm or contradict. Most consequential first: a claim a conclusion or a step rests on, or one that would cost the reader if wrong. A phone number, text line or other way to reach a service comes before everything else: a wrong one leaves the reader with no way through. For such a claim, keep each method with the number the answer gives for it ("text or call 1-800-... " claims that number takes texts). Skip advice, opinions, and anything vague. If none qualify, return an empty list.
 
 Return ONLY valid JSON: { "claims": [ { "field": "exact identifier from the answer", "claim": "the claim, one sentence", "question": "a neutral search question that would settle it, naming ${subject}" } ] }
 Never place a double-quote character inside a JSON string value.` }],
@@ -153,7 +153,7 @@ async function checkWorldFacts(draft, research, { label, fields, subject, userLa
       label: `${label}-world`,
       fields,
       supplied: `RESEARCHED FACTS about ${subject} (web search${data?.searched_at ? `, ${data.searched_at}` : ''}):\n${facts.map(f => `- ${f.fact} (${f.source})`).join('\n')}`,
-      lookFor: `- a statement about the real world — a rule, requirement, office, fee, deadline, place, location, direction, route, connection, schedule or service — that CONTRADICTS the researched facts above.
+      lookFor: `- a statement about the real world — a rule, requirement, office, fee, deadline, place, location, direction, route, connection, schedule, service, phone number, or how a service is reached (call, text, chat, hours) — that CONTRADICTS the researched facts above. That includes a number given for a way of reaching a service it does not serve: the research gives one number for calls and another for texts, and the answer says to text the call number.
 Do NOT flag something merely because the research does not mention it: research covers a fraction of what a good answer says. Flag only a clear clash. Advice, opinions and the visitor's own details are not facts about the world.`,
       repairNote: 'Correct the statement so it agrees with the researched facts, keeping the rest of the line. If the correction would need detail the research does not give, state the corrected fact plainly or tell them where to confirm it. Do not mention research, searches or sources in the text.',
       userLanguage,
