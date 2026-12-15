@@ -37,7 +37,22 @@ function parseDaysAgo(text) {
   return null;
 }
 function splitIntoReviews(t){t=t.trim();if(!t)return[];let s=t.split(/(?=^⭐)/m).filter(x=>x.trim());if(s.length>1)return s.map(x=>x.trim());s=t.split(/(?=^[★☆])/m).filter(x=>x.trim());if(s.length>1)return s.map(x=>x.trim());s=t.split(/(?=^\d\s*\/\s*5)|(?=^\d\s*stars?\b)|(?=^\d\s*out\s*of\s*5)/mi).filter(x=>x.trim());if(s.length>1)return s.map(x=>x.trim());s=t.split(/\n\s*\n/).filter(x=>x.trim());if(s.length>1)return s.map(x=>x.trim());return[t];}
-function parseReview(raw,idx){const w=raw.split(/\s+/).filter(x=>x.length>0),wc=w.length,lt=raw.replace(/[^a-zA-Z]/g,''),up=raw.replace(/[^A-Z]/g,''),cr=lt.length>0?up.length/lt.length:0,ec=(raw.match(/!/g)||[]).length,lo=raw.toLowerCase(),hsd=SPECIFIC_DETAIL_PATTERNS.some(p=>p.test(raw)),gh=GENERIC_PRAISE.filter(p=>lo.includes(p)).length,hgp=gh>=2&&wc<40&&!hsd,mc=COMPETITOR_PATTERNS.some(p=>p.test(raw));return{index:idx,rawText:raw,starRating:parseStarRating(raw),isVerified:/verified\s*(purchase|buyer)|confirmed\s*purchase/i.test(raw),daysAgo:parseDaysAgo(raw),wordCount:wc,charCount:raw.length,exclamationCount:ec,capsRatio:Math.round(cr*100)/100,hasSpecificDetails:hsd,hasGenericPraise:hgp,genericHits:gh,mentionsCompetitor:mc};}
+// Praise with nothing behind it: a positive review, short, naming nothing
+// checkable, carrying stock or superlative praise. The stock-phrase list alone
+// (two hits needed) counted 1 of 4 such reviews in the built-in example while
+// the scoring called all four promotional (audit/DEFECT-TYPES.md T2).
+const PRAISE_WORDS = /\b(best|perfect|amazing|awesome|incredible|phenomenal|fantastic|excellent|outstanding|great|love[sd]?|wow)\b/i;
+function isGenericPraise(raw, stockHits, hasSpecifics, words) {
+  if (hasSpecifics || words >= 40) return false;
+  const stars = parseStarRating(raw);
+  if (stars !== null && stars < 4) return false;
+  return stockHits >= 2 || (stars !== null && (stockHits >= 1 || PRAISE_WORDS.test(raw)));
+}
+// The rating marker the parser already read (★★★★★, "4/5", "5 stars") is
+// layout, not the reviewer's words; left in, the scorer read it as a sign of
+// a copied template (DEFECT-TYPES T15).
+const withoutRatingMarker = (raw) => raw.replace(/^\s*(?:[★☆⭐]+|\d\s*\/\s*5|\d\s*out\s*of\s*5|(?:\d|one|two|three|four|five)\s*stars?)\s*[:\-–]?\s*/i, '');
+function parseReview(raw,idx){const w=raw.split(/\s+/).filter(x=>x.length>0),wc=w.length,lt=raw.replace(/[^a-zA-Z]/g,''),up=raw.replace(/[^A-Z]/g,''),cr=lt.length>0?up.length/lt.length:0,ec=(raw.match(/!/g)||[]).length,lo=raw.toLowerCase(),hsd=SPECIFIC_DETAIL_PATTERNS.some(p=>p.test(raw)),gh=GENERIC_PRAISE.filter(p=>lo.includes(p)).length,hgp=isGenericPraise(raw,gh,hsd,wc),mc=COMPETITOR_PATTERNS.some(p=>p.test(raw));return{index:idx,rawText:raw,starRating:parseStarRating(raw),isVerified:/verified\s*(purchase|buyer)|confirmed\s*purchase/i.test(raw),daysAgo:parseDaysAgo(raw),wordCount:wc,charCount:raw.length,exclamationCount:ec,capsRatio:Math.round(cr*100)/100,hasSpecificDetails:hsd,hasGenericPraise:hgp,genericHits:gh,mentionsCompetitor:mc};}
 function computeAggregateStats(reviews){const t=reviews.length,sd={1:0,2:0,3:0,4:0,5:0};let rc=0,rs=0,vc=0,sc=0,tw=0,hc=0,he=0,gc=0,spc=0;for(const r of reviews){if(r.starRating){sd[r.starRating]++;rc++;rs+=r.starRating;}if(r.isVerified)vc++;if(r.wordCount<15)sc++;tw+=r.wordCount;if(r.capsRatio>0.3)hc++;if(r.exclamationCount>=3)he++;if(r.hasGenericPraise)gc++;if(r.hasSpecificDetails)spc++;}const ar=rc>0?Math.round(rs/rc*10)/10:null;let sv=null;if(rc>=2&&ar){let s2=0;for(const r of reviews)if(r.starRating)s2+=Math.pow(r.starRating-ar,2);sv=Math.round(Math.sqrt(s2/rc)*100)/100;}const dt=reviews.filter(r=>r.daysAgo!==null).sort((a,b)=>a.daysAgo-b.daysAgo),cls=[];let i=0;while(i<dt.length){const cl=[dt[i]];let j=i+1;while(j<dt.length&&dt[j].daysAgo-dt[j-1].daysAgo<=2){cl.push(dt[j]);j++;}if(cl.length>=3)cls.push({daysAgoStart:cl[0].daysAgo,daysAgoEnd:cl[cl.length-1].daysAgo,count:cl.length,indices:cl.map(r=>r.index)});i=j;}return{totalReviews:t,starDistribution:sd,averageRating:ar,starDeviation:sv,ratedCount:rc,verifiedCount:vc,unverifiedCount:t-vc,verifiedPercent:t>0?Math.round(vc/t*1000)/10:0,avgWordCount:t>0?Math.round(tw/t):0,shortReviewCount:sc,dateClusters:cls,hasTimingCluster:cls.length>0,highCapsCount:hc,highExclamationCount:he,genericPraiseCount:gc,specificDetailCount:spc};}
 
 // ════════════════════════════════════════════════════════════
@@ -111,6 +126,7 @@ function ReviewCard({ review, expanded, onToggle, c, isDark, t }) {
         <div className="flex items-start gap-3">
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2 mb-1.5 flex-wrap">
+              <span className={`text-xs font-bold ${c.textMuteded}`}>#{review.index}</span>
               {review.starRating && <span className="text-xs">{'⭐'.repeat(review.starRating)}{'☆'.repeat(5 - review.starRating)}</span>}
               {/* No status-dot emoji in an answer on a category page. */}
               <span className={`text-xs font-bold ${c.textMuteded}`}>{c.sv ? vt.replace(/^\p{Extended_Pictographic}\uFE0F?\s*/u, '') : vt}</span>
@@ -389,13 +405,13 @@ const FakeReviewDetective = ({ tool }) => {
     setError(''); setPhase('parsing'); setReviewScores(null); setAnalysis(null); setExpandedCards({}); setShowAllReviews(false);
 
     const chunks = splitIntoReviews(text);
-    const reviews = chunks.map((ch, i) => parseReview(ch, i));
+    const reviews = chunks.map((ch, i) => parseReview(ch, i + 1)); // numbered from 1, as shown on each card (T15)
     const aggStats = computeAggregateStats(reviews);
     setParsedReviews(reviews); setStats(aggStats);
 
     const aiRevs = reviews.slice(0, 6), trunc = reviews.length > 20;
 
-    const reviewFields = r => ({ index: r.index, rawText: r.rawText, starRating: r.starRating, isVerified: r.isVerified, daysAgo: r.daysAgo, wordCount: r.wordCount, exclamationCount: r.exclamationCount, capsRatio: r.capsRatio, hasSpecificDetails: r.hasSpecificDetails, hasGenericPraise: r.hasGenericPraise, mentionsCompetitor: r.mentionsCompetitor });
+    const reviewFields = r => ({ index: r.index, rawText: withoutRatingMarker(r.rawText), starRating: r.starRating, isVerified: r.isVerified, daysAgo: r.daysAgo, wordCount: r.wordCount, exclamationCount: r.exclamationCount, capsRatio: r.capsRatio, hasSpecificDetails: r.hasSpecificDetails, hasGenericPraise: r.hasGenericPraise, mentionsCompetitor: r.mentionsCompetitor });
 
     // One review: its score is the whole answer.
     if (reviews.length < 2) {

@@ -1,7 +1,7 @@
 {
  "homepage": {
-  "hash": "2e987e7eb8022694fb070c97bd257122816b82fc",
-  "lastmod": "2026-12-12"
+  "hash": "dfa0d132d35e308b3e06a31b95661f0e3a25e312",
+  "lastmod": "2026-12-15"
  },
  "static:about": {
   "hash": "33948682055367ad38077d0b71d0eb8c5bba6efb",
@@ -64,8 +64,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:FakeReviewDetective": {
-  "hash": "fa3241895652b2039db74afb162468e93f936ec9",
-  "lastmod": "2026-12-11"
+  "hash": "fd6f88b999d4357a0c7428f9a42f09a5eec530e6",
+  "lastmod": "2026-12-15"
  },
  "tool:FinalWish": {
   "hash": "0cc1ca9bea2230df43d479328c259862a6db7d99",

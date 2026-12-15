@@ -49,11 +49,13 @@ PRE-COMPUTED AGGREGATE STATS:
 REVIEWS TO SCORE:
 ${reviewListOf(list)}
 
+"index" is the review's own number from REVIEWS TO SCORE. Refer to a review by that number.
+
 Return ONLY valid JSON with this exact structure:
 {
   "scores": [
     {
-      "index": 0,
+      "index": 1,
       "authenticity_score": 25,
       "verdict": "likely_fake | uncertain | likely_genuine",
       "red_flags": ["Specific red flag 1", "Specific red flag 2"],
@@ -74,6 +76,16 @@ Score EVERY review. Verdicts must be: "likely_fake" (score 0-39), "uncertain" (4
           messages: [{ role: 'user', content: userPromptOf(list) }],
         }, { label: 'fake-review-detective' }));
         return parsed;
+}
+
+// "Worth buying" needs the believable reviews to back it: below 3★ from the
+// genuine-only reading, a buy steps down to "worth waiting on" (T3; code, not
+// prompt, so the label can never outrun the evidence it sits beside).
+const BUY_NEEDS_GENUINE_RATING = 3;
+function capRecommendation(d) {
+  const pr = d?.purchase_recommendation, r = Number(d?.genuine_consensus?.real_rating);
+  if (pr?.verdict === 'buy' && Number.isFinite(r) && r < BUY_NEEDS_GENUINE_RATING) pr.verdict = 'wait';
+  return d;
 }
 
 // Reviews are judged one by one, so they are scored two at a time in parallel
@@ -220,17 +232,20 @@ EXACTLY TWO tactics in playbook.tactics_detected — the two that show up most c
           system,
           messages: [{ role: 'user', content }],
         }, { label });
-        const PLAN = ['quick_verdict', 'manipulation_detected', 'purchase_recommendation'];
+        // genuine_consensus is planned with the recommendation (2026-12-14):
+        // decided apart, a "buy" went out beside a 2.5★ genuine-only rating
+        // whose two reviews reported failures (DEFECT-TYPES T3).
+        const PLAN = ['quick_verdict', 'manipulation_detected', 'genuine_consensus', 'purchase_recommendation'];
         return await answer(req, res, {
           label: 'fake-review-detective',
           parts: [
             ...(given ? [] : [{ required: true, run: () => scoresP, apply: (d, o) => { d.scores = o.scores; } }]),
             ...planFirst(PLAN, async () => ask(onlyKeys(promptOf((await scoresP).scores), PLAN), 'fake-review-detective-2'), [
-              ['genuine_consensus', 'sentiment_trajectory', 'category_comparison'],
+              ['sentiment_trajectory', 'category_comparison'],
               ['playbook'],
             ], async (keys, i, plan) => ask(onlyKeys(promptOf((await scoresP).scores), keys) + planNote(plan, PLAN), `fake-review-detective-2-${i + 2}`)),
           ],
-          finish: d => structuredClone(d),
+          finish: d => capRecommendation(structuredClone(d)),
           ready: d => Boolean(d.quick_verdict || d.scores?.length),
           complete: d => Boolean(d.quick_verdict),
           // T3/T7 (audit/DEFECT-TYPES.md): contradictions and ignored choices.

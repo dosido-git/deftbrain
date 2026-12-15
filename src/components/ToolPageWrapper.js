@@ -10,7 +10,7 @@ import FeedbackTap from './FeedbackTap';
 import { ensurePrintStyles } from './printStyles';
 import SiteHeader from './SiteHeader';
 import './ToolPageSiteStyle.css';
-import { schemeStyle, schemeCategory } from '../data/toolSchemes';
+import { schemeStyle, schemeCategory, CONTENT_FIRST_TOOLS } from '../data/toolSchemes';
 import { CATEGORY_META } from '../data/categoryMeta';
 import { SectionGroup } from './CategoryStyle';
 import { PRINT_HEADER_LOGO, PRINT_FOOTER_BRAND } from '../utils/printBranding';
@@ -294,6 +294,9 @@ const ToolPageWrapperInner = ({ children, tool, toolId }) => {
                 <p className="text-[19px] leading-snug text-[var(--sc-strong)] max-w-2xl">
                   {detectedTool?.tagline}
                 </p>
+                {CONTENT_FIRST_TOOLS.has(detectedTool?.id) && detectedTool?.description && (
+                  <p className="text-base leading-relaxed text-[var(--sc-text)] max-w-2xl pt-1">{detectedTool.description}</p>
+                )}
               </div>
             ) : (<>
             <div className={`flex items-center gap-3 ${colors.accent} mb-2 lg:pt-4`}>

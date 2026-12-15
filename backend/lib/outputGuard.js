@@ -305,6 +305,17 @@ CRITICAL: Return ONLY valid JSON. No preamble, no markdown.`;
   // about the police trapped underground. Sibling text of the same object
   // anchors the rewrite to its own subject.
   const ownerOf = (field) => {
+    // A list item: its siblings, so a rewrite cannot turn it into a copy of
+    // one (2026-12-14, Fake Review Detective: a repaired pro became a second
+    // "battery life as advertised").
+    const item = /^(.*)\[(\d+)\]$/.exec(field);
+    if (item) {
+      const list = getByPath(draft, item[1]);
+      if (Array.isArray(list)) {
+        const others = list.map((x, i) => (i !== Number(item[2]) && typeof x === 'string' && x.trim() ? `[${i}] ${x.length > 160 ? x.slice(0, 160) + '…' : x}` : '')).filter(Boolean).slice(0, 8);
+        if (others.length) return `one item of a list whose other items are: ${others.join(' | ')} — the rewrite must say something none of them already says; if nothing is left to add, write exactly ${DROP} in English, whatever language the rest is in`;
+      }
+    }
     const cut = field.lastIndexOf('.');
     if (cut < 0) return '';
     const parent = getByPath(draft, field.slice(0, cut));
@@ -425,6 +436,8 @@ CRITICAL: Return ONLY valid JSON. No preamble, no markdown.`;
     if (!entry || typeof fix.value !== 'string' || namesAField(fix.value, draft)) return;
     setByPath(draft, entry[0], fix.value.trim());
   });
+  const dropped = dropRepeatedItems(draft, allByField.map(([f]) => f));
+  if (dropped.length) console.log(`[${label}] v2 guard: ${dropped.length} repaired list item(s) repeated a sibling, removed: ${dropped.join(', ')}`);
 
   // Structural completeness. A field the tool promised must still hold
   // something usable; if the repair hollowed it out, keep what was there. A
@@ -443,6 +456,33 @@ CRITICAL: Return ONLY valid JSON. No preamble, no markdown.`;
   }
 
   return violations;
+}
+
+// A repaired string-list item that adds nothing: the repair's own "${'$'}{DROP}"
+// marker, or a near-copy of another item in its list. Removed, highest index
+// first so earlier removals do not shift later ones. Only lists of strings;
+// a list of objects (scores, findings) is addressed by position elsewhere.
+const DROP = '(nothing to add)';
+const words = (t) => new Set(String(t).toLowerCase().normalize('NFKD').replace(/[^\p{L}\p{N}\s]/gu, ' ').split(/\s+/)
+  .filter(w => w.length > 3).map(w => w.replace(/(ing|ed|es|s|ly)$/, '')));
+function nearCopy(a, b) {
+  const A = words(a), B = words(b);
+  if (A.size < 3 || B.size < 3) return String(a).trim().toLowerCase() === String(b).trim().toLowerCase();
+  let shared = 0; for (const w of A) if (B.has(w)) shared++;
+  return shared / Math.min(A.size, B.size) >= 0.75;
+}
+function dropRepeatedItems(draft, repairedFields) {
+  const hits = repairedFields.map(f => /^(.*)\[(\d+)\]$/.exec(f)).filter(Boolean)
+    .map(m => ({ field: m[0], list: m[1], i: Number(m[2]) }))
+    .sort((x, y) => (x.list === y.list ? y.i - x.i : 0));
+  const out = [];
+  for (const h of hits) {
+    const list = getByPath(draft, h.list);
+    if (!Array.isArray(list) || typeof list[h.i] !== 'string' || !list.every(x => typeof x === 'string')) continue;
+    const v = list[h.i];
+    if (v.includes(DROP) || list.some((x, j) => j !== h.i && nearCopy(v, x))) { list.splice(h.i, 1); out.push(h.field); }
+  }
+  return out;
 }
 
 // Every string (and number) leaf of a response, as [[path, text]] — the field list a
@@ -528,4 +568,4 @@ async function checkConsistency(draft, { label, promise, userLanguage, locale = 
   }
 }
 
-module.exports = { runOutputGuard, checkConsistency, stringFields, namesAField, suppliedText, V2_CHECKS, CONSISTENCY_CHECKS, VIOLATION_TYPES, visitorChoices };
+module.exports = { dropRepeatedItems, runOutputGuard, checkConsistency, stringFields, namesAField, suppliedText, V2_CHECKS, CONSISTENCY_CHECKS, VIOLATION_TYPES, visitorChoices };

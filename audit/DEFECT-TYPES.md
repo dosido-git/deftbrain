@@ -34,6 +34,19 @@ Instances marked *fixed* were fixed per tool (before this file existed) unless t
 | T12 | Decorative analogy (the effect in costume, no cause) | `lib/analogyCheck.js` `reviewAnalogies` (Sonnet: mechanism / familiar / maps; rewrites failures) | **Built 2026-10-23**; Analogy Engine | 1 (Missing Link) |
 | T13 | Sourced claims drift from their sources (measure, population, period, design; rules the source never tested; summary stronger than the evidence; dead links, wrong dates, mislabelled or interested publishers) | `lib/evidenceFit.js` `checkEvidenceFit` (Sonnet, after display); `lib/publicUrl.js` `checkSourceLink` (link + page date, free); research findings carry measure/population/period/excerpt | **Built 2026-10-27**; Signal vs. Noise | sweep open |
 | T14 | Crisis help buried or late | `components/CrisisBox.js` + `utils/crisisText.js`: confirmed phone lines on screen before any answer, every tool | **Built 2026-12-07**; hints judged by the model in 2 tools |
+| T15 | The tool's own scaffolding leaks (internal numbering the page never shows; input layout judged as content) | Number items as the page shows them, and show the number; strip parsed layout before the model reads it | **Built 2026-12-14**; Fake Review Detective | 0 (grep found no other route citing 0-based item numbers) |
+
+---
+
+## T15 — The tool's own scaffolding leaks
+
+**What goes wrong.** Something the tool added for itself reaches the answer as if it meant something. Two forms: the model cites items by an internal number the page never shows ("Reviews 0, 1, 2 and 4"), so the visitor cannot follow the reference; and layout the tool parsed (a ★★★★★ rating line) is left in the text the model judges, so the model treats it as the writer's own ("stars embedded in text suggest a copied template").
+
+**Shared fix (2026-12-14).** Number items the way the page shows them, starting at 1, and show that number on each item; give the model the text with the parsed layout removed. Fake Review Detective: `parseReview(ch, i + 1)`, `#n` on each review card, `withoutRatingMarker` before scoring.
+
+| Instance | Status |
+|---|---|
+| Fake Review Detective — "Reviews 0, 1, 2, and 4" and "Review 4 invokes a partner" (right review, zero-based, no numbers on the page); "stars embedded in review text suggest copy-paste from a template" (owner's index review, 2026-12-14) | **fixed** (numbered from 1 and shown; rating marker removed before scoring) |
 
 ---
 
@@ -101,6 +114,7 @@ Instances marked *fixed* were fixed per tool (before this file existed) unless t
 | ToastWriter — asked for 2 minutes, writes about 1 | **fixed in code** (estimated_time = words ÷ 130/min; length stays a ceiling by design) |
 | EmailUrgencyTriager — "today 17:00" read against the reader's clock, not the day the email was sent (a Thursday deadline pasted Saturday came out as due now) | **fixed in code** (`lib/relativeDates.js`: the model copies the sent date and sorts the deadline phrase; code resolves the calendar date and overdue/today/upcoming; every tool reading relative dates in pasted messages should use it) |
 | ScamRadar — link facts (lookalike spelling, text before "@", shortener, punycode, domain age) read by the model from memory | **fixed in code** (`lib/urlSignals.js`, 2026-11-22: code reads each link's text and the domain's RDAP registration date; the model only explains them. Any tool that judges a pasted link should use it) |
+| Fake Review Detective — "1 generic-praise review" beside four reviews scored promotional: the count needed two hits from a stock-phrase list (owner's index review, 2026-12-14) | **fixed** (counted from the review's shape: positive, short, nothing checkable, stock or superlative praise) |
 
 **Sweep needed.** Every tool whose output contains numbers it derived itself (totals, durations, counts, per-year figures) and doesn't run the number check.
 
@@ -131,6 +145,7 @@ Instances marked *fixed* were fixed per tool (before this file existed) unless t
 | LeverageLogic — explanation reverses which way an exception cuts | **wired to shared fix** (not reproduced; real run also caught an ignored urgency/relationship choice) |
 | DateNight — a repair left "every night" beside "Thu–Sat" | **fixed with shared fix** (claim removed from both) |
 | MissingLink — an analogy that changes direction partway (new calls on top, later waiting for the one below); then a repair that made a correct picture wrong, primed by the check's own recursion example (2026-10-27) | **fixed with shared fix** (consistency check 8 covers a field contradicting itself, with a neutral example and "work the picture through before flagging") |
+| Fake Review Detective — "Recommendation: Worth buying, on this evidence" over reasoning that describes hardware failures, beside a 2.5★ genuine-only rating; the verdict was planned before the genuine-review summary existed, and the check never rewrites a label (owner's index review, 2026-12-14) | **fixed in code**: genuine_consensus planned with the recommendation; `capRecommendation` steps a buy down to wait below 3★ |
 
 ---
 

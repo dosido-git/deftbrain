@@ -18,6 +18,13 @@
 
 export const PROTOTYPE_TOOLS = new Set(['BillRescue', 'SignalVsNoise', 'ScamRadar', 'UpsellShield', 'QuoteCheck', 'Giftology', 'FakeReviewDetective', 'DateNight', 'SomeoneSaidItBetter', 'MissingLink', 'ResearchDecoder', 'PlainTalk', 'CultureBriefing', 'FriendshipFadeAlerter', 'PartyArchitect', 'HeartOfTheMatter', 'HobbyMatch', 'PronounceItRight', 'MarkupDetective', 'BuyWise', 'MoneyDiplomat', 'AwkwardSilenceFiller', 'DriveHome', 'LayoverMaximizer', 'MicroAdventureMapper', 'AnalogyEngine', 'WhatsMyVibe', 'VelvetHammer', 'TruthBomb', 'ToastWriter', 'ComebackCooker', 'GratitudeDebtClearer', 'WhatsThatMean', 'NotSoFast', 'ContextCollapse', 'ConflictCoach', 'DecoderRing', 'MagicMouth', 'NerveCheck', 'ReadTheRoom', 'ComplaintEscalationWriter', 'DifficultTalkCoach', 'TheFinalWord', 'Mend', 'BreakMyPlan', 'SmallChangeBigDifference', 'WhichLife', 'DecisionPrism', 'DecisionCoach', 'TicketTackler', 'BeliefStressTest', 'TipOfTongue', 'AlternatePath', 'PlotHoleFinder', 'FanTheory', 'TimeWarp', 'WrongAnswersOnly', 'Bookmark', 'ArgueSmarter', 'HistoryToday', 'SixDegreesOfMe', 'BrainRoulette', 'ContractDecoder', 'ToolFinder', 'WhereDidTheTimeGo', 'DocumentDetective', 'MiseEnPlace', 'CaptionMagic', 'BatchFlow', 'FinalWish', 'BikeMedic', 'PlantRescue', 'LeaseTrapDetector', 'RecipeChaosSolver', 'WaitingModeLiberator', 'SafeWalk', 'RoommateCourt', 'RentersDepositSaver', 'LaundroMat', 'PaperworkPath', 'ConceptCoach', 'FutureProof', 'GetNoticed', 'BeforeHello', 'ColdOpenCraft', 'HecklerPrep', 'TheRunthrough', 'RoastMe', 'TheDebrief', 'TheWholeStory', 'GhostWriter', 'SkillGapMap', 'BragSheetBuilder', 'NameAudit', 'NameStorm', 'MeetingHijackStopper', 'EmailUrgencyTriager', 'LeverageLogic', 'JustifyMyMeeting', 'MentalHealthNavigator', 'GriefGuide', 'SleepArchitect', 'DoctorVisitPrep', 'ProcedureProbe', 'NameThatFeeling', 'SocialBatteryAdvisor', 'PEP', 'LazyWorkoutAdapter', 'FocusSoundArchitect', 'FocusPocus', 'TaskAvalancheBreaker', 'PetBehaviorDecoder', 'BeforeTheCrash', 'DreamPatternSpotter', 'DoctorVisitTranslator', 'TripRecon', 'ChaosPilot', 'VirtualBodyDouble', 'BrainDumpBuddy', 'GentlePushGenerator', 'BrainStateDeejay']);
 
+// Content-first pages (owner, 2026-12-14, trial on one tool): the description
+// shows under the tagline, the sample answer sits open right after the tool
+// (lead sections visible, the rest one tap away), and the FAQ starts open.
+// Google crawled these pages and declined them; the page it rendered was a
+// form with the real content closed at the foot.
+export const CONTENT_FIRST_TOOLS = new Set(['FakeReviewDetective']);
+
 const SCHEMES = {
   // v3.0 (owner, 2026-10-29; docs/CATEGORY-COLOR-MAP-2.md): one ink per
   // category on warm neutral surfaces, midnight dark. Light ink, contrast,

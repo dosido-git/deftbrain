@@ -85,6 +85,7 @@ export default function App() {
             {/* Above the routes so it follows the visitor between pages: how
                 long an answer usually takes, and "it's ready" if they left. */}
             <WaitNotice />
+            <SiteTailDemo position="top" />
             <ToolFaq />
             <RelatedLinks />
             <SiteTailDemo />

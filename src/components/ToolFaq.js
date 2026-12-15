@@ -22,7 +22,7 @@ import React from 'react';
 import { useLocation } from 'react-router-dom';
 import { tools } from '../data/tools';
 import { useTheme } from '../hooks/useTheme';
-import { PROTOTYPE_TOOLS, schemeStyle } from '../data/toolSchemes';
+import { PROTOTYPE_TOOLS, CONTENT_FIRST_TOOLS, schemeStyle } from '../data/toolSchemes';
 import Caret from './Caret';
 import { linkParts } from '../utils/inlineLinks';
 
@@ -59,7 +59,7 @@ export default function ToolFaq() {
     PROTOTYPE_TOOLS.has(seg) ? (
       // PROTOTYPE: outside the tool's envelope, in the tool's category colours.
       <section data-print-hide style={schemeStyle(tool, isDark) || undefined} className="px-3 sm:px-4 mt-4">
-        <details className="max-w-[1200px] mx-auto rounded-2xl border border-[var(--sc-line)] bg-[var(--sc-envelope)] px-5 py-4 group">
+        <details open={CONTENT_FIRST_TOOLS.has(seg)} className="max-w-[1200px] mx-auto rounded-2xl border border-[var(--sc-line)] bg-[var(--sc-envelope)] px-5 py-4 group">
           <summary className="cursor-pointer list-none flex items-center justify-between text-base font-black text-[var(--sc-strong)] [&::-webkit-details-marker]:hidden">
             Questions people ask <span className="text-sm font-bold text-[var(--sc-accent)]">{faq.length} <Caret groupOpen /></span>
           </summary>
