@@ -1,6 +1,6 @@
 {
  "homepage": {
-  "hash": "dfa0d132d35e308b3e06a31b95661f0e3a25e312",
+  "hash": "0fc85c375a3e7d27cd4f3f972d112c3d49d04b01",
   "lastmod": "2026-12-15"
  },
  "static:about": {
@@ -28,8 +28,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:BillRescue": {
-  "hash": "812077aa5bab0f44ae07a760e164c1584d09dd0c",
-  "lastmod": "2026-11-18"
+  "hash": "e89b91aa273b5c29b7c875596dce255692675928",
+  "lastmod": "2026-12-15"
  },
  "tool:BragSheetBuilder": {
   "hash": "513a2d54d628dd5af7b3e43ac543a038bb15ad08",
@@ -56,8 +56,8 @@
   "lastmod": "2026-11-18"
  },
  "tool:DoctorVisitPrep": {
-  "hash": "1e2574221ab1f168a39185747c411a4250554afa",
-  "lastmod": "2026-11-18"
+  "hash": "2b0e1253b4b43b11587fb32bc5b67fc149f1485b",
+  "lastmod": "2026-12-15"
  },
  "tool:DoctorVisitTranslator": {
   "hash": "11b0c77f79bea68cc6e8068f082369a5ccf354d4",
@@ -252,20 +252,20 @@
   "lastmod": "2026-12-06"
  },
  "tool:ContractDecoder": {
-  "hash": "0af39acd59b90067e0bbf1f1112cd172ca0dadb4",
-  "lastmod": "2026-12-11"
+  "hash": "9886bac170994f53a45aef0ef044448dc65c62bc",
+  "lastmod": "2026-12-15"
  },
  "tool:ScamRadar": {
-  "hash": "16f520e7abd21a0e6acaa071f1e2ab831dae614a",
-  "lastmod": "2026-12-11"
+  "hash": "0359be156140c49e8093ebe6e62251408ea0147d",
+  "lastmod": "2026-12-15"
  },
  "tool:MoneyDiplomat": {
   "hash": "8596a8aa2c1df09b999e3e888b0b6c8afaab1db2",
   "lastmod": "2026-11-18"
  },
  "tool:QuoteCheck": {
-  "hash": "6aa92e5face5eefa607ef910e9a28ab498b7381a",
-  "lastmod": "2026-11-18"
+  "hash": "bad5f603fc811cf3a15fa07bc32601c78ef18d83",
+  "lastmod": "2026-12-15"
  },
  "tool:TicketTackler": {
   "hash": "3d4cca72f12eb01daf0305db0052a80334f422e3",

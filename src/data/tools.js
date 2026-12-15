@@ -487,6 +487,7 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Contract Decoder gives you",
     expandLabel: "See a real example ↓",
     intro: "Real output from an actual run on the contract below — an excerpt of a longer result, nothing reworded.",
@@ -586,6 +587,7 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Scam Radar gives you",
     expandLabel: "See a real example ↓",
     intro: "Real output from an actual run on the message below — an excerpt of a longer result, nothing reworded.",
@@ -599,11 +601,6 @@ export const tools = [
         text: "The message follows a recognizable sequence: an unsolicited wrong-number opener, several days of relationship-building with no apparent purpose, then an introduction to an investment opportunity framed as a personal favor. Each stage is consistent with a well-documented scam pattern. No single element proves fraud, but the combination is a strong signal.",
       },
       {
-        label: "The pattern",
-        tone: "neutral",
-        text: "This sequence is consistent with a pattern in which a stranger initiates contact through an apparently accidental message, builds rapport over days or weeks, then introduces a trading or investment platform — often described as a family member's or trusted contact's method. The platform introduction typically comes with an offer to 'show you' how it works. If the pattern continues, the next steps often involve depositing money, seeing apparent profits, and then finding that withdrawals are blocked or require additional fees. That the sender says 'I'm not trying to sell you anything' and frames the opportunity as a personal favor are features of the approach, not evidence against it.",
-      },
-      {
         label: "Why it is concerning",
         tone: "yellow",
         items: [
@@ -613,21 +610,26 @@ export const tools = [
         ],
       },
       {
-        label: "What does not settle it",
-        tone: "neutral",
-        items: [
-          "The sender's friendly, natural-sounding writing does not verify who they are or whether they are who they claim to be.",
-          "The mention of Singapore, a tennis club, and a named uncle adds personal detail but none of it can be checked from this conversation alone.",
-          "The offer being framed as low-pressure and personal does not establish that the platform or the opportunity is legitimate.",
-        ],
-      },
-      {
         label: "What to do now",
         tone: "green",
         items: [
           "Do not engage with the platform offer. If the conversation has been ongoing (as your pasted transcript suggests), stopping now is reasonable — you do not owe an explanation.",
           "Do not deposit money into, register on, or share financial credentials with any platform this contact introduces.",
           "Do not share bank details, identity documents, or payment information with this person.",
+        ],
+      },
+      {
+        label: "The pattern",
+        tone: "neutral",
+        text: "This sequence is consistent with a pattern in which a stranger initiates contact through an apparently accidental message, builds rapport over days or weeks, then introduces a trading or investment platform — often described as a family member's or trusted contact's method. The platform introduction typically comes with an offer to 'show you' how it works. If the pattern continues, the next steps often involve depositing money, seeing apparent profits, and then finding that withdrawals are blocked or require additional fees. That the sender says 'I'm not trying to sell you anything' and frames the opportunity as a personal favor are features of the approach, not evidence against it.",
+      },
+      {
+        label: "What does not settle it",
+        tone: "neutral",
+        items: [
+          "The sender's friendly, natural-sounding writing does not verify who they are or whether they are who they claim to be.",
+          "The mention of Singapore, a tennis club, and a named uncle adds personal detail but none of it can be checked from this conversation alone.",
+          "The offer being framed as low-pressure and personal does not establish that the platform or the opportunity is legitimate.",
         ],
       },
     ],
@@ -693,6 +695,7 @@ export const tools = [
 
   // Public, reviewed demonstration used by both the React page and prerenderer.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Doctor Visit Prep gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your visit",
@@ -8464,7 +8467,7 @@ tagline: "Take command of your available energy",
     { q: "What do I say to lower my internet or phone bill?",
       a: "Call retention (say 'cancel service' at the menu to get routed there), name a competitor's current offer, and ask directly: 'what can you do to keep me?' Retention agents have discounts front-line support can't see. The tool scripts the call, including responses to the first two rebuttals." },
     { q: "What if I genuinely can't afford to pay a bill?",
-      a: "Say so before it goes to collections — hardship programs, payment plans, and charity-care policies exist at most utilities, hospitals, and lenders, but almost all of them require you to ask. A documented payment arrangement also protects your credit in most systems. The tool helps you word the hardship request plainly and without shame." },
+      a: "Say so before it goes to collections — hardship programs, payment plans, and charity-care policies exist at most utilities, hospitals, and lenders, but almost all of them require you to ask. A payment arrangement in writing, kept up, usually keeps the account out of collections. The tool helps you word the hardship request plainly and without shame." },
     { q: "Does bill negotiation work outside the US?",
       a: "The scripts adapt — negotiation culture and consumer rights differ by country, and the tool factors your location in. Medical billing negotiation is largely a US phenomenon, but telecom retention offers, fee waivers, and hardship programs are near-universal." },
   ],
@@ -8479,63 +8482,80 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Bill Rescue gives you",
     expandLabel: "See a real example ↓",
     intro: "Real output from an actual run on the bill below — an excerpt of a long result, nothing reworded.",
     sampleLabel: "The bill",
     sampleText: "Medical bill, $2,400, 60 days overdue. Emergency room visit for a kidney stone. Insurance covered most but I owe the deductible. Can't afford it, and don't understand it.",
-    context: "Real run, 2026-10-07 — one of the tool's own built-in examples.",
+    context: "Real run, 2026-12-14: one of the tool's own built-in examples.",
     sections: [
       {
-        label: "Serious, but you're still early",
+        label: "Past due, with options still open",
         tone: "yellow",
         items: [
-          "Your credit is not at risk yet — medical debt under a year old cannot be reported.",
-          "You are still dealing with the original provider, not a collector.",
-          "The billed amount is likely not the final amount you owe.",
+          "You haven't mentioned a collections or court notice.",
+          "You told us you owe the deductible, and the explanation of benefits (EOB) from your insurer will show how that amount was worked out.",
+          "A deductible balance can be questioned and negotiated.",
         ],
       },
       {
-        label: "Today's job: request your itemized bill",
+        label: "Today's job: request an itemized bill",
         tone: "green",
         items: [
-          "Hospital bills routinely contain duplicate charges, incorrect codes, and inflated facility fees — you cannot negotiate or apply for help against a number you haven't verified.",
-          "What to say: 'Hi, I received a bill for an emergency room visit and I need a complete itemized bill — every charge listed with its CPT code. My account number is [your account number]. Can you mail or email that to me? I won't be discussing payment until I have reviewed it.'",
+          "You can't check or negotiate the $2,400 until you see exactly what it is made of and what insurance paid.",
+          "Not yet: Don't discuss payment. Don't agree to anything. Don't ignore the bill.",
+          "What to say: Hello, I'm calling about an account for my emergency room visit. My name is [your full name], date of birth [your date of birth], account number [account number from your bill]. I'd like an itemized bill with billing codes for every charge, and a copy of the insurance explanation of benefits the hospital received. Please also place my account on hold while I review it. Can you tell me when I'll receive these, and send them in writing to [your mailing address or email]?",
         ],
       },
       {
         label: "The order that protects you",
         tone: "neutral",
         items: [
-          "Request the itemized bill today.",
-          "Apply for financial assistance this week.",
-          "Negotiate only after both are done.",
-          "Not today: Don't make any payment today.",
-          "Not today: Don't discuss what you can afford.",
-          "Not today: Don't ignore the bill entirely.",
+          "Today: Request the itemized bill.",
+          "Today: Find your insurance statement.",
+          "This week: Match the bill to the EOB.",
+          "This week: Ask about financial assistance.",
+          "After that: Get any agreement in writing.",
         ],
       },
       {
-        label: "What they won't tell you",
-        tone: "neutral",
+        label: "Money you might not owe",
+        tone: "green",
         items: [
-          "Emergency room bills often arrive as two separate charges: one from the hospital (facility fee) and one from the ER physician group (a separate company). Make sure you know whether this $2,400 is one bill or two, and whether separate negotiation is needed.",
-          "Charity care can be applied retroactively. If you qualify, the hospital can zero out or reduce a bill that already exists — you do not have to have applied before the visit.",
+          "Billing errors: Duplicate or unfamiliar charges, or a balance above your EOB figure, on the itemized bill.",
+          "Hospital assistance: Financial assistance, if your income and the hospital's policy allow it.",
+          "Self-pay reduction: A prompt-pay or self-pay discount, if you don't qualify for assistance and the hospital offers one.",
+          "Credit protection: Ask the hospital to confirm in writing that nothing has been sent to collections while you sort this out.",
         ],
       },
       {
         label: "Your rights",
         tone: "neutral",
         items: [
-          "Nonprofit hospital charity care obligation: If the hospital is a nonprofit (most are), it is required by federal tax law under IRS 501(r) to maintain a financial assistance program and to screen patients for eligibility. Say: 'I would like to apply for your financial assistance program.' They cannot legally deny you an application.",
+          "The right to an itemized bill with billing codes: You can ask to see every charge on the $2,400 and the codes behind it before you pay; hospitals commonly provide this on request, and some states have specific rules about itemized bills. Say: 'Please send an itemized statement with CPT and revenue codes for each line.' Ask for it in writing as well as by phone.",
+          "A hospital that is a nonprofit must have a written financial assistance policy: Under the federal rules for nonprofit hospitals (IRS Section 501(r)), the hospital must publish its financial assistance policy and its application. You haven't told me whether this hospital is a nonprofit, so ask them.",
+          "The right to question charges that don't match your insurance statement: If the hospital's in-network contract with your insurer applies, the hospital generally can't bill you more than the 'patient responsibility' figure on your EOB. If the bill says more, ask them to correct it or explain the difference in writing.",
+          "Federal protection against surprise out-of-network billing for emergency care (No Surprises Act): For emergency room care, most out-of-network charges are limited to your in-network cost-sharing amounts. You haven't said whether any part of this bill is out-of-network, so check whether the EOB shows separate balances from doctors or other providers who treated you. If it does, ask the insurer and the provider whether this protection applies.",
+        ],
+      },
+      {
+        label: "What they won't tell you",
+        tone: "yellow",
+        items: [
+          "'Financial assistance' or 'patient advocacy' is a different office from general billing, and you may need to ask for it by name.",
+          "An ER bill is made of several separate charges: facility fee, physician fee, imaging, labs. Each can be checked on its own.",
+          "Some hospitals will agree to an interest-free payment plan or a reduced lump sum if you ask, and asking before the account goes to a collector may leave you more options; what they offer varies by hospital. You haven't mentioned a collections notice, so now is a reasonable time to ask.",
+          "The bill and the EOB come from different places and can disagree, so the EOB is the figure to hold the bill against.",
         ],
       },
       {
         label: "If nothing is done",
-        tone: "neutral",
+        tone: "red",
         items: [
-          "If nothing is done, the hospital may transfer the $2,400 to a collections agency, typically after 90-180 days. At that point it could appear on your credit report and remain there up to 7 years, lowering your score. For a balance this size, wage garnishment is possible but requires the collector to sue you and win a judgment first — a process that takes time and is not guaranteed. State debt collection statutes of limitations vary, but most run 3-6 years from the date of last activity.",
-          "A collections entry for medical debt, while genuinely frustrating, is one of the most commonly negotiated items on a credit report — and the hospital can still accept payment or a settlement even after sending it to collections. You have not missed the window to fix this; you are still in the easiest phase of the process.",
+          "The hospital can keep adding late notices and may eventually send the $2,400 to a collection agency, which means calls from a third party instead of the billing office.",
+          "A collection account can appear on your credit report and make loans, rentals or credit cards harder to get. Check the credit bureaus' current rules on medical debt, because they change.",
+          "If the account stays unpaid after collections, the collector may take you to court, and ignoring a court notice can let them win by default.",
         ],
       },
     ],
@@ -10145,6 +10165,7 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
+    leadCount: 3,
     title: "See what Quote Check gives you",
     expandLabel: "See a real example ↓",
     intro: "Real output from an actual run on the quote below — an excerpt of a longer result, nothing reworded.",
