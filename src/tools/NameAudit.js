@@ -910,7 +910,7 @@ const NameAudit = ({ tool }) => {
     if (nameParam) {
       setName(nameParam);
       // Clean up URL without reload
-      window.history.replaceState({}, '', window.location.pathname);
+      window.history.replaceState(window.history.state, '', window.location.pathname);
     }
   }, []);
 

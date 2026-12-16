@@ -50,7 +50,7 @@ export function readInvite(toolId) {
 function parseInvite(toolId, raw) {
   const m = [null, raw];
   const p = decodeSharePayload(m[1]);
-  try { window.history.replaceState(null, '', window.location.pathname); } catch (_) { /* old browsers keep the hash */ }
+  try { window.history.replaceState(window.history.state, '', window.location.pathname); } catch (_) { /* old browsers keep the hash */ }
   if (!p || p.t !== toolId || !['ask', 'back'].includes(p.k)) return null;
   const inv = { kind: p.k, topic: p.f || {}, a: p.a || {}, b: p.b || {}, name: typeof p.n === 'string' ? p.n.slice(0, 40) : '' };
   track(inv.kind === 'ask' ? 'invite_opened' : 'invite_back_opened', { tool: toolId });

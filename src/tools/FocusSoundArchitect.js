@@ -1309,7 +1309,7 @@ const FocusSoundArchitect = ({ tool }) => {
             layers,
           });
           // Clean URL
-          window.history.replaceState({}, '', window.location.pathname);
+          window.history.replaceState(window.history.state, '', window.location.pathname);
           return true;
         }
       }

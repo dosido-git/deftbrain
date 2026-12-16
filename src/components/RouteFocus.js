@@ -25,7 +25,13 @@ const STORE = 'db-route-views';
 const RETRY_MS = 75;
 const MAX_TRIES = 40;
 
-const idOf = loc => (loc.key && loc.key !== 'default' ? loc.key : loc.pathname + loc.search + loc.hash);
+// No router key (the tab's first page, or a page that rewrote history.state) falls
+// back to the path alone. Pages rewrite the search and hash behind the router
+// (Organizations tabs write #community with replaceState), so an id that
+// included them was saved as /organizations and looked up on Back as
+// /organizations#community: no match, and Back jumped to the tab row instead of
+// where the visitor was (2026-12-16).
+const idOf = loc => (loc.key && loc.key !== 'default' ? loc.key : loc.pathname);
 const loadViews = () => { try { return JSON.parse(sessionStorage.getItem(STORE)) || {}; } catch (_) { return {}; } };
 const linksTo = href => [...document.querySelectorAll('a[href]')].filter(a => a.getAttribute('href') === href);
 // top: where the link sat in the window when clicked. Back puts it there again, so

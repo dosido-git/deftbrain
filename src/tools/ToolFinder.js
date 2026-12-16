@@ -131,7 +131,7 @@ const ToolFinder = ({ tool }) => {
     ranFromUrlRef.current = true;
     setProblem(q);
     findTools(q);
-    window.history.replaceState({}, '', window.location.pathname);
+    window.history.replaceState(window.history.state, '', window.location.pathname);
   }, [findTools, setProblem]);
 
   const handleQuickPick = useCallback((label) => {

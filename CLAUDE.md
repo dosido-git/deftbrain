@@ -148,6 +148,7 @@ any listed type.
   or hash-scroll on mount; it fights Back. `revealSection` ignores calls in the
   first 1.5s after arrival with no click or key, so restored results don't yank
   the page down.
+- **Rewriting the URL behind the router keeps `history.state`.** A raw `window.history.replaceState(...)` (stripping share params, writing a tab's `#hash`) must pass `window.history.state`, never `{}` or `null`: that object holds the router's entry key, and RouteFocus files the Back position under it. Wiping it, or changing the hash on a keyless first page, used to make Back miss the saved spot (Organizations → Community tab, 2026-12-16).
 - **A crashed audit looks like a clean audit.** `audit_v2-3-2.py` reports findings by appending to a list; if it raises before finishing, it exits with no findings and `diff-audit.py` prints "no regressions". A `NameError` in a rule I added read as a pass. When editing the audit script, prove the rule still fires — run the same file under a name that should fail, not just one that should pass.
 
 ## Working style
