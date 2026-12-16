@@ -272,7 +272,7 @@ const BrainStateDeejay = ({ tool }) => {
         if (decoded.task) setTask(decoded.task);
         if (decoded.genres) setGenres(decoded.genres);
         if (decoded.sensitivities) setSensitivities(decoded.sensitivities);
-        window.history.replaceState({}, '', window.location.pathname);
+        window.history.replaceState(window.history.state, '', window.location.pathname);
       }
     } catch { /* ignore malformed share data */ }
   }, []);
