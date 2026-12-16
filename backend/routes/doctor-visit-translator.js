@@ -8,6 +8,7 @@ const { rateLimit, DEFAULT_LIMITS } = require('../lib/rateLimiter');
 
 const { checkConsistency } = require('../lib/outputGuard');
 const { allChecks } = require('../lib/bothChecks');
+const { calibrateClaims } = require('../lib/certaintyCheck');
 const { answer, keyGroups, onlyKeys } = require('../lib/progressive');
 // Defense-in-depth strip of the model-generated diagram markup. The frontend
 // also runs DOMPurify; this ensures the API itself never emits <script>,
@@ -126,6 +127,20 @@ sugar doesn't improve enough over the next three months" is the same term, made
 useful. If a term cannot be turned into something that matters to this person,
 leave it out — that is a slot saved, not a gap.
 
+A DEFINITION ALONE CAN FRIGHTEN. "Sessile: flat-based growths" answers what the
+word means but leaves the reader wondering whether to worry. Every term gets
+in_perspective: how common the finding generally is, what it usually means, and
+what would make it matter more — general knowledge about the finding, never a
+verdict on this person. Say "commonly", "usually", "often"; never "you are fine"
+or "this is not cancer". Never repeat a number the notes did not give.
+
+ONE MAP, NOT FOUR. body_diagram_description is the single anatomy map: every
+finding with its location and count, on one connected drawing of the organ.
+A term's visual_aid_suggestion is "" unless it shows something that map cannot —
+a shape compared with its alternative, how something works, or the steps of a
+procedure (one numbered step per tool or stage). Never ask a term to redraw
+anatomy the map already shows.
+
 Return ONLY this JSON structure (NO markdown):
 
 {
@@ -140,13 +155,14 @@ Return ONLY this JSON structure (NO markdown):
     {
       "term": "Medical term — 3-6 words",
       "definition": "The shortest honest gloss — a clause, not a paragraph. Skip it entirely if what_it_means_for_you already carries it.",
+      "in_perspective": "1-2 calm, general sentences: how common this finding is, what it usually means, and what would make it matter more. E.g. 'Trace leakage at a heart valve shows up on many normal scans and usually needs no treatment; it matters if it grows or causes symptoms.' Never a diagnosis of this person.",
       "what_it_means_for_you": "The reason this term is here at all: what it changes for this person, in their situation. This is the main field; the definition serves it.",
-      "visual_aid_suggestion": "Brief description of diagram that would help — one sentence"
+      "visual_aid_suggestion": "Leave empty unless a picture shows what the body map cannot: a shape vs its alternative, a mechanism, or procedure steps — one sentence"
     }
   ],
   
   "visual_aids_recommended": {
-    "body_diagram_description": "What body parts/systems are affected and what diagram would help visualize this — 1-2 sentences",
+    "body_diagram_description": "ONE map of the affected organ or body area carrying EVERY finding in the notes — each with its location and count — plus what the legend should list — 1-2 sentences",
     "treatment_timeline": "Step-by-step timeline visualization: Week 1: X, Week 2-4: Y, Month 2-3: Z — one sentence",
     "medication_schedule": "Daily schedule if multiple meds (e.g., 'Morning: X, Afternoon: Y, Evening: Z with food') — one sentence",
     "test_results_visualization": "How to visualize test results (e.g., 'Your cholesterol 240 on scale from 0-300, normal is <200') — one sentence"
@@ -340,6 +356,10 @@ Return ONLY the JSON object.`;
         await allChecks(results, [
           suppliedCheck,
           d => withNumberCheck(d, { label: 'doctor-visit-translator', context: notes.slice(0, 4000), userLanguage }),
+          // T5 (overreach): in_perspective states general medical context
+          // ("usually harmless"). Calibrate the terms only — the rest restates
+          // the doctor's own instructions, which must not be softened.
+          d => calibrateClaims(d, { label: 'doctor-visit-translator', userLanguage, skip: KEYS.filter(k => k !== 'medical_terms_explained') }),
           d => checkConsistency(d, { label: 'doctor-visit-translator', userLanguage: req.body?.userLanguage }),
         ], { label: 'doctor-visit-translator' });
       },
@@ -386,6 +406,11 @@ Rules:
 - viewBox="0 0 520 340" width="100%" height="auto"
 - KEEP IT COMPACT — aim for a clear, readable brochure-style figure, NOT an exhaustively detailed one. Use simple shapes and smooth <path> curves. You do NOT need a gradient on every element — one or two <linearGradient> defs are plenty. Favor clarity over realism, and keep the whole SVG well under 3000 tokens so it is never cut off.
 - Draw and label every structure named in the description. Thin leader lines (1px #546e7a) to labels placed in clear space so they don't overlap structures; font-weight="600", font-size 11-12 for names.
+- LABELS: every label sits wholly inside x 12–508 and y 12–332 — measure ~6.5px per character at 11px. A leader line runs from the structure to the NEAREST EDGE of its label and stops there; it never crosses any text. No two labels overlap. Draw all <text> after all shapes and lines.
+- ANATOMY: draw an organ as ONE continuous, connected shape in its true order and orientation (as seen facing the patient: the patient's right on the viewer's left). Every segment touches its neighbours — nothing floats detached. Draw recognisable anatomy, never an abstract wedge or blob standing in for it.
+- FINDINGS: mark each finding at its location with a distinct symbol per kind (e.g. dot = polyp, small open circle = pouch, cluster = hemorrhoids) and its count in the label.
+- LEGEND: if you use more than one symbol, add a legend in its own row along the bottom of the figure, inside the viewBox, one entry per symbol with its full text.
+- PROCEDURES: when the description names more than one tool or step, draw separate side-by-side panels numbered 1, 2, … — one tool or step per panel, each with a one-line caption. Never draw two tools acting on the same spot at once.
 - Highlight any injury/problem area with a dashed red outline (#ef5350) and a light red fill (#ef535033).
 - Palette: #cfd8dc/#b0bec5 bone, #a5d6a7/#66bb6a muscle, #ef5350 injury, #1e88e5/#42a5f5 fluid/joint, #ffcc80 cartilage, #37474f text, #546e7a secondary.
 - Short <text> title top-left (font-size 13, font-weight 700, #37474f). All styles inline — no CSS classes, no <style> blocks.`;

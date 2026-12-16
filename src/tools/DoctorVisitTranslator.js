@@ -10,6 +10,7 @@ import { useTranslation } from '../i18n/useTranslation';
 import { track } from '../utils/analytics';
 import { pickExample } from '../utils/exampleRotation';
 import { revealSection } from '../utils/revealSection';
+import { fitSvg } from '../utils/fitSvg';
 import { schemeStyle } from '../data/toolSchemes';
 import { SCHEME_C, FORM_PANEL, ANSWER_CARD, AnswerHeader } from '../components/CategoryStyle';
 
@@ -87,12 +88,17 @@ const BiText = ({ text, c }) => {
 // ════════════════════════════════════════════════════════════
 // DIAGRAM GENERATOR
 // ════════════════════════════════════════════════════════════
-function DiagramBtn({ description, diagramType, isDark, c }) {
+// caption: what the drawing will show, shown only until it is drawn — once
+// drawn, the picture says it (a printed caption above it read as scaffolding).
+function DiagramBtn({ description, caption, diagramType, isDark, c }) {
   const { callToolEndpoint, userLocale, userCurrency, userRegion } = useClaudeAPI();
   const { t } = useTranslation();
   const [state, setState] = useState('idle'); // idle | loading | done | error
   const [output, setOutput] = useState(null); // { html, type }
   const [err, setErr] = useState('');
+  const figRef = useRef(null);
+  // Labels on top with a halo; viewBox grown so nothing is cut (utils/fitSvg).
+  useEffect(() => { if (output?.type === 'svg') fitSvg(figRef.current); }, [output]);
 
   const generate = async () => {
     setState('loading');
@@ -112,7 +118,9 @@ function DiagramBtn({ description, diagramType, isDark, c }) {
   if (state === 'done' && output) {
     return (
       <div className="mt-3">
-        <div className={`rounded-lg overflow-hidden border ${isDark ? 'border-zinc-600 bg-zinc-900' : 'border-gray-200 bg-white'} p-2 relative`}>
+        {/* The figure is drawn for a light page (dark labels, light halos), so
+            its surface stays light in dark mode too — like a photo would. */}
+        <div className={`rounded-lg overflow-hidden border ${isDark ? 'border-zinc-600 bg-zinc-100' : 'border-gray-200 bg-white'} p-2 relative`}>
           <button
             onClick={() => { setOutput(null); setState('idle'); }}
             title={t('dvt_close')}
@@ -124,7 +132,7 @@ function DiagramBtn({ description, diagramType, isDark, c }) {
               an inline SVG (or a small styled div), so allow the SVG profile +
               basic HTML but strip <script>, event handlers, <foreignObject>,
               and external/js: URLs. Belt to the server-side strip in the route. */}
-          <div dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(output.html, {
+          <div ref={figRef} dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(output.html, {
             USE_PROFILES: { svg: true, svgFilters: true, html: true },
             ADD_TAGS: ['use'],
             FORBID_TAGS: ['script', 'foreignObject', 'iframe', 'object', 'embed', 'style'],
@@ -138,6 +146,7 @@ function DiagramBtn({ description, diagramType, isDark, c }) {
 
   return (
     <div className="mt-2">
+      {caption && <p className={`text-sm ${c.textSecondary} mb-2`}>{caption}</p>}
       {state === 'error' && <p className="text-xs text-red-500 mb-1">{err}</p>}
       <button
         onClick={generate}
@@ -761,13 +770,11 @@ const DoctorVisitTranslator = ({ tool }) => {
               <div className="space-y-3">{results.medical_terms_explained.map((tm, i) => (
                 <div key={i} className={`${c.cardAlt} border rounded-lg p-4`}>
                   <h4 className={`font-bold text-sm ${c.text} mb-1`}>{tm.term}</h4><p className={`text-sm ${c.textSecondary} mb-2`}>{tm.definition}</p>
+                  {tm.in_perspective && <p className={`text-sm ${c.textSecondary} mb-2`}><span className="font-semibold">{t('dvt_in_perspective')}</span> {tm.in_perspective}</p>}
                   <div className={`${c.highlight} border rounded p-3`}><p className="text-xs font-bold mb-0.5">{t('dvt_for_you')}</p><p className="text-xs">{tm.what_it_means_for_you}</p></div>
-                  {tm.visual_aid_suggestion && (
-                    <div className="mt-2">
-                      <p className={`text-[13px] ${c.textMuted}`}>🖼️ {tm.visual_aid_suggestion}</p>
-                      <DiagramBtn description={tm.visual_aid_suggestion} diagramType="anatomy" isDark={isDark} c={c} />
-                    </div>
-                  )}
+                  {/* The suggestion is the drawing's brief, not reading for the
+                      visitor (T15) — the button alone offers the picture. */}
+                  {tm.visual_aid_suggestion && <DiagramBtn description={tm.visual_aid_suggestion} diagramType="anatomy" isDark={isDark} c={c} />}
                 </div>
               ))}</div>
             </Sec>
@@ -779,8 +786,7 @@ const DoctorVisitTranslator = ({ tool }) => {
               <div className="space-y-3">{[{ k: 'body_diagram_description', l: t('dvt_va_body'), i: '🫀', dtype: 'anatomy' }, { k: 'treatment_timeline', l: t('dvt_va_timeline'), i: '📅', dtype: 'treatment_timeline' }, { k: 'medication_schedule', l: t('dvt_va_schedule'), i: '⏰', dtype: 'medication_schedule' }, { k: 'test_results_visualization', l: t('dvt_va_scale'), i: '📊', dtype: 'test_results_visualization' }].map(f => results.visual_aids_recommended[f.k] && (
                 <div key={f.k} className={`${c.cardAlt} border rounded-lg p-4`}>
                   <h4 className={`font-semibold text-sm ${c.text} mb-1`}>{f.i} {f.l}</h4>
-                  <p className={`text-sm ${c.textSecondary}`}>{results.visual_aids_recommended[f.k]}</p>
-                  <DiagramBtn description={results.visual_aids_recommended[f.k]} diagramType={f.dtype} isDark={isDark} c={c} />
+                  <DiagramBtn description={results.visual_aids_recommended[f.k]} caption={results.visual_aids_recommended[f.k]} diagramType={f.dtype} isDark={isDark} c={c} />
                 </div>
               ))}</div>
             </Sec>
