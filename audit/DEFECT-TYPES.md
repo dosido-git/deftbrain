@@ -47,6 +47,7 @@ Instances marked *fixed* were fixed per tool (before this file existed) unless t
 | Instance | Status |
 |---|---|
 | Fake Review Detective — "Reviews 0, 1, 2, and 4" and "Review 4 invokes a partner" (right review, zero-based, no numbers on the page); "stars embedded in review text suggest copy-paste from a template" (owner's index review, 2026-12-14) | **fixed** (numbered from 1 and shown; rating marker removed before scoring) |
+| Doctor Visit Translator — each diagram's brief ("🖼️ Diagram of the colon marking…") printed above the drawing (owner's review, 2026-12-16) | **fixed** (term briefs never shown; a Visual Aids brief shows only until drawn). Model-drawn SVG labels cut off or struck through by leader lines: **fixed with shared fix** `src/utils/fitSvg.js` |
 
 ---
 
@@ -197,6 +198,7 @@ Some have their own checks (several are grounded or number-checked), but none ch
 | BillRescue — "30–60% discount", "kidney stone visits qualify" | fixed |
 | BillRescue — precise settlement targets ("Offer $2,920. Accept up to $4,380.") and categorical legal claims ("they must stop collection activity", "you have no obligation to pay") read as authoritative (owner's review, 2026-10-25) | **fixed with shared fix** (`calibrateClaims` after the repeat check; live: the FDCPA pause now names the 30-day written-dispute condition, targets framed as starting points; plus an on-page caveat under the plan figures) |
 | **Sweep (open):** tools that state legal, medical or money rules — Lease Trap Detector, Contract Decoder, Renter's Deposit Saver, Ticket Tackler, Money Diplomat, Leverage Logic, Quote Check, Not So Fast!, Complaint Escalation Writer, Procedure Probe, Doctor Visit Translator, Paperwork Path | open |
+| Doctor Visit Translator — terms defined bare ("Sessile: flat-based growths") left readers alarmed; new `in_perspective` (how common, what it usually means) states general medical context (owner's review, 2026-12-16) | **wired to shared fix** (`calibrateClaims` on `medical_terms_explained` only; the rest restates the doctor) |
 | DocumentDetective — "removes any argument" | fixed |
 | NameAudit — "likely trademark infringement" | fixed (rule in its update step) |
 | AnalogyEngine — "nothing capable of causing disease" | **fixed with shared fix** |
