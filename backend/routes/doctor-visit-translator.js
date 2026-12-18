@@ -9,6 +9,8 @@ const { rateLimit, DEFAULT_LIMITS } = require('../lib/rateLimiter');
 const { checkConsistency } = require('../lib/outputGuard');
 const { allChecks } = require('../lib/bothChecks');
 const { calibrateClaims } = require('../lib/certaintyCheck');
+const { checkWorldFacts } = require('../lib/worldFacts');
+const { stringFields } = require('../lib/outputGuard');
 const { answer, keyGroups, onlyKeys } = require('../lib/progressive');
 // Defense-in-depth strip of the model-generated diagram markup. The frontend
 // also runs DOMPurify; this ensures the API itself never emits <script>,
@@ -81,8 +83,10 @@ this patient, and you did not. Write instead:
   "Here's what might be worth asking about at your next visit."
 
 Do not use the words translate, translation, or interpretation anywhere a
-patient reads. Restating what the document says is fine and is most of the job;
-claiming to have decoded a hidden meaning is not.
+patient reads. Restating what the document says is where you start, not where you stop: the
+reader already has the document. Explaining what each finding measures, why it
+matters and what commonly explains it is the job; claiming to have decoded a
+hidden meaning, or to know the cause in this person, is not.
 
 VISIT TYPE: ${visitType}
 ${notesSection}${concernsContext}${medsContext}${knownMedsContext}${documentContext}${bilingualInstructions}
@@ -100,6 +104,8 @@ CRITICAL RULES:
 10. For action_checklist items, include a "due_in_days" field (integer estimate) for scheduling reminders
 11. VISUAL-AID DESCRIPTIONS: For every visual_aid_suggestion and every visual_aids_recommended field, name the EXACT structure/concept and embed the exact measured value(s) and normal range verbatim — e.g. "left ventricle INTERNAL CHAMBER diameter 4.0 cm vs normal 4.2–5.9 cm" or "aortic root 4.2 cm and ascending aorta 4.0 cm vs normal <4.0 cm", NOT "left ventricle measurement". A diagram is generated from this text using ONLY the numbers and labels you write here, so include the real figures, name the precise anatomy (do not let it be confused with a related concept such as wall thickness), and never imply a value you did not state.
 
+ENUMS: flag is exactly "normal", "high" or "low" and how_common is exactly "common" or "less common", in English, whatever language the rest is in. A value is "high" or "low" only when it is outside the printed range.
+
 CONCISENESS: Keep each field to 1-2 sentences max. For arrays, include only items actually present in the notes — do not pad with generic advice. Omit empty arrays entirely (use []).
 
 THE THREE-THINGS TEST. Before you write an array, ask: if this person remembers
@@ -111,6 +117,10 @@ ceilings, not targets — fewer is better, and an empty array beats a padded one
   action_checklist            AT MOST 5
   questions_for_next_visit    AT MOST 4
   test_results_explained      AT MOST 4
+  lab_values                  EVERY value on the report — the one list
+                              this test does not shorten, kept short per line
+  lab_findings.flagged        AT MOST 4 (the out-of-range values; [] if none)
+  common_explanations         AT MOST 5 per value
   what_to_monitor             AT MOST 3
   warning_signs_immediate     AT MOST 3
   warning_signs_soon          AT MOST 3
@@ -133,6 +143,23 @@ in_perspective: how common the finding generally is, what it usually means, and
 what would make it matter more — general knowledge about the finding, never a
 verdict on this person. Say "commonly", "usually", "often"; never "you are fine"
 or "this is not cancer". Never repeat a number the notes did not give.
+
+LAB VALUES ARE EXPLAINED, NOT RECITED (owner, 2026-12-17). When the document
+lists lab results, lab_values and lab_findings carry them: every value on the
+report, grouped by what it belongs to, each with what it measures; then, for
+each value outside its printed range, what it measures and why doctors check
+it, how far out it is, what commonly explains a result like that, how the
+person's OTHER values on the same report narrow it down, what would make it
+matter more, and questions to ask. Explanations are general medical knowledge,
+never a diagnosis of this person: "low B12 is a common reason for larger red
+cells", never "you have low B12". Name only explanations well established in
+medical references, most common first; leave out rare ones unless the other
+values point to them. Values come from the document exactly as printed.
+
+NOTHING HERE MEANS LEAVE IT OUT. medication_safety, second_opinion_guidance,
+patient_advocacy and insurance_navigation are null when the document gives
+them nothing specific to say. A lab report, a routine result, or anything with
+no decision to weigh, no disagreement, no bill and no claim needs none of them. Never fill a section with "nothing here" or generic reminders.
 
 ONE MAP, NOT FOUR. body_diagram_description is the single anatomy map: every
 finding with its location and count, on one connected drawing of the organ.
@@ -193,7 +220,7 @@ Return ONLY this JSON structure (NO markdown):
     }
   ],
   
-  "medication_safety": {
+  "medication_safety": null or {
     "interaction_warnings": "If current medications mentioned, check for potential interactions. If none mentioned, say 'Make sure to tell your pharmacist about ALL medications, supplements, and vitamins you take' — one sentence",
     "timing_conflicts": "If multiple meds, note any timing issues (e.g., 'Take thyroid med 30 min before other meds') — one sentence",
     "food_interactions": "Foods or drinks to avoid with these medications — one sentence",
@@ -201,6 +228,39 @@ Return ONLY this JSON structure (NO markdown):
     "known_med_interactions": "If known medications were provided, note what is worth raising with a pharmacist — framed as a question to ask, never as an interaction you have found. You are reading a list of names, not the patient's kidney function or the rest of their chart. Write 'Worth asking your pharmacist how lisinopril and metformin sit together, since both are things they will want to keep an eye on' — NOT 'Lisinopril + Metformin: both affect kidney function - ensure regular kidney monitoring', which is a clinical finding you are not in a position to make. If there is nothing worth raising, say 'Nothing here that stands out — still worth confirming with your pharmacist' — one sentence"
   },
   
+  "lab_values": [
+    {
+      "group": "What these values belong to, e.g. Red blood cells, White blood cells, Platelets, Kidney, Liver — 1-4 words. [] (empty array) when the document lists no lab results",
+      "what_it_tells_you": "What this group of values says as a whole for this person, plainly — one sentence",
+      "values": [
+        {
+          "test": "Test name as printed. Nothing else.",
+          "result": "Value and unit exactly as printed",
+          "range": "Printed range exactly, or empty string",
+          "flag": "normal" | "high" | "low",
+          "measures": "What this test measures, in plain words — at most 12 words"
+        }
+      ]
+    }
+  ],
+
+  "lab_findings": {
+    "big_picture": "null when the document lists no lab results. Otherwise 2-3 sentences: what the panel checks, how many values are in range and which are not, and what the pattern as a whole suggests in general terms",
+    "flagged": [
+      {
+        "test": "Test name. Nothing else.",
+        "measures_and_why": "What it measures and why doctors check it — 1-2 sentences",
+        "how_far": "Value against the printed range, how far outside it, and that ranges differ between labs — one sentence",
+        "common_explanations": [
+          { "explanation": "A well-established general reason for a result like this — one short sentence", "how_common": "common" | "less common" }
+        ],
+        "how_your_other_results_fit": "Which other values on THIS report make some explanations more or less likely, naming them with their values — 1-2 sentences",
+        "what_would_matter_more": "What would make this more important: a trend, another value changing, symptoms — one sentence",
+        "questions_to_ask": ["A question for the doctor about this value — at most 3"]
+      }
+    ]
+  },
+
   "test_results_explained": [
     {
       "test": "Test name. Nothing else.",
@@ -226,21 +286,21 @@ Return ONLY this JSON structure (NO markdown):
     "Focus on gaps in understanding or next steps"
   ],
   
-  "second_opinion_guidance": {
+  "second_opinion_guidance": null or {
     "when_appropriate": "Situations where second opinion is reasonable or 'Not applicable for routine care' — one sentence",
     "how_to_request_records": "Steps to request medical records — one sentence",
     "what_to_say": "Exact phrase to use when requesting second opinion — one sentence",
     "not_offensive": "Reassurance that good doctors support second opinions — one sentence"
   },
   
-  "patient_advocacy": {
+  "patient_advocacy": null or {
     "if_you_disagree": "How to respectfully disagree — one sentence",
     "ask_for_clarification": "How to ask for simpler explanation — one sentence",
     "bring_support": "Encouragement to bring support person — one sentence",
     "get_it_in_writing": "What to ask for in writing — one sentence"
   },
   
-  "insurance_navigation": {
+  "insurance_navigation": null or {
     "likely_coverage": "Based on visit type, what insurance typically covers — one sentence",
     "prior_authorization": "If applicable, prior authorization guidance — one sentence",
     "appeal_process": "Steps if claim is denied — one sentence",
@@ -301,21 +361,30 @@ Return ONLY the JSON object.`;
     // four section passes at once — the plain-English summary first — and
     // the supplied-facts, number and consistency checks run after display.
     // Four, not more: each pass re-reads the notes or PDF, which is paid input.
-    const KEYS = ['plain_english_summary', 'medical_terms_explained', 'visual_aids_recommended', 'action_checklist', 'medications', 'medication_safety', 'test_results_explained', 'follow_up_requirements', 'questions_for_next_visit', 'second_opinion_guidance', 'patient_advocacy', 'insurance_navigation', 'health_literacy_tips'];
+    // Lab passes (2026-12-17): only when the input can hold lab values — a
+    // PDF, the lab-report type, or notes with units/ranges. Each pass re-reads
+    // the document, so plain visit notes don't pay for two empty ones.
+    const maybeLabs = Boolean(pdfData) || documentType === 'lab-report'
+      || /\b(range|reference|mg\/dL|g\/dL|K\/uL|M\/uL|mmol\/L|U\/L|fL|pg|mEq)\b/i.test(doctorNotes || '');
+    const KEYS = ['plain_english_summary', 'lab_findings', 'lab_values', 'medical_terms_explained', 'visual_aids_recommended', 'action_checklist', 'medications', 'medication_safety', 'test_results_explained', 'follow_up_requirements', 'questions_for_next_visit', 'second_opinion_guidance', 'patient_advocacy', 'insurance_navigation', 'health_literacy_tips'];
     return await answer(req, res, {
       label: 'doctor-visit-translator',
+      // With labs, lab_findings takes test_results_explained's place (it would
+      // repeat them) and lab_values is one extra pass — an extraction with
+      // short glosses, so SMART: a fifth of DEEP's price on a ~15k-token PDF.
       parts: keyGroups([
         ['plain_english_summary'],
-        ['medical_terms_explained', 'visual_aids_recommended', 'test_results_explained'],
+        ['medical_terms_explained', 'visual_aids_recommended', maybeLabs ? 'lab_findings' : 'test_results_explained'],
         ['action_checklist', 'medications', 'medication_safety', 'follow_up_requirements'],
         ['questions_for_next_visit', 'second_opinion_guidance', 'patient_advocacy', 'insurance_navigation', 'health_literacy_tips'],
+        ...(maybeLabs ? [['lab_values']] : []),
       ], (keys, i) => callClaudeWithRetry({
-        model: MODELS.DEEP,
+        model: keys[0] === 'lab_values' ? MODELS.SMART : MODELS.DEEP,
         // The whole schema needed 8000 (2500 truncated); a pass writes a part.
         max_tokens: 4000,
         messages: [{ role: 'user', content: contentFor(onlyKeys(augmentedPrompt, keys)) }],
       }, { label: `doctor-visit-translator-${i + 1}` })),
-      finish: d => Object.fromEntries(KEYS.filter(k => d[k] !== undefined).map(k => [k, d[k]])),
+      finish: d => Object.fromEntries(KEYS.filter(k => d[k] !== undefined && d[k] !== null).map(k => [k, d[k]])),
       ready: d => Boolean(d.plain_english_summary),
       complete: d => Boolean(d.plain_english_summary),
       check: async (results) => {
@@ -336,6 +405,8 @@ Return ONLY the JSON object.`;
             (results.action_checklist || []).forEach((a, i) => { add(`action_checklist[${i}].action`, a?.action); add(`action_checklist[${i}].how`, a?.how); add(`action_checklist[${i}].when`, a?.when); });
             (results.medications || []).forEach((m, i) => { add(`medications[${i}].name`, m?.name); add(`medications[${i}].how_to_take`, m?.how_to_take); });
             (results.test_results_explained || []).forEach((t, i) => { add(`test_results_explained[${i}].your_result`, t?.your_result); add(`test_results_explained[${i}].trend`, t?.trend); });
+            (results.lab_values || []).forEach((g, i) => (g?.values || []).forEach((v, j) => add(`lab_values[${i}].values[${j}].result`, v?.result)));
+            add('lab_findings.big_picture', results.lab_findings?.big_picture);
             const fu = results.follow_up_requirements || {};
             add('follow_up_requirements.next_appointment', fu.next_appointment);
             await checkAgainstSupplied(results, {
@@ -359,7 +430,16 @@ Return ONLY the JSON object.`;
           // T5 (overreach): in_perspective states general medical context
           // ("usually harmless"). Calibrate the terms only — the rest restates
           // the doctor's own instructions, which must not be softened.
-          d => calibrateClaims(d, { label: 'doctor-visit-translator', userLanguage, skip: KEYS.filter(k => k !== 'medical_terms_explained') }),
+          d => calibrateClaims(d, { label: 'doctor-visit-translator', userLanguage, skip: KEYS.filter(k => k !== 'medical_terms_explained' && k !== 'lab_findings') }),
+          // T1 (memory facts): "what commonly explains this" is a claim about
+          // medicine, checked against searched sources (cached per question).
+          d => d.lab_findings?.flagged?.length && checkWorldFacts(d, null, {
+            label: 'doctor-visit-translator',
+            fields: stringFields({ lab_findings: d.lab_findings }).filter(([, v]) => v.length > 15),
+            subject: 'what lab test results measure and what commonly causes abnormal values',
+            kinds: 'what a lab test measures, or a cause, condition, medicine or habit that commonly raises or lowers a lab value',
+            userLanguage,
+          }),
           d => checkConsistency(d, { label: 'doctor-visit-translator', userLanguage: req.body?.userLanguage }),
         ], { label: 'doctor-visit-translator' });
       },

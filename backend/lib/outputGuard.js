@@ -543,6 +543,14 @@ function suppliedText(body, cap = 8000) {
   return text.length > cap ? text.slice(0, cap) + '…' : text;
 }
 
+// T4 false positives (2026-12-17): suppliedText drops uploads, so a check
+// reading it took every value from an uploaded PDF or photo for an invented
+// detail and "repaired" true lab results into hedges (Doctor Visit Translator).
+function uploadNote(body) {
+  const has = body && typeof body === 'object' && Object.entries(body).some(([k, v]) => v && /base64|image|file|pdf|audio|photo/i.test(k) && !/^user/.test(k));
+  return has ? '\n\n(The visitor also uploaded a document or image that is NOT shown here; the answer was written from it. A detail, value or result about the visitor may come from that upload: never flag it as invented, and never call it a contradiction only because the text above does not contain it.)' : '';
+}
+
 /**
  * T3 + T7 for any route, one line at the call site: does the answer
  * contradict itself, and does it honor the choices the visitor made? Reads
@@ -560,7 +568,7 @@ async function checkConsistency(draft, { label, promise, userLanguage, locale = 
     return await runOutputGuard(draft, {
       readOnly: fields.filter(([, v]) => isLabel(v)).map(([p]) => p),
       label, promise: promise || 'Answers the visitor\'s request.', userLanguage, locale, model: model || MODELS.SMART, body: reqBody,
-      fields, supplied: suppliedText(reqBody), only: 'consistency', focus,
+      fields, supplied: suppliedText(reqBody) + uploadNote(reqBody), only: 'consistency', focus,
     });
   } catch (err) {
     console.log(`[${label}] consistency check skipped: ${err.message}`);
