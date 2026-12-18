@@ -46,6 +46,18 @@ count as separate organisations.
   specific one exists, none for organisations already emailed. Extra rows go at
   the end of the file so they are sent days after the first.
 
+## Twice-weekly batch (since Dec 18, 2026)
+
+A scheduled task (Tuesday and Friday, 9 AM) finds new partner forms and broken links. Nothing is sent.
+
+- `invite_check.py urls.txt`: checks candidate "suggest a resource" pages (already known? invitation wording, followed links, noindex, forms, emails).
+- `webforms_build.py batch.json name title found`: writes the partner-form CSV and its click-through page; refuses to overwrite.
+- `search_sites.py urls.txt > search.tsv`: turns search-result pages into sites `harvest.mjs` has not scanned.
+- `weekly_pick.py N > weekly.tsv`: the next N known sites worth a deeper scan. This pool is nearly used up; search results are the main source.
+- `node harvest.mjs search.tsv extra-weekly-DATE-search.jsonl --workers 24 --pages 25`, then `batch_export.sh`.
+- `batch_export.sh DATE files...`: export, fit check, mail-server check, export again, to `outreach/new-prospects-batch-DATE.csv`. Kept apart from the US file so it can be imported on its own; later exports skip its addresses.
+- `send_first.py out.csv urls.txt`: copies the best already-queued prospects into a short list. They may already be in FileMaker, so do not import it twice.
+
 ## Tracking columns
 
 `followup_date`, `link_checked`, `link_placed`, `replied`, `reply_date` were
