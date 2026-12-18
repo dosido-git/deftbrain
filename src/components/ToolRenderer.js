@@ -36,12 +36,7 @@ const TOOL_ALIASES = {
 };
 
 // Static example-output SEO experiment (see src/data/tools.js's own
-// exampleOutput field + PublicProductDemo.js). Cohort 1 (LeaseTrapDetector,
-// DoctorVisitPrep, FakeReviewDetective — 2026-09-15) predates this shared
-// component: each of those 3 already renders its own copy of this same demo
-// inline in its own tools/*.js file, so they're deliberately NOT in this set
-// — adding them here too would render the demo twice. Cohort 2 (added
-// 2026-09-23) uses the shared component instead, rendered once below.
+// exampleOutput field + PublicProductDemo.js).
 // Not part of the experiment: tools given a real example later, as page
 // content in its own right (2026-10-07, "Discovered – not indexed" pages).
 const EXAMPLE_OUTPUT_TOOLS = new Set([

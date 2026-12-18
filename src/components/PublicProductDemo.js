@@ -7,6 +7,8 @@ import Caret from './Caret';
 
 // Public, reviewed demonstration shared with the static/prerendered tool page
 // through tools.js. Only tools with exampleOutput render anything here.
+// Every heading says "Example" (owner, 2026-12-18): a section label alone, like
+// "Your test result", reads as the visitor's own to anyone who scrolls into it.
 // variant="nutshell" (PROTOTYPE): the shared In-a-nutshell colour, via the
 // --nut-* variables ToolPageWrapper sets.
 const PublicProductDemo = ({ tool, variant, lead }) => {
@@ -24,10 +26,12 @@ const PublicProductDemo = ({ tool, variant, lead }) => {
     neutral: isDark ? 'border-zinc-700 bg-zinc-800' : 'border-zinc-200 bg-zinc-50',
   };
 
+  const notYours = 'Everything in this box is an example. None of it comes from anything you entered.';
   const body = (secs, withNext) => (<>
-    {secs.map((section, i) => <div key={i} className={`p-4 rounded-xl border ${toneClass[section.tone] || toneClass.neutral}`}><p className={`text-sm font-black mb-1 ${text}`}>{section.label}</p>{section.text && <p className={`text-sm leading-relaxed ${secondary}`}>{section.text}</p>}{section.items?.length > 0 && <ul className={`list-disc ps-5 space-y-1.5 text-sm ${secondary}`}>{section.items.map((item, j) => <li key={j}>{item}</li>)}</ul>}</div>)}
+    {secs.map((section, i) => <div key={i} className={`p-4 rounded-xl border ${toneClass[section.tone] || toneClass.neutral}`}><p className={`text-sm font-black mb-1 ${text}`}>Example · {section.label}</p>{section.text && <p className={`text-sm leading-relaxed ${secondary}`}>{section.text}</p>}{section.items?.length > 0 && <ul className={`list-disc ps-5 space-y-1.5 text-sm ${secondary}`}>{section.items.map((item, j) => <li key={j}>{item}</li>)}</ul>}</div>)}
     {withNext && x.nextStep && <div><p className={`text-sm font-black mb-1 ${text}`}>{x.nextStepLabel}</p><p className={`text-sm leading-relaxed ${secondary}`}>{x.nextStep}</p></div>}
     {withNext && x.disclaimer && <p className={`text-xs leading-relaxed ${muted}`}>{x.disclaimer}</p>}
+    {withNext && <p className={`text-xs font-bold uppercase tracking-wider ${muted}`}>End of example</p>}
   </>);
   const sample = <div><p className={`text-xs font-bold uppercase tracking-wider mb-2 ${muted}`}>{x.sampleLabel}</p><blockquote className={`p-4 rounded-xl border-s-4 ${isDark ? 'bg-zinc-900/60 border-zinc-500 text-zinc-200' : 'bg-zinc-50 border-zinc-400 text-gray-800'} text-sm leading-relaxed`}>{x.sampleText}</blockquote>{x.context && <p className={`text-xs mt-2 ${muted}`}>{x.context}</p>}</div>;
 
@@ -37,13 +41,13 @@ const PublicProductDemo = ({ tool, variant, lead }) => {
     const rest = x.sections?.slice(n) || [];
     return (
       // Sits right under the tool, so it must never read as the visitor's own results (owner, 2026-12-17).
-      <section data-print-hide aria-label="Example run, not your results" className="bg-[var(--nut-bg)] border-2 border-dashed border-[var(--nut-line)] rounded-2xl mt-6 p-5 space-y-4">
-        <div><p className="text-xs font-bold uppercase tracking-wider mb-1 text-[var(--nut-label)]">Example run · not your results</p><h2 className="text-base font-black text-[var(--nut-head)]">{x.title}</h2><p className="text-sm mt-1 text-[var(--nut-text)]">{x.intro}</p></div>
+      <section data-print-hide aria-label="Example, not your results" className="bg-[var(--nut-bg)] border-2 border-dashed border-[var(--nut-line)] rounded-2xl mt-6 p-5 space-y-4">
+        <div><p className="text-xs font-bold uppercase tracking-wider mb-1 text-[var(--nut-label)]">Example · not your results</p><h2 className="text-base font-black text-[var(--nut-head)]">{x.title}</h2><p className="text-sm mt-1 font-bold text-[var(--nut-text)]">{notYours}</p><p className="text-sm mt-1 text-[var(--nut-text)]">{x.intro}</p></div>
         {sample}
         {body(x.sections?.slice(0, n) || [], !rest.length)}
         {rest.length > 0 && (
           <details className="group">
-            <summary className="cursor-pointer list-none text-sm font-bold text-[var(--nut-label)] [&::-webkit-details-marker]:hidden">{x.restLabel || 'See the rest of this run'} <Caret groupOpen /></summary>
+            <summary className="cursor-pointer list-none text-sm font-bold text-[var(--nut-label)] [&::-webkit-details-marker]:hidden">{x.restLabel || 'See the rest of this example'} <Caret groupOpen /></summary>
             <div className="space-y-4 mt-4">{body(rest, true)}</div>
           </details>
         )}
@@ -58,6 +62,7 @@ const PublicProductDemo = ({ tool, variant, lead }) => {
         <span className={`text-sm font-bold whitespace-nowrap ${variant === 'nutshell' ? 'text-[var(--nut-label)]' : isDark ? 'text-cyan-300' : 'text-cyan-700'}`}>{x.expandLabel}</span>
       </summary>
       <div className={`border-t border-dashed ${isDark ? 'border-amber-800/50' : 'border-amber-200'} p-5 space-y-4`}>
+        <p className={`text-sm font-bold ${text}`}>{notYours}</p>
         {sample}
         {body(x.sections || [], true)}
       </div>

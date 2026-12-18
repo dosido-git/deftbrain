@@ -18,3 +18,8 @@ Created 2026-12-15; earlier history is in git and `memory`.
 - Live run on the owner's CBC PDF: ~31s with all checks, ~$1.60 (was ~$1.4 before; first run with the extra DEEP pass was $2.62). First part ~6.5s, unchanged.
 - Known: the form's documentType defaults to "visit", and the consistency check can read that as a choice the answer ignored on a lab PDF.
 - 2026-12-17 (later): every lab value also gets `why_it_matters` (owner). lab_values pass now ~3,000 tokens / ~17s on SMART, still done before pass 2 (~21s), so no added wait.
+
+## 2026-12-18 — example can't pass for the visitor's own result (owner)
+
+- Every tool's example (120): title "Example: what X gives you", intro and sample label say "example", a fixed line ("Everything in this box is an example. None of it comes from anything you entered."), "Example ·" on every section heading, "End of example" at the foot. Wording in `src/data/tools.js`; the fixed parts in `PublicProductDemo.js` and `scripts/prerender.js`.
+- Removed the older inline copies of the example in Doctor Visit Prep and Lease Trap Detector (shown as well as the shared one) and the unused one in Fake Review Detective.

@@ -44,11 +44,11 @@ export const tools = [
   description: "Describe what you're going through and get clear guidance on what type of support fits your situation, how to find it, what it costs, what to say when you reach out, and what you can do in the next 48 hours.",
   exampleOutput: {
     leadCount: 3,
-    title: "See what Mental Health Navigator gives you",
+    title: "Example: what Mental Health Navigator gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your situation",
-    intro: "Real output from an actual Mental Health Navigator run on the sample situation below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "Sample situation",
+    intro: "Example: real output from an actual Mental Health Navigator run on the example situation below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example situation",
     sampleText: "I've been having really bad anxiety for the past 6 months, mostly around work. I can't sleep, I overthink everything, and I've started avoiding situations that make me nervous. I'm not sure if I need a therapist or a doctor. I tried talking to my GP once but they just told me to exercise more. (Tagged: Anxiety / worry, Work / career, Sleep problems. Tried before: GP / primary care doctor, Self-help / books / apps. Barriers: Cost / affordability, Not sure where to start. Country: United States.)",
     context: "Real run, 2026-12-15 — the tool's own built-in example scenario.",
     sections: [
@@ -137,10 +137,10 @@ export const tools = [
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
     leadCount: 3,
-    title: "See what GriefGuide gives you",
+    title: "Example: what GriefGuide gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the situation below — the full result, nothing reworded.",
-    sampleLabel: "The situation",
+    intro: "Example: real output from an actual run on the example situation below — the full result, nothing reworded.",
+    sampleLabel: "Example situation",
     sampleText: "My coworker’s husband died last week. I want to support her, but I am afraid of saying something wrong. We are not close friends, and I do not want to intrude or make her manage my discomfort.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples (supporting someone else).",
     sections: [
@@ -235,10 +235,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Concept Coach gives you",
+    title: "Example: what Concept Coach gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the idea below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The idea",
+    intro: "Example: real output from an actual run on the example idea below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example idea",
     sampleText: "An app that connects people who want to learn a skill (like cooking, guitar, or coding) with local experts who can teach them in person. Think Airbnb for skill-sharing. Teachers set their own rates. We take 15%. Starting with cooking and fitness in my city. Evidence so far: Spoke to about 15 people who would want to teach; 4 said they would pay for lessons. No sign-ups yet. Two similar apps in other cities shut down last year. Founder: I'm a product manager at a tech company, decent at building products. No experience running a marketplace. Have $30k in savings to invest.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -319,10 +319,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Sleep Architect gives you",
+    title: "Example: what Sleep Architect gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the sleep below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The sleep",
+    intro: "Example: real output from an actual run on the example sleep problem below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example sleep problem",
     sampleText: "Bed at midnight, up at 7am, about 5 hours of actual sleep. Disruptors: screens, stress, caffeine. I lie in bed for at least an hour before falling asleep. My mind just races. I have coffee at 3pm most days. I scroll my phone in bed every night. Weekends I sleep until 10am which I think messes up my weekday schedule.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -400,10 +400,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Culture Briefing gives you",
+    title: "Example: what Culture Briefing gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the trip below — an excerpt of a longer briefing, nothing reworded.",
-    sampleLabel: "The trip",
+    intro: "Example: real output from an actual run on the example trip below — an excerpt of a longer briefing, nothing reworded.",
+    sampleLabel: "Example trip",
     sampleText: "Business trip to Osaka, Japan, for a week, from the United States. Vegetarian and don't drink alcohol; meeting a client's executive team.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -493,10 +493,10 @@ export const tools = [
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Contract Decoder gives you",
+    title: "Example: what Contract Decoder gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the contract below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The contract",
+    intro: "Example: real output from an actual run on the example contract below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example contract",
     sampleText: "FREELANCE SERVICES AGREEMENT\n\nThis Agreement is entered into as of the date of signing between ACME Corp (\"Client\") and the undersigned designer (\"Contractor\").\n\n1. SERVICES\nContractor agrees to provide graphic design services as directed by Client.\n\n2. COMPENSATION\nClient shall pay Contractor $75/hour. Payment is due within 60 days of invoice. Client may dispute any invoice within 90 days of receipt. Contractor waives all right to payment if not claimed within 6 months of completion.\n\n3. INTELLECTUAL PROPERTY\nAll work product, including preliminary designs, sketches, and concepts, shall be the sole and exclusive property of Client upon creation, regardless of payment status. Contractor hereby assigns all rights, title, and interest in any work product to Client. Contractor waives all moral rights. Client may use Contractor's name and portfolio samples in perpetuity for marketing purposes.\n\n4. TERMINATION\nClient may terminate this agreement at any time with or without cause, with zero notice. Upon termination, Contractor shall deliver all work in progress immediately. No compensation shall be due for work not yet invoiced at time of termination.\n\n5. NON-COMPETE\nContractor agrees not to perform design services for any company in the technology sector for a period of 24 months following termination of this agreement.\n\n6. CONFIDENTIALITY\nContractor shall keep all Client information confidential in perpetuity, including after termination, and shall not discuss the existence of this agreement with any third party.\n\n7. DISPUTE RESOLUTION\nAny disputes shall be resolved by binding arbitration in the Client's jurisdiction. Contractor waives all right to jury trial. Client may seek injunctive relief in any court without posting bond.\n\n8. GOVERNING LAW\nThis agreement shall be governed by the laws of Delaware, regardless of Contractor's location.\n\n9. ENTIRE AGREEMENT\nThis agreement supersedes all prior agreements. Client may modify this agreement at any time by posting updates to its website.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples. Context given: I'm a freelance designer being asked to sign this before starting a project for a startup.",
     sections: [
@@ -593,10 +593,10 @@ export const tools = [
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Scam Radar gives you",
+    title: "Example: what Scam Radar gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the message below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The message",
+    intro: "Example: real output from an actual run on the example message below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example message",
     sampleText: "Hi David! Sorry for the late reply, this is Wenjing from the tennis club. Is this still your number?\n\n[after reply]\n\nOh I'm so sorry, wrong number! But you seem nice. I'm new to the area, I moved here from Singapore last year for work. Do you live nearby?\n\n[three days of friendly conversation later]\n\nMy uncle works in commodities and he's been helping me with a gold trading account. I made 2,400 last month just following his signals. I'm not trying to sell you anything, I just think you'd be good at it. I can show you the platform if you're curious, no pressure at all.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -701,11 +701,11 @@ export const tools = [
   // Public, reviewed demonstration used by both the React page and prerenderer.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Doctor Visit Prep gives you",
+    title: "Example: what Doctor Visit Prep gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your visit",
-    intro: "This is the complete, real output from an actual Doctor Visit Prep run on the sample situation below — nothing here is invented or shortened.",
-    sampleLabel: "Sample situation",
+    intro: "This example is the complete, real output from an actual Doctor Visit Prep run on the example situation below — nothing here is invented or shortened.",
+    sampleLabel: "Example situation",
     sampleText: "Right-sided lower back pain for about three weeks, gradually worsening, sometimes shooting down the back of the right leg to the knee. Worse after sitting more than 30 minutes or bending forward; better with walking, lying flat, and ibuprofen (400mg, 2-3x/day for the past week). Morning stiffness that loosens with movement. Desk job. Mother had kidney stones twice, prompting worry about a kidney connection. Allergy to sulfa drugs. No prior back injuries.",
     context: "Real run, 2026-09-23 — the tool's own built-in example scenario, a scheduled visit for new back pain.",
     sections: [
@@ -831,10 +831,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Drive Home gives you",
+    title: "Example: what Drive Home gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the drive below — the full result, nothing reworded.",
-    sampleLabel: "The drive",
+    intro: "Example: real output from an actual run on the example drive below — the full result, nothing reworded.",
+    sampleLabel: "Example drive",
     sampleText: "Office in downtown Seattle to home in Bellevue, about 45 minutes, evening. Rain and heavy traffic, mixed roads. Feeling a little tired. \"I caught myself yawning on the walk to the car and it is raining harder than when I arrived.\"",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -925,10 +925,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Tool Finder gives you",
+    title: "Example: what Tool Finder gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the problem below. Nothing is reworded.",
-    sampleLabel: "The problem",
+    intro: "Example: real output from an actual run on the example problem below. Nothing is reworded.",
+    sampleLabel: "Example problem",
     sampleText: "I need to have a really uncomfortable conversation with my landlord about a mold problem they've been ignoring for months, and I don't want to damage the relationship but I also need this fixed.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1002,10 +1002,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Future Proof gives you",
+    title: "Example: what Future Proof gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the situation below, over a 10-year horizon. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The situation",
+    intro: "Example: real output from an actual run on the example situation below, over a 10-year horizon. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example situation",
     sampleText: "Running a two-van plumbing business. Twenty-two years in, two vans, three people including me. Work comes from word of mouth and a listing site that now takes a bigger cut every year and puts sponsored firms above me. My eldest has no interest in taking it on. I am 54.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1078,10 +1078,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Markup Detective gives you",
+    title: "Example: what Markup Detective gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the item below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The item",
+    intro: "Example: real output from an actual run on the example item below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example item",
     sampleText: "Hospital aspirin charged at $25/tablet on a bill",
     context: "Real run, 2026-10-07 — one of the tool's own built-in examples. Figures are estimates.",
     sections: [
@@ -1189,10 +1189,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Signal vs. Noise gives you",
+    title: "Example: what Signal vs. Noise gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the topic below, with its sources. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The topic",
+    intro: "Example: real output from an actual run on the example topic below, with its sources. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example topic",
     sampleText: "Sleep optimization. The conflicting advice: sleep 8 hours vs. polyphasic sleep; phone before bed ruins sleep vs. blue-light glasses fix it; sleep debt is real vs. you can't catch up.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1269,10 +1269,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Break My Plan? gives you",
+    title: "Example: what Break My Plan? gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the plan below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The plan",
+    intro: "Example: real output from an actual run on the example plan below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example plan",
     sampleText: "Quit my agency job in June to go freelance as a UX designer, with two current clients who have said they would follow me as the base. Stakes: Six months of savings and a mortgage. If it fails I go back to the market a year older, with a gap. Assumptions: The two clients actually follow. I can bill about 60% of my hours. I will not mind selling.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1348,10 +1348,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Small Change, Big Difference gives you",
+    title: "Example: what Small Change, Big Difference gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the routine below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The routine",
+    intro: "Example: real output from an actual run on the example routine below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example routine",
     sampleText: "6:30am alarm, snooze twice, check phone in bed for 20 mins, shower, coffee, commute 30 mins (podcast), desk by 9. Meetings 9–12, lunch at desk, more meetings 1–4, try to do deep work 4–6 but usually interrupted. Home by 7, dinner, TV or doom-scroll until midnight. Want: better focus, less exhausted, creative work in the evenings. The 2pm slump is brutal; I feel behind before I even start.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1432,10 +1432,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Belief Stress Test gives you",
+    title: "Example: what Belief Stress Test gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the belief below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The belief",
+    intro: "Example: real output from an actual run on the example belief below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example belief",
     sampleText: "\"Hard work always pays off.\" Context: I say it to my kids about school, and to myself about a job where the promotions keep going to other people.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1506,10 +1506,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Get Noticed gives you",
+    title: "Example: what Get Noticed gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the description below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The description",
+    intro: "Example: real output from an actual run on the example description below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example description",
     sampleText: "Software engineer, WFH, same team for 3 years. Live in Denver. Go to the gym, cook, watch TV. Small tight friend group. Work is fine but I feel invisible professionally. Want: better job opportunities, interesting collaborators, maybe a co-founder someday.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1576,10 +1576,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Before Hello gives you",
+    title: "Example: what Before Hello gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the situation below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The person and why",
+    intro: "Example: real output from an actual run on the example situation below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example person and why",
     sampleText: "A seed-stage VC partner who writes about applied AI on Substack and posts thoughtful takes on enterprise tooling. I'm raising a seed round for a developer tool that fits her thesis — she doesn't know me, no warm intros. Me: ex-Google engineer, shipped two internal tools used by 5K+ engineers, second-time founder.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1658,10 +1658,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "Discovered – not indexed" page real substance.
   exampleOutput: {
-    title: "See what Not So Fast! gives you",
+    title: "Example: what Not So Fast! gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the situation below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The situation",
+    intro: "Example: real output from an actual run on the example situation below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example situation",
     sampleText: "Health insurance. Denied claim for procedure my doctor says was medically necessary. Already appealed once and got denied again.",
     context: "Real run, 2026-10-07 — one of the tool's own built-in examples.",
     sections: [
@@ -1773,10 +1773,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Truth Bomb gives you",
+    title: "Example: what Truth Bomb gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the situation below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The unsaid thing",
+    intro: "Example: real output from an actual run on the example situation below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example unsaid thing",
     sampleText: "About: My closest friend from college. What I haven't said: I think their drinking has gotten worse over the last year, and the people around them are just... going along with it. Why not: Worried they'll get defensive and shut me out. Also worried I'm wrong, or it's not my place. Last time I said something even mildly critical, they didn't speak to me for weeks. Context: 15+ year friendship, we live in different cities now but talk weekly. Their other close friends are all in their drinking circle.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1848,10 +1848,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Analogy Engine gives you",
+    title: "Example: what Analogy Engine gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the request below. Three of its five analogies are shown; nothing is reworded.",
-    sampleLabel: "The request",
+    intro: "Example: real output from an actual run on the example request below. Three of its five analogies are shown; nothing is reworded.",
+    sampleLabel: "Example request",
     sampleText: "Explain how vaccines work to my 8-year-old — loves dinosaurs, plays Minecraft, asks why constantly.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -1936,10 +1936,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Cold Open Craft gives you",
+    title: "Example: what Cold Open Craft gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the details below — one of three openers it wrote, nothing reworded.",
-    sampleLabel: "The details",
+    intro: "Example: real output from an actual run on the example details below — one of three openers it wrote, nothing reworded.",
+    sampleLabel: "Example details",
     sampleText: "To: A senior engineering manager at Stripe whose Substack on on-call rotations I follow. Why: Open conversation about a Staff Engineer role she posted about last week. What I know: She wrote a thoughtful piece on reducing pager fatigue. Worked at Square before Stripe. Comments occasionally on Twitter about backend reliability — friendly tone. My background: 8 years backend at fintech startups (Plaid, Brex), currently tech-leading a 6-person team. Shipped a real-time risk system handling 50M events/day. By email.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -2008,10 +2008,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Toast Writer gives you",
+    title: "Example: what Toast Writer gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the details below — one of three versions it wrote, nothing reworded.",
-    sampleLabel: "The details",
+    intro: "Example: real output from an actual run on the example details below — one of three versions it wrote, nothing reworded.",
+    sampleLabel: "Example details",
     sampleText: "Retirement toast for Maria. Worked together for 12 years; she was my mentor. Stories: She stayed late to help me through my first big presentation. She remembered everyone's birthday. She started every Monday with a corny joke that somehow made the week better. Tone: warm and funny.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples. It also wrote a story-led and a shorter version.",
     sections: [
@@ -2081,10 +2081,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Hobby Match gives you",
+    title: "Example: what Hobby Match gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the answers below. Three of its five matches are shown; nothing is reworded.",
-    sampleLabel: "The answers",
+    intro: "Example: real output from an actual run on the example answers below. Three of its five matches are shown; nothing is reworded.",
+    sampleLabel: "Example answers",
     sampleText: "Personality: Sociable but exhausted. Likes finishing things. Hates anything that needs a group at a fixed time. Time: Twenty minutes after bedtime, most nights. Occasionally a whole Saturday morning if my partner takes the toddler. Budget: under 50. Physical: Fine, just permanently tired. Nothing that needs leaving the flat after 7pm. Tried before: Book club (could never finish the book in time). An online course I stopped opening. Knitting, which I liked but the needles live in a drawer now. Looking for: something relaxing, a creative outlet.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -2176,11 +2176,11 @@ export const tools = [
   headerColor: "#ccdfc4",
   description: "A procedure was recommended. Before you schedule it, get the briefing. We'll help you understand the procedure, what questions to ask, what it might cost, what recovery looks like, and what to watch for. Not medical advice—just medical literacy.",
   exampleOutput: {
-    title: "See what Procedure Probe gives you",
+    title: "Example: what Procedure Probe gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your procedure",
-    intro: "This is the complete, real output from an actual Procedure Probe run on the sample situation below — nothing here is invented or shortened.",
-    sampleLabel: "Sample situation",
+    intro: "This example is the complete, real output from an actual Procedure Probe run on the example situation below — nothing here is invented or shortened.",
+    sampleLabel: "Example situation",
     sampleText: "Wisdom teeth removal (all four), already booked, elective / can wait. Quoted $2,400 after insurance, with a $1,500 annual PPO maximum. Worried about whether all four really need to come out at once.",
     context: "Real run, 2026-09-23 — the tool's own built-in example scenario.",
     sections: [
@@ -2290,10 +2290,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Upsell Shield gives you",
+    title: "Example: what Upsell Shield gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the situation below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The situation",
+    intro: "Example: real output from an actual run on the example situation below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example situation",
     sampleText: "Buying a used 2020 Honda CR-V from a dealership tomorrow afternoon. Want: the base trim, no extended warranty, no add-ons. Budget: pre-approved for $24,000 max from a credit union. Worry: \"Last time they wore me down for 4 hours and I added $3K of stuff I didn't want.\"",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -2379,10 +2379,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Heckler Prep gives you",
+    title: "Example: what Heckler Prep gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the presentation below — two of its questions, nothing reworded.",
-    sampleLabel: "The presentation",
+    intro: "Example: real output from an actual run on the example presentation below — two of its questions, nothing reworded.",
+    sampleLabel: "Example presentation",
     sampleText: "Q3 security budget increase, to C-suite executives — CFO, COO, and CTO. Proposal: Increase our security tooling and headcount budget by 40% next quarter ($1.2M total) to address the gaps surfaced in the recent pen test. Expected pushback: They'll push on: why now, why this much, why we didn't catch it earlier, whether we explored cheaper alternatives, and what the ROI looks like in 12 months. High stakes.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -2450,10 +2450,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Party Architect gives you",
+    title: "Example: what Party Architect gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the gathering below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The gathering",
+    intro: "Example: real output from an actual run on the example gathering below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example gathering",
     sampleText: "Housewarming, 9 guests, chill, 3 hours, budget 120. Who's coming: Three couples from my old job, my brother, and the neighbours from downstairs who I have spoken to twice. Nobody knows anybody outside their own pair. Space: One-bed flat. Living room seats five if two people take the floor. Kitchen is a corridor. No outdoor space. Constraints: Building has a noise rule after 10pm and thin floors. Nine people is already more than the room comfortably holds.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -2545,10 +2545,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Where Did the Time Go? gives you",
+    title: "Example: what Where Did the Time Go? gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the day below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The day",
+    intro: "Example: real output from an actual run on the example day below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example day",
     sampleText: "Got up at 7:30, spent 30 min on phone in bed. Shower and breakfast ~45 min. Sat down to work at 9am. Had a 10am call that ran to 11:30. Tried to get back into a doc but kept checking Slack. Lunch 30 min at my desk. More Slack, a few emails, a 2pm call for an hour. Meant to deep-work 3-5 but it felt fragmented. Closed laptop at 6. Dinner, TV, scrolling. Bed midnight. How it felt: \"I feel like I worked 8 solid hours but I honestly couldn't tell you what I produced\"",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -2633,10 +2633,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Giftology gives you",
+    title: "Example: what Giftology gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the person below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The person",
+    intro: "Example: real output from an actual run on the example person below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example person",
     sampleText: "My mom, 60s, retired teacher, loves gardening and mystery novels. Practical person who says \"don't get me anything\" every year. Occasion: birthday.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -2705,10 +2705,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Awkward Silence Filler gives you",
+    title: "Example: what Awkward Silence Filler gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the moment below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The moment",
+    intro: "Example: real output from an actual run on the example moment below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example moment",
     sampleText: "First date at a wine bar. We've been talking for 40 minutes and just hit a lull. We matched on a dating app, both into hiking and travel.",
     context: "Real run, 2026-10-07 — relationship: a date; feeling: nervous. One of the tool's own built-in examples.",
     sections: [
@@ -2875,10 +2875,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Magic Mouth gives you",
+    title: "Example: what Magic Mouth gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the ask below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The ask",
+    intro: "Example: real output from an actual run on the example ask below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example ask",
     sampleText: "A refund on shoes I wore once — 2 weeks past the return window. The sole started peeling after one wear but I don't have the receipt.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -2960,10 +2960,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Name That Feeling gives you",
+    title: "Example: what Name That Feeling gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the feeling below — the main result, nothing reworded.",
-    sampleLabel: "The feeling",
+    intro: "Example: real output from an actual run on the example feeling below — the main result, nothing reworded.",
+    sampleLabel: "Example feeling",
     sampleText: "That bittersweet feeling on the last day of a vacation — happy I went, sad it's ending, and somehow already nostalgic for it before I'm even home. Happens every time, even on short trips. Worse when the place felt like somewhere I could have lived.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -3040,10 +3040,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what What's My Vibe? gives you",
+    title: "Example: what What's My Vibe? gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the texts below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The texts",
+    intro: "Example: real output from an actual run on the example texts below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example texts",
     sampleText: "lmao okay so I tried the new ramen place and it was... aggressively fine? like nothing bad happened but nothing happened. the broth was doing its best.\n\nanyway running 20 min late to your thing tonight, sorry in advance, I'll bring snacks as tribute\n\nalso did you see that email from Derek. classic Derek behavior. we need to discuss\n\nalso also I found a dog on my walk and his name was apparently Gerald which is extremely correct for him",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -3116,10 +3116,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what The Run-Through gives you",
+    title: "Example: what The Run-Through gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual Cut-mode run on the update below, with a 3-minute target. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The talk (222 words, for a weekly standup that keeps running over)",
+    intro: "Example: real output from an actual Cut-mode run on the example update below, with a 3-minute target. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example talk (222 words, for a weekly standup that keeps running over)",
     sampleText: "So I wanted to give everyone an update on where we are with the migration project. As you all know, we started this back in March, and honestly it's been a bit of a journey. We hit some unexpected issues with the legacy database schema that nobody had really documented well, so the first month was mostly discovery. Then we spent about six weeks building the migration scripts and testing them against a copy of production data, which took longer than expected because we found several edge cases with old customer records that had inconsistent formatting. We're now about 80% through the actual migration, running it in batches overnight to avoid downtime. There have been a couple of hiccups — one batch failed last Tuesday because of a timeout issue, but we caught it before it affected any customers and fixed the root cause. Current plan is to finish the remaining 20% over the next two weeks and then run a full validation pass before we decommission the old system. I also want to flag that we'll need about a week of buffer for that validation, so the total timeline is pushing about two weeks past our original estimate.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -3205,11 +3205,11 @@ export const tools = [
   headerColor: "#f5e0c0",
   description: "Describe two paths you're considering. Instead of another pro/con list, Which Life? imagines an ordinary day in each future so you can see how each one feels to live.",
   exampleOutput: {
-    title: "See what Which Life? gives you",
+    title: "Example: what Which Life? gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your two paths",
-    intro: "This is the complete, real output from an actual Which Life? run on the sample choice below — nothing here is invented or shortened.",
-    sampleLabel: "Sample choice (2 years out)",
+    intro: "This example is the complete, real output from an actual Which Life? run on the example choice below — nothing here is invented or shortened.",
+    sampleLabel: "Example choice (2 years out)",
     sampleText: "Path A: stay in my current city, keep my job, stay close to family, and buy a small place in two or three years. Path B: take the offer in Seattle, with a 30% raise and a genuinely better role, and leave behind twelve years of friendships and parents twenty minutes away.",
     context: "Real run, 2026-09-23 — the tool's own built-in example scenario.",
     sections: [
@@ -3275,10 +3275,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Comeback Cooker gives you",
+    title: "Example: what Comeback Cooker gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the situation below. Nothing is reworded.",
-    sampleLabel: "The situation",
+    intro: "Example: real output from an actual run on the example situation below. Nothing is reworded.",
+    sampleLabel: "Example situation",
     sampleText: "A peer on another team, in a project channel eight other people could see: \"Well, that's one way to do it. I would have just done it properly the first time.\" Then moved straight on. Mood: dignified.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -3351,10 +3351,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Alternate Path gives you",
+    title: "Example: what Alternate Path gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the change below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The change",
+    intro: "Example: real output from an actual run on the example change below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example change",
     sampleText: "What if the printing press was invented 500 years earlier? (c. 940 CE — movable type spreads through Europe five centuries early.)",
     context: "Real run, 2026-10-07 — reach: the following decades; tone: plausible. One of the tool's own built-in examples.",
     sections: [
@@ -3454,10 +3454,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-09, after claim-by-claim web search made its story facts reliable.
   exampleOutput: {
-    title: "See what Plot Hole Finder gives you",
+    title: "Example: what Plot Hole Finder gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the film below. Its story details were checked against a published plot summary and a web search for each claim a verdict rests on. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The film",
+    intro: "Example: real output from an actual run on the example film below. Its story details were checked against a published plot summary and a web search for each claim a verdict rests on. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example film",
     sampleText: "The Dark Knight Rises (2012). No specific question — scan the whole film.",
     context: "Real run, 2026-10-09.",
     sections: [
@@ -3524,10 +3524,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Fan Theory gives you",
+    title: "Example: what Fan Theory gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the show below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The show",
+    intro: "Example: real output from an actual run on the example show below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example show",
     sampleText: "Severance — a wild theory.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -3595,10 +3595,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Roast Me gives you",
+    title: "Example: what Roast Me gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the LinkedIn bio below, unedited.",
-    sampleLabel: "The LinkedIn bio",
+    intro: "Example: real output from an actual run on the example LinkedIn bio below, unedited.",
+    sampleLabel: "Example LinkedIn bio",
     sampleText: "Experienced Product Manager | 7+ Years Turning Coffee Into Roadmaps ☕ — I'm passionate about building products that matter at the intersection of human insight and scalable technology. Key wins: Led cross-functional team to 3x revenue (through strategic pivoting and stakeholder alignment) • Championed data-driven culture (literally brought in a whiteboard) • Managed $2M budget (mostly meetings about meetings). Currently seeking my next opportunity to disrupt, iterate, and move the needle. 🚀",
     context: "Real run, 2026-10-07 — heat level: medium. One of the tool's own built-in examples.",
     sections: [
@@ -3683,10 +3683,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Time Warp gives you",
+    title: "Example: what Time Warp gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the pairing below. Nothing is reworded.",
-    sampleLabel: "The pairing",
+    intro: "Example: real output from an actual run on the example pairing below. Nothing is reworded.",
+    sampleLabel: "Example pairing",
     sampleText: "Zoom meetings, in Victorian England.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -3750,10 +3750,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Wrong Answers Only gives you",
+    title: "Example: what Wrong Answers Only gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run. Every “fact” in it is invented on purpose — that's the joke — and the real answer comes at the end.",
-    sampleLabel: "The question",
+    intro: "Example: real output from an actual run. Every “fact” in it is invented on purpose — that's the joke — and the real answer comes at the end.",
+    sampleLabel: "Example question",
     sampleText: "Why do we yawn when we see someone else yawn?",
     context: "Real run, 2026-10-07 — playful mode. One of the tool's own built-in examples.",
     sections: [
@@ -3839,10 +3839,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Social Battery Advisor gives you",
+    title: "Example: what Social Battery Advisor gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from reviewing the five logged interactions below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "Five logged interactions (energy before → after, out of 5)",
+    intro: "Example: real output from reviewing the five example logged interactions below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example: five logged interactions (energy before → after, out of 5)",
     sampleText: "Dinner with friends, 4 → 2, had to be \"on\" a lot — six people, fast conversation. Weekly team meeting, 3 → 3, some — mostly listened. Phone call with my sister, 2 → 4, not much. Extended family gathering, 3 → 1, a lot — tension to smooth over. Coffee with an old friend, 3 → 5, not much — easy conversation.",
     context: "Real run, 2026-10-08 — the tool's five built-in example interactions, logged together.",
     sections: [
@@ -3905,10 +3905,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Pronounce It Right gives you",
+    title: "Example: what Pronounce It Right gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the name below — the main result, nothing reworded.",
-    sampleLabel: "The name",
+    intro: "Example: real output from an actual run on the example name below — the main result, nothing reworded.",
+    sampleLabel: "Example name",
     sampleText: "Siobhan (a name), for an American English speaker",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -3987,11 +3987,11 @@ export const tools = [
   headerColor: "#d4dde8",
   description: "What did we actually decide? Who's doing what? And what still needs follow-up? Paste your meeting transcript or notes. We'll pull out the decisions, commitments, deadlines, and loose ends.",
   exampleOutput: {
-    title: "See what The Debrief gives you",
+    title: "Example: what The Debrief gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your meeting",
-    intro: "This is the complete, real output from an actual The Debrief run on the sample meeting note below — nothing here is invented or shortened.",
-    sampleLabel: "Sample meeting transcript (excerpt)",
+    intro: "This example is the complete, real output from an actual The Debrief run on the example meeting note below — nothing here is invented or shortened.",
+    sampleLabel: "Example meeting transcript (excerpt)",
     sampleText: "Weekly v2 product review. Sarah (Eng Lead) flags a 3-week slip risk on the full analytics dashboard due to slow aggregation queries and a customer-level data exposure issue. Priya wants the dashboard in given direct customer feedback. Marcus proposes shipping a simplified version (top-line metrics only, no drill-down) at launch, with the full version as a fast-follow. Priya agrees. PM will write up the simplified scope by end of day; Sarah will give a real engineering estimate tomorrow.",
     context: "Real run, 2026-09-23 — the tool's own built-in example scenario, Distill mode.",
     sections: [
@@ -4096,10 +4096,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Heart of the Matter gives you",
+    title: "Example: what Heart of the Matter gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the lecture notes below. The first five of its ranked points are shown; nothing is reworded.",
-    sampleLabel: "The lecture — Cognitive Psychology: Memory Systems Overview",
+    intro: "Example: real output from an actual run on the example lecture notes below. The first five of its ranked points are shown; nothing is reworded.",
+    sampleLabel: "Example lecture — Cognitive Psychology: Memory Systems Overview",
     sampleText: "Today we covered the three-stage model of memory: sensory memory, short-term memory, and long-term memory. Sensory memory holds incoming sensory information for fractions of a second — iconic memory for visual stimuli lasts about 250 milliseconds, and echoic memory for auditory stimuli lasts about 3-4 seconds. Information that is attended to passes into short-term memory, also called working memory, which has a capacity of about 7 plus or minus 2 chunks and a duration of around 18-30 seconds without rehearsal. To move information into long-term memory, it must be encoded — typically through elaborative rehearsal, which links new information to existing knowledge. Long-term memory itself splits into declarative (explicit) memory, which includes semantic memory for facts and episodic memory for events, and non-declarative (implicit) memory, which includes procedural memory for skills and conditioned responses. The hippocampus plays a central role in consolidating new declarative memories, but does not store them long-term — that happens in the cortex. Damage to the hippocampus, as in patient H.M., produces anterograde amnesia: the inability to form new long-term memories, while leaving older memories and procedural learning intact. Forgetting is explained by several mechanisms: decay over time, retrieval failure (memory is there but inaccessible), and interference from similar information. The forgetting curve, first described by Ebbinghaus in 1885, shows that we forget about half of new information within an hour, but spaced repetition dramatically slows this curve.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -4178,10 +4178,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "Discovered – not indexed" page real substance.
   exampleOutput: {
-    title: "See what The Whole Story gives you",
+    title: "Example: what The Whole Story gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the story below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The real story",
+    intro: "Example: real output from an actual run on the example story below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example story",
     sampleText: "I have a 2-year gap on my resume from 2021-2023. The truth is I was dealing with burnout and took time off to figure out what I wanted. I did some freelance work here and there but nothing consistent.",
     context: "Real run, 2026-10-07 — telling it to: a job interviewer; tone: professional. The tool's own built-in example.",
     sections: [
@@ -4271,10 +4271,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Document Detective gives you",
+    title: "Example: what Document Detective gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the lease clauses below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The document (three clauses from a tenancy agreement)",
+    intro: "Example: real output from an actual run on the example lease clauses below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example document (three clauses from a tenancy agreement)",
     sampleText: "CLAUSE 14 — BREAK CLAUSE\n14.1 Either party may terminate this Agreement after month 12 by giving not less than two (2) months' written notice.\n14.2 Notice given under this clause must expire on or after the last day of month 12.\n\nCLAUSE 17 — RENT REVIEW\n17.1 The Landlord may increase the Rent once in any 12-month period by serving notice in writing, such increase to take effect not less than one (1) month after the notice is served, and to reflect no more than the percentage change in the relevant regional rent index over the preceding 12 months.\n\nCLAUSE 21 — DEPOSIT DEDUCTIONS\n21.1 The Landlord may deduct from the Deposit any reasonable costs of professional cleaning where the property is not returned in a condition consistent with a professional clean at the start of the tenancy, regardless of whether one was carried out.\n\nMy situation: I signed this ten months ago and want to move out at the eleven-month mark for a job in another city.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -4349,10 +4349,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Context Collapse gives you",
+    title: "Example: what Context Collapse gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the post below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The post",
+    intro: "Example: real output from an actual run on the example post below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example post",
     sampleText: "After eleven years, Friday was my last day at the company. Not my choice, but I'm okay. Open to what's next — if you know of anything, I'd love to hear it.",
     context: "Real run, 2026-10-07 — one announcement read by former colleagues and an old manager, recruiters, and family (including a mother who doesn't know yet). One of the tool's own built-in examples.",
     sections: [
@@ -4443,10 +4443,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Bookmark gives you",
+    title: "Example: what Bookmark gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the book below, with spoilers set to strict. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "Where you stopped",
+    intro: "Example: real output from an actual run on the example book below, with spoilers set to strict. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example: where the reader stopped",
     sampleText: "Project Hail Mary — Chapter 15, around page 200. What I remember: he just figured out how to communicate with the alien.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -4529,11 +4529,11 @@ export const tools = [
   headerColor: "#e0b8b8",
   description: "Confusing messages rarely come with a translation. Paste a message and DeftBrain will help you separate what was said from what may have been meant.",
   exampleOutput: {
-    title: "See what Decoder Ring gives you",
+    title: "Example: what Decoder Ring gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your message",
-    intro: "This is the complete, real output from an actual Decoder Ring run on the sample message below — nothing here is invented or shortened.",
-    sampleLabel: "Sample message (from a partner/spouse, text message)",
+    intro: "This example is the complete, real output from an actual Decoder Ring run on the example message below — nothing here is invented or shortened.",
+    sampleLabel: "Example message (from a partner/spouse, text message)",
     sampleText: "I totally get where you're coming from — maybe we should take some time to think about things separately. No pressure at all, whenever you're ready to talk. Or not! Totally fine either way, with a smiling emoji. (Sent after the sender learned about a trip that was booked without checking in with them first.)",
     context: "Real run, 2026-09-23 — the tool's own built-in example scenario.",
     sections: [
@@ -4609,10 +4609,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Decision Prism gives you",
+    title: "Example: what Decision Prism gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the decision below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The decision",
+    intro: "Example: real output from an actual run on the example decision below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example decision",
     sampleText: "A job offer that pays 40% more but requires relocating. My current job is comfortable with a great team, but I've felt stagnant for over a year. My partner is open to moving but not enthusiastic. Options: take the job and relocate, or stay. Values: career growth, financial security, family/relationships. Stuck because: fear of regret.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -4694,11 +4694,11 @@ export const tools = [
   headerColor: "#d4dde8",
   description: "Dinner is rarely difficult because of the cooking. It's difficult because you're hungry, short on time, juggling multiple dishes, and trying not to waste what's already in the refrigerator.",
   exampleOutput: {
-    title: "See what Mise en Place gives you",
+    title: "Example: what Mise en Place gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your ingredients",
-    intro: "This is the complete, real output from an actual Mise en Place run on the sample kitchen below — nothing here is invented or shortened.",
-    sampleLabel: "Sample kitchen",
+    intro: "This example is the complete, real output from an actual Mise en Place run on the example kitchen below — nothing here is invented or shortened.",
+    sampleLabel: "Example kitchen",
     sampleText: "Working with: chicken thighs, rice, frozen broccoli, garlic, soy sauce, sesame oil, ginger, scallions, eggs. Dinner, 45 minutes available, intermediate skill, no dietary restrictions.",
     context: "Real run, 2026-09-23 — the tool's own built-in example scenario.",
     sections: [
@@ -4800,11 +4800,11 @@ export const tools = [
   headerColor: "#ccdfc4",
   description: "A finished recommendation letter, built on specific evidence and written in your voice. Tell DeftBrain about the person and why they deserve it, and you'll have a letter that sounds like you wrote it with care.",
   exampleOutput: {
-    title: "See what Ghost Writer gives you",
+    title: "Example: what Ghost Writer gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your notes",
-    intro: "This is the complete, real output from an actual Ghost Writer run on the sample notes below — nothing here is invented or shortened.",
-    sampleLabel: "Sample notes (job recommendation, professional tone)",
+    intro: "This example is the complete, real output from an actual Ghost Writer run on the example notes below — nothing here is invented or shortened.",
+    sampleLabel: "Example notes (job recommendation, professional tone)",
     sampleText: "Letter for Jordan Kim (she/her), job recommendation, professional tone. Traits: leadership, communication, initiative, technical skills. I managed Jordan for 3 years as a product manager. She stepped in during a hiring freeze to run a stalled project with no formal authority over the engineers, and delivered it on time — two engineers later asked to work with her again. She also drove an onboarding redesign across design, engineering, and data that cut drop-off by 34%, run in a way that left every stakeholder feeling heard. Fintech startup context.",
     context: "Real run, 2026-09-23 — the tool's own built-in example scenario, Narrative style.",
     sections: [
@@ -4890,10 +4890,10 @@ export const tools = [
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Caption Magic gives you",
+    title: "Example: what Caption Magic gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the photo description below. Four of its six captions are shown; nothing is reworded.",
-    sampleLabel: "The photo",
+    intro: "Example: real output from an actual run on the example photo description below. Four of its six captions are shown; nothing is reworded.",
+    sampleLabel: "Example photo",
     sampleText: "Golden hour shot of my dog mid-leap catching a frisbee at the beach, sand spraying everywhere, ocean blurred in the background. For Instagram — a feed about outdoor adventures with my rescue dog Max.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -4964,10 +4964,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-09 — the one tool left out of the 2026-10-08 indexing pass.
   exampleOutput: {
-    title: "See what PEP gives you",
+    title: "Example: what PEP gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the check-in below. The whole result is shown; nothing is reworded.",
-    sampleLabel: "The check-in",
+    intro: "Example: real output from an actual run on the example check-in below. The whole example result is shown; nothing is reworded.",
+    sampleLabel: "Example check-in",
     sampleText: "Energy 2 of 10, feeling numb, 15 minutes, at home. \"Been staring at screens all day, doom-scrolling between meetings. A hike sounds awful right now.\"",
     context: "Real run, 2026-10-09 — one of the tool's own built-in examples.",
     sections: [
@@ -5033,10 +5033,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Batch Flow gives you",
+    title: "Example: what Batch Flow gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the task list below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The day",
+    intro: "Example: real output from an actual run on the example task list below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example day",
     sampleText: "Six tasks: reply to client emails (15 min), write Q3 project proposal (45), pick up dry cleaning (20, out), review team pull requests (30), call the dentist to reschedule (5, phone), draft the newsletter (60). Morning person, mixed day, 4 hours, starting at 9:00.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -5108,10 +5108,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Lazy Workout Adapter gives you",
+    title: "Example: what Lazy Workout Adapter gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the request below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The request",
+    intro: "Example: real output from an actual run on the example request below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example request",
     sampleText: "Energy 3 out of 10, 10 minutes, at home. Stiff neck, lower back tightness. Slept badly; long day at a screen.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -5184,10 +5184,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "Discovered – not indexed" page real substance.
   exampleOutput: {
-    title: "See what Argue Smarter gives you",
+    title: "Example: what Argue Smarter gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from the opening move of an actual practice debate on the position below, unedited.",
-    sampleLabel: "Your position",
+    intro: "Example: real output from the opening move of an actual practice debate on the example position below, unedited.",
+    sampleLabel: "Example position",
     sampleText: "Requiring people back in the office four days a week costs more than it recovers — you lose your best people first, and the ones who stay are the ones with the fewest options.",
     context: "Real run, 2026-10-07 — challenge level: curious; format: Socratic. You answer, and it keeps pressing. One of the tool's own built-in examples.",
     sections: [
@@ -5277,10 +5277,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Research Decoder gives you",
+    title: "Example: what Research Decoder gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the abstract below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The abstract — “Association between ultra-processed food intake and all-cause mortality: prospective cohort study”",
+    intro: "Example: real output from an actual run on the example abstract below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example abstract — “Association between ultra-processed food intake and all-cause mortality: prospective cohort study”",
     sampleText: "In this prospective cohort of 44,551 French adults aged 45 years and older followed for a median of 7.1 years, ultra-processed food represented 14.4% of the weight of total food consumed and 29.1% of total energy intake. Ultra-processed food consumption was associated with younger age, lower income, lower educational level, living alone, higher body mass index, and lower physical activity level. An absolute increase of 10% in the proportion of ultra-processed food in the diet was associated with a 14% higher risk of all-cause mortality (hazard ratio 1.14, 95% CI 1.04 to 1.27) after adjustment for a range of confounding factors. Sensitivity analyses excluding participants who died within the first two years of follow-up did not materially change the estimates. Limitations include self-reported dietary data and the observational design, which precludes causal inference.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -5351,10 +5351,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Read the Room gives you",
+    title: "Example: what Read the Room gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the event below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The event",
+    intro: "Example: real output from an actual run on the example event below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example event",
     sampleText: "Team offsite next Thursday — new on the team, haven't met half the people yet. Who's there: my new manager (Priya), her boss, three senior engineers, two product folks I've only emailed. Worry: coming across as too quiet or too eager; I freeze on small talk.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -5422,10 +5422,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Money Diplomat gives you",
+    title: "Example: what Money Diplomat gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the bill below — an excerpt of a longer result, nothing reworded. The amounts are computed in code from the bill, so they add up to the cent.",
-    sampleLabel: "The bill",
+    intro: "Example: real output from an actual run on the example bill below — an excerpt of a longer result, nothing reworded. The amounts are computed in code from the bill, so they add up to the cent.",
+    sampleLabel: "Example bill",
     sampleText: "Four of us at dinner: Ana, Ben, Cara and me. Ana and Ben shared a $48 bottle of wine and a $12 dessert that Cara and I never touched. Mains: Ana $24, Ben $22, Cara $19, me $21. Subtotal $146, tax $12.41. Everyone just assumes we're splitting the check evenly like always.",
     context: "Real run, 2026-10-08, on a bill written for this page.",
     sections: [
@@ -5510,10 +5510,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Skill Gap Map gives you",
+    title: "Example: what Skill Gap Map gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the move below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The move",
+    intro: "Example: real output from an actual run on the example move below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example move",
     sampleText: "From: Software engineer, 5 years backend Python/APIs. No management experience. To: Product Manager at a mid-size tech company. Skills: Python, system design, API architecture, SQL, cross-functional collaboration, some informal product work — written specs, run user interviews once. About 5 hours a week.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -5587,10 +5587,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what History Today gives you",
+    title: "Example: what History Today gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the event below — the opening summary and the first of its two parallels, nothing reworded.",
-    sampleLabel: "The current event",
+    intro: "Example: real output from an actual run on the example event below — the opening summary and the first of its two parallels, nothing reworded.",
+    sampleLabel: "Example current event",
     sampleText: "A billionaire buying a major media platform",
     context: "Real run, 2026-10-07 — one of the tool's own built-in examples.",
     sections: [
@@ -5699,10 +5699,10 @@ tagline: "Take command of your available energy",
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Brag Sheet Builder gives you",
+    title: "Example: what Brag Sheet Builder gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on a list of seven accomplishments — an excerpt, nothing reworded.",
-    sampleLabel: "The seven accomplishments, as written",
+    intro: "Example: real output from an actual run on an example list of seven accomplishments — an excerpt, nothing reworded.",
+    sampleLabel: "Example: seven accomplishments, as written",
     sampleText: "1. Led the migration of our payment processing system from a legacy monolith to a microservices architecture, reducing checkout latency by 38% and eliminating a class of timeout-related support tickets that had been the #1 source of customer complaints. 2. Mentored 3 mid-level engineers; two were promoted to senior within 18 months. One specifically credited our weekly 1:1s on technical scoping as the thing that unlocked the promotion. 3. Found and fixed a memory leak in our background job processor that was causing daily 3am pages. Wrote up the postmortem; it became required reading for new infra hires. 4. Drove the decision to standardize on TypeScript across the front-end. Wrote the migration guide, ran two lunch-and-learns. 80% of the codebase converted in 6 months. 5. Negotiated with the security team to ship our SOC 2 Type II certification 6 weeks ahead of the original timeline by parallelizing the audit with our existing infra hardening work. 6. Quietly maintained the on-call rotation tooling for two years — no one noticed because it just worked. Saved the team an estimated 40 hours/quarter in manual scheduling. 7. Pushed back (politely) on a leadership request to ship a feature on a 2-week timeline that needed 6. We ended up shipping in 4 with the right scope. The PM later said it was the highest-NPS launch of the quarter.",
     context: "Real run, 2026-12-15 — senior engineer, B2B SaaS, for a résumé. One of the tool's own built-in examples.",
     sections: [
@@ -5812,10 +5812,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Layover Maximizer gives you",
+    title: "Example: what Layover Maximizer gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the layover below — an excerpt, nothing reworded.",
-    sampleLabel: "The layover",
+    intro: "Example: real output from an actual run on the example layover below — an excerpt, nothing reworded.",
+    sampleLabel: "Example layover",
     sampleText: "Amsterdam Schiphol (AMS), 5 hours, landing 08:30. US passport, no checked bags. Arriving at non-Schengen arrivals, connecting to Schengen departures. Travel style: efficient.",
     context: "Real run, 2026-10-07 — one of the tool's own built-in examples. Queue times are estimates.",
     sections: [
@@ -5892,10 +5892,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what The Final Word gives you",
+    title: "Example: what The Final Word gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the disagreement below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The disagreement",
+    intro: "Example: real output from an actual run on the example disagreement below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example disagreement",
     sampleText: "Priya: \"We agreed I would handle the booking and he would sort the car. He never sorted the car.\" Tom: \"We never split it like that. She said she'd look at options and I assumed that meant all of it.\" The trip is in nine days and there is still no car.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -5975,10 +5975,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08, after venue / existing-name grounding made it reliable.
   exampleOutput: {
-    title: "See what Name Audit gives you",
+    title: "Example: what Name Audit gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the name below, including what a web search found already using it. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The name",
+    intro: "Example: real output from an actual run on the example name below, including what a web search found already using it. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example name",
     sampleText: "Loomly — for a business. B2B SaaS for social media management; audience: small marketing teams (3–15 people) at agencies and mid-size brands. What matters most: professional, easy to spell.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -6046,10 +6046,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Name Storm gives you",
+    title: "Example: what Name Storm gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the brief below — an excerpt of a long result, nothing reworded.",
-    sampleLabel: "The brief",
+    intro: "Example: real output from an actual run on the example brief below — an excerpt of a long result, nothing reworded.",
+    sampleLabel: "Example brief",
     sampleText: "Business name for subscription meal planning for busy families who want to eat healthier. Vibe: bold, minimalist — confident and a little playful, feels premium but approachable. Constraints: 2 syllables, easy to spell and say, works as a .com.",
     context: "Real run, 2026-10-07 — one of the tool's own built-in examples. The full result had 20 names in five styles.",
     sections: [
@@ -6132,10 +6132,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Gratitude Debt Clearer gives you",
+    title: "Example: what Gratitude Debt Clearer gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the thank-you below. Nothing is reworded.",
-    sampleLabel: "What they did",
+    intro: "Example: real output from an actual run on the example thank-you below. Nothing is reworded.",
+    sampleLabel: "Example: what they did",
     sampleText: "Marcus, a friend: drove 4 hours to help me move with a truck he'd never driven before. Didn't complain once and bought me dinner after.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -6215,10 +6215,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Difficult Talk Coach gives you",
+    title: "Example: what Difficult Talk Coach gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the conversation below — an excerpt of a long result, nothing reworded.",
-    sampleLabel: "The conversation",
+    intro: "Example: real output from an actual run on the example conversation below — an excerpt of a long result, nothing reworded.",
+    sampleLabel: "Example conversation",
     sampleText: "Asking my manager for a raise. I've taken on more responsibility this year and want to make the case before annual review cycle ends. Biggest fear: they'll say no and then think of me as 'the one who asked' for the rest of the year. Hinted twice in 1:1s about wanting to grow into a senior role; both times the conversation moved on.",
     context: "Real run, 2026-10-07 — style: straightforward. One of the tool's own built-in examples.",
     sections: [
@@ -6310,10 +6310,10 @@ tagline: "Take command of your available energy",
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Complaint Escalation Writer gives you",
+    title: "Example: what Complaint Escalation Writer gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the complaint below — an excerpt of a five-stage plan, nothing reworded.",
-    sampleLabel: "The complaint",
+    intro: "Example: real output from an actual run on the example complaint below — an excerpt of a five-stage plan, nothing reworded.",
+    sampleLabel: "Example complaint",
     sampleText: "Switched plans in June and was quoted a $45/month rate in writing over chat. Every bill since has been $71. Support says the chat quote 'does not reflect current promotions' and has refused to honor it. This is the fourth billing cycle at the wrong rate. Three chat sessions (transcripts saved) where different agents gave three different explanations. One phone call transferred four times and disconnected, no callback despite a promise of one.",
     context: "Real run, 2026-10-07 — a fictional mobile company (“Horizon Mobile”) from the tool's own built-in examples; tone: firm.",
     sections: [
@@ -6408,11 +6408,11 @@ tagline: "Take command of your available energy",
   headerColor: "#d4dde8",
   description: "Plain English for anything you can read but can't quite follow. Paste it, and PlainTalk explains what it says, then shows how it's built — the argument, the logic, or the obligations — and what it leaves out.",
   exampleOutput: {
-    title: "See what Plain Talk gives you",
+    title: "Example: what Plain Talk gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your text",
-    intro: "This is the complete, real output from an actual Plain Talk run on the sample clause below — nothing here is invented or shortened.",
-    sampleLabel: "Sample clause (lease indemnification)",
+    intro: "This example is the complete, real output from an actual Plain Talk run on the example clause below — nothing here is invented or shortened.",
+    sampleLabel: "Example clause (lease indemnification)",
     sampleText: "Tenant shall be liable for and shall indemnify, defend, and hold harmless Landlord from and against any and all claims, damages, losses, and expenses, including reasonable attorneys' fees, arising in whole or in part from any injury to person or property occurring at the Premises, including injury caused by Tenant's guests, invitees, contractors, concessionaires, or licensees.",
     context: "Real run, 2026-09-23 — the tool's own built-in example scenario, auto-detected as Legal / Contract.",
     sections: [
@@ -6510,10 +6510,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Focus Sound Architect gives you",
+    title: "Example: what Focus Sound Architect gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the request below. Nothing is reworded.",
-    sampleLabel: "The request",
+    intro: "Example: real output from an actual run on the example request below. Nothing is reworded.",
+    sampleLabel: "Example request",
     sampleText: "Deep work in an open-plan office. Likes brown noise and rain; wants to avoid sudden sounds.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -6576,10 +6576,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Focus Pocus gives you",
+    title: "Example: what Focus Pocus gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the task below. Nothing is reworded.",
-    sampleLabel: "The task",
+    intro: "Example: real output from an actual run on the example task below. Nothing is reworded.",
+    sampleLabel: "Example task",
     sampleText: "Reply to the messages I have been avoiding. Enough for today: answer the three that have been open longest. 15 minutes.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -6646,10 +6646,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Decision Coach gives you",
+    title: "Example: what Decision Coach gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the decision below — the full result, nothing reworded. The pay comparison is computed in code from the numbers given.",
-    sampleLabel: "The decision",
+    intro: "Example: real output from an actual run on the example decision below — the full result, nothing reworded. The pay comparison is computed in code from the numbers given.",
+    sampleLabel: "Example decision",
     sampleText: "Two job offers and I have to answer by Friday. Brightline: $96,000 salary, plus a one-time $5,000 signing bonus. Northfield: $95,000 salary plus an annual bonus of up to $8,000, but it is discretionary and they said last year it was not paid to everyone. Both are hybrid, similar commute. Which should I take? Constraint: I need stable income; I have rent and a car loan.",
     context: "Real run, 2026-10-08, on a decision written for this page.",
     sections: [
@@ -6733,11 +6733,11 @@ tagline: "Take command of your available energy",
   headerColor: "#d4dde8",
   description: "Find the hidden connections between seemingly unrelated parts of your life.\nYour favorite movie and your career. Your childhood hobby and your closest friendship.\n\nThe chain is always there. You just can't see it yet.",
   exampleOutput: {
-    title: "See what Six Degrees of Me gives you",
+    title: "Example: what Six Degrees of Me gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your two things",
-    intro: "This is the complete, real output from an actual Six Degrees of Me run on the sample pair below — nothing here is invented or shortened.",
-    sampleLabel: "Sample pair (Chain mode)",
+    intro: "This example is the complete, real output from an actual Six Degrees of Me run on the example pair below — nothing here is invented or shortened.",
+    sampleLabel: "Example pair (Chain mode)",
     sampleText: "One part of your life: my first job. Another part of your life: my closest friendship.",
     context: "Real run, 2026-09-23 — one of the tool's own built-in Try These pairings.",
     sections: [
@@ -6802,10 +6802,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Brain Roulette gives you",
+    title: "Example: what Brain Roulette gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the topic below. Nothing is reworded.",
-    sampleLabel: "The topic",
+    intro: "Example: real output from an actual run on the example topic below. Nothing is reworded.",
+    sampleLabel: "Example topic",
     sampleText: "\"That people only use ten percent of their brains\" — quick depth, casual reader.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -6886,11 +6886,11 @@ tagline: "Take command of your available energy",
   headerColor: "#e0b8b8",
   description: "One day, someone you care about may need to find your accounts, understand your finances, locate important documents, or simply know what mattered to you. Final Wish helps you put it all in one place.",
   exampleOutput: {
-    title: "See what Final Wish gives you",
+    title: "Example: what Final Wish gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your own document",
-    intro: "This is the complete, real output from an actual Final Wish run using the tool's own example scenario — nothing here is invented or shortened. Only two sections are shown; the tool also organizes documents, financial accounts, and end-of-account wishes the same way.",
-    sampleLabel: "Sample scenario",
+    intro: "This example is the complete, real output from an actual Final Wish run using the tool's own example scenario — nothing here is invented or shortened. Only two sections are shown; the tool also organizes documents, financial accounts, and end-of-account wishes the same way.",
+    sampleLabel: "Example scenario",
     sampleText: "Alex Rivera, writing for primary trusted person Jordan Rivera (a sibling) and additional trusted person Sam Chen. Message recipient: Jordan. Relationship: younger sibling — grew up close, drifted in their 20s, reconnected in recent years. What Alex wants Jordan to know: proud of who they've become, and that Jordan should let go of guilt over the year they didn't speak much. Tone requested: Heartfelt.",
     context: "Real run, 2026-09-23 — the tool's own built-in example names, using the AI Interview / message-drafting flow.",
     sections: [
@@ -6947,10 +6947,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Bike Medic gives you",
+    title: "Example: what Bike Medic gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the problem below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The problem",
+    intro: "Example: real output from an actual run on the example problem below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example problem",
     sampleText: "My rear derailleur is skipping under load when I push hard on the pedals, especially going uphill. Started after a wet ride last week.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples. Rated moderate, safe to ride.",
     sections: [
@@ -7040,10 +7040,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Plant Rescue gives you",
+    title: "Example: what Plant Rescue gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the plant below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The plant",
+    intro: "Example: real output from an actual run on the example plant below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example plant",
     sampleText: "Pothos in a 6-inch pot. Leaves yellowing from the bottom up over the past two weeks. A few have brown tips. New growth still green but smaller than before. Indoors, partial shade, watered weekly on a schedule, pot has drainage. Pets in the house.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples, described in words without a photo.",
     sections: [
@@ -7130,10 +7130,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Conflict Coach gives you",
+    title: "Example: what Conflict Coach gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the message below — the full result, nothing reworded.",
-    sampleLabel: "The message you got",
+    intro: "Example: real output from an actual run on the example message below — the full result, nothing reworded.",
+    sampleLabel: "Example message received",
     sampleText: "I just think it's interesting how you only show up when it's convenient for you. Must be nice to have that kind of flexibility.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples. From a roommate; you felt hurt and frustrated.",
     sections: [
@@ -7208,10 +7208,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Task Avalanche Breaker gives you",
+    title: "Example: what Task Avalanche Breaker gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the project below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The project",
+    intro: "Example: real output from an actual run on the example project below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example project",
     sampleText: "Write a 6-month marketing plan for our product launch: competitive analysis, channel strategy, a budget, a content calendar, success metrics. Due in two weeks; no idea where to start. Stuck because: too many steps, don't know where to start, unfamiliar.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -7302,10 +7302,10 @@ tagline: "Take command of your available energy",
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Pet Behavior Decoder gives you",
+    title: "Example: what Pet Behavior Decoder gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the behavior below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The behavior",
+    intro: "Example: real output from an actual run on the example behavior below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example behavior",
     sampleText: "Dog, Labrador mix, 2 years old, about a week: He's started eating grass obsessively on every walk, then vomiting within an hour. It's happened 4 times this week. His regular food hasn't changed.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -7405,14 +7405,14 @@ tagline: "Take command of your available energy",
 
   // Public, reviewed demonstration used by both the React page and prerenderer.
   exampleOutput: {
-    title: "See what Fake Review Detective gives you",
+    title: "Example: what Fake Review Detective gives you",
     expandLabel: "See the full real example results ↓",
     // Content-first page (CONTENT_FIRST_TOOLS): the first three sections show, the rest sit behind restLabel.
     leadCount: 3,
-    restLabel: "See the rest of this run",
+    restLabel: "See the rest of this example",
     nextStepLabel: "What happens with your reviews",
-    intro: "This is the complete, real output from an actual Fake Review Detective run on the sample reviews below — nothing here is invented or shortened.",
-    sampleLabel: "Sample review set (6 reviews, wireless earbuds)",
+    intro: "This example is the complete, real output from an actual Fake Review Detective run on the example reviews below — nothing here is invented or shortened.",
+    sampleLabel: "Example review set (6 reviews, wireless earbuds)",
     sampleText: "Six reviews for a pair of wireless earbuds, none marked as a verified purchase. #1, #2, #3 and #5: 5-star reviews of broad praise (“Amazing product!”, “Wow just wow”, “The sound quality is phenomenal”, “Perfect in every way!!”). #4: a 3-star review naming an awkward fit and one side that occasionally loses connection. #6: a 2-star review reporting the left side stopped charging after 3 days and slow customer service.",
     context: "Real run, 2026-12-14: the tool's own built-in example, deciding whether to buy. The review numbers match the cards the tool shows.",
     sections: [
@@ -7501,10 +7501,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Before the Crash gives you",
+    title: "Example: what Before the Crash gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from comparing the five check-ins below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "Five days of check-ins",
+    intro: "Example: real output from comparing the five example check-ins below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example: five days of check-ins",
     sampleText: "Oct 3: energy 7, sleep 8, stress 3, mood 7 — \"Slept properly, walked at lunch.\" Oct 4: energy 8, sleep 4, stress 6 — \"Wired. Big launch day, four coffees.\" Oct 5: energy 4, sleep 5, stress 7 — \"Third late night this week.\" Oct 6: energy 5, sleep 6, stress 5 — \"Did the minimum, didn't text anyone back.\" Oct 7: energy 2, sleep 3, stress 9, marked as a crash day — \"Two weeks of saying yes caught up at once.\"",
     context: "Real run, 2026-10-08 — the tool's five built-in example check-ins, dated as five days in a row.",
     sections: [
@@ -7577,10 +7577,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Dream Pattern Spotter gives you",
+    title: "Example: what Dream Pattern Spotter gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the dream below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The dream",
+    intro: "Example: real output from an actual run on the example dream below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example dream",
     sampleText: "I was running late to a flight but the airport kept rearranging itself. Every time I found my gate it had moved. My old college roommate was there, but she didn't recognize me. Eventually I realized I'd forgotten my passport — and also forgotten where I was supposed to be flying to. Felt: anxious, confused.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -7649,10 +7649,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Meeting Hijack Stopper gives you",
+    title: "Example: what Meeting Hijack Stopper gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the meeting below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The meeting",
+    intro: "Example: real output from an actual run on the example meeting below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example meeting",
     sampleText: "Goal: Agree how we split on-call between the two teams for next quarter. 45 minutes, 9 people, in person. Sam and Priya lead the two teams. Dana runs the platform group and will be affected. The two teams disagreed about this last quarter and it was never resolved. Worried about: interruptions, no decision, no next step.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -7748,10 +7748,10 @@ tagline: "Take command of your available energy",
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Doctor Visit Translator gives you",
+    title: "Example: what Doctor Visit Translator gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the visit notes below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The visit notes",
+    intro: "Example: real output from an actual run on the example visit notes below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example visit notes",
     sampleText: "Type 2 diabetes follow-up. A1C today 7.8% (was 8.2% three months ago). Adding metformin 500mg twice daily with meals. Continue lisinopril 10mg. Repeat A1C and basic metabolic panel in 3 months. Call if fasting BG over 300 or symptoms of hypoglycemia. Consider GLP-1 agonist if A1C does not improve. Patient tolerating current meds well, BP 128/82, weight down 4 lbs.",
     context: "Real run, 2026-10-07 — a follow-up visit. One of the tool's own built-in examples; not a real patient.",
     sections: [
@@ -7843,10 +7843,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Email Urgency Triager gives you",
+    title: "Example: what Email Urgency Triager gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the four emails below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The emails",
+    intro: "Example: real output from an actual run on the four example emails below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example emails",
     sampleText: "Four messages: a client asking whether your side can accommodate an earlier hard deadline and needing an answer by Friday; a LinkedIn \"you appeared in 3 searches\" notice; a Stripe invoice that says no action is needed; and a teammate asking you to check the auth middleware so they can push their branch by end of day.",
     context: "Real run, 2026-10-08 (a Thursday) — one of the tool's own built-in examples, abridged above.",
     sections: [
@@ -7935,11 +7935,11 @@ tagline: "Take command of your available energy",
   // jurisdiction-specific legal conclusion.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Lease Trap Detector gives you",
+    title: "Example: what Lease Trap Detector gives you",
     expandLabel: "See the full real example results ↓",
     nextStepLabel: "What happens with your lease",
-    intro: "Real output from an actual Lease Trap Detector run on the sample lease below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "Sample lease (excerpt)",
+    intro: "Example: real output from an actual Lease Trap Detector run on the example lease below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example lease (excerpt)",
     sampleText: "RESIDENTIAL LEASE AGREEMENT — 1428 Elm Street, Apt. 3B, San Francisco, CA. Rent $2,800/month (Clause 4), due on the 1st with a 5-day grace period; $200 flat late fee plus $50/day thereafter, tenant waives right to challenge. Security deposit $4,200 (Clause 5), returned within 30 days, sole landlord discretion on deductions; holes in walls forfeit entire deposit (Clause 7). $75/month building services fee. Section 3: auto-renews month-to-month at 110% of rent absent 60 days notice. Section 8: landlord may enter at any reasonable time with or without notice. Section 9: no subletting without consent, sole discretion; unauthorized occupancy over 7 days is breach. Section 10: tenant pays landlord's attorney's fees even if landlord does not prevail. Section 12: early termination requires 2 months rent plus full deposit forfeiture.",
     context: "Real run, 2026-12-14 — a realistic San Francisco residential lease (the tool's own built-in example scenario).",
     sections: [
@@ -8087,10 +8087,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Friendship Fade Alerter gives you",
+    title: "Example: what Friendship Fade Alerter gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the friendship below. Nothing is reworded.",
-    sampleLabel: "The friendship",
+    intro: "Example: real output from an actual run on the example friendship below. Nothing is reworded.",
+    sampleLabel: "Example friendship",
     sampleText: "Danny R. — best man at my wedding. We stopped talking after a falling out about a flat deposit six years ago; neither of us has mentioned it since. Last real contact over a year ago. I have no idea if he'd want to hear from me.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -8169,10 +8169,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Trip Recon gives you",
+    title: "Example: what Trip Recon gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the trip below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The trip",
+    intro: "Example: real output from an actual run on the example trip below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example trip",
     sampleText: "Denver International Airport, departures. International flight at 6am; we want to be there for a 3-hour security window before it gets loud with morning departures. Concerned about: crowds, waiting, parking.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -8246,10 +8246,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Leverage Logic gives you",
+    title: "Example: what Leverage Logic gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the situation below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The situation",
+    intro: "Example: real output from an actual run on the example situation below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example situation",
     sampleText: "Asking my employer to keep me remote. The company has announced four days in the office from January. I moved 90 minutes away two years ago, with my manager's written agreement that the role was remote-first. My side: The written agreement, and that I am the only person who knows the billing integration. Against that: they are not short of applicants, two colleagues have already agreed to come in, and I cannot actually afford to leave. Their side: They said the raise pool was set in January. Two people left the team this quarter. What I want: Keep two days remote permanently, in writing. I would settle for a six-month trial with a review date rather than a flat no.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -8332,10 +8332,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Justify My Meeting gives you",
+    title: "Example: what Justify My Meeting gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the meeting below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The meeting",
+    intro: "Example: real output from an actual run on the example meeting below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example meeting",
     sampleText: "Weekly engineering all-hands. Standing 60-min meeting, 22 attendees. Agenda: \"Status updates from each team lead.\" No prep, no decisions — everyone reports out what they did last week. Recurring for 6 months. Context: I am one of the team leads. I speak for about 90 seconds and listen for the rest.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -8411,10 +8411,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Recipe Chaos Solver gives you",
+    title: "Example: what Recipe Chaos Solver gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the problem below — the full result, nothing reworded.",
-    sampleLabel: "The problem",
+    intro: "Example: real output from an actual run on the example problem below — the full result, nothing reworded.",
+    sampleLabel: "Example problem",
     sampleText: "Out of eggs and buttermilk. Baking a chocolate cake and just realized I'm out of both.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples (Substitute).",
     sections: [
@@ -8506,10 +8506,10 @@ tagline: "Take command of your available energy",
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Bill Rescue gives you",
+    title: "Example: what Bill Rescue gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the bill below — an excerpt of a long result, nothing reworded.",
-    sampleLabel: "The bill",
+    intro: "Example: real output from an actual run on the example bill below — an excerpt of a long result, nothing reworded.",
+    sampleLabel: "Example bill",
     sampleText: "Medical bill, $2,400, 60 days overdue. Emergency room visit for a kidney stone. Insurance covered most but I owe the deductible. Can't afford it, and don't understand it.",
     context: "Real run, 2026-12-14: one of the tool's own built-in examples.",
     sections: [
@@ -8636,10 +8636,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "Discovered – not indexed" page real substance.
   exampleOutput: {
-    title: "See what Mend gives you",
+    title: "Example: what Mend gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the situation below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "What happened",
+    intro: "Example: real output from an actual run on the example situation below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example: what happened",
     sampleText: "I missed my best friend's birthday dinner. I knew the date for weeks. I'd been working long hours and let myself get sucked into a Friday-evening fire drill at work; by the time I looked up it was 9pm and dinner was over. I texted with apologies, but my friend's reply was short. We haven't talked in five days. (Best friend of 12 years. They were turning 40, invited only 8 people, and I was supposed to give a toast. It wasn't the first time I've prioritized work this year.)",
     context: "Real run, 2026-10-07 — one of the tool's own built-in examples.",
     sections: [
@@ -8737,10 +8737,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Micro-Adventure Mapper gives you",
+    title: "Example: what Micro-Adventure Mapper gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the request below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The request",
+    intro: "Example: real output from an actual run on the example request below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example request",
     sampleText: "Boston, 3 hours, right now, on foot, solo, low budget. Interests: history, food and drink.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -8809,10 +8809,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08, after venue / existing-name grounding made it reliable.
   exampleOutput: {
-    title: "See what Date Night gives you",
+    title: "Example: what Date Night gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the request below. Every place it names was confirmed by a web search to exist and be open. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The request",
+    intro: "Example: real output from an actual run on the example request below. Every place it names was confirmed by a web search to exist and be open. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example request",
     sampleText: "Anniversary (5 years) in downtown Austin, budget $200, starting 6:30 PM. No seafood; love live music. Last time: dinner and a movie.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -8890,10 +8890,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Chaos Pilot gives you",
+    title: "Example: what Chaos Pilot gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the list below, unedited.",
-    sampleLabel: "The list",
+    intro: "Example: real output from an actual run on the example list below, unedited.",
+    sampleLabel: "Example list",
     sampleText: "Send the Q3 numbers to Dana (by Friday, Dana is waiting) · Reply to the landlord about the lease renewal (landlord waiting) · Renew the car registration · Book a dentist appointment. About 2 hours, low energy. Two of these have been on the list for a fortnight.",
     context: "Real run, 2026-10-07 — one of the tool's own built-in examples.",
     sections: [
@@ -8999,10 +8999,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Virtual Body Double gives you",
+    title: "Example: what Virtual Body Double gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual session start on the task below, unedited.",
-    sampleLabel: "The task",
+    intro: "Example: real output from an actual session start on the example task below, unedited.",
+    sampleLabel: "Example task",
     sampleText: "Finish writing the first draft of my performance self-review — I keep starting and stopping and it's due tomorrow. Mood: avoidant, low motivation. Goal: a complete first draft, even if rough.",
     context: "Real run, 2026-10-07 — 25 minutes, check-ins every 15, home office. One of the tool's own built-in examples.",
     sections: [
@@ -9077,10 +9077,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Waiting Mode Liberator gives you",
+    title: "Example: what Waiting Mode Liberator gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the day below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The day ahead",
+    intro: "Example: real output from an actual run on the example day below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example day ahead",
     sampleText: "Tomorrow: annual physical at 2:30 PM, second-round video interview at 4:00 PM. To do: respond to 3 emails I've been avoiding, prep questions for the interview, take the dog for a real walk, drink water (I keep forgetting). Also meant to call mom back from yesterday.",
     context: "Real run, 2026-10-07 — energy: 3 of 5; anxiety: 6 of 10. One of the tool's own built-in examples.",
     sections: [
@@ -9165,10 +9165,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Brain Dump Buddy gives you",
+    title: "Example: what Brain Dump Buddy gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the brain dump below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The brain dump",
+    intro: "Example: real output from an actual run on the example brain dump below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example brain dump",
     sampleText: "Need to call mom back. Q3 review on Friday — haven't started slides. Pick up dry cleaning. The bathroom faucet is leaking again. Sarah wants to schedule a coffee. Need to renew driver's license before October. Hate that I keep putting off the dentist. Pull request is still open from last week. Probably should book the flight before prices go up. The fridge is making that noise again.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -9267,10 +9267,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Gentle Push Generator gives you",
+    title: "Example: what Gentle Push Generator gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the situation below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The comfort zone",
+    intro: "Example: real output from an actual run on the example situation below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example comfort zone",
     sampleText: "I avoid events where I won't know many people; I've turned down 3 invitations this month. Growth area: being more comfortable meeting strangers without it draining me. Capacity today: medium.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -9348,10 +9348,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (all tools indexable once they show real output).
   exampleOutput: {
-    title: "See what Brain State Deejay gives you",
+    title: "Example: what Brain State Deejay gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the request below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The request",
+    intro: "Example: real output from an actual run on the example request below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example request",
     sampleText: "From scattered and unfocused to focused, for deep work. Likes lo-fi and ambient.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -9433,10 +9433,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Velvet Hammer gives you",
+    title: "Example: what Velvet Hammer gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the draft below — the full result, nothing reworded.",
-    sampleLabel: "The angry draft",
+    intro: "Example: real output from an actual run on the example draft below — the full result, nothing reworded.",
+    sampleLabel: "Example angry draft",
     sampleText: "This is the THIRD time this month you've sent me a 'final' contract that you then change two days later. Do you have any idea how much time I'm wasting reviewing the same document over and over because YOU can't get your act together? Stop sending me half-baked drafts.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples. To a vendor; goal: change the behavior; you have the leverage.",
     sections: [
@@ -9507,10 +9507,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "Discovered – not indexed" page real substance.
   exampleOutput: {
-    title: "See what Missing Link gives you",
+    title: "Example: what Missing Link gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the concept below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The concept you're stuck on",
+    intro: "Example: real output from an actual run on the example concept below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example concept",
     sampleText: "Recursion",
     context: "Real run, 2026-10-07 — subject: Computer Science; level: undergraduate. The tool's own built-in example.",
     sections: [
@@ -9617,10 +9617,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Buy Wise gives you",
+    title: "Example: what Buy Wise gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the purchase below. Part of the result is shown; nothing is reworded.",
-    sampleLabel: "The purchase",
+    intro: "Example: real output from an actual run on the example purchase below. Part of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example purchase",
     sampleText: "Standing desk — considering FlexiSpot E7 or UPLIFT V2. Price: $600. No rush. Work from home full-time, lower back issues, been using my kitchen table for two years.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -9694,10 +9694,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Safe Walk gives you",
+    title: "Example: what Safe Walk gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the walk below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The walk",
+    intro: "Example: real output from an actual run on the example walk below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example walk",
     sampleText: "Union Station, Chicago to a hotel on N Clark St, late at night, 20–30 minutes. First time in the city; the map shows the route passing a parking garage and an underpass. Arriving on a delayed train around 11:40pm with a suitcase.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -9774,10 +9774,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    "title": "See what Roommate Court gives you",
+    "title": "Example: what Roommate Court gives you",
     "expandLabel": "See a real example ↓",
-    "intro": "An actual response to the household disagreement below.",
-    "sampleLabel": "The dispute",
+    "intro": "Example: an actual response to the example household disagreement below.",
+    "sampleLabel": "Example dispute",
     "sampleText": "Utilities split evenly three ways when one person is home all day and the other two are not My side: I work from home so I'm here with the heating on while they're both out. I get why they think even splits are simplest, but I'm also not the one who set the thermostat to 22 in November. I'd pay a bigger share of heating if we split internet and water evenly. Their reported side: They say an even split is the only thing that doesn't turn into a monthly argument, and that once you start metering one thing you end up metering everything. One of them also pointed out I use less water since I shower at the gym.",
     "context": "Real run, November 5, 2026 — the built-in utilities example.",
     "sections": [
@@ -9862,10 +9862,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "crawled/discovered – not indexed" page substance.
   exampleOutput: {
-    title: "See what Renter's Deposit Saver gives you",
+    title: "Example: what Renter's Deposit Saver gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from the deposit-rights check for one location — an excerpt, nothing reworded. The full tool also builds your move-in record.",
-    sampleLabel: "The location",
+    intro: "Example: real output from the deposit-rights check for one location — an excerpt, nothing reworded. The full tool also builds your move-in record.",
+    sampleLabel: "Example location",
     sampleText: "California, United States",
     context: "Real run, 2026-10-07.",
     sections: [
@@ -9930,10 +9930,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what LaundroMat gives you",
+    title: "Example: what LaundroMat gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the load below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The load",
+    intro: "Example: real output from an actual run on the example load below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example load",
     sampleText: "Mixed whites, a wool sweater, dark jeans, and a down jacket. Can I wash these together or do I need to separate them?",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples, for a home machine.",
     sections: [
@@ -10015,10 +10015,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 (strict index review: indexed only once it shows real output).
   exampleOutput: {
-    title: "See what Nerve Check gives you",
+    title: "Example: what Nerve Check gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual Prep-mode run on the situation below. Most of the result is shown; nothing is reworded.",
-    sampleLabel: "The situation",
+    intro: "Example: real output from an actual Prep-mode run on the example situation below. Most of the example result is shown; nothing is reworded.",
+    sampleLabel: "Example situation",
     sampleText: "Job interview at a tech company tomorrow morning. Readiness: 4 out of 10. The fear: \"They'll ask something I can't answer and I'll freeze.\"",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples.",
     sections: [
@@ -10102,10 +10102,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
-    title: "See what Paperwork Path gives you",
+    title: "Example: what Paperwork Path gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the move below — an excerpt of a longer checklist, nothing reworded.",
-    sampleLabel: "The situation",
+    intro: "Example: real output from an actual run on the example move below — an excerpt of a longer checklist, nothing reworded.",
+    sampleLabel: "Example situation",
     sampleText: "Moving to a new home: moving out of state to Austin, Texas, with two kids and starting a new job the same month.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples. Each deadline comes with where to confirm it.",
     sections: [
@@ -10189,10 +10189,10 @@ tagline: "Take command of your available energy",
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Quote Check gives you",
+    title: "Example: what Quote Check gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the quote below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The quote",
+    intro: "Example: real output from an actual run on the example quote below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example quote",
     sampleText: "2016 Ford Focus, 78,000 miles, 9 years old. Went in for an MOT. It failed on a worn brake disc. They rang to say that while it was on the ramp they had also found the rear discs, both front tyres, a leaking shock absorber and a cracked coolant hose, and recommended doing all of it at once. Quoted £1,290. Itemised: front discs and pads, rear discs and pads, two tyres fitted and balanced, one rear shock absorber, coolant hose, four hours labour, MOT retest fee.",
     context: "Real run, 2026-10-08 — one of the tool's own built-in examples, run in pounds.",
     sections: [
@@ -10275,10 +10275,10 @@ tagline: "Take command of your available energy",
   // 2026-10-08 so the page shows what the tool does before it is indexed.
   exampleOutput: {
     leadCount: 3,
-    title: "See what Ticket Tackler gives you",
+    title: "Example: what Ticket Tackler gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run on the ticket below — an excerpt of a longer result, nothing reworded.",
-    sampleLabel: "The ticket",
+    intro: "Example: real output from an actual run on the example ticket below — an excerpt of a longer result, nothing reworded.",
+    sampleLabel: "Example ticket",
     sampleText: "CITY OF SEATTLE — PARKING INFRACTION NOTICE. Violation: SMC 11.23.180 — Parking in passenger load zone. Date: 07/22/2026 Time: 6:40 PM. Location: 1400 block, E Pine St. Penalty: $47. Respond within 15 days of issue date. What happened: The load-zone sign says the restriction runs 'Passenger Load Zone 7AM–6PM'. I parked at 6:40 PM, after the posted end time. The sign is also partially bent behind a tree branch — you can barely read it from the street side.",
     context: "Real run on 2026-10-08, eleven weeks after the ticket date — which is why it starts with the deadline. One of the tool's own built-in examples.",
     sections: [
@@ -10357,10 +10357,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "Discovered – not indexed" page real substance.
   exampleOutput: {
-    title: "See what What's That Mean? gives you",
+    title: "Example: what What's That Mean? gives you",
     expandLabel: "See the full real example ↓",
-    intro: "Real output from an actual run on the phrase below, unedited.",
-    sampleLabel: "The phrase, and where it came up",
+    intro: "Example: real output from an actual run on the example phrase below, unedited.",
+    sampleLabel: "Example phrase, and where it came up",
     sampleText: "\u201cLet's not boil the ocean.\u201d My manager said this when we were talking about everything we wanted to include in the first version of a project.",
     context: "Real run, 2026-10-07 — the tool's own built-in example.",
     sections: [
@@ -10427,10 +10427,10 @@ tagline: "Take command of your available energy",
   // Real output, shown on the page (PublicProductDemo + prerender). Added
   // 2026-10-07 to give this "Discovered – not indexed" page real substance.
   exampleOutput: {
-    title: "See what Someone Said It Better gives you",
+    title: "Example: what Someone Said It Better gives you",
     expandLabel: "See a real example ↓",
-    intro: "Real output from an actual run: two of the three quotations it found, exactly as given.",
-    sampleLabel: "The situation",
+    intro: "Example: real output from an actual run: two of the three quotations it found, exactly as given.",
+    sampleLabel: "Example situation",
     sampleText: "My daughter is getting married. I am happy for her, but I want words that capture how big this moment feels.",
     context: "Real run, 2026-10-07 — what would help: comfort; voice: wise. One of the tool's own built-in examples.",
     sections: [

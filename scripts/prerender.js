@@ -627,10 +627,11 @@ function buildBodyContent({ title, tagline, description, guide, primer, faq, exa
       const body = Array.isArray(section.items)
         ? `<ul style="padding-left:1.25rem;margin:.35rem 0 0">${section.items.map(item => `<li style="${LI}">${e(String(item))}</li>`).join('')}</ul>`
         : `<p style="line-height:1.6;margin:.25rem 0 0">${e(String(section.text || ''))}</p>`;
-      return `<h3 style="font-size:1rem;font-weight:600;margin:1.1rem 0 .2rem;color:#0f172a">${e(String(section.label || ''))}</h3>${body}`;
+      return `<h3 style="font-size:1rem;font-weight:600;margin:1.1rem 0 .2rem;color:#0f172a">Example · ${e(String(section.label || ''))}</h3>${body}`;
     }).join('') : '';
     out.push(`<section aria-label="Example tool analysis">`
       + `<h2 style="${H2}">${e(String(x.title || 'Example analysis'))}</h2>`
+      + `<p style="font-weight:600;line-height:1.6;margin:0 0 .4rem">Everything in this box is an example. None of it comes from anything you entered.</p>`
       + (x.intro ? `<p style="line-height:1.6;margin:0 0 .8rem">${e(x.intro)}</p>` : '')
       + (x.sampleText ? `<p style="font-size:.9rem;font-weight:600;margin:.8rem 0 .2rem">${e(x.sampleLabel || 'Sample input')}</p><blockquote style="line-height:1.6;margin:.2rem 0 1rem;padding:.75rem 1rem;border-left:3px solid #94a3b8;background:#f8fafc">${e(x.sampleText)}</blockquote>` : '')
       + (x.context ? `<p style="font-size:.85rem;color:#64748b;margin:-.5rem 0 .75rem">${e(x.context)}</p>` : '')

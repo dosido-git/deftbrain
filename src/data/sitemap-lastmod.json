@@ -1,7 +1,7 @@
 {
  "homepage": {
-  "hash": "f37ccce9c14e1f3bfd33444a485d388e2f8db393",
-  "lastmod": "2026-12-15"
+  "hash": "0669b11d85c94bd209ef95c77d55cdd6b6f0e188",
+  "lastmod": "2026-12-18"
  },
  "static:about": {
   "hash": "33948682055367ad38077d0b71d0eb8c5bba6efb",
@@ -16,128 +16,128 @@
   "lastmod": "2026-12-06"
  },
  "tool:AlternatePath": {
-  "hash": "7f13b9938d31ecb49342da8bdeccef395a2fcf89",
-  "lastmod": "2026-11-18"
+  "hash": "5d9320f8c2b5244696eacbea97e3b61f0010dfe2",
+  "lastmod": "2026-12-18"
  },
  "tool:ArgueSmarter": {
-  "hash": "0e1ccef81d497aac4749167b76abb6fb528d47d4",
-  "lastmod": "2026-11-18"
+  "hash": "bc5a4385e5b37501d8ed145cf5542b0cbc999044",
+  "lastmod": "2026-12-18"
  },
  "tool:AwkwardSilenceFiller": {
-  "hash": "a0937924b9907ed84113221bf273d362ec8af6f0",
-  "lastmod": "2026-11-18"
+  "hash": "cd7d280cbf2c144109ac25d49d808cee6bdd2acb",
+  "lastmod": "2026-12-18"
  },
  "tool:BillRescue": {
-  "hash": "e89b91aa273b5c29b7c875596dce255692675928",
-  "lastmod": "2026-12-15"
+  "hash": "eb540b0e086011d7e7dba21c7cb462e5fd3dd33c",
+  "lastmod": "2026-12-18"
  },
  "tool:BragSheetBuilder": {
-  "hash": "f74ee3507796e27de030c71bcac0ede510755aee",
-  "lastmod": "2026-12-15"
+  "hash": "0c0d8bc606a300c0ce9de528eec5d7573f74401c",
+  "lastmod": "2026-12-18"
  },
  "tool:ChaosPilot": {
-  "hash": "c314d1690b707ddd05cb7404ba39a769d818d06e",
-  "lastmod": "2026-11-18"
+  "hash": "a6997645e0e4776c3b3088829f8a31380522b915",
+  "lastmod": "2026-12-18"
  },
  "tool:ComplaintEscalationWriter": {
-  "hash": "031fd7a1a365270297cebc7557b69cf8a9d19387",
-  "lastmod": "2026-12-15"
+  "hash": "26e2b6bfbac3e9027709f2494eb0b528273f2e6e",
+  "lastmod": "2026-12-18"
  },
  "tool:ContextCollapse": {
-  "hash": "46171b4b88cfe2213ec8a48f8733855a19a06822",
-  "lastmod": "2026-11-18"
+  "hash": "1164923f62ea3bbd97b17f886ed5f418ebb1ebd6",
+  "lastmod": "2026-12-18"
  },
  "tool:DecoderRing": {
-  "hash": "7bebab9264ebc630f003f019accbaa782a3437f3",
-  "lastmod": "2026-11-18"
+  "hash": "397b8dfcaadec565fe531aea32931726716b6b29",
+  "lastmod": "2026-12-18"
  },
  "tool:DifficultTalkCoach": {
-  "hash": "c14e905566a93f0381280ad1a99aa4fdb81cf7ce",
-  "lastmod": "2026-11-18"
+  "hash": "f382aece5086cf6e3e5febf0276f7d18cd4f3001",
+  "lastmod": "2026-12-18"
  },
  "tool:DoctorVisitPrep": {
-  "hash": "2b0e1253b4b43b11587fb32bc5b67fc149f1485b",
-  "lastmod": "2026-12-15"
+  "hash": "c79a6ac3bca9f36dfc788ef0323ee55ce2821591",
+  "lastmod": "2026-12-18"
  },
  "tool:DoctorVisitTranslator": {
-  "hash": "45615d4310c4b009ca5df9bd7643d9fa8cadddf5",
-  "lastmod": "2026-12-15"
+  "hash": "0d8c629d68b0c5cb2c2c881db308465480500855",
+  "lastmod": "2026-12-18"
  },
  "tool:FakeReviewDetective": {
-  "hash": "fd6f88b999d4357a0c7428f9a42f09a5eec530e6",
-  "lastmod": "2026-12-15"
+  "hash": "5c9c97f249201961eee1ae2a23b9dc5215c72eff",
+  "lastmod": "2026-12-18"
  },
  "tool:FinalWish": {
-  "hash": "0cc1ca9bea2230df43d479328c259862a6db7d99",
-  "lastmod": "2026-11-18"
+  "hash": "a958b878d8fa1d4ce6af82f459231aa6f93c6ddc",
+  "lastmod": "2026-12-18"
  },
  "tool:GhostWriter": {
-  "hash": "ded0293c14ed386cb911d12adb58795603b42232",
-  "lastmod": "2026-11-18"
+  "hash": "82750838de5037a063950e42f20de1875dc2610b",
+  "lastmod": "2026-12-18"
  },
  "tool:HistoryToday": {
-  "hash": "6796c367d9c2b5ba3a414b38f03e0708ceabcc55",
-  "lastmod": "2026-11-18"
+  "hash": "4d9798f13a963575cec2139de172720cc1b7ebd1",
+  "lastmod": "2026-12-18"
  },
  "tool:LayoverMaximizer": {
-  "hash": "d5ba7dccea4992ead306b3ce5e988b0c32a055ce",
-  "lastmod": "2026-11-18"
+  "hash": "028a2d2402c1ccf5b2596d368aff5a2d36983171",
+  "lastmod": "2026-12-18"
  },
  "tool:LeaseTrapDetector": {
-  "hash": "0f21e6cdc69d820dd887e659132bce03b8f6b038",
-  "lastmod": "2026-12-15"
+  "hash": "c84f0ca7c483293849c1ebdc6ef27d3d8dc8edad",
+  "lastmod": "2026-12-18"
  },
  "tool:MarkupDetective": {
-  "hash": "fc432564b0d94a8d7822d95c8c85f172d655a140",
-  "lastmod": "2026-11-18"
+  "hash": "65732ef36f8c5969e7d439787a4f4a586266c754",
+  "lastmod": "2026-12-18"
  },
  "tool:Mend": {
-  "hash": "0f93429a713936f2232300207155d2d36dd8519f",
-  "lastmod": "2026-11-18"
+  "hash": "d963671bec68e954038cf4a590e5037d6ef9b6e7",
+  "lastmod": "2026-12-18"
  },
  "tool:MentalHealthNavigator": {
-  "hash": "ae08858c5421cc71a408d9f7cc6037f6b0bf1802",
-  "lastmod": "2026-12-15"
+  "hash": "212453136c3d11f038966522b2e5bf687575ad7a",
+  "lastmod": "2026-12-18"
  },
  "tool:MiseEnPlace": {
-  "hash": "7ab3bc7633409e186e68d536c7545afc2a83f699",
-  "lastmod": "2026-11-18"
+  "hash": "32ccc50487f0044ab3ebe69190280a7aa192df9d",
+  "lastmod": "2026-12-18"
  },
  "tool:NameStorm": {
-  "hash": "5cb76ed44b1fcf5f201648b101d2c2c60b4d9455",
-  "lastmod": "2026-11-18"
+  "hash": "6be403e9a6c1d39be4cd63feb30bb081f9faa1bb",
+  "lastmod": "2026-12-18"
  },
  "tool:PlainTalk": {
-  "hash": "90f1fcf9a5d3fce8fe215e5a6c7cc8bb0c49b2fd",
-  "lastmod": "2026-11-18"
+  "hash": "d9d0903721a4f981da33c889f0331875a820d568",
+  "lastmod": "2026-12-18"
  },
  "tool:ProcedureProbe": {
-  "hash": "65c8f7d6c94988456890149df5da52a666f11402",
-  "lastmod": "2026-11-18"
+  "hash": "caa0ab34c2502a707fb4ab6fa15e82340856a6b7",
+  "lastmod": "2026-12-18"
  },
  "tool:RentersDepositSaver": {
-  "hash": "5ee08280e5186ec977abc380db54e17d3bfc81ba",
-  "lastmod": "2026-12-11"
+  "hash": "34cd5d91920b7d34a40a5ab36d16cef094b682e9",
+  "lastmod": "2026-12-18"
  },
  "tool:RoastMe": {
-  "hash": "c78d83967d6b7aaee7c12b3d1f4c38d503dde5af",
-  "lastmod": "2026-11-18"
+  "hash": "b201f15af133f6b34d224ac981123ff6cf710ee2",
+  "lastmod": "2026-12-18"
  },
  "tool:RulebookBreaker": {
   "hash": "43e82ead44f8ebe733d3ab39efd9f767f3ca3cbf",
   "lastmod": "2026-08-14"
  },
  "tool:SixDegreesOfMe": {
-  "hash": "e6fa0815db6e97b759374479177a8f41dd7359e7",
-  "lastmod": "2026-11-18"
+  "hash": "3c46bd3d727eb2224a033c8aeb7e45d1d5bedf1e",
+  "lastmod": "2026-12-18"
  },
  "tool:TheAlibi": {
   "hash": "a72f15d3110673c18c1507d4cb8fd9ae4b8e220d",
   "lastmod": "2026-08-19"
  },
  "tool:TheDebrief": {
-  "hash": "7d396b664899768095757c4137f8f19312350638",
-  "lastmod": "2026-11-18"
+  "hash": "fd23b9b2f65d9d732b97b43c14efecbd85748108",
+  "lastmod": "2026-12-18"
  },
  "tool:TheGap": {
   "hash": "74d6a5e7c219e56b5cacea0301e930523e227e35",
@@ -148,48 +148,48 @@
   "lastmod": "2026-11-18"
  },
  "tool:VirtualBodyDouble": {
-  "hash": "7e81a8cb6a79a94410817c390d62bef5a6f71e3e",
-  "lastmod": "2026-11-18"
+  "hash": "31541b538faef8bc82ca9a1066697b1ec13e90b9",
+  "lastmod": "2026-12-18"
  },
  "tool:WaitingModeLiberator": {
-  "hash": "2e42e68dbb2fee6d8af08dc666438bfdc24011dd",
-  "lastmod": "2026-11-18"
+  "hash": "df65c617d02dec24ef5b8b918785097909be78a1",
+  "lastmod": "2026-12-18"
  },
  "tool:WhichLife": {
-  "hash": "679f495e74700bbbc0950720d27e87ac54f4b05e",
-  "lastmod": "2026-11-18"
+  "hash": "66568e53077d01671ce1347af7dcbb27923f83e3",
+  "lastmod": "2026-12-18"
  },
  "tool:WrongAnswersOnly": {
-  "hash": "8c8927fa3d0f630b2056c5fea038b799c5195b4e",
-  "lastmod": "2026-11-18"
+  "hash": "d9ad53c84fde57a9c8fda1f665d57375aa3fb974",
+  "lastmod": "2026-12-18"
  },
  "tool:HiddenPaths": {
   "hash": "6d5497f2f0be336719f9ed58d232c30c690cc34e",
   "lastmod": "2026-08-19"
  },
  "tool:NotSoFast": {
-  "hash": "312c5f97c46abc01d56ca9ace48f932153b26052",
-  "lastmod": "2026-11-18"
+  "hash": "147ca98de5635024b4aea461204dbe4c4121e7a1",
+  "lastmod": "2026-12-18"
  },
  "tool:TheWholeStory": {
-  "hash": "a038348b7dfd065f07024da457fed7233a97a556",
-  "lastmod": "2026-11-18"
+  "hash": "a84f3faf1dcf45d1a7122830c15fb948781cf5d9",
+  "lastmod": "2026-12-18"
  },
  "tool:MissingLink": {
-  "hash": "76f7de449dca4bf63f9d3ec444e86b5167b392bc",
-  "lastmod": "2026-11-18"
+  "hash": "cd1f3797608697fa2311778241018071379788a9",
+  "lastmod": "2026-12-18"
  },
  "tool:PhraseDecoder": {
   "hash": "0cd452c1fcd73352a3f151107d3687088b7f3823",
   "lastmod": "2026-09-08"
  },
  "tool:WhatsThatMean": {
-  "hash": "1456f3150849e18f452f793a7da967865ae1a0d3",
-  "lastmod": "2026-11-18"
+  "hash": "225d99975b2d96dfc25d0dd92a3b41672ac9d6e0",
+  "lastmod": "2026-12-18"
  },
  "tool:SomeoneSaidItBetter": {
-  "hash": "23e5b4153f076309682408446354e27c417eb9c8",
-  "lastmod": "2026-11-18"
+  "hash": "8dab262dd28d19885ae6480a0e7e910a04d1b3de",
+  "lastmod": "2026-12-18"
  },
  "static:tools": {
   "hash": "c2c11217544f2a0b1e02b892fcaa15273d728f10",
@@ -252,332 +252,332 @@
   "lastmod": "2026-12-06"
  },
  "tool:ContractDecoder": {
-  "hash": "9886bac170994f53a45aef0ef044448dc65c62bc",
-  "lastmod": "2026-12-15"
+  "hash": "c6f10f7534959acba320568a9e04d50811a508ef",
+  "lastmod": "2026-12-18"
  },
  "tool:ScamRadar": {
-  "hash": "0359be156140c49e8093ebe6e62251408ea0147d",
-  "lastmod": "2026-12-15"
+  "hash": "e565e236f1bf18cb36266606f2921094eb001a05",
+  "lastmod": "2026-12-18"
  },
  "tool:MoneyDiplomat": {
-  "hash": "8596a8aa2c1df09b999e3e888b0b6c8afaab1db2",
-  "lastmod": "2026-11-18"
+  "hash": "e0dc5f925eb8c38e75348c94a04f7dcd92cc97a4",
+  "lastmod": "2026-12-18"
  },
  "tool:QuoteCheck": {
-  "hash": "bad5f603fc811cf3a15fa07bc32601c78ef18d83",
-  "lastmod": "2026-12-15"
+  "hash": "076e44ab02ab091ff29471ab2b602a54000a758a",
+  "lastmod": "2026-12-18"
  },
  "tool:TicketTackler": {
-  "hash": "1b896f96b3afe6459f4448fd4676b0705e3c74c6",
-  "lastmod": "2026-12-15"
+  "hash": "6fa3bfcfa0bbe6997f278f09559ba423c10d8656",
+  "lastmod": "2026-12-18"
  },
  "tool:GriefGuide": {
-  "hash": "27c9b0fd276e59a1949e8a5126672215cb8f0cc3",
-  "lastmod": "2026-12-15"
+  "hash": "10c415d22b132e4cd1125839368741c3d4e7f078",
+  "lastmod": "2026-12-18"
  },
  "tool:CultureBriefing": {
-  "hash": "49e11192883719e5293c3c1bd8f8ce11c7efae7d",
-  "lastmod": "2026-11-18"
+  "hash": "7b4e3e159282c78967d73b909f47c24b5ca563e3",
+  "lastmod": "2026-12-18"
  },
  "tool:PlantRescue": {
-  "hash": "564d7ef9dbeddce0d95d800d02e3c1107701fc13",
-  "lastmod": "2026-11-18"
+  "hash": "536378d02b1e85cad36bb2ea5a9f2e57f4fb9b0d",
+  "lastmod": "2026-12-18"
  },
  "tool:PetBehaviorDecoder": {
-  "hash": "6fb0779dca41e37e7858d4bed9fee34e54504ab8",
-  "lastmod": "2026-12-15"
+  "hash": "468e00914cab7d95baa678ebc337a091824cdcb4",
+  "lastmod": "2026-12-18"
  },
  "tool:LaundroMat": {
-  "hash": "02d87374347e1810f3198dff59d819343257ccbc",
-  "lastmod": "2026-11-18"
+  "hash": "586ff14afb64e79556c566343d365356c4bf3678",
+  "lastmod": "2026-12-18"
  },
  "tool:SleepArchitect": {
-  "hash": "f83c6bf52c6979758520866514302175b795985d",
-  "lastmod": "2026-11-18"
+  "hash": "de4b0796a5b2a0cb793ef1b5ff7194f06c5e4eb0",
+  "lastmod": "2026-12-18"
  },
  "tool:ToastWriter": {
-  "hash": "7bd20beb5e55272fd3a11428e0581cbfe4740638",
-  "lastmod": "2026-11-18"
+  "hash": "f2667e45fb54b6c890e787054f44590af7bf2e66",
+  "lastmod": "2026-12-18"
  },
  "tool:PronounceItRight": {
-  "hash": "030b44de1d1479190db51c69a6c5e4766fd24b29",
-  "lastmod": "2026-11-18"
+  "hash": "dcb9efa671adb83f3f072283fdb520ff32753a05",
+  "lastmod": "2026-12-18"
  },
  "tool:BikeMedic": {
-  "hash": "03535fb38712e7de100ea35ee700e187ef4a2f37",
-  "lastmod": "2026-11-18"
+  "hash": "76da47959e8a39d31ea725ce5d4068eaca87ac03",
+  "lastmod": "2026-12-18"
  },
  "tool:RecipeChaosSolver": {
-  "hash": "61a498b364e9270a74c259d939e2a6562d7388c3",
-  "lastmod": "2026-11-18"
+  "hash": "e2ea0dd1e1fd210702e6d0a94dd766173ea0d78b",
+  "lastmod": "2026-12-18"
  },
  "tool:DriveHome": {
-  "hash": "6a7b1405403125cd2b53932baedb35b18fe6efee",
-  "lastmod": "2026-11-18"
+  "hash": "d9a015ef26481e672fceb29082a9d527fe99b793",
+  "lastmod": "2026-12-18"
  },
  "tool:Giftology": {
-  "hash": "bce174bc9ac720ea7b736756b3f740c6e9a3b9d3",
-  "lastmod": "2026-11-18"
+  "hash": "b096b4d360e0eb6884c56e365d728d69459075f6",
+  "lastmod": "2026-12-18"
  },
  "tool:SkillGapMap": {
-  "hash": "73971167777ef864e7978941d4d09aa1f56b750c",
-  "lastmod": "2026-11-18"
+  "hash": "fee120668e3499b90b479a46bfc3315ca275b4af",
+  "lastmod": "2026-12-18"
  },
  "tool:ConflictCoach": {
-  "hash": "376973403d009cb16d2c8505fd5b79aadd5129ca",
-  "lastmod": "2026-11-18"
+  "hash": "4e13ad377e7ac3319582529099a22f428ed951a4",
+  "lastmod": "2026-12-18"
  },
  "tool:LeverageLogic": {
-  "hash": "f9e453a9bba1152cdb4b3322bf7de925456746fa",
-  "lastmod": "2026-11-18"
+  "hash": "e669fba0b68aa397b05a4f14d85fe5c2380952b9",
+  "lastmod": "2026-12-18"
  },
  "tool:VelvetHammer": {
-  "hash": "ce4a2b94d56ee9ac78eb40f0b7ed04bfea99fa20",
-  "lastmod": "2026-11-18"
+  "hash": "f75c7eedca38cdf3aec814cd0389447476fd9529",
+  "lastmod": "2026-12-18"
  },
  "tool:ColdOpenCraft": {
-  "hash": "35a61ceb77486991438eb130e7c852506c382a50",
-  "lastmod": "2026-11-18"
+  "hash": "7f8c0ce3ff246f408985d07457f37b5075af24e3",
+  "lastmod": "2026-12-18"
  },
  "tool:NameThatFeeling": {
-  "hash": "4fe55bde4d0be2c431a80b111dadb504aa6a3956",
-  "lastmod": "2026-11-18"
+  "hash": "04c3d9c1c25e1cfa6147e2193f07bb94ac089917",
+  "lastmod": "2026-12-18"
  },
  "tool:DecisionCoach": {
-  "hash": "632a008e56489b7d10ca1a5c112775c090a94903",
-  "lastmod": "2026-11-18"
+  "hash": "26cd2982254f88696aca1108cf88aaa20c4394d1",
+  "lastmod": "2026-12-18"
  },
  "tool:RoommateCourt": {
-  "hash": "7bf741908d19eac33793bc8df4ca746038e45f8e",
-  "lastmod": "2026-11-18"
+  "hash": "944436602bbfd90f7f10e0dc565b6a9330722375",
+  "lastmod": "2026-12-18"
  },
  "tool:PaperworkPath": {
-  "hash": "d4df6d7f427975c8b9cb96d17c56ca46999e37d7",
-  "lastmod": "2026-11-18"
+  "hash": "3d12000018c5c7bd2b04f78b7c9eadb0be055a27",
+  "lastmod": "2026-12-18"
  },
  "tool:HecklerPrep": {
-  "hash": "91e817387751c9b4924f36a292e95131c29886fd",
-  "lastmod": "2026-11-18"
+  "hash": "50a2be267468145a2cb3b94aff25d619a53155f6",
+  "lastmod": "2026-12-18"
  },
  "tool:MagicMouth": {
-  "hash": "06de4454c0b252b13588616ed98d7457d2087a0c",
-  "lastmod": "2026-11-18"
+  "hash": "073c34c8bb21cdfcd4d846fe8b99b5d4eacafa72",
+  "lastmod": "2026-12-18"
  },
  "tool:SignalVsNoise": {
-  "hash": "02f78f19b7e709c9c02c02fa8593d35e6c6ebaac",
-  "lastmod": "2026-11-18"
+  "hash": "bee10c7a93175ba21e1b30cdea6312511e2baf31",
+  "lastmod": "2026-12-18"
  },
  "tool:UpsellShield": {
-  "hash": "40789519b04ea000ff96ced6301fdd91b6ef76ad",
-  "lastmod": "2026-11-18"
+  "hash": "3f21dc6d94f528649cdc9138719c6907f6659838",
+  "lastmod": "2026-12-18"
  },
  "tool:TheRunthrough": {
-  "hash": "0e4eec1fc3aab6addb2e037202ff1d097b9804f2",
-  "lastmod": "2026-11-18"
+  "hash": "8c91d3fbcd04fccde4f01771271ee91aed57c32d",
+  "lastmod": "2026-12-18"
  },
  "tool:CaptionMagic": {
-  "hash": "0b5752a21acec6e442d6c4e782d4d8b5c17540e9",
-  "lastmod": "2026-11-18"
+  "hash": "cbe048100c101751a671dc844d86d41543df720a",
+  "lastmod": "2026-12-18"
  },
  "tool:BuyWise": {
-  "hash": "9368379760713679ef8ee77625d624ff10594f29",
-  "lastmod": "2026-11-18"
+  "hash": "c39c4686eef740e021c78bb5da0378226af05b37",
+  "lastmod": "2026-12-18"
  },
  "tool:SafeWalk": {
-  "hash": "ff2510fc3b0810a791f13e2af77904e16f27acbf",
-  "lastmod": "2026-11-18"
+  "hash": "d68daf971d227d6cc827feb0f4e395c7aefe8222",
+  "lastmod": "2026-12-18"
  },
  "tool:NerveCheck": {
-  "hash": "042e7828bd27c889fa2f4cbcb9a1572302d8f8b3",
-  "lastmod": "2026-11-18"
+  "hash": "804c6b3b3a265972e0ea902f43e90f89491d80f3",
+  "lastmod": "2026-12-18"
  },
  "tool:ConceptCoach": {
-  "hash": "14ed4af80d5fcc320b7730e38f1efb07615d548b",
-  "lastmod": "2026-11-18"
+  "hash": "80d576a056225a4b359844a85b57d233a7a49be4",
+  "lastmod": "2026-12-18"
  },
  "tool:FutureProof": {
-  "hash": "e7c981da94c11497f0c4566307380220fbee4d22",
-  "lastmod": "2026-11-18"
+  "hash": "4b2c353bf6f70f29f883b4c4a1fac11ab3a52164",
+  "lastmod": "2026-12-18"
  },
  "tool:BreakMyPlan": {
-  "hash": "e058af04e81f507a602d421c1588465da807b08d",
-  "lastmod": "2026-11-18"
+  "hash": "42017ddf1700572e12a18f16f7adfcc031e94d7a",
+  "lastmod": "2026-12-18"
  },
  "tool:DocumentDetective": {
-  "hash": "7d9bd0d175a871b69fffcf66073ee9bbb44d806f",
-  "lastmod": "2026-11-18"
+  "hash": "46cc2979d5175408ed66e886b89f6eb6b4ecff5b",
+  "lastmod": "2026-12-18"
  },
  "tool:ResearchDecoder": {
-  "hash": "241cf9334070e953f5196f7b233b54f7c8ec2320",
-  "lastmod": "2026-11-18"
+  "hash": "a90cdd817aa21b406a1456e5cb5ffe7eeb85a4a4",
+  "lastmod": "2026-12-18"
  },
  "tool:AnalogyEngine": {
-  "hash": "905f2876d0b3a5bdc15e75b661e865232b26e331",
-  "lastmod": "2026-11-18"
+  "hash": "a9fc035683ea4e837c6d17c490fea44b8a144c0b",
+  "lastmod": "2026-12-18"
  },
  "tool:HobbyMatch": {
-  "hash": "bb49339c81c981747c98a53c4755f4cc93da94dd",
-  "lastmod": "2026-11-18"
+  "hash": "66f6d40940c4286e66dbb47df767a708c37f3899",
+  "lastmod": "2026-12-18"
  },
  "tool:PartyArchitect": {
-  "hash": "a86d33e0bfa8a5c8491b59a1f3ce9354f61f5962",
-  "lastmod": "2026-11-18"
+  "hash": "8b3f48a304818887fc3c9651ce61aae2c43dbb3f",
+  "lastmod": "2026-12-18"
  },
  "tool:MeetingHijackStopper": {
-  "hash": "5d380c7879b5369846fa7fe1d5a1fb49a4b49a20",
-  "lastmod": "2026-11-18"
+  "hash": "5a0647460b95a58ab97a2eb63c910a826acd9dcd",
+  "lastmod": "2026-12-18"
  },
  "tool:JustifyMyMeeting": {
-  "hash": "f999227f285a2abd52b107852c630746cabcbcfe",
-  "lastmod": "2026-11-18"
+  "hash": "9879960631390bbb43ff99e3d90a32fe8b96eff0",
+  "lastmod": "2026-12-18"
  },
  "tool:BeliefStressTest": {
-  "hash": "becadcd605ac864552725a821507efb1e6af5fbf",
-  "lastmod": "2026-11-18"
+  "hash": "614edb6234e8f7f4de5cc9040eabded0913ba6ac",
+  "lastmod": "2026-12-18"
  },
  "tool:WhereDidTheTimeGo": {
-  "hash": "91bccf506e089362cccae0d79ade0bce6fa640e3",
-  "lastmod": "2026-11-18"
+  "hash": "ade2d86acd57a3d9c4e9e15e6ee7ba6eddde48f0",
+  "lastmod": "2026-12-18"
  },
  "tool:WhatsMyVibe": {
-  "hash": "0bd6c9e4a342d5478b5f0769b248f7c5b40c3924",
-  "lastmod": "2026-11-18"
+  "hash": "865f0d157adbf73d7e3694c905a8064f4d4eceb3",
+  "lastmod": "2026-12-18"
  },
  "tool:ComebackCooker": {
-  "hash": "4c091f845635fe1fc7e6f0ab9045b43b9d6a0310",
-  "lastmod": "2026-11-18"
+  "hash": "f003c45668b1bc548660eb0608812df466a214be",
+  "lastmod": "2026-12-18"
  },
  "tool:FanTheory": {
-  "hash": "df40477ffc9f85abba4ed730b13c08e4efdb6576",
-  "lastmod": "2026-11-18"
+  "hash": "13a7760a0dcfa857a505e554ce67a1ae12d51ded",
+  "lastmod": "2026-12-18"
  },
  "tool:TimeWarp": {
-  "hash": "a3f67316e8d053fd165c47787eb65db036679a03",
-  "lastmod": "2026-11-18"
+  "hash": "ca5ba5012062c5a2ed1f06ddb41885ace95ffd9a",
+  "lastmod": "2026-12-18"
  },
  "tool:SocialBatteryAdvisor": {
-  "hash": "db699bc622810cdda8a8361b106d95ec0ad7d7f1",
-  "lastmod": "2026-11-18"
+  "hash": "28e1cf8e1232538bfe6b40cfb9018ca517b708b1",
+  "lastmod": "2026-12-18"
  },
  "tool:Bookmark": {
-  "hash": "4957c9a698ff3763e4731e58e67eb9646c95550e",
-  "lastmod": "2026-11-18"
+  "hash": "468b232f56a34699a5a48442cd158d155024b03a",
+  "lastmod": "2026-12-18"
  },
  "tool:BatchFlow": {
-  "hash": "428051a4b98075964cdfd7693ac3d4563f42feb5",
-  "lastmod": "2026-11-18"
+  "hash": "7cd0a9f2d5308d60a5917f141d4bdf643f2425df",
+  "lastmod": "2026-12-18"
  },
  "tool:FocusSoundArchitect": {
-  "hash": "be74aab909569455092eeeee78bf4452154e1bf6",
-  "lastmod": "2026-11-18"
+  "hash": "1ebc68114d0a3c0c2b53731f8538556097591902",
+  "lastmod": "2026-12-18"
  },
  "tool:FocusPocus": {
-  "hash": "6d1f472846b3a4fbbaa2b6979ea983d6e5988148",
-  "lastmod": "2026-11-18"
+  "hash": "f6a85b1b5ca383b694de567a04de229e7daa653f",
+  "lastmod": "2026-12-18"
  },
  "tool:BrainRoulette": {
-  "hash": "6890bf3e36a2e8e779e300f007e31ec433882e50",
-  "lastmod": "2026-11-18"
+  "hash": "51db24a625b06b754d651d147b6442b376606a00",
+  "lastmod": "2026-12-18"
  },
  "tool:BeforeTheCrash": {
-  "hash": "bd5a1a4e67778defdc2215c2adcaf87f3c892492",
-  "lastmod": "2026-11-18"
+  "hash": "fa4f9812624cc26b5f5145a2551121c569f19d07",
+  "lastmod": "2026-12-18"
  },
  "tool:BrainStateDeejay": {
-  "hash": "85be09c549b5d743fe7fbd6c902ba9c1c851adb8",
-  "lastmod": "2026-11-18"
+  "hash": "0461a25a31d49cf1e60277a34b8b45a62af2c9e6",
+  "lastmod": "2026-12-18"
  },
  "tool:ToolFinder": {
-  "hash": "b8c77d819ca570176be5061b7fe2ea0c55a39d8a",
-  "lastmod": "2026-11-18"
+  "hash": "9c18d74ac54a811d1a9aee11562ac87499b71168",
+  "lastmod": "2026-12-18"
  },
  "tool:SmallChangeBigDifference": {
-  "hash": "2fb16508e05e4283a6e2d695a22f673d8f6681ab",
-  "lastmod": "2026-11-18"
+  "hash": "651d4fa5abbfea97589d035b5b3f723ae0221fb9",
+  "lastmod": "2026-12-18"
  },
  "tool:GetNoticed": {
-  "hash": "23f83e746c0c15574ee39f55da9a89c96c81b2dd",
-  "lastmod": "2026-11-18"
+  "hash": "7d8e9dbe5db9a50d64c83432d4114875d7ce8382",
+  "lastmod": "2026-12-18"
  },
  "tool:BeforeHello": {
-  "hash": "41f3f0f731443f7e1784a638ac68a243bf9f3024",
-  "lastmod": "2026-11-18"
+  "hash": "072842578859f81a39e9709d7aba8ee8a765c22f",
+  "lastmod": "2026-12-18"
  },
  "tool:TruthBomb": {
-  "hash": "b938993a6d141c3dc596d8a884b54e9f539cd910",
-  "lastmod": "2026-11-18"
+  "hash": "b1b0625bddb7cb37042217f731e18ae1d6b040cf",
+  "lastmod": "2026-12-18"
  },
  "tool:HeartOfTheMatter": {
-  "hash": "bbad6f3c530de0d95eff9ed0650bea9c2581227e",
-  "lastmod": "2026-11-18"
+  "hash": "2eafedb5fa02a946928a12e8557bca50980eaa04",
+  "lastmod": "2026-12-18"
  },
  "tool:DecisionPrism": {
-  "hash": "c53f07e379cea4b704e10c61dc4a1de26697fb7c",
-  "lastmod": "2026-11-18"
+  "hash": "10ed2e8194585be1b60f87531900c1eb158e3841",
+  "lastmod": "2026-12-18"
  },
  "tool:LazyWorkoutAdapter": {
-  "hash": "0cad2737c19765a013cc1d18c2aec18f612a8b31",
-  "lastmod": "2026-11-18"
+  "hash": "958e9cf513a5e538eac154031139ed551ec5d3bd",
+  "lastmod": "2026-12-18"
  },
  "tool:ReadTheRoom": {
-  "hash": "4419bf6bd281346f9413752f4283f72609270a48",
-  "lastmod": "2026-11-18"
+  "hash": "fd18d879b6e3516448315e65bd5f692dbb931ff8",
+  "lastmod": "2026-12-18"
  },
  "tool:TheFinalWord": {
-  "hash": "e937cb0e5cd6871e7d115f1e0d36481dcbb950eb",
-  "lastmod": "2026-11-18"
+  "hash": "ed7f29f1be8fbef8f88172707e209ee037029e1f",
+  "lastmod": "2026-12-18"
  },
  "tool:GratitudeDebtClearer": {
-  "hash": "f5f7f037ba58005270b24bf3cb12c78b746c4a4b",
-  "lastmod": "2026-11-18"
+  "hash": "c85f18781621eb6893ba33539937423d8d347caf",
+  "lastmod": "2026-12-18"
  },
  "tool:TaskAvalancheBreaker": {
-  "hash": "ac809400985703ac87839e43bed6ebcd984b61f4",
-  "lastmod": "2026-11-18"
+  "hash": "2e29264f2ee25fa68f2ce320b5db24dbe84dd46b",
+  "lastmod": "2026-12-18"
  },
  "tool:DreamPatternSpotter": {
-  "hash": "5a6b5c8f722532fd6037b015e909cc12864c8227",
-  "lastmod": "2026-11-18"
+  "hash": "3fcc3563fe336e43f511f2b3fe21db66dcaff943",
+  "lastmod": "2026-12-18"
  },
  "tool:EmailUrgencyTriager": {
-  "hash": "016225db97aebf0613d4fde3f4ca9f83a19fef43",
-  "lastmod": "2026-11-18"
+  "hash": "55ed89ba942583d4de13cabec564272e95682787",
+  "lastmod": "2026-12-18"
  },
  "tool:FriendshipFadeAlerter": {
-  "hash": "c38eacee82ae4e653c1161c7c85a1929f26c0dbf",
-  "lastmod": "2026-11-18"
+  "hash": "9e26048c7ba15087178c343d7b92c2dcebb31184",
+  "lastmod": "2026-12-18"
  },
  "tool:TripRecon": {
-  "hash": "689aa8eb84ad2af830c28db18aea013c9ce51212",
-  "lastmod": "2026-11-18"
+  "hash": "ddb822860394aa321e2ec26ec724c1cff6ee5394",
+  "lastmod": "2026-12-18"
  },
  "tool:MicroAdventureMapper": {
-  "hash": "2c739d5adf66eea8b795f7d81731ffbcf166b8ba",
-  "lastmod": "2026-11-18"
+  "hash": "1a2459d53d658b73d317c3a3c55fc96ea876c9dd",
+  "lastmod": "2026-12-18"
  },
  "tool:BrainDumpBuddy": {
-  "hash": "a973ca6efc7d2399cd7b9e7d198efaa887eec9b4",
-  "lastmod": "2026-11-18"
+  "hash": "ba0d88193c8bb2478d140487ac87da644b77921c",
+  "lastmod": "2026-12-18"
  },
  "tool:GentlePushGenerator": {
-  "hash": "d1efc841af6211012c0e9b003bc784e77bfb4c2e",
-  "lastmod": "2026-11-18"
+  "hash": "60bcd3fa674dc2439cc222e6d0193500ec0533e9",
+  "lastmod": "2026-12-18"
  },
  "tool:NameAudit": {
-  "hash": "6b5ef2763f1d5b2501432b515d052d26daa864f9",
-  "lastmod": "2026-11-18"
+  "hash": "8ab03a05ae10d5b3a83c918246d92ff97c9b744e",
+  "lastmod": "2026-12-18"
  },
  "tool:DateNight": {
-  "hash": "daa96150cc9c1817a94dccee61995f5c931a8677",
-  "lastmod": "2026-11-18"
+  "hash": "b85b2a0c334260db959f117e4ee10408e39811d4",
+  "lastmod": "2026-12-18"
  },
  "tool:PlotHoleFinder": {
-  "hash": "7c50f9eed2095afad8f221674d9f1e6d0f5beafc",
-  "lastmod": "2026-11-18"
+  "hash": "f8ba66663849688a075895c27ec7d5533f008ce1",
+  "lastmod": "2026-12-18"
  },
  "tool:PEP": {
-  "hash": "d77cacda0030a13d7f237915f7bd7207987b8d0a",
-  "lastmod": "2026-11-18"
+  "hash": "686eed0807b619d133ba45ccc34e7a2b6c9bfd3e",
+  "lastmod": "2026-12-18"
  },
  "static:listings": {
   "hash": "d7627cff4bb178d6e6691fc5e3660033c2fb8d36",
