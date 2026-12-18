@@ -36,8 +36,9 @@ const PublicProductDemo = ({ tool, variant, lead }) => {
     const n = x.leadCount || x.sections?.length || 0;
     const rest = x.sections?.slice(n) || [];
     return (
-      <section data-print-hide className="bg-[var(--nut-bg)] border border-[var(--nut-line)] rounded-2xl mt-6 p-5 space-y-4">
-        <div><h2 className="text-base font-black text-[var(--nut-head)]">{x.title}</h2><p className="text-sm mt-1 text-[var(--nut-text)]">{x.intro}</p></div>
+      // Sits right under the tool, so it must never read as the visitor's own results (owner, 2026-12-17).
+      <section data-print-hide aria-label="Example run, not your results" className="bg-[var(--nut-bg)] border-2 border-dashed border-[var(--nut-line)] rounded-2xl mt-6 p-5 space-y-4">
+        <div><p className="text-xs font-bold uppercase tracking-wider mb-1 text-[var(--nut-label)]">Example run · not your results</p><h2 className="text-base font-black text-[var(--nut-head)]">{x.title}</h2><p className="text-sm mt-1 text-[var(--nut-text)]">{x.intro}</p></div>
         {sample}
         {body(x.sections?.slice(0, n) || [], !rest.length)}
         {rest.length > 0 && (
