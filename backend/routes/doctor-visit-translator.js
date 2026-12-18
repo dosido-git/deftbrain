@@ -238,7 +238,8 @@ Return ONLY this JSON structure (NO markdown):
           "result": "Value and unit exactly as printed",
           "range": "Printed range exactly, or empty string",
           "flag": "normal" | "high" | "low",
-          "measures": "What this test measures, in plain words — at most 12 words"
+          "measures": "What this test measures, in plain words — at most 12 words",
+          "why_it_matters": "Why doctors look at it: what a value outside its range can point to, in general terms — at most 15 words. Never a verdict on this person"
         }
       ]
     }

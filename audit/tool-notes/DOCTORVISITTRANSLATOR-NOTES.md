@@ -17,3 +17,4 @@ Created 2026-12-15; earlier history is in git and `memory`.
 - Shared fix found on the way (T4): `checkConsistency` could not see uploads and "repaired" true PDF values. See DEFECT-TYPES T4.
 - Live run on the owner's CBC PDF: ~31s with all checks, ~$1.60 (was ~$1.4 before; first run with the extra DEEP pass was $2.62). First part ~6.5s, unchanged.
 - Known: the form's documentType defaults to "visit", and the consistency check can read that as a choice the answer ignored on a lab PDF.
+- 2026-12-17 (later): every lab value also gets `why_it_matters` (owner). lab_values pass now ~3,000 tokens / ~17s on SMART, still done before pass 2 (~21s), so no added wait.

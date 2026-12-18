@@ -430,7 +430,7 @@ const DoctorVisitTranslator = ({ tool }) => {
         lines.push('');
       });
     }
-    if (r.lab_values?.length) { lines.push(t('dvt_sec_lab_values'), '─'.repeat(40)); r.lab_values.forEach(g => { lines.push(g.group); (g.values || []).forEach(v => lines.push(`  ${v.test}: ${v.result}${v.range ? ` (${v.range})` : ''}${v.flag === 'high' ? ` ▲ ${t('dvt_lab_high')}` : v.flag === 'low' ? ` ▼ ${t('dvt_lab_low')}` : ''}`)); }); lines.push(''); }
+    if (r.lab_values?.length) { lines.push(t('dvt_sec_lab_values'), '─'.repeat(40)); r.lab_values.forEach(g => { lines.push(g.group); (g.values || []).forEach(v => { lines.push(`  ${v.test}: ${v.result}${v.range ? ` (${v.range})` : ''}${v.flag === 'high' ? ` ▲ ${t('dvt_lab_high')}` : v.flag === 'low' ? ` ▼ ${t('dvt_lab_low')}` : ''}`); if (v.why_it_matters) lines.push(`    ${t('dvt_lab_why')}: ${v.why_it_matters}`); }); }); lines.push(''); }
     if (r.action_checklist?.length) { lines.push(t('dvt_exp_actions'), '─'.repeat(40)); r.action_checklist.forEach((a, i) => lines.push(`${i + 1}. [${a.priority?.toUpperCase()}] ${a.action}`, `   ${t('dvt_exp_why')}: ${a.why}`, `   ${t('dvt_exp_when')}: ${a.when}`, `   ${t('dvt_exp_how')}: ${a.how}`, '')); }
     if (r.medications?.length) { lines.push(t('dvt_exp_meds'), '─'.repeat(40)); r.medications.forEach(m => { lines.push(`${m.name}`, `  ${t('dvt_exp_purpose')}: ${m.purpose}`, `  ${t('dvt_exp_how')}: ${m.how_to_take}`); if (m.side_effects_to_watch?.length) lines.push(`  ${t('dvt_exp_watch')}: ${m.side_effects_to_watch.join(', ')}`); lines.push(''); }); }
     if (r.follow_up_requirements) { lines.push(t('dvt_exp_followup'), '─'.repeat(40)); if (r.follow_up_requirements.next_appointment) lines.push(`${t('dvt_exp_next')}: ${r.follow_up_requirements.next_appointment}`); if (r.follow_up_requirements.when_to_call_doctor?.length) { lines.push(t('dvt_exp_call_if')); r.follow_up_requirements.when_to_call_doctor.forEach(w => lines.push(`  • ${w}`)); } lines.push(''); }
@@ -767,6 +767,7 @@ const DoctorVisitTranslator = ({ tool }) => {
                       {(v.flag === 'high' || v.flag === 'low') && <span className={`ms-1 text-xs font-bold px-1.5 py-0.5 rounded border ${c.warning}`}>{v.flag === 'high' ? `▲ ${t('dvt_lab_high')}` : `▼ ${t('dvt_lab_low')}`}</span>}
                       {v.range && <span className={`text-xs ${c.textMuted}`}> · {t('dvt_lab_range')} {v.range}</span>}
                       {v.measures && <span className={`block text-xs ${c.textSecondary}`}>{v.measures}</span>}
+                      {v.why_it_matters && <span className={`block text-xs ${c.textMuted}`}>{t('dvt_lab_why')}: {v.why_it_matters}</span>}
                     </li>
                   ))}</ul>
                 </div>
