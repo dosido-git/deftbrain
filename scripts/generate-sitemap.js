@@ -116,10 +116,11 @@ for (const p of ['about', 'contact', 'listings', 'privacy', 'terms']) {
 // /tools (AllToolsPage.js, added 2026-09-22) is client-rendered, not a
 // standalone public/*.html file like the three above — hash its component
 // source instead so it gets the same "date only moves on a real edit"
-// contract rather than re-stamping on every deploy.
+// contract rather than re-stamping on every deploy. Its HTML also lists every
+// tool (scripts/prerender.js), so a tool added, renamed, retagged or moved counts.
 {
   const f = path.join(__dirname, '..', 'src', 'components', 'AllToolsPage.js');
-  staticLastmod.tools = fs.existsSync(f) ? lastmodFor('static:tools', sha(fs.readFileSync(f, 'utf-8'))) : TODAY;
+  staticLastmod.tools = fs.existsSync(f) ? lastmodFor('static:tools', sha(fs.readFileSync(f, 'utf-8') + JSON.stringify(Object.values(toolObjects).map(t => [t.id, t.title, t.tagline, t.categories])))) : TODAY;
 }
 // /organizations (OrganizationsPage.js, added 2026-09-23) — same client-
 // rendered contract as /tools above.

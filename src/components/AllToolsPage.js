@@ -123,8 +123,8 @@ export default function AllToolsPage({ allTools = [] }) {
   // Same head as scripts/prerender.js STATIC_PAGES.tools — keep in sync. This
   // page used to set none, so it kept the homepage's title after navigation.
   useDocumentHead({
-    title: 'DeftBrain Toolbox — Free Guided Experiences, A–Z',
-    description: `Browse ${TOOL_COUNT_LABEL} free guided experiences, A–Z or by topic: decode a dream, fix a bike, read a laundry label, plan a micro-adventure.`,
+    title: 'Free Online Tools for Money, Work, Health & Home',
+    description: `Browse ${TOOL_COUNT_LABEL} free tools by topic or A–Z: check a bill, prepare for a doctor visit, spot a fake review, fix a bike. One line on each, no sign-up.`,
     canonicalPath: '/tools',
   });
   // The sand page color reaches the body (and overscroll) through a class;

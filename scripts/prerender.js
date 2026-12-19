@@ -128,15 +128,40 @@ function injectPageMeta(template, { pathName, title, description }) {
 const STATIC_H1 = 'font-size:2rem;font-weight:600;margin:0 0 .35rem;color:#0f172a';
 const STATIC_H2 = 'font-size:1.15rem;font-weight:600;margin:1.75rem 0 .5rem;color:#0f172a';
 
-function toolsPageHTML(categories, countLabel) {
+// Every tool, once, under its first category (same grouping as
+// scripts/build-all-tools.mjs). The React page shows the same links and
+// taglines, A–Z with category filters.
+function toolsPageHTML(categories, tools, countLabel) {
   const e = escapeHtml;
-  const cats = categories.map(c =>
-    `<li style="margin:.4rem 0;line-height:1.55"><a href="/tools/${e(c.slug)}">${e(c.name)}</a> — ${e(c.desc || '')}</li>`).join('');
+  const cats = categories.map(c => {
+    const items = tools.filter(t => t.categories[0] === c.name).sort((a, b) => a.title.localeCompare(b.title))
+      .map(t => `<li style="margin:.4rem 0;line-height:1.55"><a href="/${e(t.id)}">${e(t.title)}</a> — ${e(t.tagline || t.description)}</li>`).join('');
+    return items && `<h2 style="${STATIC_H2}"><a href="/tools/${e(c.slug)}">${e(c.name)}</a></h2><p style="line-height:1.55;margin:0 0 .5rem">${e(c.desc || '')}</p><ul style="padding-left:1.25rem;margin:0">${items}</ul>`;
+  }).join('');
   return `<main class="seo-prerender" style="max-width:860px;margin:0 auto;padding:2rem 1rem">`
     + `<h1 style="${STATIC_H1}">DeftBrain Toolbox</h1>`
-    + `<p style="font-size:1.1rem;color:#475569;margin:0 0 1rem">There’s probably a tool for that! ${e(countLabel)} free guided experiences for life’s awkward, confusing, and curious moments. <a href="/all-tools.pdf">Printable list (PDF)</a></p>`
-    + `<h2 style="${STATIC_H2}">Browse by topic</h2><ul style="padding-left:1.25rem;margin:0">${cats}</ul>`
+    + `<p style="font-size:1.1rem;color:#475569;margin:0 0 1rem">There’s probably a tool for that! ${e(countLabel)} free tools for life’s awkward, confusing, and curious moments. <a href="/all-tools.pdf">Printable list (PDF)</a></p>`
+    + cats
     + `</main>`;
+}
+
+function toolsPageJsonLd(tools, { title, description }) {
+  const list = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: `${SITE_URL}/tools`,
+    isPartOf: { '@id': `${SITE_URL}/#website` },
+    publisher: { '@id': `${SITE_URL}/#organization` },
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: [...tools].sort((a, b) => a.title.localeCompare(b.title))
+        .map((t, i) => ({ '@type': 'ListItem', position: i + 1, name: t.title, url: `${SITE_URL}/${t.id}` })),
+    },
+  };
+  return `<script type="application/ld+json">${JSON.stringify(list).replace(/</g, '\\u003c')}</script>\n    `
+    + breadcrumbJsonLd(SITE_URL, [['DeftBrain', '/'], ['Tools', '/tools']]);
 }
 
 function organizationsPageHTML() {
@@ -159,8 +184,8 @@ function organizationsPageHTML() {
 // Runtime twins: useDocumentHead calls in AllToolsPage.js / OrganizationsPage.js.
 const STATIC_PAGES = {
   tools: {
-    title: 'DeftBrain Toolbox — Free Guided Experiences, A–Z | DeftBrain',
-    description: (count) => `Browse ${count} free guided experiences, A–Z or by topic: decode a dream, fix a bike, read a laundry label, plan a micro-adventure.`,
+    title: 'Free Online Tools for Money, Work, Health & Home | DeftBrain',
+    description: (count) => `Browse ${count} free tools by topic or A–Z: check a bill, prepare for a doctor visit, spot a fake review, fix a bike. One line on each, no sign-up.`,
   },
   organizations: {
     title: 'For Organizations — Practical Everyday Guidance | DeftBrain',
@@ -800,12 +825,16 @@ async function main() {
   // /tools and /organizations — see STATIC_PAGES above.
   const countLabel = `${Math.floor(tools.length / 10) * 10}+`;
   const categories = loadCategoryMeta();
-  for (const [pathName, body] of [['tools', toolsPageHTML(categories, countLabel)], ['organizations', organizationsPageHTML()]]) {
+  for (const [pathName, body] of [['tools', toolsPageHTML(categories, tools, countLabel)], ['organizations', organizationsPageHTML()]]) {
     try {
       const meta = STATIC_PAGES[pathName];
+      const { title } = meta;
+      const description = meta.description(countLabel);
+      const jsonLd = pathName === 'tools' ? `    ${toolsPageJsonLd(tools, { title, description })}\n  ` : '';
       const html = stripToolIndex(
-        injectPageMeta(template, { pathName, title: meta.title, description: meta.description(countLabel) })
-          .replace('<div id="root"></div>', `<div id="root">${body}</div>`));
+        injectPageMeta(template, { pathName, title, description })
+          .replace('</head>', () => `${jsonLd}</head>`)
+          .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`));
       fs.writeFileSync(path.join(BUILD_DIR, `${pathName}.html`), html, 'utf8');
       console.log(`  OK  /${pathName}`);
       succeeded++;

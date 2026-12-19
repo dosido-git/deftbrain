@@ -84,8 +84,13 @@ if (fs.existsSync(TOOLS_JS)) {
   const ids = [...src.matchAll(/^\s*["']?id["']?\s*:\s*['"]([A-Za-z][A-Za-z0-9]*)['"]\s*,?\s*$/gm)]
     .map(m => m[1]);
   const unique = [...new Set(ids)];
+  // /tools is the one page that links every tool; a tool whose first category
+  // is missing from categoryMeta.js would silently drop off it.
+  const toolsPage = path.join(BUILD, 'tools.html');
+  const toolsHtml = fs.existsSync(toolsPage) ? fs.readFileSync(toolsPage, 'utf8') : '';
   for (const id of unique) {
     check(`${id}.html`, `prerender ${id}`);
+    if (!toolsHtml.includes(`<a href="/${id}">`)) failures.push(`TOOLS PAGE: build/tools.html does not link /${id}`);
     toolCount++;
   }
 } else {
