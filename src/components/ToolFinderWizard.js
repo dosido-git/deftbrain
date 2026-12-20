@@ -11,6 +11,7 @@
 import React, { useState, useCallback, useRef } from 'react';
 import Caret from './Caret';
 import { useTranslation } from '../i18n/useTranslation';
+import { callHeaders } from '../utils/callHeaders';
 
 // ════════════════════════════════════════════════════════════
 // PALETTE — mirrors DashBoard.js CLR
@@ -209,7 +210,7 @@ export default function ToolFinderWizard() {
     try {
       const res = await fetch('/api/tool-finder', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: callHeaders(),
         body: JSON.stringify({ problem: trimmed }),
       });
       if (!res.ok) throw new Error('Request failed');

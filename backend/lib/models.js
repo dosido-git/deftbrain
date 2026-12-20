@@ -72,6 +72,13 @@ const ACKNOWLEDGED_NEWER = [
 // a wrong number.
 const DEFAULT_PRICING = {
   'claude-opus-4':    { in: 15, out: 75, cache_write: 18.75, cache_read: 1.50 },
+  // Opus 4.5 onward dropped to $5/$25; the 'claude-opus-4' row above priced
+  // them at $15/$75, tripling every DEEP call in the report until 2026-12-20.
+  'claude-opus-4-5':  { in: 5,  out: 25, cache_write: 6.25,  cache_read: 0.50 },
+  'claude-opus-4-6':  { in: 5,  out: 25, cache_write: 6.25,  cache_read: 0.50 },
+  'claude-opus-4-7':  { in: 5,  out: 25, cache_write: 6.25,  cache_read: 0.50 },
+  'claude-opus-4-8':  { in: 5,  out: 25, cache_write: 6.25,  cache_read: 0.50 },
+  'claude-opus-5':    { in: 5,  out: 25, cache_write: 6.25,  cache_read: 0.50 },
   'claude-sonnet-4':  { in: 3,  out: 15, cache_write: 3.75,  cache_read: 0.30 },
   'claude-haiku-4-5': { in: 1,  out: 5,  cache_write: 1.25,  cache_read: 0.10 },
   // Prompts of 100K tokens or fewer (every DeftBrain call); above that it is

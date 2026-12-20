@@ -4,7 +4,7 @@ import { useLocale } from './useLocale';
 import { beginWait, summarizeRequest, toolFromPath, setWaitSearching } from '../utils/waitSignal';
 import { signalBusy } from '../utils/busySignal';
 import { noteCrisis } from '../utils/crisisText';
-import { partnerHeader } from './usePartner';
+import { callHeaders } from '../utils/callHeaders';
 import { t } from '../i18n';
 
 const BACKEND_URL = process.env.REACT_APP_BACKEND_URL || '';
@@ -60,10 +60,7 @@ export const useClaudeAPI = () => {
       for (let attempt = 0; ; attempt++) {
         response = await fetch(`${backendUrl()}/api/${endpoint}`, {
           method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            ...partnerHeader(),
-          },
+          headers: callHeaders(),
           body: JSON.stringify({ ...data, userLanguage, userLocale, userRegion, userCurrency, userTimezone, userAtRisk })
         });
         if (response.status !== 503 || attempt >= BUSY_RETRIES) break;
@@ -143,7 +140,7 @@ export const useClaudeAPI = () => {
     try {
       const response = await fetch(`${backendUrl()}/api/${endpoint}`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', ...partnerHeader() },
+        headers: callHeaders(),
         body: JSON.stringify({ ...data, userLanguage, userLocale, userRegion, userCurrency, userTimezone, userAtRisk }),
       });
 
@@ -252,7 +249,7 @@ export const useClaudeAPI = () => {
       for (let attempt = 0; ; attempt++) {
         response = await fetch(`${backendUrl()}/api/${endpoint}`, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', ...partnerHeader() },
+          headers: callHeaders(),
           body: JSON.stringify({ ...data, progressive: true, userLanguage, userLocale, userRegion, userCurrency, userTimezone, userAtRisk }),
           signal: ctrl.signal,
         });
@@ -358,7 +355,7 @@ export const useClaudeAPI = () => {
   const pollToolEndpoint = async (endpoint, data) => {
     const response = await fetch(`${backendUrl()}/api/${endpoint}`, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', ...partnerHeader() },
+      headers: callHeaders({ background: true }),
       body: JSON.stringify({ ...data, userLanguage, userLocale, userRegion, userCurrency, userTimezone }),
     });
     const json = await response.json().catch(() => ({}));

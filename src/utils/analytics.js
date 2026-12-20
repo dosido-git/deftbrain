@@ -108,8 +108,13 @@ function isAutomated() {
   } catch (_) { return false; }
 }
 
+// This browser sends no beacons. Its model calls say so too (callHeaders.js).
+export function metricsOff() {
+  return isOperator() || isAutomated();
+}
+
 function send(payload) {
-  if (isOperator() || isAutomated()) return;
+  if (metricsOff()) return;
   try {
     const body = JSON.stringify({
       ...sessionContext(),

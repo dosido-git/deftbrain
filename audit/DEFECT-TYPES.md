@@ -35,6 +35,20 @@ Instances marked *fixed* were fixed per tool (before this file existed) unless t
 | T13 | Sourced claims drift from their sources (measure, population, period, design; rules the source never tested; summary stronger than the evidence; dead links, wrong dates, mislabelled or interested publishers) | `lib/evidenceFit.js` `checkEvidenceFit` (Sonnet, after display); `lib/publicUrl.js` `checkSourceLink` (link + page date, free); research findings carry measure/population/period/excerpt | **Built 2026-10-27**; Signal vs. Noise | sweep open |
 | T14 | Crisis help buried or late | `components/CrisisBox.js` + `utils/crisisText.js`: confirmed phone lines on screen before any answer, every tool | **Built 2026-12-07**; hints judged by the model in 2 tools |
 | T15 | The tool's own scaffolding leaks (internal numbering the page never shows; input layout judged as content) | Number items as the page shows them, and show the number; strip parsed layout before the model reads it | **Built 2026-12-14**; Fake Review Detective | 0 (grep found no other route citing 0-based item numbers) |
+| T16 | Cost counted under a different idea of "visitor" than runs (metrics, not answers) | `lib/requestClient.js`: one rule for the beacon filter and the `test` label on model cost; `src/utils/callHeaders.js` on every page call | **Built 2026-12-20**; every route | 0 |
+
+---
+
+## T16 — Cost counted under a different idea of "visitor" than runs
+
+**What goes wrong.** The metrics report divides model cost by tool runs, but the two were filtered by different rules. Beacons (tool_run) are dropped for bots, datacenter IPs, the operator's IP list and browsers with metrics off (`?operator=1`, automated); model calls were labeled "test" only for a curl-like user agent. So a test browser's calls showed as visitor cost with no requests: Doctor Visit Translator 131 calls for 1 request, Bookmark 17 calls with no page view at all (report, week to 2026-12-20). Warm-ups (`pollToolEndpoint`) had the same "—" for a different reason: no run by design.
+
+**Shared fix.** `lib/requestClient.js` holds the one rule (moved out of `routes/metrics.js`): `isExcluded`, plus no `Origin` header (every browser sends one on a POST; scripts don't), plus `X-DB-Test` from a browser whose beacons are off. Page calls send headers from `src/utils/callHeaders.js`, warm-ups add `X-DB-Background`. The report shows `(N test)` and `(N background)`, and `$/req` leaves test cost out. `scripts/check-request-client.js` (in `npm run gates`).
+
+| Instance | Status |
+|---|---|
+| doctor-visit-translator, bookmark, doctor-visit-prep, renters-deposit-saver: calls with no requests (report, 2026-12-20) | **fixed with shared fix** (labels apply from the deploy on; older records stay unlabeled) |
+| Report priced Opus 4.5–4.8 at $15/$75 (the 'claude-opus-4' row) instead of $5/$25 | **fixed** (`lib/models.js` rows) |
 
 ---
 

@@ -1,6 +1,7 @@
 import React, { useState, useCallback, useEffect, useRef } from 'react';
 import { useClaudeAPI } from '../hooks/useClaudeAPI';
 import { prepareResultTracking, track } from '../utils/analytics';
+import { callHeaders } from '../utils/callHeaders';
 import { useTheme } from '../hooks/useTheme';
 import Caret from '../components/Caret';
 import { usePersistentState } from '../hooks/usePersistentState';
@@ -620,7 +621,7 @@ const RentersDepositSaver = ({ tool }) => {
     try {
       const response = await fetch('/api/renters-deposit-saver/stream', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: callHeaders(),
         body: JSON.stringify({
           address: address.trim(), unit: unit.trim(),
           landlordName: landlordName.trim(), landlordEmail: landlordEmail.trim(),

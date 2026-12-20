@@ -15,9 +15,15 @@ const partnerOf = req => {
   const p = id ? resolvePartner(id) : null;
   return p && !p.retired ? p.id : null;
 };
-const { isTestClient } = require('../lib/requestClient');
+const { isTestClient, isBackgroundCall } = require('../lib/requestClient');
 
 const router = express.Router();
+
+// Worked out once per request; the per-module markers below read it.
+router.use((req, res, next) => {
+  req.caller = { test: isTestClient(req), background: isBackgroundCall(req) };
+  next();
+});
 
 // Read all .js files in this directory (except index.js itself)
 const routeDir = __dirname;
@@ -38,7 +44,7 @@ files.forEach(file => {
     // The slug travels with the standard so every model call under this
     // request can attribute its token usage to the tool (see lib/claude.js).
     const slug = file.replace(/\.js$/, '');
-    router.use('/', (req, res, next) => { enterRouteStandard(declared, slug, isTestClient(req), req.body, partnerOf(req)); next(); });
+    router.use('/', (req, res, next) => { enterRouteStandard(declared, slug, req.caller.test, req.body, partnerOf(req), req.caller.background); next(); });
     router.use('/', routeModule);
   } catch (err) {
     console.error(`  ❌ Failed to load route ${file}:`, err.message);

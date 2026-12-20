@@ -17,6 +17,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useLocale } from '../hooks/useLocale';
 import { track } from '../utils/analytics';
+import { callHeaders } from '../utils/callHeaders';
 
 // Same palette as DashBoard, as HomeTheme.css variables (follows light/dark).
 const CLR = {
@@ -61,7 +62,7 @@ export default function SearchGuide({ problem }) {
     setState({ status: 'loading', data: null });
     fetch('/api/tool-finder', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: callHeaders(),
       body: JSON.stringify({ ...body, userLanguage }),
     })
       .then(r => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))

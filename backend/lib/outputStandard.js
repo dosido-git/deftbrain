@@ -263,11 +263,11 @@ const requestStandard = new AsyncLocalStorage();
 // without being told — the per-call `label` is free-form and one tool uses
 // up to twenty-five of them. lib/claude.js reads it to attribute token usage.
 //
-// `testClient` rides along the same way: whether THIS request looks like a
-// direct API hit (curl, a script, an audit-session verification step) rather
-// than a page load through the site — see lib/requestClient.js. lib/claude.js
-// stamps it onto every llm_usage record so the metrics report can label
-// audit/dev-testing cost instead of it silently passing as visitor demand.
+// `testClient` rides along the same way: whether THIS request is not a
+// visitor's (script, bot, or a browser with metrics off), and `background`
+// whether the page made it by itself — see lib/requestClient.js. lib/claude.js
+// stamps both onto every llm_usage record so the metrics report can label
+// that cost instead of it silently passing as visitor demand.
 //
 // `body` is the request body, so a shared check can see the choices the
 // visitor made (a selected mode, a frequency, something to avoid) without each
@@ -276,8 +276,8 @@ const requestStandard = new AsyncLocalStorage();
 // `partner` is the partner the visit came through (X-DB-Partner header, a
 // known active partner id or null), so lib/claude.js can total model cost per
 // partner for the owner's margin figures. Internal only.
-function enterRouteStandard(standard, route, testClient, body, partner) {
-  requestStandard.enterWith({ standard: standard || null, route: route || null, testClient: !!testClient, body: body || null, partner: partner || null });
+function enterRouteStandard(standard, route, testClient, body, partner, background) {
+  requestStandard.enterWith({ standard: standard || null, route: route || null, testClient: !!testClient, body: body || null, partner: partner || null, background: !!background });
 }
 
 function currentPartner() {
@@ -305,6 +305,11 @@ function currentIsTestClient() {
   return !!(s && s.testClient);
 }
 
+function currentIsBackground() {
+  const s = requestStandard.getStore();
+  return !!(s && s.background);
+}
+
 // Prepended below the epistemic rules, so the universal contract stays the
 // stable cacheable prefix for the whole product and epistemics + v2 stays a
 // stable prefix across every v2 tool.
@@ -323,6 +328,7 @@ module.exports = {
   currentStandard,
   currentRoute,
   currentIsTestClient,
+  currentIsBackground,
   currentPartner,
   currentRequestBody,
   withOutputStandard,

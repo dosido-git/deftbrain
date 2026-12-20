@@ -3,6 +3,7 @@ import { useClaudeAPI } from '../hooks/useClaudeAPI';
 import CheckNote, { checkStatusFor } from '../components/CheckNote';
 import { useTheme } from '../hooks/useTheme';
 import { usePersistentState } from '../hooks/usePersistentState';
+import { callHeaders } from '../utils/callHeaders';
 import { ShareBtn } from '../components/ActionButtons';
 import { useRegisterActions } from '../components/ActionBarContext';
 import { useTranslation } from '../i18n/useTranslation';
@@ -767,7 +768,7 @@ const TheFinalWord = ({ tool }) => {
     try {
       const resp = await fetch(`${BACKEND_URL}/api/the-final-word/room/${roomCode}/next`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: callHeaders(),
         body: JSON.stringify({ playerId: mpPlayerId }),
       });
       const data = await resp.json();
@@ -802,7 +803,7 @@ const TheFinalWord = ({ tool }) => {
     try {
       const resp = await fetch(`${BACKEND_URL}/api/the-final-word/room/${roomCode}/next`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: callHeaders(),
         body: JSON.stringify({ playerId: mpPlayerId }),
       });
       const data = await resp.json();
