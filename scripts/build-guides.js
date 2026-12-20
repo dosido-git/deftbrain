@@ -24,6 +24,7 @@ const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
 const { getFooterHTML, getToolList, getSiteHeaderHTML } = require('../src/seo/chrome');
+const { authorJsonLd, bylineHTML } = require('../src/seo/author');
 const { GA_SNIPPET } = require('./lib/gaSnippet');
 const { THEME_SNIPPET } = require('./lib/themeSnippet');
 const { recordPageRevisit } = require('../src/utils/returnVisit');
@@ -352,7 +353,7 @@ function renderGuide(spec, siblings) {
     "description": ${jsonLd(spec.description)},
     "datePublished": ${jsonLd(spec.published || spec.modified)},
     "dateModified": ${jsonLd(spec.modified || spec.published)},
-    "author": {"@type":"Organization","name":"DeftBrain","url":"https://deftbrain.com"},
+    "author": ${authorJsonLd()},
     "publisher": {"@type":"Organization","name":"DeftBrain","url":"https://deftbrain.com"},
     "mainEntityOfPage": "https://deftbrain.com/guides/${spec.category}/${spec.slug}"${Array.isArray(spec.sources) && spec.sources.length ? `,
     "citation": [${spec.sources.map(x => jsonLd(x.url)).join(', ')}]` : ''}
@@ -409,7 +410,7 @@ ${stepsJsonLd}
 
       <p class="deck">${esc(spec.deck)}</p>
 ${answerHtml}
-      <p class="meta-line">Updated ${formatDate(spec.modified)} · By the DeftBrain team</p>
+      <p class="meta-line">Updated ${formatDate(spec.modified)} · ${bylineHTML()}</p>
 
 ${ledesHtml}
 

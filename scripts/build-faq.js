@@ -11,6 +11,7 @@
 const fs = require('fs');
 const path = require('path');
 const { getFooterHTML, getSiteHeaderHTML } = require('../src/seo/chrome');
+const { bylineHTML } = require('../src/seo/author');
 const { GA_SNIPPET } = require('./lib/gaSnippet');
 const { THEME_SNIPPET } = require('./lib/themeSnippet');
 const { linksToHtml } = require('../src/utils/inlineLinks');
@@ -92,7 +93,7 @@ function render(p) {
 
       <p class="deck">${esc(p.answer)}</p>
 
-      <p class="meta-line">Updated ${fmtDate(p.modified)} · By the DeftBrain team</p>
+      <p class="meta-line">Updated ${fmtDate(p.modified)} · ${bylineHTML()}</p>
 
 ${p.paras.map(t => `      <p class="lede">${linksToHtml(t, esc)}</p>`).join('\n')}
       <p class="lede">${linksToHtml(topic.close, esc)}</p>
