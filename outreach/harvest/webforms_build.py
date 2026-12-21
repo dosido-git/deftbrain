@@ -3,9 +3,11 @@
 Usage: python3 webforms_build.py batch.json partner-web-forms-3 "Partner web forms 3" "Dec 18, 2026"
 Writes outreach/<name>.csv and outreach/<title>.html. Refuses to overwrite either.
 batch.json: a list of objects with the COLS keys below (rank is added; missing keys are left blank).
+Email rows (form_url is an address) need a "Subject: ..." line in form_instructions; Open email pre-fills it and the message.
 Line breaks inside a value are "\\n" in the JSON; the CSV gets FileMaker's vertical tab.
 """
 import csv, html, io, json, os, re, sys
+from urllib.parse import quote
 
 COLS = ['rank', 'hold', 'organization', 'form_url', 'form_instructions', 'message', 'prospect_url', 'offer_desc', 'replacement_deftbrain', 'sent',
         'date_sent', 'replied', 'reply_date', 'outcome', 'link_placed', 'why_it_fits', 'what_they_ask', 'scope', 'followed_links_on_page']
@@ -22,6 +24,13 @@ def linked(text):
     return ''.join(link(p) if p.startswith('http') else e(p) for p in re.split(r'(https?://[^\s)]+)', text))
 
 
+def mailto(to, instructions, message):
+    subject = re.search(r'^Subject: *(\S.*)$', instructions, re.M)
+    assert subject, f'{to}: form_instructions needs a "Subject: ..." line'
+    body = message.replace('\n', '\r\n')  # mailto line breaks are CRLF
+    return f'mailto:{quote(to, safe="@")}?subject={quote(subject[1].strip(), safe="")}&body={quote(body, safe="")}'
+
+
 def build(rows, key, title, found):
     for i, r in enumerate(rows, 1):
         bad = set(r) - set(COLS)
@@ -33,7 +42,7 @@ def build(rows, key, title, found):
     w.writerows({k: str(v).replace('\n', '\x0b') for k, v in r.items()} for r in rows)
     secs = []
     for r in rows:
-        u = r['form_url']; go = u if u.startswith('http') else 'mailto:' + u
+        u = r['form_url']; go = u if u.startswith('http') else mailto(u, r['form_instructions'], r['message'])
         secs.append(f'<section><h2><label><input type="checkbox" id="{key}-{r["rank"]}"> {r["rank"]}. {e(r["organization"])}</label></h2>\n'
                     + (f'<p class="hold">{e(r["hold"])}</p>' if r.get('hold') else '')
                     + f'<p><b>{e(r["offer_desc"])}</b></p><p class="why">{e(r.get("why_it_fits", ""))} · {e(r.get("scope", ""))}</p><p class="ins">{linked(r["form_instructions"])}</p>\n'
