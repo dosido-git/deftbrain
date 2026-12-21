@@ -14,7 +14,8 @@ COLS = ['rank', 'hold', 'organization', 'form_url', 'form_instructions', 'messag
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 STYLE = 'body{font:16px/1.5 system-ui;max-width:760px;margin:30px auto;padding:0 20px}section{border:1px solid #bbb;border-radius:8px;padding:8px 18px;margin:18px 0}h2{font-size:19px}pre,.ins{white-space:pre-wrap;font:inherit;overflow-wrap:anywhere}pre{background:#f4f4f4;padding:12px}.b,button{font:inherit;padding:7px 14px;border:1px solid #225;border-radius:6px;background:#fff;color:#225;text-decoration:none;cursor:pointer}.hold{color:#a00;font-weight:bold}.why{color:#555;font-size:14px}section:has(:checked){opacity:.45}'
 SCRIPT = """document.querySelectorAll('button').forEach(b=>b.onclick=()=>{const t=document.createElement('textarea');t.value=b.closest('section').querySelector('pre').textContent;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();b.focus({preventScroll:true});b.textContent=ok?'Copied':'Copy failed: select the text';setTimeout(()=>b.textContent='Copy message',2500)});
-document.querySelectorAll('input').forEach(i=>{i.checked=localStorage[i.id]==='1';i.onchange=()=>localStorage[i.id]=i.checked?'1':''})"""
+document.querySelectorAll('input').forEach(i=>{i.checked=localStorage[i.id]==='1';i.onchange=()=>localStorage[i.id]=i.checked?'1':''})
+document.querySelectorAll('section').forEach(s=>{const k=s.querySelector('input').id+'-comment',l=document.createElement('label'),t=document.createElement('textarea');t.rows=2;t.style.cssText='display:block;box-sizing:border-box;width:100%;font:inherit;padding:6px';t.value=localStorage[k]||'';t.oninput=()=>localStorage[k]=t.value;l.append('Comment',t);l.style.cssText='display:block;margin:12px 0';s.append(l)})"""
 e = html.escape
 BTN = ' class="b"'
 link = lambda u, t=None, c='': f'<a{c} href="{e(u)}" target="_blank" rel="noreferrer">{e(t or u)}</a>'
