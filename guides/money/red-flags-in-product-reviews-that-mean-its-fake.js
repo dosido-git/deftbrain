@@ -3,7 +3,7 @@ module.exports = {
   "category": "money",
   "categoryLabel": "Money",
   "title": "Red Flags in Product Reviews That Mean It's Fake",
-  "titleHtml": "Red Flags in Product Reviews <em>(That Mean It's Fake)</em>",
+  "titleHtml": "Red Flags in Product Reviews <em>That Mean It's Fake</em>",
   "shortTitle": "Red Flags That Mean Fake",
   "searchTitle": "Fake Review Red Flags | Spot Fakes in Seconds",
   "navTitle": "red flags that mean fake",
@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🕵️",
-    "headline": "Catch the fakes in real time",
+    "headline": "[DeftBrain's tool](/FakeReviewDetective) helps you catch the fakes in real time.",
     "body": "Fake Review Detective scans for the five red-flag patterns — generic praise, full-name repetition, competitor disparagement, reviewer bursts, anchored-flaw paragraphs — and rates how trustworthy the review pool actually is.",
     "features": [
       "Pattern detection",
@@ -67,6 +67,6 @@ module.exports = {
     "toolName": "Fake Review Detective"
   },
   "published": "2026-04-29",
-  "modified": "2026-10-09",
+  "modified": "2026-12-22",
   "reviewed": true
 };
