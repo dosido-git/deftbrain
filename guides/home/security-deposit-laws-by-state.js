@@ -415,7 +415,7 @@ module.exports = {
     },
     {
       "name": "How do you use your state's rules to get your deposit back?",
-      "body": "Start at move-in: photograph every room, note every existing flaw on the condition form, and email both to the landlord. At move-out, give a forwarding address in writing, note the date, and count forward by your state's deadline. If the deadline passes with no refund or itemized list, send a short written demand that cites the statute in the table and the remedy it provides. Many landlords pay at that point.\n\n[Renter's Deposit Saver](/RentersDepositSaver) walks you through the move-in record room by room and lists your state's deposit rights in the cover letter to your landlord."
+      "body": "Start at move-in: photograph every room, note every existing flaw on the condition form, and email both to the landlord. At move-out, give a forwarding address in writing, note the date, and count forward by your state's deadline. If the deadline passes with no refund or itemized list, send a short written demand that cites the statute in the table and the remedy it provides. Many landlords pay at that point. If yours doesn't, the next stop is often [small claims court](/guides/money/small-claims-court-limits-by-state), where each state sets its own limit and fee.\n\n[Renter's Deposit Saver](/RentersDepositSaver) walks you through the move-in record room by room and lists your state's deposit rights in the cover letter to your landlord."
     }
   ],
   "sources": [
@@ -471,6 +471,6 @@ module.exports = {
     "toolName": "Renter's Deposit Saver"
   },
   "published": "2026-11-14",
-  "modified": "2026-12-08",
+  "modified": "2026-12-21",
   "reviewed": true
 };

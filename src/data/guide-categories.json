@@ -816,6 +816,12 @@
    "Money",
    "Conversations"
   ],
+  "money/small-claims-court-limits-by-state": [
+   "Money"
+  ],
+  "money/state-consumer-complaint-offices": [
+   "Money"
+  ],
   "money/how-to-get-a-hospital-bill-reduced": [
    "Money",
    "Health & Wellness"

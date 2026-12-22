@@ -1,0 +1,25 @@
+{
+  "_note": "Every by-state guide, in display order. Read by scripts/build-guides-indexes.js (the /guides/by-state page) and scripts/build-guides.js (the 'More by state' links on each of these guides). A new state page only needs an entry here.",
+  "pages": [
+    {
+      "guide": "money/small-claims-court-limits-by-state",
+      "label": "Small claims court",
+      "note": "How much you can sue for, what filing costs and whether you can bring a lawyer."
+    },
+    {
+      "guide": "money/state-consumer-complaint-offices",
+      "label": "Consumer complaint offices",
+      "note": "Complaint pages and phone numbers for the attorney general, insurance department and utility regulator."
+    },
+    {
+      "guide": "home/security-deposit-laws-by-state",
+      "label": "Security deposit laws",
+      "note": "Deposit limits, return deadlines and interest rules, with the law for each."
+    },
+    {
+      "guide": "home/tenant-rights-handbooks-by-state",
+      "label": "Tenant rights handbooks",
+      "note": "The official renter guide where a state publishes one, and who to call."
+    }
+  ]
+}

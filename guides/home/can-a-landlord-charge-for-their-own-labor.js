@@ -39,7 +39,7 @@ module.exports = {
     },
     {
       "name": "How do you push back on an inflated labor charge?",
-      "body": "Line up each charge with your move-in photos and checklist. For anything that was already there, or is ordinary wear, say so in writing and cite your state's deposit law; the [security deposit laws by state](/guides/home/security-deposit-laws-by-state) table lists each statute. For real damage, compare the hours and rate with a quote for the same job. A written request for the time records and receipts often settles it, and small claims court is there if it doesn't."
+      "body": "Line up each charge with your move-in photos and checklist. For anything that was already there, or is ordinary wear, say so in writing and cite your state's deposit law; the [security deposit laws by state](/guides/home/security-deposit-laws-by-state) table lists each statute. For real damage, compare the hours and rate with a quote for the same job. A written request for the time records and receipts often settles it, and [small claims court](/guides/money/small-claims-court-limits-by-state) is there if it doesn't."
     }
   ],
   "sources": [
@@ -79,6 +79,6 @@ module.exports = {
     "toolName": "Renter's Deposit Saver"
   },
   "published": "2026-11-18",
-  "modified": "2026-11-18",
+  "modified": "2026-12-21",
   "reviewed": true
 };

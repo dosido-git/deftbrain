@@ -32,6 +32,7 @@ const { linksToHtml, stripLinks } = require('../src/utils/inlineLinks');
 // A guide's label and breadcrumb name its main tool category and link to that
 // hub (2026-10-24); its own URL keeps its folder.
 const { categoriesForGuide, hubSlugFor } = require('./lib/guideCategories');
+const BY_STATE = require('../src/data/byStatePages.json').pages;
 
 const LIVE_TOOL_IDS = new Set(getToolList().map(t => t.id));
 
@@ -239,13 +240,15 @@ function renderGuide(spec, siblings) {
   // Ledes may contain <br/> for intra-paragraph breaks. Escape everything
   // (XSS-safe), then re-permit ONLY the <br> tag — nothing else survives.
   const escLede = (p) => rich(p).replace(/&lt;br\s*\/?&gt;/gi, '<br/>');
+  // Phone numbers in the table: tap to call, and never split across lines.
+  const telLinks = (html) => html.replace(/(?<![\w\/-])\d{3}-\d{3}-\d{4}\b(?![^<]*>)/g, n => `<a class="tel" href="tel:+1${n.replace(/-/g, '')}">${n}</a>`);
   // Optional short answer right under the deck: a numbered list or a small
   // table, for the reader who wants the answer first (and for search
   // snippets, which lift exactly this). Plain text cells, escaped.
   const answerHtml = (spec.answerList && spec.answerList.length
     ? `      <ol class="answer-list">\n${spec.answerList.map(x => `        <li>${esc(x)}</li>`).join('\n')}\n      </ol>\n`
     : '') + (spec.answerTable && spec.answerTable.rows
-    ? `      <table class="answer-table">\n${spec.answerTable.asOf ? `        <caption>Current as of ${formatDate(spec.answerTable.asOf)}</caption>\n` : ''}        <thead><tr>${spec.answerTable.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>\n        <tbody>\n${spec.answerTable.rows.map(r => `          <tr>${r.map(c => `<td>${rich(c)}</td>`).join('')}</tr>`).join('\n')}\n        </tbody>\n      </table>\n`
+    ? `      <table class="answer-table">\n${spec.answerTable.asOf ? `        <caption>Current as of ${formatDate(spec.answerTable.asOf)}</caption>\n` : ''}        <thead><tr>${spec.answerTable.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>\n        <tbody>\n${spec.answerTable.rows.map(r => `          <tr>${r.map(c => `<td>${telLinks(rich(c))}</td>`).join('')}</tr>`).join('\n')}\n        </tbody>\n      </table>\n`
     : '');
   // Sources (2026-10-08, GEO pass): where a guide states a rule, a deadline or
   // a medical fact, the page names the primary source it relies on — the
@@ -253,6 +256,11 @@ function renderGuide(spec, siblings) {
   // real, checked URLs belong here.
   const sourcesHtml = Array.isArray(spec.sources) && spec.sources.length
     ? `      <div class="guide-sources">\n        <p class="guide-sources-label">Sources</p>\n        <ul>\n${spec.sources.map(x => `          <li><a href="${esc(x.url)}" rel="noopener" target="_blank">${esc(x.label)}</a></li>`).join('\n')}\n        </ul>\n      </div>\n`
+    : '';
+  // By-state guides link to each other and to the full list (byStatePages.json).
+  const selfKey = `${spec.category}/${spec.slug}`;
+  const byStateHtml = BY_STATE.some(p => p.guide === selfKey)
+    ? `\n      <p class="related-pillar">More by state: ${BY_STATE.filter(p => p.guide !== selfKey).map(p => `<a href="/guides/${p.guide}">${esc(p.label)}</a>`).join(' · ')} · <a href="/guides/by-state">Full list &rarr;</a></p>`
     : '';
   const ledesHtml = spec.ledes
     .map(p => `      <p class="lede">${escLede(p)}</p>`)
@@ -626,7 +634,7 @@ ${featuresHtml}
 ${relatedCards}
       </div>
       <!-- Up-link to the topic's pillar: the tool category page (owner, 2026-11-20). -->
-      <p class="related-pillar"><a href="/tools/${hubSlug}">All ${esc(mainCat)} tools and guides &rarr;</a></p>
+      <p class="related-pillar"><a href="/tools/${hubSlug}">All ${esc(mainCat)} tools and guides &rarr;</a></p>${byStateHtml}
 
 
     </div>

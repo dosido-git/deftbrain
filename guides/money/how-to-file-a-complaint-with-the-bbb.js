@@ -39,7 +39,7 @@ module.exports = {
     },
     {
       "name": "What happens after you file a BBB complaint?",
-      "body": "The BBB asks the business to respond within 14 days and follows up if it doesn't. You'll be told about the response and asked whether it resolves your complaint. If the offer is fair, accept it. If not, say so and explain why; your reply becomes part of the record. After that, consider the relevant regulator, such as your state attorney general, the CFPB or the FTC, depending on the industry."
+      "body": "The BBB asks the business to respond within 14 days and follows up if it doesn't. You'll be told about the response and asked whether it resolves your complaint. If the offer is fair, accept it. If not, say so and explain why; your reply becomes part of the record. After that, consider the relevant regulator, such as [your state attorney general](/guides/money/state-consumer-complaint-offices), the CFPB or the FTC, depending on the industry."
     }
   ],
   "sources": [
@@ -66,6 +66,6 @@ module.exports = {
     "toolName": "Complaint Escalation Writer"
   },
   "published": "2026-04-29",
-  "modified": "2026-10-09",
+  "modified": "2026-12-21",
   "reviewed": true
 };

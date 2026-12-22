@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) — skipped for owner/dev traffic.
+       Canonical source: scripts/lib/gaSnippet.js (see there for why). -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var op = params.get('operator');
+        if (op === '1') localStorage.setItem('db-operator', '1');
+        else if (op === '0') localStorage.removeItem('db-operator');
+        if (localStorage.getItem('db-operator') === '1') return;
+      } catch (e) {}
+      if (!/(^|\.)deftbrain\.com$/.test(location.hostname)) return;
+      if (location.pathname.indexOf('/for/') === 0) return; // partner pages: no third-party cookies
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0MLY19QEW6';
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-0MLY19QEW6');
+    })();
+  </script>
+  <!-- Theme — the visitor's saved light/dark choice, before first paint.
+       Canonical source: scripts/lib/themeSnippet.js (see there for why). -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme;
+      try { theme = localStorage.getItem('app-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('app-theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>File a Consumer Complaint by State | Forms and Phone Numbers | DeftBrain</title>
+  <meta name="description" content="Complaint pages and phone numbers for the attorney general, insurance department and utility regulator in all 50 states and DC. Checked December 21, 2026.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://deftbrain.com/guides/money/state-consumer-complaint-offices">
+
+  <meta property="og:type"        content="article">
+  <meta property="og:title"       content="Where to File a Consumer Complaint by State: Attorney General, Insurance and Utilities (2026)">
+  <meta property="og:description" content="Complaint pages and phone numbers for the attorney general, insurance department and utility regulator in all 50 states and DC. Checked December 21, 2026.">
+  <meta property="og:url"         content="https://deftbrain.com/guides/money/state-consumer-complaint-offices">
+  <meta property="og:site_name"   content="DeftBrain">
+  <meta property="og:image"        content="https://deftbrain.com/og/guides/state-consumer-complaint-offices.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time"  content="2026-12-21">
+  <meta property="article:section"        content="Money">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="File a Consumer Complaint by State | Forms and Phone Numbers | DeftBrain">
+  <meta name="twitter:description" content="Complaint pages and phone numbers for the attorney general, insurance department and utility regulator in all 50 states and DC. Checked December 21, 2026.">
+  <meta name="twitter:image"       content="https://deftbrain.com/og/guides/state-consumer-complaint-offices.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Where to File a Consumer Complaint by State: Attorney General, Insurance and Utilities (2026)",
+    "description": "Complaint pages and phone numbers for the attorney general, insurance department and utility regulator in all 50 states and DC. Checked December 21, 2026.",
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "author": {"@type":"Person","name":"Dennis J.","url":"https://deftbrain.com/about#author","image":"https://deftbrain.com/dennis-j.jpg"},
+    "publisher": {"@type":"Organization","name":"DeftBrain","url":"https://deftbrain.com"},
+    "mainEntityOfPage": "https://deftbrain.com/guides/money/state-consumer-complaint-offices",
+    "citation": ["https://www.usa.gov/state-consumer", "https://content.naic.org/state-insurance-departments", "https://www.naruc.org/about-naruc/our-mission/regulatory-commissions/", "https://psc.ga.gov/about-the-psc/", "https://www.bbb.org/about/find-your-local-bbb"]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Where to File a Consumer Complaint by State: Attorney General, Insurance and Utilities (2026)",
+    "description": "Complaint pages and phone numbers for the attorney general, insurance department and utility regulator in all 50 states and DC. Checked December 21, 2026.",
+    "step": [
+      {"@type":"HowToStep","name":"Which office should you complain to?","text":"Go by the kind of company, not the kind of problem. A billing dispute with an insurer belongs with the insurance department, and the same dispute with a gas company belongs with the utility regulator. Almost everything else starts with the attorney general or the state consumer office.\n\nSome industries answer to federal offices instead. Banks, credit cards and loans: the Consumer Financial Protection Bureau. Phone, internet and cable: the Federal Communications Commission. Airlines: the Department of Transportation."},
+      {"@type":"HowToStep","name":"What can a state attorney general do about your complaint?","text":"Many offices send your complaint to the business and ask for a reply. They also use complaints to spot patterns, which can lead to an investigation. They usually can't act as your lawyer or promise a refund.\n\nA short timeline and copies of your documents help. Our guide to complaining to a state attorney general covers what to write."},
+      {"@type":"HowToStep","name":"Does the utility regulator cover every utility?","text":"No. State regulators mostly cover investor-owned companies. City-owned utilities and member-owned cooperatives often answer to a city council or their own board instead. Georgia's commission, for example, does not cover electric membership cooperatives or city-owned gas and electric companies. In Nebraska, the commission's complaint page did not show a form for electric service.\n\nIf the state office says it can't help, ask who can. Your bill may also name the regulator."},
+      {"@type":"HowToStep","name":"How do you find your local Better Business Bureau?","text":"Use the BBB's own office finder. The BBB is a private nonprofit, not a government office. It can pass your complaint to the business and record the answer, but it has no power to enforce anything.\n\nYou can file with the BBB and a state office at the same time. See how to file a complaint with the BBB."},
+      {"@type":"HowToStep","name":"What if the complaint doesn't fix it?","text":"A complaint creates a record, but it may not get your money back. If you paid by card, a dispute with the card issuer has its own deadline, so check that early. For money owed, small claims court is another route, with a claim limit set by each state.\n\nIf the problem is a bill you can't pay or don't think you owe, Bill Rescue can help you see where you stand and what to say. For a landlord who kept your deposit, start with your state's deposit rules."}
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"DeftBrain","item":"https://deftbrain.com"},
+      {"@type":"ListItem","position":2,"name":"Guides","item":"https://deftbrain.com/guides"},
+      {"@type":"ListItem","position":3,"name":"Money","item":"https://deftbrain.com/guides/money"},
+      {"@type":"ListItem","position":4,"name":"Consumer Complaint Offices by State"}
+    ]
+  }
+  </script>
+
+  <!-- Self-hosted fonts (no third-party request) — see public/fonts/ -->
+  <link rel="stylesheet" href="/fonts/playfair-display/playfair-display.css">
+  <link rel="stylesheet" href="/fonts/dm-sans/dm-sans.css">
+
+  <link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-header-brand" aria-label="DeftBrain home">
+        <img src="/pBrain-r.png" alt="" class="sh-brand-img" height="64">
+        <span class="sh-brand-word">
+          <span class="sh-brand-text">Deft<span>Brain</span></span>
+          <span class="sh-brand-tag"><b>deft</b> <i>(adj.)</i> — skillful, nimble, clever.</span>
+        </span>
+      </a>
+      <div class="site-header-end">
+        <nav class="site-header-nav" aria-label="Primary"><a href="/tools">Tools</a><a href="/#categories">Categories</a><a href="/guides">Guides</a><a href="/organizations">Organizations</a><a href="/about">About</a></nav>
+        <div class="site-header-controls">
+          <button type="button" class="site-header-theme" data-theme-toggle aria-label="Switch between light and dark mode" title="Switch between light and dark mode"></button>
+        </div>
+        <details class="site-header-menu">
+          <summary aria-label="Navigation menu"><span aria-hidden="true">☰</span></summary>
+          <nav aria-label="Mobile navigation"><a href="/tools">Tools</a><a href="/#categories">Categories</a><a href="/guides">Guides</a><a href="/organizations">Organizations</a><a href="/about">About</a>
+            <a href="/#home-problem-search">Find guidance</a>
+            <div class="site-header-menu-settings">
+              <button type="button" class="site-header-theme" data-theme-toggle aria-label="Switch between light and dark mode">Appearance</button>
+            </div>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <div class="site-header-search"><form class="ds-form" role="search" data-deft-search data-tools="4" data-guides="4" action="/tools">
+      <div class="ds-box"><span aria-hidden="true">⌕</span><input class="ds-input" type="search" name="q" autocomplete="off" placeholder="Search" role="combobox" aria-autocomplete="list" aria-label="Search tools and guides" aria-expanded="false" aria-controls="ds-panel" aria-keyshortcuts="Meta+K Control+K"><span class="ds-kbd" aria-hidden="true">⌘K</span></div>
+      <div class="ds-panel" id="ds-panel" role="region" aria-label="Search results" hidden></div>
+    </form>
+    <script src="/search/deft-search.js" defer></script></div>
+  </header>
+  <script>
+  (function(){
+    // Keep --site-header-h (public/site-header.css scroll-padding-top) equal
+    // to the pinned header's height, so jumps land below it, not under it.
+    var h=document.querySelector('.site-header'); if(!h) return;
+    function set(){ document.documentElement.style.setProperty('--site-header-h', h.getBoundingClientRect().height+'px'); }
+    set();
+    if(window.ResizeObserver) new ResizeObserver(set).observe(h); else window.addEventListener('resize', set);
+  })();
+  </script>
+
+
+
+  <main>
+    <div class="container">
+
+      <!-- eyebrow: category name, linked to its hub (see note above renderGuide) -->
+      <div class="eyebrow">
+        <a class="tag" href="/guides/money">Money</a>
+        <div class="eyebrow-rule"></div>
+      </div>
+
+      <h1>Where to File a Consumer Complaint by State <em>(Attorney General, Insurance and Utilities, 2026)</em></h1>
+
+      <p class="deck">For most disputes with a business, file with your state attorney general or consumer office. For an insurer, use the state insurance department. For electric, gas or water service, use the utility regulator. The table has the complaint page and phone number for each, in all 50 states and DC.</p>
+      <ol class="answer-list">
+        <li>A store, contractor or online seller: the attorney general or state consumer office.</li>
+        <li>An insurance company: the state insurance department.</li>
+        <li>An electric, gas or water company: the state utility regulator.</li>
+        <li>A bank, card or loan: the federal Consumer Financial Protection Bureau.</li>
+        <li>Filing a complaint with these offices is free.</li>
+      </ol>
+      <table class="answer-table">
+        <caption>Current as of December 21, 2026</caption>
+        <thead><tr><th scope="col">State</th><th scope="col">Consumer complaints</th><th scope="col">Insurance</th><th scope="col">Utilities</th></tr></thead>
+        <tbody>
+          <tr><td>Alabama</td><td><a href="https://www.alabamaag.gov/consumer-complaint/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18003925658">800-392-5658</a></td><td><a href="https://www.aldoi.gov/Consumers/FileComplaint.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+13342414141">334-241-4141</a></td><td><a href="https://psc.alabama.gov/file-a-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18003928050">800-392-8050</a></td></tr>
+          <tr><td>Alaska</td><td><a href="https://law.alaska.gov/department/civil/consumer/cp_complaint.html" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+19072695200">907-269-5200</a>, <a class="tel" href="tel:+18885762529">888-576-2529</a> *</td><td><a href="https://www.commerce.alaska.gov/web/ins/Consumers/Complaints/FileAComplaint.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+19072697900">907-269-7900</a> *</td><td><a href="https://rca.alaska.gov/RCAWeb/ForConsumers/InformalComplaints.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+19072766222">907-276-6222</a>, <a class="tel" href="tel:+18003902782">800-390-2782</a> *</td></tr>
+          <tr><td>Arizona</td><td><a href="https://www.azag.gov/complaints/consumer" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+16025425763">602-542-5763</a></td><td><a href="https://difi.az.gov/complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16023642499">602-364-2499</a>, <a class="tel" href="tel:+18003252548">800-325-2548</a> *</td><td><a href="https://efiling.azcc.gov/online-services/utilities-complaint-external" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16025424251">602-542-4251</a>, <a class="tel" href="tel:+18002227000">800-222-7000</a></td></tr>
+          <tr><td>Arkansas</td><td><a href="https://arkansasag.gov/file-a-complaint/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18004828982">800-482-8982</a></td><td><a href="https://insurance.arkansas.gov/consumer-assistance/consumer-services/file-a-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+15013712640">501-371-2640</a>, <a class="tel" href="tel:+18008525494">800-852-5494</a></td><td><a href="https://apsc.arkansas.gov/filing-a-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+15016821718">501-682-1718</a>, <a class="tel" href="tel:+18004821164">800-482-1164</a></td></tr>
+          <tr><td>California</td><td><a href="https://oag.ca.gov/contact/consumer-complaint-against-business-or-company" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18009525225">800-952-5225</a></td><td><a href="https://www.insurance.ca.gov/01-consumers/101-help/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18009274357">800-927-4357</a></td><td><a href="https://www.cpuc.ca.gov/consumer-support/file-a-complaint/utility-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18006497570">800-649-7570</a></td></tr>
+          <tr><td>Colorado</td><td><a href="https://coag.gov/file-complaint/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+17205086000">720-508-6000</a></td><td><a href="https://doi.colorado.gov/for-consumers/file-a-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+13038947490">303-894-7490</a>, <a class="tel" href="tel:+18009303745">800-930-3745</a></td><td><a href="https://puc.colorado.gov/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+13038942070">303-894-2070</a>, <a class="tel" href="tel:+18004560858">800-456-0858</a></td></tr>
+          <tr><td>Connecticut</td><td><a href="https://portal.ct.gov/ag/common/complaint-form-landing-page" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18608085318">860-808-5318</a></td><td><a href="https://portal.ct.gov/cid/file-a-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18602973900">860-297-3900</a>, <a class="tel" href="tel:+18002033447">800-203-3447</a></td><td><a href="https://portal.ct.gov/pura/consumer-services/file-a-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18003824586">800-382-4586</a></td></tr>
+          <tr><td>Delaware</td><td><a href="https://attorneygeneral.delaware.gov/fraud/cmu/complaint/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18002205424">800-220-5424</a></td><td><a href="https://insurance.delaware.gov/services/filecomplaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+13026747310">302-674-7310</a>, <a class="tel" href="tel:+18002828611">800-282-8611</a></td><td><a href="https://depsc.delaware.gov/contact-information/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+13027367500">302-736-7500</a>, <a class="tel" href="tel:+18002828574">800-282-8574</a></td></tr>
+          <tr><td>District of Columbia</td><td><a href="https://oag.dc.gov/consumer-protection/submit-consumer-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+12024429828">202-442-9828</a></td><td><a href="https://disb.dc.gov/complaints" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+12027278000">202-727-8000</a></td><td><a href="https://complaints.dcpsc.dc.gov/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+12026265120">202-626-5120</a></td></tr>
+          <tr><td>Florida</td><td><a href="https://www.myfloridalegal.com/how-to-contact-us/file-a-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18504143990">850-414-3990</a></td><td><a href="https://myfloridacfo.com/division/consumers/needourhelp" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18504133089">850-413-3089</a></td><td><a href="https://www.floridapsc.com/consumer-complaint-form" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18003423552">800-342-3552</a> *</td></tr>
+          <tr><td>Georgia</td><td><a href="https://consumer.georgia.gov/resolve-your-dispute/how-do-i-file-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+14046518600">404-651-8600</a>, <a class="tel" href="tel:+18008691123">800-869-1123</a></td><td><a href="https://oci.georgia.gov/file-consumer-insurance-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14046562070">404-656-2070</a>, <a class="tel" href="tel:+18006562298">800-656-2298</a></td><td><a href="https://psc.ga.gov/about-the-psc/consumer-corner/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14046564501">404-656-4501</a>, <a class="tel" href="tel:+18002825813">800-282-5813</a></td></tr>
+          <tr><td>Hawaii</td><td><a href="https://cca.hawaii.gov/ocp/consumer-complaints/" target="_blank" rel="noopener">Office of Consumer Protection</a>: <a class="tel" href="tel:+18448083222">844-808-3222</a></td><td><a href="https://cca.hawaii.gov/ins/complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18448083222">844-808-3222</a></td><td><a href="https://cca.hawaii.gov/dca/filing-a-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18085862020">808-586-2020</a></td></tr>
+          <tr><td>Idaho</td><td><a href="https://www.ag.idaho.gov/consumer-protection/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+12083342424">208-334-2424</a>, <a class="tel" href="tel:+18004323545">800-432-3545</a></td><td><a href="https://doi.idaho.gov/consumers/file-a-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+12083344250">208-334-4250</a>, <a class="tel" href="tel:+18007213272">800-721-3272</a></td><td><a href="https://puc.idaho.gov/Form/ConsumerAssistance" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+12083340300">208-334-0300</a></td></tr>
+          <tr><td>Illinois</td><td><a href="https://illinoisattorneygeneral.gov/File-A-Complaint/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18003865438">800-386-5438</a>, <a class="tel" href="tel:+18002430618">800-243-0618</a></td><td><a href="https://idoi.illinois.gov/consumers/file-a-complaint.html" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18664455364">866-445-5364</a></td><td><a href="https://www.icc.illinois.gov/complaints/public-utility" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18005240795">800-524-0795</a></td></tr>
+          <tr><td>Indiana</td><td><a href="https://www.in.gov/attorneygeneral/consumers/consumer-complaints/general-consumer-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+13172326330">317-232-6330</a></td><td><a href="https://www.in.gov/idoi/consumer-services/complaints/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+13172322395">317-232-2395</a>, <a class="tel" href="tel:+18006224461">800-622-4461</a></td><td><a href="https://www.in.gov/iurc/customer-assistance/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+13172322712">317-232-2712</a>, <a class="tel" href="tel:+18008514268">800-851-4268</a></td></tr>
+          <tr><td>Iowa</td><td><a href="https://www.iowaattorneygeneral.gov/for-consumers/file-a-consumer-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+15152815926">515-281-5926</a>, <a class="tel" href="tel:+18887774590">888-777-4590</a></td><td><a href="https://iid.iowa.gov/consumers/filing-complaints/how-do-i-consumer-complaints" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+15156546600">515-654-6600</a></td><td><a href="https://iuc.iowa.gov/customer-assistance/how-do-i-file-utility-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+15157257300">515-725-7300</a>, <a class="tel" href="tel:+18775654450">877-565-4450</a></td></tr>
+          <tr><td>Kansas</td><td><a href="https://www.ag.ks.gov/file-a-complaint/consumer-protection" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+17852963751">785-296-3751</a>, <a class="tel" href="tel:+18004322310">800-432-2310</a></td><td><a href="https://insurance.kansas.gov/consumers/file-a-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+17852963071">785-296-3071</a>, <a class="tel" href="tel:+18004322484">800-432-2484</a></td><td><a href="https://kcc-connect.kcc.ks.gov/s/file-a-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+17852713140">785-271-3140</a>, <a class="tel" href="tel:+18006620027">800-662-0027</a></td></tr>
+          <tr><td>Kentucky</td><td><a href="https://www.ag.ky.gov/Resources/Consumer-Resources/Consumers/Pages/Consumer-Complaints.aspx" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+15026965389">502-696-5389</a>, <a class="tel" href="tel:+18884329257">888-432-9257</a></td><td><a href="https://insurance.ky.gov/ppc/forms/complaints_home.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+15025643630">502-564-3630</a>, <a class="tel" href="tel:+18005956053">800-595-6053</a></td><td><a href="https://psc.ky.gov/Home/Complaints" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18007724636">800-772-4636</a></td></tr>
+          <tr><td>Louisiana</td><td><a href="https://www.ag.state.la.us/ConsumerDisputes" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18003514889">800-351-4889</a></td><td><a href="https://ldi.la.gov/onlineservices/ConsumerComplaintForm" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18002595300">800-259-5300</a></td><td><a href="https://lpsc.louisiana.gov/Complaints" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+12253424999">225-342-4999</a>, <a class="tel" href="tel:+18002562397">800-256-2397</a></td></tr>
+          <tr><td>Maine</td><td><a href="https://www.maine.gov/ag/online-services/complaint-form" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+12076268800">207-626-8800</a> (main)</td><td><a href="https://www.maine.gov/pfr/insurance/consumers/file-a-complaint-dispute" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+12076248475">207-624-8475</a>, <a class="tel" href="tel:+18003005000">800-300-5000</a></td><td><a href="https://www.maine.gov/mpuc/consumer-assistance/file-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18004524699">800-452-4699</a></td></tr>
+          <tr><td>Maryland</td><td><a href="https://oag.maryland.gov/i-need-to/Pages/business-complaints.aspx" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+14105288662">410-528-8662</a>, <a class="tel" href="tel:+18887430023">888-743-0023</a></td><td><a href="https://insurance.maryland.gov/Consumer/Pages/FileAComplaint.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18004926116">800-492-6116</a></td><td><a href="https://psc.maryland.gov/online-services/file-a-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14107678000">410-767-8000</a>, <a class="tel" href="tel:+18004920474">800-492-0474</a></td></tr>
+          <tr><td>Massachusetts</td><td><a href="https://www.mass.gov/how-to/file-a-consumer-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+16177278400">617-727-8400</a></td><td><a href="https://www.mass.gov/how-to/filing-an-insurance-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16175217794">617-521-7794</a></td><td><a href="https://www.mass.gov/how-to/file-a-complaint-involving-a-gas-electric-or-water-company" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16177372836">617-737-2836</a>, <a class="tel" href="tel:+18778865066">877-886-5066</a></td></tr>
+          <tr><td>Michigan</td><td><a href="https://www.michigan.gov/consumerprotection/complaints" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+15173357599">517-335-7599</a>, <a class="tel" href="tel:+18777658388">877-765-8388</a></td><td><a href="https://www.michigan.gov/difs/consumers/complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18779996442">877-999-6442</a></td><td><a href="https://www.michigan.gov/mpsc/consumer/complaints" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18002929555">800-292-9555</a></td></tr>
+          <tr><td>Minnesota</td><td><a href="https://www.ag.state.mn.us/Office/Complaint.asp" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+16512963353">651-296-3353</a>, <a class="tel" href="tel:+18006573787">800-657-3787</a></td><td><a href="https://mn.gov/commerce/consumer/file-a-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16515391600">651-539-1600</a>, <a class="tel" href="tel:+18006573602">800-657-3602</a></td><td><a href="https://mn.gov/puc/consumers/complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16512960406">651-296-0406</a>, <a class="tel" href="tel:+18006573782">800-657-3782</a></td></tr>
+          <tr><td>Mississippi</td><td><a href="https://portal.ago.ms.gov/public/?q=node/403" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+16013593680">601-359-3680</a> (main)</td><td><a href="https://www.mid.ms.gov/mississippi-insurance-department/consumers/file-a-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18005622957">800-562-2957</a></td><td><a href="https://www.psc.ms.gov/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16019615434">601-961-5434</a></td></tr>
+          <tr><td>Missouri</td><td><a href="https://ago.mo.gov/get-help/programs-services-from-a-z/consumer-complaints/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18003928222">800-392-8222</a></td><td><a href="https://insurance.mo.gov/consumer-complaints/insurance-complaints" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18007267390">800-726-7390</a></td><td><a href="https://psc.mo.gov/General/Submit_A_Complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18003924211">800-392-4211</a></td></tr>
+          <tr><td>Montana</td><td><a href="https://dojmt.gov/office-of-consumer-protection/consumer-complaints/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+14064444500">406-444-4500</a>, <a class="tel" href="tel:+18004816896">800-481-6896</a></td><td><a href="https://csimt.gov/insurance-complaints-fraud/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14064442040">406-444-2040</a>, <a class="tel" href="tel:+18003326148">800-332-6148</a></td><td><a href="https://psc.mt.gov/Consumers/Request-Assistance" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14064446150">406-444-6150</a>, <a class="tel" href="tel:+18006466150">800-646-6150</a></td></tr>
+          <tr><td>Nebraska</td><td><a href="https://protectthegoodlife.nebraska.gov/file-consumer-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+14024712785">402-471-2785</a></td><td><a href="https://doi.nebraska.gov/consumer/file-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14024710888">402-471-0888</a>, <a class="tel" href="tel:+18775647323">877-564-7323</a></td><td><a href="https://psc.nebraska.gov/for-consumers/file-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14024713101">402-471-3101</a>, <a class="tel" href="tel:+18005260017">800-526-0017</a></td></tr>
+          <tr><td>Nevada</td><td><a href="https://ag.nv.gov/complaints-faqs/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+17024863132">702-486-3132</a>, <a class="tel" href="tel:+18884349989">888-434-9989</a></td><td><a href="https://doi.nv.gov/Consumers/File-A-Complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+17756870700">775-687-0700</a>, <a class="tel" href="tel:+17024864009">702-486-4009</a></td><td><a href="https://puc.nv.gov/consumers/file-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+17756846100">775-684-6100</a>, <a class="tel" href="tel:+17024862600">702-486-2600</a></td></tr>
+          <tr><td>New Hampshire</td><td><a href="https://www.doj.nh.gov/citizens/consumer-protection-antitrust-bureau" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+16032713658">603-271-3658</a></td><td><a href="https://www.insurance.nh.gov/consumers/filing-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16032712261">603-271-2261</a>, <a class="tel" href="tel:+18008523416">800-852-3416</a></td><td><a href="https://www.energy.nh.gov/consumers/file-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16032713670">603-271-3670</a>, <a class="tel" href="tel:+18008523793">800-852-3793</a></td></tr>
+          <tr><td>New Jersey</td><td><a href="https://dca.njoag.gov/file-a-complaint/" target="_blank" rel="noopener">Division of Consumer Affairs</a>: <a class="tel" href="tel:+19735046200">973-504-6200</a>, <a class="tel" href="tel:+18002425846">800-242-5846</a></td><td><a href="https://www.nj.gov/dobi/consumer-information/assistance/index.shtml" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16092927272">609-292-7272</a>, <a class="tel" href="tel:+18004467467">800-446-7467</a></td><td><a href="https://www.nj.gov/bpu/assistance/complaints/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18006240241">800-624-0241</a></td></tr>
+          <tr><td>New Mexico</td><td><a href="https://nmdoj.gov/get-help/submit-a-complaint/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+15054904060">505-490-4060</a></td><td><a href="https://www.osi.state.nm.us/en/complaints/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18554275674">855-427-5674</a></td><td><a href="https://www.prc.nm.gov/consumer-relations/file-a-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18884275772">888-427-5772</a></td></tr>
+          <tr><td>New York</td><td><a href="https://ag.ny.gov/file-complaint/consumer" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18007717755">800-771-7755</a></td><td><a href="https://www.dfs.ny.gov/complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18003423736">800-342-3736</a></td><td><a href="https://dps.ny.gov/file-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18003423377">800-342-3377</a></td></tr>
+          <tr><td>North Carolina</td><td><a href="https://ncdoj.gov/file-a-complaint/consumer-complaint/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+19197166000">919-716-6000</a>, <a class="tel" href="tel:+18775667226">877-566-7226</a></td><td><a href="https://www.ncdoi.gov/consumers/assistance-or-file-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18554081212">855-408-1212</a></td><td><a href="https://publicstaff.nc.gov/submit-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18663809816">866-380-9816</a></td></tr>
+          <tr><td>North Dakota</td><td><a href="https://attorneygeneral.nd.gov/consumer-resources/consumer-complaints/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+17013283404">701-328-3404</a>, <a class="tel" href="tel:+18004722600">800-472-2600</a></td><td><a href="https://www.insurance.nd.gov/consumers/complaints" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+17013282440">701-328-2440</a></td><td><a href="https://www.psc.nd.gov/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+17013282400">701-328-2400</a> (main)</td></tr>
+          <tr><td>Ohio</td><td><a href="https://www.ohioattorneygeneral.gov/Individuals-and-Families/Consumers/File-A-Complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18002820515">800-282-0515</a></td><td><a href="https://insurance.ohio.gov/about-us/complaint-center/submit-insurance-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18006861526">800-686-1526</a></td><td><a href="https://puco.ohio.gov/help-center/file-a-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18006867826">800-686-7826</a></td></tr>
+          <tr><td>Oklahoma</td><td><a href="https://oklahoma.gov/oag/complaints-tiplines/complaints/consumer.html" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+14055212029">405-521-2029</a>, <a class="tel" href="tel:+18336811895">833-681-1895</a></td><td><a href="https://www.oid.ok.gov/consumers/file-an-online-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18005220071">800-522-0071</a></td><td><a href="https://oklahoma.gov/occ/complaints/public-utility.html" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14055212331">405-521-2331</a>, <a class="tel" href="tel:+18005228154">800-522-8154</a></td></tr>
+          <tr><td>Oregon</td><td><a href="https://justice.oregon.gov/consumercomplaints/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18778779392">877-877-9392</a></td><td><a href="https://dfr.oregon.gov/help/complaints-licenses/Pages/file-complaint.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18888774894">888-877-4894</a></td><td><a href="https://www.oregon.gov/puc/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+15033786600">503-378-6600</a>, <a class="tel" href="tel:+18005222404">800-522-2404</a></td></tr>
+          <tr><td>Pennsylvania</td><td><a href="https://www.attorneygeneral.gov/submit-a-complaint/consumer-en/" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18004412555">800-441-2555</a></td><td><a href="https://www.pa.gov/agencies/insurance/consumer-help-center/complaints-questions-help" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18778816388">877-881-6388</a></td><td><a href="https://www.puc.pa.gov/complaints/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18006927380">800-692-7380</a></td></tr>
+          <tr><td>Rhode Island</td><td><a href="https://riag.ri.gov/forms/consumer-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+14012744400">401-274-4400</a></td><td><a href="https://dbr.ri.gov/insurance/consumers" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14014629520">401-462-9520</a></td><td><a href="https://ripuc.ri.gov/consumer-information/how-file-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+14019414500">401-941-4500</a></td></tr>
+          <tr><td>South Carolina</td><td><a href="https://consumer.sc.gov/consumer-resources/consumer-complaints" target="_blank" rel="noopener">Department of Consumer Affairs</a>: <a class="tel" href="tel:+18037344200">803-734-4200</a>, <a class="tel" href="tel:+18009221594">800-922-1594</a></td><td><a href="https://doi.sc.gov/8/Consumers" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18037376160">803-737-6160</a> (main)</td><td><a href="https://ors.sc.gov/consumers/resolve-dispute" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18037375230">803-737-5230</a>, <a class="tel" href="tel:+18009221531">800-922-1531</a></td></tr>
+          <tr><td>South Dakota</td><td><a href="https://consumer.sd.gov/complaintform.aspx" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+16057734400">605-773-4400</a>, <a class="tel" href="tel:+18003001986">800-300-1986</a></td><td><a href="https://dlr.sd.gov/insurance/doi_complaint.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16057733563">605-773-3563</a></td><td><a href="https://puc.sd.gov/consumer/consumercomplaints.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16057733201">605-773-3201</a>, <a class="tel" href="tel:+18003321782">800-332-1782</a></td></tr>
+          <tr><td>Tennessee</td><td><a href="https://www.tn.gov/attorneygeneral/working-for-tennessee/consumer/file-a-complaint.html" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+16157414737">615-741-4737</a></td><td><a href="https://www.tn.gov/commerce/insurance/consumer-resources/file-a-complaint.html" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16157412218">615-741-2218</a>, <a class="tel" href="tel:+18003424029">800-342-4029</a></td><td><a href="https://www.tn.gov/tpuc/utility-complaint-resources/csd-online-utility-complaint-form.html" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18003428359">800-342-8359</a></td></tr>
+          <tr><td>Texas</td><td><a href="https://www.texasattorneygeneral.gov/consumer-protection/file-consumer-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18006210508">800-621-0508</a></td><td><a href="https://www.tdi.texas.gov/consumer/get-help-with-an-insurance-complaint.html" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18002523439">800-252-3439</a></td><td><a href="https://www.puc.texas.gov/consumer-help/complaints/complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18887828477">888-782-8477</a></td></tr>
+          <tr><td>Utah</td><td><a href="https://commerce.utah.gov/dcp/complaint/" target="_blank" rel="noopener">Division of Consumer Protection</a>: <a class="tel" href="tel:+18015306601">801-530-6601</a></td><td><a href="https://insurance.utah.gov/complaints/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18019579200">801-957-9200</a>, <a class="tel" href="tel:+18004393805">800-439-3805</a></td><td><a href="https://commerce.utah.gov/dpu/online-complaint-form/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18015307622">801-530-7622</a>, <a class="tel" href="tel:+18008740904">800-874-0904</a></td></tr>
+          <tr><td>Vermont</td><td><a href="https://ago.vermont.gov/cap/get-help-consumer-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18006492424">800-649-2424</a></td><td><a href="https://dfr.vermont.gov/consumers/file-complaint/insurance/insurance-complaints" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18009641784">800-964-1784</a></td><td><a href="https://publicservice.vermont.gov/consumer-affairs-and-public-information" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18006224496">800-622-4496</a></td></tr>
+          <tr><td>Virginia</td><td><a href="https://www.oag.state.va.us/consumer-protection/index.php/file-a-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18047862042">804-786-2042</a>, <a class="tel" href="tel:+18005529963">800-552-9963</a></td><td><a href="https://www.scc.virginia.gov/consumers/insurance/file-an-insurance-complaint/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18773106560">877-310-6560</a></td><td><a href="https://www.scc.virginia.gov/consumers/public-utility/utility-complaints/" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18043719611">804-371-9611</a>, <a class="tel" href="tel:+18005527945">800-552-7945</a></td></tr>
+          <tr><td>Washington</td><td><a href="https://www.atg.wa.gov/file-complaint" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+12064646684">206-464-6684</a>, <a class="tel" href="tel:+18005514636">800-551-4636</a></td><td><a href="https://www.insurance.wa.gov/complaints-appeals-fraud/complaints/file-complaint-or-check-your-complaint-status" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18005626900">800-562-6900</a></td><td><a href="https://www.utc.wa.gov/FileComplaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18883339882">888-333-9882</a></td></tr>
+          <tr><td>West Virginia</td><td><a href="https://ago.wv.gov/consumer-protection/file-complaint-consumer-protection-division" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+18003688808">800-368-8808</a></td><td><a href="https://www.wvinsurance.gov/Consumer_Services" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18888799842">888-879-9842</a> *</td><td><a href="https://www.psc.state.wv.us/scripts/complaints/instructions.cfm" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18006428544">800-642-8544</a></td></tr>
+          <tr><td>Wisconsin</td><td><a href="https://datcp.wi.gov/Pages/Programs_Services/FileConsumerComplaint.aspx" target="_blank" rel="noopener">Department of Agriculture, Trade and Consumer Protection</a>: <a class="tel" href="tel:+18004227128">800-422-7128</a></td><td><a href="https://oci.wi.gov/Pages/Consumers/Types-of-Complaints.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+18002368517">800-236-8517</a></td><td><a href="https://psc.wi.gov/Pages/ForConsumers/LogAComplaint.aspx" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+16082662001">608-266-2001</a>, <a class="tel" href="tel:+18002257729">800-225-7729</a></td></tr>
+          <tr><td>Wyoming</td><td><a href="https://ag.wyo.gov/law-office-division/consumer-protection-and-antitrust-unit/consumer-complaints" target="_blank" rel="noopener">Attorney general</a>: <a class="tel" href="tel:+13077776397">307-777-6397</a>, <a class="tel" href="tel:+13077778962">307-777-8962</a></td><td><a href="https://doi.wyo.gov/consumers" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+13077777402">307-777-7402</a>, <a class="tel" href="tel:+18004385768">800-438-5768</a></td><td><a href="https://psc.wyo.gov/home/file-a-complaint" target="_blank" rel="noopener">Complaint page</a>: <a class="tel" href="tel:+13077777427">307-777-7427</a></td></tr>
+        </tbody>
+      </table>
+
+      <p class="meta-line">Updated December 21, 2026 · By <a href="/about#author" rel="author">Dennis J.</a></p>
+
+      <p class="lede">Each link goes to the office&#39;s own complaint page, or to its main consumer page where we did not find a separate one. In Hawaii, New Jersey, South Carolina, Utah and Wisconsin, a different state office takes most consumer complaints, so the table links there.</p>
+      <p class="lede">&quot;Main&quot; marks a general switchboard number. A star marks numbers we could not confirm on the office&#39;s own page: Alaska&#39;s offices and the Arizona and West Virginia insurance departments would not load for us, and Florida&#39;s utility number comes from the national association of utility regulators. Toll-free numbers may work only inside the state. This is general information, not legal advice.</p>
+
+      <div class="section-rule"><span>How to do it</span></div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h2>Which office should you complain to?</h2>
+          <p>Go by the kind of company, not the kind of problem. A billing dispute with an insurer belongs with the insurance department, and the same dispute with a gas company belongs with the utility regulator. Almost everything else starts with the attorney general or the state consumer office.</p>
+<p>Some industries answer to federal offices instead. Banks, credit cards and loans: the <a href="https://www.consumerfinance.gov/complaint/" target="_blank" rel="noopener">Consumer Financial Protection Bureau</a>. Phone, internet and cable: the <a href="https://consumercomplaints.fcc.gov/hc/en-us" target="_blank" rel="noopener">Federal Communications Commission</a>. Airlines: the <a href="https://www.transportation.gov/airconsumer/file-consumer-complaint" target="_blank" rel="noopener">Department of Transportation</a>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h2>What can a state attorney general do about your complaint?</h2>
+          <p>Many offices send your complaint to the business and ask for a reply. They also use complaints to spot patterns, which can lead to an investigation. They usually can&#39;t act as your lawyer or promise a refund.</p>
+<p>A short timeline and copies of your documents help. Our guide to <a href="/guides/money/how-to-complain-to-a-state-attorney-general">complaining to a state attorney general</a> covers what to write.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h2>Does the utility regulator cover every utility?</h2>
+          <p>No. State regulators mostly cover investor-owned companies. City-owned utilities and member-owned cooperatives often answer to a city council or their own board instead. Georgia&#39;s commission, for example, does not cover electric membership cooperatives or city-owned gas and electric companies. In Nebraska, the commission&#39;s complaint page did not show a form for electric service.</p>
+<p>If the state office says it can&#39;t help, ask who can. Your bill may also name the regulator.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h2>How do you find your local Better Business Bureau?</h2>
+          <p>Use the BBB&#39;s own <a href="https://www.bbb.org/about/find-your-local-bbb" target="_blank" rel="noopener">office finder</a>. The BBB is a private nonprofit, not a government office. It can pass your complaint to the business and record the answer, but it has no power to enforce anything.</p>
+<p>You can file with the BBB and a state office at the same time. See <a href="/guides/money/how-to-file-a-complaint-with-the-bbb">how to file a complaint with the BBB</a>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h2>What if the complaint doesn&#39;t fix it?</h2>
+          <p>A complaint creates a record, but it may not get your money back. If you paid by card, a dispute with the card issuer has its own deadline, so check that early. For money owed, <a href="/guides/money/small-claims-court-limits-by-state">small claims court</a> is another route, with a claim limit set by each state.</p>
+<p>If the problem is a bill you can&#39;t pay or don&#39;t think you owe, <a href="/BillRescue">Bill Rescue</a> can help you see where you stand and what to say. For a landlord who kept your deposit, start with <a href="/guides/home/security-deposit-laws-by-state">your state&#39;s deposit rules</a>.</p>
+        </div>
+      </div>
+
+      <div class="guide-sources">
+        <p class="guide-sources-label">Sources</p>
+        <ul>
+          <li><a href="https://www.usa.gov/state-consumer" rel="noopener" target="_blank">USA.gov: State consumer protection offices</a></li>
+          <li><a href="https://content.naic.org/state-insurance-departments" rel="noopener" target="_blank">NAIC: State insurance departments</a></li>
+          <li><a href="https://www.naruc.org/about-naruc/our-mission/regulatory-commissions/" rel="noopener" target="_blank">NARUC: Regulatory commissions</a></li>
+          <li><a href="https://psc.ga.gov/about-the-psc/" rel="noopener" target="_blank">Georgia Public Service Commission</a></li>
+          <li><a href="https://www.bbb.org/about/find-your-local-bbb" rel="noopener" target="_blank">BBB: Find your local BBB</a></li>
+        </ul>
+      </div>
+
+      <div class="cta-block" data-glyph="🚪">
+        <div class="cta-eyebrow">Try it now — free</div>
+        <p class="cta-headline">A tool to help you find who can overrule a company&#39;s no</p>
+        <p>Not So Fast! maps the escalation ladder for your specific dispute: the internal steps, the regulator that applies and how to file with it and the last resorts, with an honest read on the likely odds and when to stop.</p>
+        <div class="cta-features">
+          <span class="cta-feature">An escalation ladder in the order to try it</span>
+          <span class="cta-feature">The regulator that applies and how to file</span>
+          <span class="cta-feature">Last resorts, for when the ladder runs out</span>
+          <span class="cta-feature">Likely odds, and when to stop</span>
+        </div>
+        <a href="/NotSoFast" class="cta-btn">
+          Open Not So Fast! →
+        </a>
+        <span class="cta-subtext">No account required to get started.</span>
+      </div>
+
+      <!-- Cite / link block.
+           Guides are the linkable asset — nobody links a form, people link an
+           explainer they found useful — and the audience that would link is the
+           audience that owns a site. Built on all 552 guides, not just the 112
+           indexable ones, so the other 440 are ready the day indexing widens.
+           Vanilla JS: guides are static HTML, no React on this page. -->
+      <div class="cite-box">
+        <p class="cite-title">Found this useful? Link to it.</p>
+        <p class="cite-url" id="cite-url">https://deftbrain.com/guides/money/state-consumer-complaint-offices</p>
+        <div class="cite-actions">
+          <button type="button" class="cite-btn" data-copy="url">Copy link</button>
+          <button type="button" class="cite-btn" data-copy="html">Copy HTML</button>
+          <button type="button" class="cite-btn" data-copy="cite">Copy citation</button>
+        </div>
+        <p class="cite-note">Free to read, no account, no paywall — link away.</p>
+      </div>
+      <script>
+        (function () {
+          var URL_ = "https://deftbrain.com/guides/money/state-consumer-complaint-offices";
+          var TITLE = "Where to File a Consumer Complaint by State: Attorney General, Insurance and Utilities (2026)";
+          var MOD = "December 21, 2026";
+          var payload = {
+            url: URL_,
+            html: '<a href="' + URL_ + '">' + TITLE + '</a>',
+            cite: TITLE + '. DeftBrain. Updated ' + MOD + '. ' + URL_
+          };
+          document.querySelectorAll('.cite-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var text = payload[b.getAttribute('data-copy')];
+              var done = function () {
+                var was = b.textContent; b.textContent = 'Copied'; b.classList.add('is-copied');
+                setTimeout(function () { b.textContent = was; b.classList.remove('is-copied'); }, 1600);
+              };
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function () {});
+              } else {
+                // Older Safari / non-secure contexts have no async clipboard.
+                var ta = document.createElement('textarea');
+                ta.value = text; ta.setAttribute('readonly', '');
+                ta.style.position = 'absolute'; ta.style.left = '-9999px';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) {}
+                document.body.removeChild(ta);
+              }
+            });
+          });
+        })();
+      </script>
+
+      <!-- Guide analytics beacon.
+           Guides are STATIC HTML — src/utils/analytics.js only runs inside the
+           React app, and there is no /guides route there, so until now 552
+           pages emitted nothing at all. Two consequences: guide readership was
+           entirely invisible, and sawGuide could never be set, which made
+           "Guide → tool crossover" a stat that could only ever report 0.
+           Mirrors analytics.js exactly — same endpoint, same payload shape,
+           same operator opt-out, same privacy posture (no cookies, no
+           identifier ever leaves the browser; the client reports only a
+           boolean and a coarse recency bucket). -->
+      <script>
+        (function () {
+          try {
+            if (localStorage.getItem('db-operator') === '1') return;
+          } catch (e) { /* storage blocked — still send, just without context */ }
+          // Scripted browsers: twin of isAutomated() in src/utils/analytics.js.
+          try {
+            if (navigator.webdriver === true
+              || (Array.isArray(navigator.languages) && navigator.languages.length === 0)
+              || !window.screen || screen.width === 0 || screen.height === 0) return;
+          } catch (e) {}
+          var now = Date.now(), first = null, returning = false, bucket = 'new';
+          var newSession = false, ref, lang;
+          try {
+            first = parseInt(localStorage.getItem('db-first-seen'), 10) || null;
+            returning = !!first;
+            if (!first) localStorage.setItem('db-first-seen', String(now));
+            var days = first ? Math.floor((now - first) / 86400000) : 0;
+            bucket = !returning ? 'new' : days <= 7 ? '1-7d' : days <= 30 ? '8-30d' : '30d+';
+            if (!sessionStorage.getItem('db-sess')) {
+              sessionStorage.setItem('db-sess', '1');
+              if (returning) sessionStorage.setItem('db-returning', '1');
+              newSession = true;
+            }
+            if (newSession) {
+              sessionStorage.setItem('db-landing', location.pathname);
+              var q = new URLSearchParams(location.search);
+              ref = q.get('utm_source') || q.get('ref') || undefined;
+              if (!ref && document.referrer && document.referrer.indexOf(location.hostname) === -1) {
+                ref = new URL(document.referrer).hostname;
+              }
+              if (ref) sessionStorage.setItem('db-ref', ref);
+            } else {
+              ref = sessionStorage.getItem('db-ref') || undefined;
+            }
+            // This is the flag the crossover stat needs: set here so a tool run
+            // later in the same session can report that a guide came first.
+            sessionStorage.setItem('db-saw-guide', '1');
+            lang = (navigator.language || '').slice(0, 5) || undefined;
+          } catch (e) { /* private mode — send what we have */ }
+          // Previous DeftBrain page, from the same-origin referrer (path only).
+          // Twin of fromPath() in src/utils/analytics.js.
+          var from;
+          try {
+            if (document.referrer) {
+              var ru = new URL(document.referrer);
+              if (ru.hostname === location.hostname && ru.pathname !== location.pathname) from = ru.pathname.slice(0, 160);
+            }
+          } catch (e) {}
+          function sendMetric(payload) {
+            var body = JSON.stringify(payload);
+            try {
+              if (navigator.sendBeacon && navigator.sendBeacon('/api/events', new Blob([body], { type: 'application/json' }))) return;
+              fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+            } catch (e) { /* analytics must never interrupt navigation */ }
+          }
+          var guidePath = "/guides/money/state-consumer-complaint-offices";
+          var revisited = (function recordPageRevisit(path) {
+  try {
+    const tabKey = 'db-revisit:' + path;
+    const recorded = sessionStorage.getItem(tabKey);
+    if (recorded !== null) return undefined;
+
+    const key = 'db-page-history';
+    const history = JSON.parse(localStorage.getItem(key) || '[]');
+    const previous = history.includes(path);
+    localStorage.setItem(key, JSON.stringify(history.filter(entry => entry !== path).slice(-199).concat(path)));
+    sessionStorage.setItem(tabKey, previous ? '1' : '0');
+    return previous || undefined;
+  } catch (_) {
+    return undefined;
+  }
+})(guidePath);
+          var toolLink = document.querySelector('.cta-block .cta-btn');
+          if (toolLink) {
+            var destination = new URL(toolLink.href, location.origin);
+            destination.searchParams.set('from_guide', "/guides/money/state-consumer-complaint-offices");
+            toolLink.href = destination.href;
+            var trackToolClick = function () {
+              var revisitClick;
+              try {
+                var clickKey = 'db-revisit-click:' + guidePath;
+                if (sessionStorage.getItem('db-revisit:' + guidePath) === '1' && !sessionStorage.getItem(clickKey)) {
+                  sessionStorage.setItem(clickKey, '1');
+                  revisitClick = true;
+                }
+              } catch (e) {}
+              sendMetric({
+                event: 'guide_tool_click',
+                path: "/guides/money/state-consumer-complaint-offices",
+                props: { tool: "NotSoFast", revisited: revisitClick }
+              });
+            };
+            toolLink.addEventListener('click', trackToolClick);
+            toolLink.addEventListener('auxclick', function (e) {
+              if (e.button === 1) trackToolClick();
+            });
+          }
+          var human;
+          try { human = sessionStorage.getItem('db-int') === '1' || undefined; } catch (e) {}
+          sendMetric({
+            event: 'page_view',
+            path: location.pathname,
+            landing: newSession ? location.pathname : undefined,
+            ts: now,
+            sawGuide: true,
+            ref: ref,
+            props: { returning: returning, bucket: bucket, newSession: newSession, ref: ref, lang: lang, from: from, guideTool: "NotSoFast", revisited: revisited, human: human }
+          });
+          // A person: first gesture, or 15s of the page being visible (twin of
+          // armInteractSignal in src/utils/analytics.js).
+          var gestures = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+          var visibleMs = 0, since = document.visibilityState === 'visible' ? Date.now() : 0, stayTimer;
+          function markHuman(how) {
+            gestures.forEach(function (type) { window.removeEventListener(type, trackInteraction); });
+            document.removeEventListener('visibilitychange', onVisibility);
+            clearTimeout(stayTimer);
+            try {
+              if (sessionStorage.getItem('db-int')) return;
+              var landing = sessionStorage.getItem('db-landing');
+              var sessReturning = sessionStorage.getItem('db-returning') === '1';
+              sessionStorage.setItem('db-int', '1');
+              sendMetric({ event: 'interact', path: location.pathname, ref: ref, landing: landing,
+                props: { how: how, returning: sessReturning, bucket: sessReturning ? bucket : 'new' } });
+            } catch (e) {}
+          }
+          function trackInteraction(event) {
+            if (!event.isTrusted) return;
+            markHuman('gesture');
+          }
+          function scheduleStay() {
+            clearTimeout(stayTimer);
+            stayTimer = setTimeout(function () { markHuman('stay'); }, Math.max(0, 15000 - visibleMs));
+          }
+          function onVisibility() {
+            if (document.visibilityState === 'visible') { since = Date.now(); scheduleStay(); }
+            else { if (since) visibleMs += Date.now() - since; since = 0; clearTimeout(stayTimer); }
+          }
+          try { if (sessionStorage.getItem('db-int')) return; } catch (e) {}
+          gestures.forEach(function (type) { window.addEventListener(type, trackInteraction, { passive: true }); });
+          document.addEventListener('visibilitychange', onVisibility);
+          if (since) scheduleStay();
+        })();
+      </script>
+
+      <div class="section-rule"><span>Related situations</span></div>
+      <div class="related-grid">
+        <a href="/guides/money/small-claims-court-limits-by-state" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">Small claims court by state</div>
+        </a>
+        <a href="/guides/money/how-to-escalate-when-the-official-answer-is-no" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">How to escalate when the official answer is no and the external paths most people don&#39;t know exist</div>
+        </a>
+        <a href="/guides/money/how-to-talk-to-a-supervisor-and-actually-get-results" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">How to talk to a supervisor and actually get results most people do this wrong</div>
+        </a>
+        <a href="/guides/money/how-to-get-a-medical-bill-reduced-when-they-say-its-final" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">How to get a medical bill reduced when they say it&#39;s final and it almost never actually is</div>
+        </a>
+        <a href="/guides/money/what-to-do-when-customer-service-says-theres-nothing-they-can-do" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">What to do when customer service says there&#39;s nothing they can do</div>
+        </a>
+      </div>
+      <!-- Up-link to the topic's pillar: the tool category page (owner, 2026-11-20). -->
+      <p class="related-pillar"><a href="/tools/money">All Money tools and guides &rarr;</a></p>
+      <p class="related-pillar">More by state: <a href="/guides/money/small-claims-court-limits-by-state">Small claims court</a> · <a href="/guides/home/security-deposit-laws-by-state">Security deposit laws</a> · <a href="/guides/home/tenant-rights-handbooks-by-state">Tenant rights handbooks</a> · <a href="/guides/by-state">Full list &rarr;</a></p>
+
+
+    </div>
+  </main>
+
+<section class="site-end" aria-label="Ideas and newsletter">
+    <div class="site-end-inner">
+      <div class="site-end-part">
+        <p class="site-end-kicker">&#128161; Missing something?</p>
+        <p class="site-end-text"><strong>Didn&rsquo;t find what you need?</strong> Suggest a tool. We read every suggestion, and the best become new tools.</p>
+        <form class="site-end-form" id="db-idea-form">
+          <label class="sr-only-se" for="db-idea-input">What are you trying to deal with?</label>
+          <input id="db-idea-input" type="text" required maxlength="1000" placeholder="What are you trying to deal with?">
+          <button id="db-idea-btn" type="submit">Send</button>
+        </form>
+        <p class="site-end-msg" id="db-idea-msg" role="status"></p>
+      </div>
+      <div class="site-end-part">
+        <p class="site-end-kicker">&#128238; Newsletter</p>
+        <p class="site-end-text"><strong>One useful tool a month</strong> &mdash; the one worth knowing about before life demands it.</p>
+        <form class="site-end-form" id="db-cap-form">
+          <label class="sr-only-se" for="db-cap-email">Email address</label>
+          <input id="db-cap-email" type="email" required placeholder="you@anywhere.com" autocomplete="email">
+          <button id="db-cap-btn" type="submit">Subscribe</button>
+        </form>
+        <p class="site-end-msg" id="db-cap-msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    function wire(formId, btnId, msgId, label, send, done, resetAfter){
+      var f=document.getElementById(formId); if(!f) return;
+      f.addEventListener('submit', function(e){
+        e.preventDefault();
+        var btn=document.getElementById(btnId), msg=document.getElementById(msgId);
+        btn.disabled=true; btn.textContent='Sending\u2026';
+        send().then(function(x){
+          if(x.ok){
+            f.style.display='none'; msg.textContent=done(x.d);
+            if(resetAfter) setTimeout(function(){ f.reset(); f.style.display=''; msg.textContent=''; btn.disabled=false; btn.textContent=label; }, resetAfter);
+          }
+          else { msg.textContent=(x.d&&x.d.error)||'Something went wrong \u2014 try again.'; btn.disabled=false; btn.textContent=label; }
+        }).catch(function(){ msg.textContent='Something went wrong \u2014 try again.'; btn.disabled=false; btn.textContent=label; });
+      });
+    }
+    function post(url, body){
+      return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+        .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok&&(d.ok!==false),d:d};});});
+    }
+    wire('db-idea-form','db-idea-btn','db-idea-msg','Send',
+      function(){ return post('/api/idea',{problem:document.getElementById('db-idea-input').value.trim(),source:'site-end',path:location.pathname}); },
+      function(){ return '\uD83D\uDE4F Got it \u2014 thank you.'; }, 6000);
+    wire('db-cap-form','db-cap-btn','db-cap-msg','Subscribe',
+      function(){ return post('/api/subscribe',{email:document.getElementById('db-cap-email').value,source:location.pathname}); },
+      function(d){ return d&&d.already ? 'You\u2019re already on the list. Bruce admires the enthusiasm.' : 'Check your inbox \u2014 confirm the email and you\u2019re in.'; });
+  })();
+  </script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a href="/" class="site-footer-brand" aria-label="DeftBrain — home">
+        <img src="/pBrain-r.png" alt="" height="64">
+        <span class="site-footer-word">Deft<span>Brain</span></span>
+      </a>
+      <div class="site-footer-end">
+        <nav class="site-footer-nav" aria-label="Footer"><a href="/tools">All Tools</a><a href="/all-tools">One-Page Tool List</a><a href="/ToolFinder">Find a Tool</a><a href="/guides">Guides</a><a href="/guides/by-state">By State</a><a href="/organizations">Organizations</a><a href="/partners/sign-in">Organization Sign-in</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.pinterest.com/DeftBrainHQ/" target="_blank" rel="me noopener noreferrer">Pinterest</a><a href="/about#link-to-deftbrain">Link to DeftBrain</a><a href="/contact">Contact</a></nav>
+        <span class="site-footer-dot" aria-hidden="true">·</span>
+        <span>© 2026 DeftBrain · deftbrain.com</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>

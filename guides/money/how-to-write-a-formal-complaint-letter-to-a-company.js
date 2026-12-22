@@ -31,7 +31,7 @@ module.exports = {
     },
     {
       "name": "Should you mention laws or policies in a complaint letter?",
-      "body": "If your complaint rests on a policy, contract term or law, name it specifically. 'Per your published Terms of Service, section 4.2, refunds may be requested within 60 days.' 'Under the Fair Credit Billing Act, I am disputing this billing error.' 'Under [your state]'s consumer protection law...' This isn't a legal threat; it shows you've done your homework and that the reply needs to address that authority. Make sure what you cite actually applies; your state attorney general's consumer pages are a good place to check."
+      "body": "If your complaint rests on a policy, contract term or law, name it specifically. 'Per your published Terms of Service, section 4.2, refunds may be requested within 60 days.' 'Under the Fair Credit Billing Act, I am disputing this billing error.' 'Under [your state]'s consumer protection law...' This isn't a legal threat; it shows you've done your homework and that the reply needs to address that authority. Make sure what you cite actually applies; [your state attorney general's consumer pages](/guides/money/state-consumer-complaint-offices) are a good place to check."
     },
     {
       "name": "How long should you give a company to respond?",
@@ -67,6 +67,6 @@ module.exports = {
     "toolName": "Complaint Escalation Writer"
   },
   "published": "2026-04-27",
-  "modified": "2026-10-09",
+  "modified": "2026-12-21",
   "reviewed": true
 };

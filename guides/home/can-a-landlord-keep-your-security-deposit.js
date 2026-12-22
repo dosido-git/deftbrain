@@ -39,7 +39,7 @@ module.exports = {
     },
     {
       "name": "How do you get your security deposit back from a landlord?",
-      "body": "Start with a written demand letter that lists the disputed charges, cites your state's deposit law, and sets a clear deadline. Look up the statute and return deadline in the [security deposit laws by state](/guides/home/security-deposit-laws-by-state) table. If that doesn't work, small claims court is designed for disputes like this, and limits and procedures vary by state. Some states add penalties for bad-faith withholding; California, for instance, allows damages of up to twice the deposit on top of the deposit itself. For small amounts you may decide it isn't worth the time, but a letter costs little to send."
+      "body": "Start with a written demand letter that lists the disputed charges, cites your state's deposit law, and sets a clear deadline. Look up the statute and return deadline in the [security deposit laws by state](/guides/home/security-deposit-laws-by-state) table. If that doesn't work, small claims court is designed for disputes like this, and [limits and fees vary by state](/guides/money/small-claims-court-limits-by-state). Some states add penalties for bad-faith withholding; California, for instance, allows damages of up to twice the deposit on top of the deposit itself. For small amounts you may decide it isn't worth the time, but a letter costs little to send."
     }
   ],
   "sources": [
@@ -71,6 +71,6 @@ module.exports = {
     "toolName": "Lease Trap Detector"
   },
   "published": "2026-04-27",
-  "modified": "2026-12-10",
+  "modified": "2026-12-21",
   "reviewed": true
 };

@@ -45,6 +45,10 @@
       "href": "/guides"
     },
     {
+      "label": "By State",
+      "href": "/guides/by-state"
+    },
+    {
       "label": "Organizations",
       "href": "/organizations"
     },

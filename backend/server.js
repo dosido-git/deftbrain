@@ -770,6 +770,9 @@ app.get('/guides', (req, res) => {
 app.get('/guides/by-tool', (req, res) => {
   sendGuideIndexOr404(res, path.join(__dirname, '..', 'build', 'guides', 'by-tool.html'));
 });
+app.get('/guides/by-state', (req, res) => {
+  sendGuideIndexOr404(res, path.join(__dirname, '..', 'build', 'guides', 'by-state.html'));
+});
 
 // Per-category guide index pages
 // Each /guides/{category} resolves to build/guides/{category}/index.html.

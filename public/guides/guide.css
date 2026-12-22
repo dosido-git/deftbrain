@@ -640,6 +640,7 @@ h1            { animation-delay: .10s; }
 }
 .step-body p a, .lede a, .answer-table a { color: var(--deft-blue, #165b9a); text-decoration: underline; text-underline-offset: 2px; }
 :root[data-theme="dark"] .step-body p a, :root[data-theme="dark"] .lede a, :root[data-theme="dark"] .answer-table a { color: #85afd6; }
+.answer-table a.tel { white-space: nowrap; text-decoration: none; }
 
 /* Sources (2026-10-08, GEO pass) — quiet, after the steps, before the CTA. */
 .guide-sources { margin: 28px 0 8px; padding-top: 14px; border-top: 1px solid var(--rule, #e7e2d9); }

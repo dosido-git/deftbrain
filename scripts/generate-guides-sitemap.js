@@ -43,7 +43,7 @@ const CATEGORIES = HUBS.map(h => h.slug);
 // by-tool.html is the by-tool collection view, same reasoning.
 // All these hub pages are added back to the sitemap separately, with
 // higher priority and weekly changefreq, since they're still SEO assets.
-const IGNORE = new Set(['_template.html', '404.html', 'index.html', 'by-tool.html']);
+const IGNORE = new Set(['_template.html', '404.html', 'index.html', 'by-tool.html', 'by-state.html']);
 
 function walk(dir) {
   const out = [];
@@ -123,12 +123,14 @@ function hubHashes() {
   // hub does. They were promised in this file's header but never emitted
   // (found by a full-site crawl, 2026-10-03).
   const all = CATEGORIES.map(cat => byCat[cat]).join('|');
-  return { ...byCat, [INDEX_HUB]: sha(`index|${all}`), [BY_TOOL_HUB]: sha(`by-tool|${all}`) };
+  return { ...byCat, [INDEX_HUB]: sha(`index|${all}`), [BY_TOOL_HUB]: sha(`by-tool|${all}`),
+    [BY_STATE_HUB]: sha(`by-state|${fs.readFileSync(path.join(ROOT, 'src', 'data', 'byStatePages.json'), 'utf8')}`) };
 }
 
 const INDEX_HUB = '_index';
 const BY_TOOL_HUB = '_by-tool';
-const hubPath = key => key === INDEX_HUB ? '/guides' : key === BY_TOOL_HUB ? '/guides/by-tool' : `/guides/${key}`;
+const BY_STATE_HUB = '_by-state';
+const hubPath = key => key === INDEX_HUB ? '/guides' : key === BY_TOOL_HUB ? '/guides/by-tool' : key === BY_STATE_HUB ? '/guides/by-state' : `/guides/${key}`;
 
 function buildHubEntries() {
   const hashes = hubHashes();

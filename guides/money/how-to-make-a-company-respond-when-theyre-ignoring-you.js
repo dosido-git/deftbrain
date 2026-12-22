@@ -27,7 +27,7 @@ module.exports = {
     },
     {
       "name": "Should you tell a company you filed a complaint with a regulator?",
-      "body": "Yes, it can help. File with the right body for the industry: the CFPB for financial services, the FCC for phone, internet and cable, your state attorney general for most consumer purchases, the FTC for scams and deceptive practices, and the BBB if you like. Then send the company a short note: 'I have filed a complaint with [agency]; reference number [X].' Regulators like the CFPB forward complaints and expect responses, which gives the company a reason to resolve it."
+      "body": "Yes, it can help. File with the right body for the industry: the CFPB for financial services, the FCC for phone, internet and cable, [your state attorney general](/guides/money/state-consumer-complaint-offices) for most consumer purchases, the FTC for scams and deceptive practices, and the BBB if you like. Then send the company a short note: 'I have filed a complaint with [agency]; reference number [X].' Regulators like the CFPB forward complaints and expect responses, which gives the company a reason to resolve it."
     },
     {
       "name": "How do you find an executive's email to complain?",
@@ -39,7 +39,7 @@ module.exports = {
     },
     {
       "name": "What can you do if a company still won't respond?",
-      "body": "If you paid by credit card, you can dispute the charge with your issuer; for billing errors, send a written dispute within 60 days of the statement showing the charge. If you paid another way and are owed money, small claims court is built for people without lawyers; dollar limits, fees and timelines vary by state. Either step turns a complaint someone can ignore into a process the company has to answer."
+      "body": "If you paid by credit card, you can dispute the charge with your issuer; for billing errors, send a written dispute within 60 days of the statement showing the charge. If you paid another way and are owed money, small claims court is built for people without lawyers; [dollar limits and fees vary by state](/guides/money/small-claims-court-limits-by-state), and so do timelines. Either step turns a complaint someone can ignore into a process the company has to answer."
     }
   ],
   "sources": [
@@ -70,6 +70,6 @@ module.exports = {
     "toolName": "Complaint Escalation Writer"
   },
   "published": "2026-04-29",
-  "modified": "2026-10-09",
+  "modified": "2026-12-21",
   "reviewed": true
 };

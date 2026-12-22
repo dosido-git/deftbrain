@@ -35,11 +35,11 @@ module.exports = {
     },
     {
       "name": "When should you contact an executive or a regulator?",
-      "body": "If the formal letter is ignored, two moves at the same time. First: find an executive's email (CEO, COO or head of customer experience); these are often public. Send a short, factual summary. Many companies route executive emails to a dedicated team that can act faster. Second: file a complaint with the relevant regulator, such as the CFPB for financial services, or with your state attorney general or the BBB. When the answer is that a rule can't be changed, [Not So Fast!](/NotSoFast) maps the exceptions that exist, who has the authority to grant them, and the regulator that oversees the company."
+      "body": "If the formal letter is ignored, two moves at the same time. First: find an executive's email (CEO, COO or head of customer experience); these are often public. Send a short, factual summary. Many companies route executive emails to a dedicated team that can act faster. Second: file a complaint with the relevant regulator, such as the CFPB for financial services, or with [your state attorney general](/guides/money/state-consumer-complaint-offices) or the BBB. When the answer is that a rule can't be changed, [Not So Fast!](/NotSoFast) maps the exceptions that exist, who has the authority to grant them, and the regulator that oversees the company."
     },
     {
       "name": "What are your options if escalation doesn't work?",
-      "body": "The last step depends on what you have. A credit card chargeback if you paid by card and you're within the dispute window. A measured, factual public post for companies that watch their social feeds. Small claims court where you have strong documentation; dollar limits and filing fees vary by state. Choosing one path at a time usually keeps things clearer than starting all three at once."
+      "body": "The last step depends on what you have. A credit card chargeback if you paid by card and you're within the dispute window. A measured, factual public post for companies that watch their social feeds. Small claims court where you have strong documentation; [dollar limits and filing fees vary by state](/guides/money/small-claims-court-limits-by-state). Choosing one path at a time usually keeps things clearer than starting all three at once."
     }
   ],
   "sources": [
@@ -70,6 +70,6 @@ module.exports = {
     "toolName": "Complaint Escalation Writer"
   },
   "published": "2026-04-29",
-  "modified": "2026-10-09",
+  "modified": "2026-12-21",
   "reviewed": true
 };

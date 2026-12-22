@@ -38,6 +38,7 @@ function check(relPath, label) {
 
 // --- 1. Guide hub pages -----------------------------------------------------
 check('guides/index.html', 'guides hub');
+check('guides/by-state.html', 'by-state list');
 
 // --- 2. Categories (discovered from source dir) -----------------------------
 let categories = [];

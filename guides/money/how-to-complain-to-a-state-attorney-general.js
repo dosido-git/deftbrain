@@ -23,7 +23,7 @@ module.exports = {
   "steps": [
     {
       "name": "Which state attorney general should you file a complaint with?",
-      "body": "Generally, file with the attorney general of the state where you live. Some AG offices also accept complaints from out-of-state consumers about businesses based in their state, so the company's home state can be a second option. Most offices have an online consumer complaint form; some also accept mail. Use the form they provide rather than a generic letter. USA.gov's state consumer office lookup and NAAG's directory will get you to the right page."
+      "body": "Generally, file with the attorney general of the state where you live. Some AG offices also accept complaints from out-of-state consumers about businesses based in their state, so the company's home state can be a second option. Most offices have an online consumer complaint form; some also accept mail. Use the form they provide rather than a generic letter. Our [complaint offices by state](/guides/money/state-consumer-complaint-offices) table links to each one, and USA.gov and NAAG keep directories too."
     },
     {
       "name": "How do you write a complaint to the attorney general?",
@@ -66,6 +66,6 @@ module.exports = {
     "toolName": "Complaint Escalation Writer"
   },
   "published": "2026-04-29",
-  "modified": "2026-10-09",
+  "modified": "2026-12-21",
   "reviewed": true
 };

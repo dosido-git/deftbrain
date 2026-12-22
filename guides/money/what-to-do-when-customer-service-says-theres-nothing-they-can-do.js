@@ -35,7 +35,7 @@ module.exports = {
     },
     {
       "name": "Where can you complain if a company won't help?",
-      "body": "Regulators handle complaints in their industries: the CFPB for banks and financial products, the FCC for phone, internet and cable, the Department of Transportation for airlines, and your state attorney general for most consumer purchases. Many forward complaints to the company and expect a written response. Card disputes can address billing problems for card payments, and small claims court handles clear money owed without a lawyer; limits and fees vary by state. These take some effort, but they're designed for consumers to use."
+      "body": "Regulators handle complaints in their industries: the CFPB for banks and financial products, the FCC for phone, internet and cable, the Department of Transportation for airlines, and [your state attorney general](/guides/money/state-consumer-complaint-offices) for most consumer purchases. Many forward complaints to the company and expect a written response. Card disputes can address billing problems for card payments, and small claims court handles clear money owed without a lawyer; [limits and fees vary by state](/guides/money/small-claims-court-limits-by-state). These take some effort, but they're designed for consumers to use."
     },
     {
       "name": "When should you accept that a company won't help?",
@@ -67,6 +67,6 @@ module.exports = {
     "toolName": "Not So Fast!"
   },
   "published": "2026-04-27",
-  "modified": "2026-10-09",
+  "modified": "2026-12-21",
   "reviewed": true
 };

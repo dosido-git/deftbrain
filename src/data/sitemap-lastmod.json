@@ -1,7 +1,7 @@
 {
  "homepage": {
-  "hash": "3a194e764efe7c8fe8b2edab8d3014dcf6a97014",
-  "lastmod": "2026-12-19"
+  "hash": "350ca6b4c07c897b2d3bed0e4ad9704dee214e73",
+  "lastmod": "2026-12-22"
  },
  "static:about": {
   "hash": "cb706d452911adb875105cf28bba10f75cacb114",
@@ -28,8 +28,8 @@
   "lastmod": "2026-12-18"
  },
  "tool:BillRescue": {
-  "hash": "eb540b0e086011d7e7dba21c7cb462e5fd3dd33c",
-  "lastmod": "2026-12-18"
+  "hash": "c9fd0f34315b88cf073f61b1fc509f0160774b4b",
+  "lastmod": "2026-12-22"
  },
  "tool:BragSheetBuilder": {
   "hash": "0c0d8bc606a300c0ce9de528eec5d7573f74401c",
@@ -116,8 +116,8 @@
   "lastmod": "2026-12-18"
  },
  "tool:RentersDepositSaver": {
-  "hash": "34cd5d91920b7d34a40a5ab36d16cef094b682e9",
-  "lastmod": "2026-12-18"
+  "hash": "ec8fa1c94002a5a000ac423ebe31232fb7375b83",
+  "lastmod": "2026-12-22"
  },
  "tool:RoastMe": {
   "hash": "b201f15af133f6b34d224ac981123ff6cf710ee2",

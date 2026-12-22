@@ -35,6 +35,7 @@ const ROOT       = path.join(__dirname, '..');
 const SPECS_DIR  = path.join(ROOT, 'guides');
 const BUILD_DIR  = path.join(ROOT, 'build', 'guides');
 const BASE_URL   = 'https://deftbrain.com';
+const BY_STATE   = require('../src/data/byStatePages.json').pages;
 
 // The 18 folder categories' own copy (CATEGORY_META) retired 2026-10-24:
 // hubs are the 14 tool categories, copy in lib/guideCategories.js.
@@ -588,7 +589,7 @@ ${guideListHtml(shelves[c.name].guides, '        ')}
         ${jumpHtml}
       </nav>
 ${sectionsHtml}
-      <p class="gh-by-tool-note">Prefer to browse by tool? <a href="/guides/by-tool">See every guide grouped by tool →</a></p>
+      <p class="gh-by-tool-note">Prefer to browse by tool? <a href="/guides/by-tool">See every guide grouped by tool →</a><br>Looking for your state's rules? <a href="/guides/by-state">See the by-state tables →</a></p>
     </section>
   </main>
   ${GUIDE_LIST_NOSCRIPT}
@@ -711,6 +712,48 @@ ${body}
 ${renderFooter()}`;
 }
 
+// By-state view: one list every state page joins (src/data/byStatePages.json).
+function renderByState(specs) {
+  const items = BY_STATE.map(p => {
+    if (!specs.some(s => `${s.category}/${s.slug}` === p.guide)) throw new Error(`byStatePages.json: no guide ${p.guide}`);
+    return `        <li><a href="/guides/${escHtml(p.guide)}">${escHtml(p.label)}</a><p class="by-state-note">${escHtml(p.note)}</p></li>`;
+  }).join('\n');
+  return renderHead({
+    title: 'Laws, Courts and Complaint Offices by State | DeftBrain',
+    description: 'Tables for every US state: small claims court limits, consumer complaint offices, security deposit laws and tenant rights handbooks, with official links.',
+    canonicalPath: '/guides/by-state',
+    breadcrumb: breadcrumbJsonLd(BASE_URL, [
+      ['DeftBrain', '/'],
+      ['Guides', '/guides'],
+      ['By state', '/guides/by-state'],
+    ]),
+    extraStyle: `
+      .by-state-note { margin: .25rem 0 0; font-size: .95rem; line-height: 1.5; color: var(--ink2); }`,
+  }) + `
+
+  <main>
+    <div class="container">
+
+      <a href="/guides" class="cat-back">← All guides</a>
+
+      <div class="eyebrow">
+        <span class="tag">Guides</span>
+        <div class="eyebrow-rule"></div>
+      </div>
+
+      <h1>By state</h1>
+
+      <p class="deck">Rules, courts and offices differ from state to state. Each table covers every US state, links to the source and says when it was last checked.</p>
+
+      <ul class="cat-guides-list">
+${items}
+      </ul>
+
+    </div>
+  </main>
+${renderFooter()}`;
+}
+
 function renderCategoryPage(catKey, meta, guidesInCat, keepSet) {
   const sorted = [...guidesInCat].sort((a, b) => a.title.localeCompare(b.title));
   const kept    = sorted.filter(g => keepSet.has(`${g.category}/${g.slug}`));
@@ -810,6 +853,9 @@ function main() {
   // By-tool view
   fs.writeFileSync(path.join(BUILD_DIR, 'by-tool.html'), renderByTool(specs), 'utf8');
   console.log(`  ✓ build/guides/by-tool.html — by-tool view`);
+
+  fs.writeFileSync(path.join(BUILD_DIR, 'by-state.html'), renderByState(specs), 'utf8');
+  console.log(`  ✓ build/guides/by-state.html — by-state view`);
 
   // Per-category pages: one hub per tool category (2026-10-24), each listing
   // the guides whose main or second category it is (lib/guideCategories.js).

@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) — skipped for owner/dev traffic.
+       Canonical source: scripts/lib/gaSnippet.js (see there for why). -->
+  <script>
+    (function () {
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var op = params.get('operator');
+        if (op === '1') localStorage.setItem('db-operator', '1');
+        else if (op === '0') localStorage.removeItem('db-operator');
+        if (localStorage.getItem('db-operator') === '1') return;
+      } catch (e) {}
+      if (!/(^|\.)deftbrain\.com$/.test(location.hostname)) return;
+      if (location.pathname.indexOf('/for/') === 0) return; // partner pages: no third-party cookies
+
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-0MLY19QEW6';
+      document.head.appendChild(s);
+
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      window.gtag = gtag;
+      gtag('js', new Date());
+      gtag('config', 'G-0MLY19QEW6');
+    })();
+  </script>
+  <!-- Theme — the visitor's saved light/dark choice, before first paint.
+       Canonical source: scripts/lib/themeSnippet.js (see there for why). -->
+  <script>
+    (function () {
+      var root = document.documentElement, theme;
+      try { theme = localStorage.getItem('app-theme'); } catch (e) {}
+      if (theme !== 'dark' && theme !== 'light') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      root.setAttribute('data-theme', theme);
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('[data-theme-toggle]');
+        if (!btn) return;
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('app-theme', next); } catch (e) {}
+      });
+    })();
+  </script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Small Claims Court Limits by State | Fees and Lawyer Rules | DeftBrain</title>
+  <meta name="description" content="Small claims court limits, filing fees and lawyer rules for all 50 states and DC, with a link to the official source for each. Checked December 21, 2026.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://deftbrain.com/guides/money/small-claims-court-limits-by-state">
+
+  <meta property="og:type"        content="article">
+  <meta property="og:title"       content="Small Claims Court by State: Limits, Filing Fees and Lawyer Rules (2026)">
+  <meta property="og:description" content="Small claims court limits, filing fees and lawyer rules for all 50 states and DC, with a link to the official source for each. Checked December 21, 2026.">
+  <meta property="og:url"         content="https://deftbrain.com/guides/money/small-claims-court-limits-by-state">
+  <meta property="og:site_name"   content="DeftBrain">
+  <meta property="og:image"        content="https://deftbrain.com/og/guides/small-claims-court-limits-by-state.png">
+  <meta property="og:image:width"  content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time"  content="2026-12-21">
+  <meta property="article:section"        content="Money">
+
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Small Claims Court Limits by State | Fees and Lawyer Rules | DeftBrain">
+  <meta name="twitter:description" content="Small claims court limits, filing fees and lawyer rules for all 50 states and DC, with a link to the official source for each. Checked December 21, 2026.">
+  <meta name="twitter:image"       content="https://deftbrain.com/og/guides/small-claims-court-limits-by-state.png">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Small Claims Court by State: Limits, Filing Fees and Lawyer Rules (2026)",
+    "description": "Small claims court limits, filing fees and lawyer rules for all 50 states and DC, with a link to the official source for each. Checked December 21, 2026.",
+    "datePublished": "2026-12-21",
+    "dateModified": "2026-12-21",
+    "author": {"@type":"Person","name":"Dennis J.","url":"https://deftbrain.com/about#author","image":"https://deftbrain.com/dennis-j.jpg"},
+    "publisher": {"@type":"Organization","name":"DeftBrain","url":"https://deftbrain.com"},
+    "mainEntityOfPage": "https://deftbrain.com/guides/money/small-claims-court-limits-by-state",
+    "citation": ["https://selfhelp.courts.ca.gov/small-claims-california", "https://mncourts.gov/help-topics/conciliation-court", "https://www.courts.oregon.gov/forms/Documents/SC-INSTR-plntf.pdf", "https://assets.georgiacourts.gov/2/wp-content/uploads/2026/05/20154110/2026-Enacted-legislation_v5.20.2026-1.pdf", "https://docs.legis.wisconsin.gov/2025/related/acts/105"]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Small Claims Court by State: Limits, Filing Fees and Lawyer Rules (2026)",
+    "description": "Small claims court limits, filing fees and lawyer rules for all 50 states and DC, with a link to the official source for each. Checked December 21, 2026.",
+    "step": [
+      {"@type":"HowToStep","name":"How much can you sue for in small claims court?","text":"It depends on the state where you file, and sometimes on the county or on who is suing. North Carolina's limit runs from $5,000 to $10,000, depending on the county. California and Washington allow a person to claim more than a business. New York's limit depends on which court you use.\n\nTwo limits rise soon. Georgia goes from $15,000 to $25,000 for cases filed on or after January 1, 2027, and Wisconsin goes from $10,000 to $15,000 the same day.\n\nIf you are owed more than the limit, you may be able to claim only up to it and give up the rest. Ask the clerk before you file, because you usually can't split one dispute into two cases."},
+      {"@type":"HowToStep","name":"Can you bring a lawyer to small claims court?","text":"Often, yes, but few people need one. Arkansas, California, Idaho, Kansas, Michigan, Nebraska and Virginia don't allow lawyers to represent people in the small claims hearing. Montana allows them only if every side has one, and Arizona only if both sides agree in writing. Oregon and Washington require the judge's permission, and Minnesota leaves it to the judge.\n\nYou can still get advice before the hearing. A company may face different rules: in some states a corporation must send a lawyer."},
+      {"@type":"HowToStep","name":"How much does it cost to file a small claims case?","text":"The lowest fee we found is $5 in DC, for claims up to $500. Wyoming charges $10 and North Dakota $20. Many courts charge more for larger claims, and in some states each county sets its own fee.\n\nDelivering the papers to the other side, called service, often costs extra. If the fee is a hardship, ask the clerk for a fee waiver form. If you win, ask the judge to add your costs to the judgment."},
+      {"@type":"HowToStep","name":"How do you sue a company in small claims court?","text":"Start with a written demand. Say what happened, the amount you want and a date to pay it by. Our guide to writing a formal complaint letter shows how, and the letter can become evidence.\n\nNext, find the company's exact legal name. The name on the sign may not be the one to sue. Your state's business registry, usually run by the secretary of state, lists the legal name and the registered agent who accepts court papers.\n\nThen check your contract. An arbitration clause may limit where you can bring a claim, though many of them still allow small claims. See what an arbitration clause means for you."},
+      {"@type":"HowToStep","name":"What happens if you win in small claims court?","text":"The judge gives you a judgment, which is an order saying what you are owed. The court does not collect it for you. If the other side doesn't pay, you may need more forms and more fees to reach a bank account or wages.\n\nSo before you file, think about whether the other side can pay. A complaint to a state office is free and can be a first step: see where to complain in your state. For a rental deposit, check your state's deposit rules first, since some states add a penalty."}
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type":"ListItem","position":1,"name":"DeftBrain","item":"https://deftbrain.com"},
+      {"@type":"ListItem","position":2,"name":"Guides","item":"https://deftbrain.com/guides"},
+      {"@type":"ListItem","position":3,"name":"Money","item":"https://deftbrain.com/guides/money"},
+      {"@type":"ListItem","position":4,"name":"Small Claims Court by State"}
+    ]
+  }
+  </script>
+
+  <!-- Self-hosted fonts (no third-party request) — see public/fonts/ -->
+  <link rel="stylesheet" href="/fonts/playfair-display/playfair-display.css">
+  <link rel="stylesheet" href="/fonts/dm-sans/dm-sans.css">
+
+  <link rel="stylesheet" href="/guides/guide.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a href="/" class="site-header-brand" aria-label="DeftBrain home">
+        <img src="/pBrain-r.png" alt="" class="sh-brand-img" height="64">
+        <span class="sh-brand-word">
+          <span class="sh-brand-text">Deft<span>Brain</span></span>
+          <span class="sh-brand-tag"><b>deft</b> <i>(adj.)</i> — skillful, nimble, clever.</span>
+        </span>
+      </a>
+      <div class="site-header-end">
+        <nav class="site-header-nav" aria-label="Primary"><a href="/tools">Tools</a><a href="/#categories">Categories</a><a href="/guides">Guides</a><a href="/organizations">Organizations</a><a href="/about">About</a></nav>
+        <div class="site-header-controls">
+          <button type="button" class="site-header-theme" data-theme-toggle aria-label="Switch between light and dark mode" title="Switch between light and dark mode"></button>
+        </div>
+        <details class="site-header-menu">
+          <summary aria-label="Navigation menu"><span aria-hidden="true">☰</span></summary>
+          <nav aria-label="Mobile navigation"><a href="/tools">Tools</a><a href="/#categories">Categories</a><a href="/guides">Guides</a><a href="/organizations">Organizations</a><a href="/about">About</a>
+            <a href="/#home-problem-search">Find guidance</a>
+            <div class="site-header-menu-settings">
+              <button type="button" class="site-header-theme" data-theme-toggle aria-label="Switch between light and dark mode">Appearance</button>
+            </div>
+          </nav>
+        </details>
+      </div>
+    </div>
+    <div class="site-header-search"><form class="ds-form" role="search" data-deft-search data-tools="4" data-guides="4" action="/tools">
+      <div class="ds-box"><span aria-hidden="true">⌕</span><input class="ds-input" type="search" name="q" autocomplete="off" placeholder="Search" role="combobox" aria-autocomplete="list" aria-label="Search tools and guides" aria-expanded="false" aria-controls="ds-panel" aria-keyshortcuts="Meta+K Control+K"><span class="ds-kbd" aria-hidden="true">⌘K</span></div>
+      <div class="ds-panel" id="ds-panel" role="region" aria-label="Search results" hidden></div>
+    </form>
+    <script src="/search/deft-search.js" defer></script></div>
+  </header>
+  <script>
+  (function(){
+    // Keep --site-header-h (public/site-header.css scroll-padding-top) equal
+    // to the pinned header's height, so jumps land below it, not under it.
+    var h=document.querySelector('.site-header'); if(!h) return;
+    function set(){ document.documentElement.style.setProperty('--site-header-h', h.getBoundingClientRect().height+'px'); }
+    set();
+    if(window.ResizeObserver) new ResizeObserver(set).observe(h); else window.addEventListener('resize', set);
+  })();
+  </script>
+
+
+
+  <main>
+    <div class="container">
+
+      <!-- eyebrow: category name, linked to its hub (see note above renderGuide) -->
+      <div class="eyebrow">
+        <a class="tag" href="/guides/money">Money</a>
+        <div class="eyebrow-rule"></div>
+      </div>
+
+      <h1>Small Claims Court by State <em>(Limits, Filing Fees and Lawyer Rules, 2026)</em></h1>
+
+      <p class="deck">Small claims court limits run from $2,500 in Kentucky to $25,000 in Delaware and Tennessee. Filing often costs less than $100. Most states let you bring a lawyer, but several don&#39;t. The table covers all 50 states and DC, with a link to check each one.</p>
+      <ol class="answer-list">
+        <li>Claim limit: $2,500 to $25,000, and $10,000 is the most common.</li>
+        <li>Filing fee: often under $100, though some courts charge more.</li>
+        <li>Lawyers: allowed in most states, barred or limited in about a dozen.</li>
+        <li>Changing January 1, 2027: limits in Georgia and Wisconsin, fees in South Carolina and Rhode Island.</li>
+        <li>Winning is not the same as being paid: collecting is up to you.</li>
+      </ol>
+      <table class="answer-table">
+        <caption>Current as of December 21, 2026</caption>
+        <thead><tr><th scope="col">State</th><th scope="col">Most you can sue for</th><th scope="col">Filing fee</th><th scope="col">Lawyers</th><th scope="col">Check it here</th></tr></thead>
+        <tbody>
+          <tr><td>Alabama</td><td>$6,000</td><td>Varies by county; $85 to $248 by claim size in Russell County</td><td>Allowed</td><td><a href="https://russell.alacourt.gov/small-claims/" target="_blank" rel="noopener">Russell County court</a></td></tr>
+          <tr><td>Alaska</td><td>$10,000</td><td>$50 up to $2,500; $100 above</td><td>Allowed</td><td><a href="https://public.courts.alaska.gov/web/forms/docs/sc-100.pdf" target="_blank" rel="noopener">Handbook</a>, <a href="https://courts.alaska.gov/shc/courtfees.htm" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>Arizona</td><td>$5,000</td><td>$30, plus any local charges</td><td>Only if both sides agree in writing</td><td><a href="https://www.azcourts.gov/legalinfohub/Legal-Info-Sheets/Small-Claims" target="_blank" rel="noopener">Court guide</a>, <a href="https://www.azcourts.gov/courtfilingfees/Justice-Court-Filing-Fees" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>Arkansas</td><td>$5,000</td><td>Usually $30 to $65</td><td>Not allowed</td><td><a href="https://arkansasag.gov/divisions/public-protection/legal-resources/guide-to-small-claims-court/" target="_blank" rel="noopener">State guide</a></td></tr>
+          <tr><td>California</td><td>$12,500 for a person; $6,250 for most businesses</td><td>$30 to $100</td><td>Not allowed at the hearing</td><td><a href="https://selfhelp.courts.ca.gov/small-claims-california" target="_blank" rel="noopener">Court guide</a></td></tr>
+          <tr><td>Colorado</td><td>$7,500</td><td>$31 up to $500; $55 above</td><td>Allowed</td><td><a href="https://www.coloradojudicial.gov/self-help/opening-case" target="_blank" rel="noopener">Court guide</a>, <a href="https://www.coloradojudicial.gov/self-help/list-fees" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>Connecticut</td><td>$5,000; $15,000 for some home improvement claims</td><td>$95</td><td>Not required</td><td><a href="https://www.jud.ct.gov/faq/smallclaims.html" target="_blank" rel="noopener">Court FAQ</a></td></tr>
+          <tr><td>Delaware</td><td>$25,000 (Justice of the Peace Court)</td><td>$35 to $45 by claim size</td><td>Allowed</td><td><a href="https://courts.delaware.gov/help/proceedings/jp_faqs.aspx" target="_blank" rel="noopener">Court FAQ</a>, <a href="https://courts.delaware.gov/help/fees/jpfees.aspx" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>District of Columbia</td><td>$10,000</td><td>$5 up to $500; $10 up to $2,500; $45 above</td><td>Allowed; a business that files must have one</td><td><a href="https://www.dccourts.gov/superior-court/superior-court-divisions/civil-division/small-claims" target="_blank" rel="noopener">Court page</a>, <a href="https://www.dccourts.gov/superior-court/superior-court-divisions/civil-division/additional-civil-resources/civil-filing-fees" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>Florida</td><td>$8,000</td><td>$75 to $295 for claims of $100 or more, plus $10 per summons</td><td>Allowed</td><td><a href="https://www.flcourts.gov/Courts-System/florida-courts-help/other-resources/small-claims" target="_blank" rel="noopener">Court page</a>, <a href="https://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0000-0099/0034/Sections/0034.041.html" target="_blank" rel="noopener">Fee law</a></td></tr>
+          <tr><td>Georgia</td><td>$15,000; $25,000 for cases filed from January 1, 2027</td><td>Varies by county; ask the magistrate court clerk</td><td>Allowed</td><td><a href="https://consumer.georgia.gov/resolve-your-dispute/other-options-resolving-your-dispute" target="_blank" rel="noopener">State guide</a>, <a href="https://assets.georgiacourts.gov/2/wp-content/uploads/2026/05/20154110/2026-Enacted-legislation_v5.20.2026-1.pdf" target="_blank" rel="noopener">2027 change</a></td></tr>
+          <tr><td>Hawaii</td><td>$5,000; no cap on a tenant&#39;s deposit claim</td><td>$35</td><td>Allowed, except in home rental deposit cases</td><td><a href="https://www.courts.state.hi.us/self-help/small_claims_info" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Idaho</td><td>$15,000</td><td>$69</td><td>Not allowed</td><td><a href="https://courtselfhelp.idaho.gov/docs/instructions/CAO_SC_Instr_1-1.pdf" target="_blank" rel="noopener">Court instructions</a></td></tr>
+          <tr><td>Illinois</td><td>$10,000</td><td>Varies by county</td><td>Allowed</td><td><a href="https://www.illinoiscourts.gov/Resources/7b053486-30f5-4d92-904b-01ed1334d59e/SMC_GettingStartedSmallClaimsComplaint.pdf" target="_blank" rel="noopener">Court guide</a></td></tr>
+          <tr><td>Indiana</td><td>$10,000</td><td>Varies by county</td><td>Allowed</td><td><a href="https://www.in.gov/courts/files/small-claims-manual.pdf" target="_blank" rel="noopener">Court manual</a></td></tr>
+          <tr><td>Iowa</td><td>$6,500</td><td>$115</td><td>Allowed</td><td><a href="https://www.iowacourts.gov/for-the-public/representing-yourself/small-claims" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Kansas</td><td>$10,000</td><td>$47.50 up to $500; $67.50 above</td><td>Not allowed before judgment</td><td><a href="https://kscourts.gov/6th-Judicial-District/6th-Judicial-District/Resources/Small-Claims" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Kentucky</td><td>$2,500</td><td>$38; local add-on fees may apply</td><td>Allowed</td><td><a href="https://www.kycourts.gov/Legal-Help/Documents/P-6_Small_Claims_Handbook_25.pdf" target="_blank" rel="noopener">Court handbook</a>, <a href="https://www.kycourts.gov/Courts/Supreme-Court/Supreme%20Court%20Orders/202615.pdf" target="_blank" rel="noopener">Fee order</a></td></tr>
+          <tr><td>Louisiana</td><td>$5,000 (city and parish courts)</td><td>Varies by court</td><td>Not confirmed</td><td><a href="https://www.legis.la.gov/legis/Law.aspx?d=77961" target="_blank" rel="noopener">State law</a></td></tr>
+          <tr><td>Maine</td><td>$10,000</td><td>$70</td><td>Allowed</td><td><a href="https://courts.maine.gov/help/guides/sc-guide-2026.pdf" target="_blank" rel="noopener">Court guide</a>, <a href="https://www.courts.maine.gov/adminorders/jb-05-26.pdf" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>Maryland</td><td>$5,000</td><td>$44, plus service</td><td>Not confirmed</td><td><a href="https://mgaleg.maryland.gov/mgawebsite/Laws/StatuteText?article=gcj&amp;section=4-405" target="_blank" rel="noopener">State law</a>, <a href="https://www.mdcourts.gov/sites/default/files/court-forms/dca109.pdf" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>Massachusetts</td><td>$7,000; no cap for car damage</td><td>$40 up to $500; $50 up to $2,000; $100 up to $5,000; $150 above</td><td>Not confirmed</td><td><a href="https://www.mass.gov/small-claims" target="_blank" rel="noopener">Court page</a>, <a href="https://www.mass.gov/info-details/boston-municipal-court-and-district-court-filing-fees" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>Michigan</td><td>$7,000</td><td>$30, $50 or $70 by claim size</td><td>Not allowed</td><td><a href="https://www.courts.michigan.gov/49f3ce/siteassets/forms/scao-approved/dc84info.pdf" target="_blank" rel="noopener">Court form guide</a></td></tr>
+          <tr><td>Minnesota</td><td>$20,000; $4,000 for consumer credit claims</td><td>$65, plus a county law library fee</td><td>Only as the judge allows</td><td><a href="https://mncourts.gov/help-topics/conciliation-court" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Mississippi</td><td>$3,500 (justice court)</td><td>$25 in state law; ask about local charges</td><td>Not confirmed</td><td><a href="https://courts.ms.gov/trialcourts/justicecourt/justicecourt.php" target="_blank" rel="noopener">Court page</a>, <a href="https://law.justia.com/codes/mississippi/title-25/chapter-7/section-25-7-25/" target="_blank" rel="noopener">Fee law</a></td></tr>
+          <tr><td>Missouri</td><td>$5,000</td><td>Varies by county, plus mailing</td><td>Not required</td><td><a href="https://www.courts.mo.gov/page.jsp?id=704" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Montana</td><td>$7,000</td><td>$30, plus service</td><td>Not allowed unless every side has one</td><td><a href="https://courts.mt.gov/forms/civilforms" target="_blank" rel="noopener">Court forms</a>, <a href="https://mca.legmt.gov/bills/mca/title_0250/chapter_0350/part_0050/section_0050/0250-0350-0050-0050.html" target="_blank" rel="noopener">Lawyer rule</a></td></tr>
+          <tr><td>Nebraska</td><td>$7,500</td><td>$58</td><td>Not allowed</td><td><a href="https://nebraskajudicial.gov/self-help/small-claims" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Nevada</td><td>$10,000</td><td>Varies by court; $66 to $196 by claim size in Reno</td><td>Allowed</td><td><a href="https://nvcourts.gov/aoc/discover_nevada_justice/small_claims_court" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>New Hampshire</td><td>$10,000</td><td>Not confirmed; ask the clerk</td><td>Allowed</td><td><a href="https://gc.nh.gov/RSA/html/LI/503/503-mrg.htm" target="_blank" rel="noopener">State law</a></td></tr>
+          <tr><td>New Jersey</td><td>$5,000</td><td>$35, plus $5 for each extra defendant and $10 mail service each</td><td>Allowed</td><td><a href="https://www.njcourts.gov/self-help/small-claims-court" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>New Mexico</td><td>$10,000 (magistrate and metropolitan courts)</td><td>$77</td><td>Allowed</td><td><a href="https://nmcourts.gov/wp-content/uploads/sites/22/2024/03/How-to-File-a-Civil-Lawsuit-7_10_2023-1.pdf" target="_blank" rel="noopener">Court guide</a>, <a href="https://metro.nmcourts.gov/civil-filing-fees.aspx" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>New York</td><td>$10,000 in New York City; $5,000 in other city courts, Nassau and Suffolk; $3,000 in town and village courts</td><td>$15 or $20; $10 or $15 in town and village courts</td><td>Allowed</td><td><a href="https://webfiles.nycourts.gov/public/2026-07/smallclaimshandbook.pdf" target="_blank" rel="noopener">Court handbook</a></td></tr>
+          <tr><td>North Carolina</td><td>$5,000 to $10,000, depending on the county</td><td>$96, plus $30 for sheriff service</td><td>Allowed</td><td><a href="https://www.nccourts.gov/help-topics/lawsuits-and-small-claims/small-claims" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>North Dakota</td><td>$15,000</td><td>$20</td><td>Not required</td><td><a href="https://www.ndcourts.gov/legal-self-help/small-claims" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Ohio</td><td>$6,000</td><td>Set by each court</td><td>Allowed</td><td><a href="https://www.ohiolegalhelp.org/topic/small-claims" target="_blank" rel="noopener">Legal aid guide</a>, <a href="https://codes.ohio.gov/ohio-revised-code/section-1925.02" target="_blank" rel="noopener">State law</a></td></tr>
+          <tr><td>Oklahoma</td><td>$10,000</td><td>$45 up to $5,000; more above that</td><td>Not confirmed</td><td><a href="https://www.oscn.net/applications/oscn/DeliverDocument.asp?CiteID=438809" target="_blank" rel="noopener">State law</a></td></tr>
+          <tr><td>Oregon</td><td>$10,000</td><td>$57 up to $2,500; $102 above</td><td>Not allowed without the judge&#39;s permission</td><td><a href="https://www.courts.oregon.gov/forms/Documents/SC-INSTR-plntf.pdf" target="_blank" rel="noopener">Court instructions</a>, <a href="https://www.courts.oregon.gov/Documents/2026_CircuitFeeSchedule_public_eff-2026-01-01.pdf" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>Pennsylvania</td><td>$12,000 (magisterial district courts and Philadelphia Municipal Court)</td><td>$68.50 to $171 by claim size</td><td>Allowed</td><td><a href="https://www.pacodeandbulletin.gov/Display/pacode?file=/secure/pacode/data/204/chapter29/s29.402.html" target="_blank" rel="noopener">Fees</a>, <a href="https://www.courts.phila.gov/municipal/civil/" target="_blank" rel="noopener">Philadelphia court</a></td></tr>
+          <tr><td>Rhode Island</td><td>$5,000</td><td>$75.75; the base fee in state law changes to $75 on January 1, 2027</td><td>Not confirmed</td><td><a href="https://www.courts.ri.gov/Courts/districtcourt/Pages/Small%20Claims.aspx" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>South Carolina</td><td>$7,500 (magistrate court)</td><td>$70; $105 from January 1, 2027</td><td>Allowed</td><td><a href="https://www.sccourts.org/courts/trial-courts/magistrate-court/" target="_blank" rel="noopener">Court page</a>, <a href="https://www.scstatehouse.gov/sess126_2025-2026/bills/4813.htm" target="_blank" rel="noopener">2027 fee law</a></td></tr>
+          <tr><td>South Dakota</td><td>$12,000</td><td>$24.84 to $42.84, including postage</td><td>Allowed</td><td><a href="https://ujs.sd.gov/self-help/civil-law-help/small-claims/" target="_blank" rel="noopener">Court page</a>, <a href="https://ujs.sd.gov/media/zqnnr2vz/small_claims_filing_fees.pdf" target="_blank" rel="noopener">Fees</a></td></tr>
+          <tr><td>Tennessee</td><td>$25,000 (general sessions court)</td><td>Varies by county; $145.75 in Nashville</td><td>Not required, except for corporations</td><td><a href="https://gscourt.nashville.gov/jurisdiction-of-general-sessions-court/" target="_blank" rel="noopener">Nashville court</a>, <a href="https://circuitclerk.nashville.gov/wp-content/uploads/GS-Filing-Fees-071226.pdf" target="_blank" rel="noopener">Nashville fees</a></td></tr>
+          <tr><td>Texas</td><td>$20,000 (justice court)</td><td>$54 in Dallas and Tarrant counties, plus service</td><td>Allowed</td><td><a href="https://guides.sll.texas.gov/small-claims" target="_blank" rel="noopener">State Law Library</a>, <a href="https://www.dallascounty.org/government/jpcourts/3-1/filing-fee-information.php" target="_blank" rel="noopener">Dallas County fees</a></td></tr>
+          <tr><td>Utah</td><td>$20,000</td><td>$60 up to $2,000; $100 under $7,500; $185 from $7,500</td><td>Allowed</td><td><a href="https://www.utcourts.gov/en/self-help/case-categories/consumer/small-claims.html" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Vermont</td><td>$10,000; $5,000 for consumer credit and medical debt</td><td>$65 up to $1,000; $90 above</td><td>Allowed</td><td><a href="https://www.vermontjudiciary.org/civil/suing-and-being-sued" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Virginia</td><td>$5,000</td><td>$36 state fee plus local charges; $52 plus $12 service in Fairfax</td><td>Not allowed</td><td><a href="https://selfhelp.vacourts.gov/page/11/small-claims" target="_blank" rel="noopener">Court page</a></td></tr>
+          <tr><td>Washington</td><td>$10,000 for a person; $5,000 for a business</td><td>$35 or $50 by county</td><td>Not allowed without the judge&#39;s permission</td><td><a href="https://www.atg.wa.gov/small-claims-court-0" target="_blank" rel="noopener">State guide</a></td></tr>
+          <tr><td>West Virginia</td><td>$20,000 (magistrate court)</td><td>$30 to $50 by claim size</td><td>Allowed</td><td><a href="https://www.courtswv.gov/lower-courts/magistrate-courts" target="_blank" rel="noopener">Court page</a>, <a href="https://code.wvlegislature.gov/50-3-1/" target="_blank" rel="noopener">Fee law</a></td></tr>
+          <tr><td>Wisconsin</td><td>$10,000; $15,000 from January 1, 2027. Injury claims: $5,000</td><td>$94.50</td><td>Allowed</td><td><a href="https://www.wicourts.gov/services/public/selfhelp/smallclaims.htm" target="_blank" rel="noopener">Court page</a>, <a href="https://docs.legis.wisconsin.gov/2025/related/acts/105" target="_blank" rel="noopener">2027 change</a></td></tr>
+          <tr><td>Wyoming</td><td>$6,000</td><td>$10, plus service</td><td>Not confirmed</td><td><a href="https://www.wyocourts.gov/legal-help-by-topic/small-claims/" target="_blank" rel="noopener">Legal help page</a></td></tr>
+        </tbody>
+      </table>
+
+      <p class="meta-line">Updated December 21, 2026 · By <a href="/about#author" rel="author">Dennis J.</a></p>
+
+      <p class="lede">Small claims court is a simpler court for disputes about modest amounts of money: a deposit that never came back, a repair that failed, a refund a company refuses to pay. Some states use another name, such as conciliation court in Minnesota, magistrate court in Georgia or justice court in Texas.</p>
+      <p class="lede">The figures come from courts, state agencies and state law wherever we found them. &quot;Not confirmed&quot; means we did not find a clear answer there, so ask the court clerk. &quot;Not required&quot; means you can represent yourself, but the source does not say more about bringing a lawyer. This is general information, not legal advice.</p>
+
+      <div class="section-rule"><span>How to do it</span></div>
+
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h2>How much can you sue for in small claims court?</h2>
+          <p>It depends on the state where you file, and sometimes on the county or on who is suing. North Carolina&#39;s limit runs from $5,000 to $10,000, depending on the county. California and Washington allow a person to claim more than a business. New York&#39;s limit depends on which court you use.</p>
+<p>Two limits rise soon. Georgia goes from $15,000 to $25,000 for cases filed on or after January 1, 2027, and Wisconsin goes from $10,000 to $15,000 the same day.</p>
+<p>If you are owed more than the limit, you may be able to claim only up to it and give up the rest. Ask the clerk before you file, because you usually can&#39;t split one dispute into two cases.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h2>Can you bring a lawyer to small claims court?</h2>
+          <p>Often, yes, but few people need one. Arkansas, California, Idaho, Kansas, Michigan, Nebraska and Virginia don&#39;t allow lawyers to represent people in the small claims hearing. Montana allows them only if every side has one, and Arizona only if both sides agree in writing. Oregon and Washington require the judge&#39;s permission, and Minnesota leaves it to the judge.</p>
+<p>You can still get advice before the hearing. A company may face different rules: in some states a corporation must send a lawyer.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h2>How much does it cost to file a small claims case?</h2>
+          <p>The lowest fee we found is $5 in DC, for claims up to $500. Wyoming charges $10 and North Dakota $20. Many courts charge more for larger claims, and in some states each county sets its own fee.</p>
+<p>Delivering the papers to the other side, called service, often costs extra. If the fee is a hardship, ask the clerk for a fee waiver form. If you win, ask the judge to add your costs to the judgment.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <h2>How do you sue a company in small claims court?</h2>
+          <p>Start with a written demand. Say what happened, the amount you want and a date to pay it by. Our guide to <a href="/guides/money/how-to-write-a-formal-complaint-letter-to-a-company">writing a formal complaint letter</a> shows how, and the letter can become evidence.</p>
+<p>Next, find the company&#39;s exact legal name. The name on the sign may not be the one to sue. Your state&#39;s business registry, usually run by the secretary of state, lists the legal name and the registered agent who accepts court papers.</p>
+<p>Then check your contract. An arbitration clause may limit where you can bring a claim, though many of them still allow small claims. See <a href="/guides/workplace/what-does-an-arbitration-clause-actually-mean-for-you">what an arbitration clause means for you</a>.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <h2>What happens if you win in small claims court?</h2>
+          <p>The judge gives you a judgment, which is an order saying what you are owed. The court does not collect it for you. If the other side doesn&#39;t pay, you may need more forms and more fees to reach a bank account or wages.</p>
+<p>So before you file, think about whether the other side can pay. A complaint to a state office is free and can be a first step: see <a href="/guides/money/state-consumer-complaint-offices">where to complain in your state</a>. For a rental deposit, check <a href="/guides/home/security-deposit-laws-by-state">your state&#39;s deposit rules</a> first, since some states add a penalty.</p>
+        </div>
+      </div>
+
+      <div class="guide-sources">
+        <p class="guide-sources-label">Sources</p>
+        <ul>
+          <li><a href="https://selfhelp.courts.ca.gov/small-claims-california" rel="noopener" target="_blank">California Courts: Small claims in California</a></li>
+          <li><a href="https://mncourts.gov/help-topics/conciliation-court" rel="noopener" target="_blank">Minnesota Judicial Branch: Conciliation Court</a></li>
+          <li><a href="https://www.courts.oregon.gov/forms/Documents/SC-INSTR-plntf.pdf" rel="noopener" target="_blank">Oregon Judicial Department: Small claims instructions for plaintiffs</a></li>
+          <li><a href="https://assets.georgiacourts.gov/2/wp-content/uploads/2026/05/20154110/2026-Enacted-legislation_v5.20.2026-1.pdf" rel="noopener" target="_blank">Judicial Council of Georgia: 2026 enacted legislation</a></li>
+          <li><a href="https://docs.legis.wisconsin.gov/2025/related/acts/105" rel="noopener" target="_blank">2025 Wisconsin Act 105</a></li>
+        </ul>
+      </div>
+
+      <div class="cta-block" data-glyph="🚪">
+        <div class="cta-eyebrow">Try it now — free</div>
+        <p class="cta-headline">A tool to help you find who can overrule a company&#39;s no</p>
+        <p>Not So Fast! maps the escalation ladder for your specific dispute: the internal steps, the regulator that applies and how to file with it and the last resorts, with an honest read on the likely odds and when to stop.</p>
+        <div class="cta-features">
+          <span class="cta-feature">An escalation ladder in the order to try it</span>
+          <span class="cta-feature">The regulator that applies and how to file</span>
+          <span class="cta-feature">Last resorts, for when the ladder runs out</span>
+          <span class="cta-feature">Likely odds, and when to stop</span>
+        </div>
+        <a href="/NotSoFast" class="cta-btn">
+          Open Not So Fast! →
+        </a>
+        <span class="cta-subtext">No account required to get started.</span>
+      </div>
+
+      <!-- Cite / link block.
+           Guides are the linkable asset — nobody links a form, people link an
+           explainer they found useful — and the audience that would link is the
+           audience that owns a site. Built on all 552 guides, not just the 112
+           indexable ones, so the other 440 are ready the day indexing widens.
+           Vanilla JS: guides are static HTML, no React on this page. -->
+      <div class="cite-box">
+        <p class="cite-title">Found this useful? Link to it.</p>
+        <p class="cite-url" id="cite-url">https://deftbrain.com/guides/money/small-claims-court-limits-by-state</p>
+        <div class="cite-actions">
+          <button type="button" class="cite-btn" data-copy="url">Copy link</button>
+          <button type="button" class="cite-btn" data-copy="html">Copy HTML</button>
+          <button type="button" class="cite-btn" data-copy="cite">Copy citation</button>
+        </div>
+        <p class="cite-note">Free to read, no account, no paywall — link away.</p>
+      </div>
+      <script>
+        (function () {
+          var URL_ = "https://deftbrain.com/guides/money/small-claims-court-limits-by-state";
+          var TITLE = "Small Claims Court by State: Limits, Filing Fees and Lawyer Rules (2026)";
+          var MOD = "December 21, 2026";
+          var payload = {
+            url: URL_,
+            html: '<a href="' + URL_ + '">' + TITLE + '</a>',
+            cite: TITLE + '. DeftBrain. Updated ' + MOD + '. ' + URL_
+          };
+          document.querySelectorAll('.cite-btn').forEach(function (b) {
+            b.addEventListener('click', function () {
+              var text = payload[b.getAttribute('data-copy')];
+              var done = function () {
+                var was = b.textContent; b.textContent = 'Copied'; b.classList.add('is-copied');
+                setTimeout(function () { b.textContent = was; b.classList.remove('is-copied'); }, 1600);
+              };
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text).then(done, function () {});
+              } else {
+                // Older Safari / non-secure contexts have no async clipboard.
+                var ta = document.createElement('textarea');
+                ta.value = text; ta.setAttribute('readonly', '');
+                ta.style.position = 'absolute'; ta.style.left = '-9999px';
+                document.body.appendChild(ta); ta.select();
+                try { document.execCommand('copy'); done(); } catch (e) {}
+                document.body.removeChild(ta);
+              }
+            });
+          });
+        })();
+      </script>
+
+      <!-- Guide analytics beacon.
+           Guides are STATIC HTML — src/utils/analytics.js only runs inside the
+           React app, and there is no /guides route there, so until now 552
+           pages emitted nothing at all. Two consequences: guide readership was
+           entirely invisible, and sawGuide could never be set, which made
+           "Guide → tool crossover" a stat that could only ever report 0.
+           Mirrors analytics.js exactly — same endpoint, same payload shape,
+           same operator opt-out, same privacy posture (no cookies, no
+           identifier ever leaves the browser; the client reports only a
+           boolean and a coarse recency bucket). -->
+      <script>
+        (function () {
+          try {
+            if (localStorage.getItem('db-operator') === '1') return;
+          } catch (e) { /* storage blocked — still send, just without context */ }
+          // Scripted browsers: twin of isAutomated() in src/utils/analytics.js.
+          try {
+            if (navigator.webdriver === true
+              || (Array.isArray(navigator.languages) && navigator.languages.length === 0)
+              || !window.screen || screen.width === 0 || screen.height === 0) return;
+          } catch (e) {}
+          var now = Date.now(), first = null, returning = false, bucket = 'new';
+          var newSession = false, ref, lang;
+          try {
+            first = parseInt(localStorage.getItem('db-first-seen'), 10) || null;
+            returning = !!first;
+            if (!first) localStorage.setItem('db-first-seen', String(now));
+            var days = first ? Math.floor((now - first) / 86400000) : 0;
+            bucket = !returning ? 'new' : days <= 7 ? '1-7d' : days <= 30 ? '8-30d' : '30d+';
+            if (!sessionStorage.getItem('db-sess')) {
+              sessionStorage.setItem('db-sess', '1');
+              if (returning) sessionStorage.setItem('db-returning', '1');
+              newSession = true;
+            }
+            if (newSession) {
+              sessionStorage.setItem('db-landing', location.pathname);
+              var q = new URLSearchParams(location.search);
+              ref = q.get('utm_source') || q.get('ref') || undefined;
+              if (!ref && document.referrer && document.referrer.indexOf(location.hostname) === -1) {
+                ref = new URL(document.referrer).hostname;
+              }
+              if (ref) sessionStorage.setItem('db-ref', ref);
+            } else {
+              ref = sessionStorage.getItem('db-ref') || undefined;
+            }
+            // This is the flag the crossover stat needs: set here so a tool run
+            // later in the same session can report that a guide came first.
+            sessionStorage.setItem('db-saw-guide', '1');
+            lang = (navigator.language || '').slice(0, 5) || undefined;
+          } catch (e) { /* private mode — send what we have */ }
+          // Previous DeftBrain page, from the same-origin referrer (path only).
+          // Twin of fromPath() in src/utils/analytics.js.
+          var from;
+          try {
+            if (document.referrer) {
+              var ru = new URL(document.referrer);
+              if (ru.hostname === location.hostname && ru.pathname !== location.pathname) from = ru.pathname.slice(0, 160);
+            }
+          } catch (e) {}
+          function sendMetric(payload) {
+            var body = JSON.stringify(payload);
+            try {
+              if (navigator.sendBeacon && navigator.sendBeacon('/api/events', new Blob([body], { type: 'application/json' }))) return;
+              fetch('/api/events', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true }).catch(function () {});
+            } catch (e) { /* analytics must never interrupt navigation */ }
+          }
+          var guidePath = "/guides/money/small-claims-court-limits-by-state";
+          var revisited = (function recordPageRevisit(path) {
+  try {
+    const tabKey = 'db-revisit:' + path;
+    const recorded = sessionStorage.getItem(tabKey);
+    if (recorded !== null) return undefined;
+
+    const key = 'db-page-history';
+    const history = JSON.parse(localStorage.getItem(key) || '[]');
+    const previous = history.includes(path);
+    localStorage.setItem(key, JSON.stringify(history.filter(entry => entry !== path).slice(-199).concat(path)));
+    sessionStorage.setItem(tabKey, previous ? '1' : '0');
+    return previous || undefined;
+  } catch (_) {
+    return undefined;
+  }
+})(guidePath);
+          var toolLink = document.querySelector('.cta-block .cta-btn');
+          if (toolLink) {
+            var destination = new URL(toolLink.href, location.origin);
+            destination.searchParams.set('from_guide', "/guides/money/small-claims-court-limits-by-state");
+            toolLink.href = destination.href;
+            var trackToolClick = function () {
+              var revisitClick;
+              try {
+                var clickKey = 'db-revisit-click:' + guidePath;
+                if (sessionStorage.getItem('db-revisit:' + guidePath) === '1' && !sessionStorage.getItem(clickKey)) {
+                  sessionStorage.setItem(clickKey, '1');
+                  revisitClick = true;
+                }
+              } catch (e) {}
+              sendMetric({
+                event: 'guide_tool_click',
+                path: "/guides/money/small-claims-court-limits-by-state",
+                props: { tool: "NotSoFast", revisited: revisitClick }
+              });
+            };
+            toolLink.addEventListener('click', trackToolClick);
+            toolLink.addEventListener('auxclick', function (e) {
+              if (e.button === 1) trackToolClick();
+            });
+          }
+          var human;
+          try { human = sessionStorage.getItem('db-int') === '1' || undefined; } catch (e) {}
+          sendMetric({
+            event: 'page_view',
+            path: location.pathname,
+            landing: newSession ? location.pathname : undefined,
+            ts: now,
+            sawGuide: true,
+            ref: ref,
+            props: { returning: returning, bucket: bucket, newSession: newSession, ref: ref, lang: lang, from: from, guideTool: "NotSoFast", revisited: revisited, human: human }
+          });
+          // A person: first gesture, or 15s of the page being visible (twin of
+          // armInteractSignal in src/utils/analytics.js).
+          var gestures = ['pointerdown', 'keydown', 'wheel', 'touchstart', 'scroll'];
+          var visibleMs = 0, since = document.visibilityState === 'visible' ? Date.now() : 0, stayTimer;
+          function markHuman(how) {
+            gestures.forEach(function (type) { window.removeEventListener(type, trackInteraction); });
+            document.removeEventListener('visibilitychange', onVisibility);
+            clearTimeout(stayTimer);
+            try {
+              if (sessionStorage.getItem('db-int')) return;
+              var landing = sessionStorage.getItem('db-landing');
+              var sessReturning = sessionStorage.getItem('db-returning') === '1';
+              sessionStorage.setItem('db-int', '1');
+              sendMetric({ event: 'interact', path: location.pathname, ref: ref, landing: landing,
+                props: { how: how, returning: sessReturning, bucket: sessReturning ? bucket : 'new' } });
+            } catch (e) {}
+          }
+          function trackInteraction(event) {
+            if (!event.isTrusted) return;
+            markHuman('gesture');
+          }
+          function scheduleStay() {
+            clearTimeout(stayTimer);
+            stayTimer = setTimeout(function () { markHuman('stay'); }, Math.max(0, 15000 - visibleMs));
+          }
+          function onVisibility() {
+            if (document.visibilityState === 'visible') { since = Date.now(); scheduleStay(); }
+            else { if (since) visibleMs += Date.now() - since; since = 0; clearTimeout(stayTimer); }
+          }
+          try { if (sessionStorage.getItem('db-int')) return; } catch (e) {}
+          gestures.forEach(function (type) { window.addEventListener(type, trackInteraction, { passive: true }); });
+          document.addEventListener('visibilitychange', onVisibility);
+          if (since) scheduleStay();
+        })();
+      </script>
+
+      <div class="section-rule"><span>Related situations</span></div>
+      <div class="related-grid">
+        <a href="/guides/money/how-to-escalate-when-the-official-answer-is-no" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">How to escalate when the official answer is no and the external paths most people don&#39;t know exist</div>
+        </a>
+        <a href="/guides/money/state-consumer-complaint-offices" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">Consumer complaint offices by state</div>
+        </a>
+        <a href="/guides/money/how-to-get-out-of-a-non-refundable-fee" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">How to get out of a non-refundable fee when the word non-refundable isn&#39;t actually binding</div>
+        </a>
+        <a href="/guides/money/how-to-get-a-medical-bill-reduced-when-they-say-its-final" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">How to get a medical bill reduced when they say it&#39;s final and it almost never actually is</div>
+        </a>
+        <a href="/guides/money/splitting-rent-with-different-room-sizes" class="related-card">
+          <div class="rel-cat">Money</div>
+          <div class="rel-title">splitting rent with different room sizes</div>
+        </a>
+      </div>
+      <!-- Up-link to the topic's pillar: the tool category page (owner, 2026-11-20). -->
+      <p class="related-pillar"><a href="/tools/money">All Money tools and guides &rarr;</a></p>
+      <p class="related-pillar">More by state: <a href="/guides/money/state-consumer-complaint-offices">Consumer complaint offices</a> · <a href="/guides/home/security-deposit-laws-by-state">Security deposit laws</a> · <a href="/guides/home/tenant-rights-handbooks-by-state">Tenant rights handbooks</a> · <a href="/guides/by-state">Full list &rarr;</a></p>
+
+
+    </div>
+  </main>
+
+<section class="site-end" aria-label="Ideas and newsletter">
+    <div class="site-end-inner">
+      <div class="site-end-part">
+        <p class="site-end-kicker">&#128161; Missing something?</p>
+        <p class="site-end-text"><strong>Didn&rsquo;t find what you need?</strong> Suggest a tool. We read every suggestion, and the best become new tools.</p>
+        <form class="site-end-form" id="db-idea-form">
+          <label class="sr-only-se" for="db-idea-input">What are you trying to deal with?</label>
+          <input id="db-idea-input" type="text" required maxlength="1000" placeholder="What are you trying to deal with?">
+          <button id="db-idea-btn" type="submit">Send</button>
+        </form>
+        <p class="site-end-msg" id="db-idea-msg" role="status"></p>
+      </div>
+      <div class="site-end-part">
+        <p class="site-end-kicker">&#128238; Newsletter</p>
+        <p class="site-end-text"><strong>One useful tool a month</strong> &mdash; the one worth knowing about before life demands it.</p>
+        <form class="site-end-form" id="db-cap-form">
+          <label class="sr-only-se" for="db-cap-email">Email address</label>
+          <input id="db-cap-email" type="email" required placeholder="you@anywhere.com" autocomplete="email">
+          <button id="db-cap-btn" type="submit">Subscribe</button>
+        </form>
+        <p class="site-end-msg" id="db-cap-msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+  <script>
+  (function(){
+    function wire(formId, btnId, msgId, label, send, done, resetAfter){
+      var f=document.getElementById(formId); if(!f) return;
+      f.addEventListener('submit', function(e){
+        e.preventDefault();
+        var btn=document.getElementById(btnId), msg=document.getElementById(msgId);
+        btn.disabled=true; btn.textContent='Sending\u2026';
+        send().then(function(x){
+          if(x.ok){
+            f.style.display='none'; msg.textContent=done(x.d);
+            if(resetAfter) setTimeout(function(){ f.reset(); f.style.display=''; msg.textContent=''; btn.disabled=false; btn.textContent=label; }, resetAfter);
+          }
+          else { msg.textContent=(x.d&&x.d.error)||'Something went wrong \u2014 try again.'; btn.disabled=false; btn.textContent=label; }
+        }).catch(function(){ msg.textContent='Something went wrong \u2014 try again.'; btn.disabled=false; btn.textContent=label; });
+      });
+    }
+    function post(url, body){
+      return fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+        .then(function(r){return r.json().catch(function(){return {};}).then(function(d){return {ok:r.ok&&(d.ok!==false),d:d};});});
+    }
+    wire('db-idea-form','db-idea-btn','db-idea-msg','Send',
+      function(){ return post('/api/idea',{problem:document.getElementById('db-idea-input').value.trim(),source:'site-end',path:location.pathname}); },
+      function(){ return '\uD83D\uDE4F Got it \u2014 thank you.'; }, 6000);
+    wire('db-cap-form','db-cap-btn','db-cap-msg','Subscribe',
+      function(){ return post('/api/subscribe',{email:document.getElementById('db-cap-email').value,source:location.pathname}); },
+      function(d){ return d&&d.already ? 'You\u2019re already on the list. Bruce admires the enthusiasm.' : 'Check your inbox \u2014 confirm the email and you\u2019re in.'; });
+  })();
+  </script>
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <a href="/" class="site-footer-brand" aria-label="DeftBrain — home">
+        <img src="/pBrain-r.png" alt="" height="64">
+        <span class="site-footer-word">Deft<span>Brain</span></span>
+      </a>
+      <div class="site-footer-end">
+        <nav class="site-footer-nav" aria-label="Footer"><a href="/tools">All Tools</a><a href="/all-tools">One-Page Tool List</a><a href="/ToolFinder">Find a Tool</a><a href="/guides">Guides</a><a href="/guides/by-state">By State</a><a href="/organizations">Organizations</a><a href="/partners/sign-in">Organization Sign-in</a><a href="/about">About</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="https://www.pinterest.com/DeftBrainHQ/" target="_blank" rel="me noopener noreferrer">Pinterest</a><a href="/about#link-to-deftbrain">Link to DeftBrain</a><a href="/contact">Contact</a></nav>
+        <span class="site-footer-dot" aria-hidden="true">·</span>
+        <span>© 2026 DeftBrain · deftbrain.com</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
