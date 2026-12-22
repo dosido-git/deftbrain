@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "👥",
-    "headline": "Stay on task with quiet structure",
+    "headline": "DeftBrain helps you stay on task with quiet structure",
     "body": "Virtual Body Double pairs the environment changes with structured co-presence — adaptive check-ins, six focus modes, scheduled break times — so the focus is reinforced from outside, not just from willpower.",
     "features": [
       "Six focus modes",
@@ -67,6 +67,6 @@ module.exports = {
     "toolName": "Virtual Body Double"
   },
   "published": "2026-04-28",
-  "modified": "2026-10-09",
+  "modified": "2026-12-22",
   "reviewed": true
 };
