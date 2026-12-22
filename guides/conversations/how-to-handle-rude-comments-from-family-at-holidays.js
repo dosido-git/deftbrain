@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🍳",
-    "headline": "Pre-cook the comeback for the comment you know is coming.",
+    "headline": "DeftBrain helps you pre-cook the comeback for the comment you know is coming.",
     "body": "Describe the relative and what they always say. Comeback Cooker gives you 5 calibrated responses — from dignified to surgical — with delivery notes so you can rehearse before the dinner.",
     "features": [
       "4 mood modes for any audience",

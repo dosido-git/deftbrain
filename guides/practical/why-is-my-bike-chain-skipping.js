@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚲",
-    "headline": "Diagnose the skip before you spend money on parts",
+    "headline": "This DeftBrain tool helps you diagnose the skip before you spend money on parts",
     "body": "Bike Medic walks you through the chain-skipping diagnostic in order, identifies the specific cause from your observations, and gives you the step-by-step fix with visual demos and tool requirements.",
     "features": [
       "Skip-pattern diagnostic",

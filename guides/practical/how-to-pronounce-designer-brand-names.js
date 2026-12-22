@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🗣️",
-    "headline": "Get a pronunciation guide calibrated to your native language.",
+    "headline": "DeftBrain shows you how to say it, with the stress in the right place.",
     "body": "Type any word — a name, a dish, a brand, a place, a phrase. Get phonetic spelling, syllable stress, mouth-position tips, common mistakes, and a confidence script for the uncertain moment. Batch mode handles up to 10 words at once.",
     "features": [
       "Phonetic spelling mapped to sounds you already know",

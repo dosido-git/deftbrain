@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎧",
-    "headline": "Get focus music that disappears into the work",
+    "headline": "DeftBrain finds focus music that disappears into the work",
     "body": "Brain State Deejay tunes its picks to the actual cognitive demand — language-task vs spatial vs execution — and surfaces music engineered to fade into the background.",
     "features": [
       "Lyric-free filtering",

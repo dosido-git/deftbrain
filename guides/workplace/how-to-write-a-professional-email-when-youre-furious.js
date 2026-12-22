@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🔨",
-    "headline": "Translate the rage draft into a professional email that actually lands",
+    "headline": "DeftBrain turns the rage draft into a professional email that actually lands",
     "body": "VelvetHammer takes the unfiltered angry draft you'd never send and produces three professional variants — Collaborative (assumes good faith), Balanced (clear boundaries), and Firm (direct but professional) — calibrated to your relationship, goal, and power dynamic. The factual claims survive; the inflammatory language doesn't.",
     "features": [
       "Three professional variants from one rage draft — Collaborative, Balanced, Firm",

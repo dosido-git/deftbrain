@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🥂",
-    "headline": "Get three versions in three tones — pick the one that fits the room",
+    "headline": "DeftBrain helps you find the toast that fits the room",
     "body": "ToastWriter takes the details — your friendship, the story you want to tell, the partner, the audience — and generates three complete best man speeches: Warm (the storyteller), Funny (the affectionate roast), and Elegant (shorter and refined). Each comes with delivery cues, highlighted opening and closing lines, and an emergency closer if you freeze.",
     "features": [
       "Three speeches in three tones — pick by your style and the room",

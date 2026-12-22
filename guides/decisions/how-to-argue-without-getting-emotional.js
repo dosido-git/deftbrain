@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🥊",
-    "headline": "Practice arguing under pressure without the cost",
+    "headline": "DeftBrain lets you practice arguing under pressure without the cost",
     "body": "Argue Smarter lets you practice high-stakes arguments — multi-turn, against the strongest opposing case — at a temperature you control, with three challenge levels from curious to no-mercy. Stress-test your composure on a steelman before stress-testing it in real life.",
     "features": [
       "Steelman opposing case",

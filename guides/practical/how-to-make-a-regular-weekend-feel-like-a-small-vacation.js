@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🗺️",
-    "headline": "Plan it in two minutes. Live it in two hours.",
+    "headline": "DeftBrain plans it in minutes, so you can spend the hour out there.",
     "body": "Tell it your city, your time window, and your budget. It returns a specific itinerary — where to go, when, what to bring, what to look for — built around novelty within your real constraints.",
     "features": [
       "2-4 hour plans, low or no cost",

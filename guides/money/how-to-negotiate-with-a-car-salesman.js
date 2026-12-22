@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🛡️",
-    "headline": "Walk into the dealership with the script already written",
+    "headline": "DeftBrain helps you walk into the dealership with the script already written",
     "body": "UpsellShield preps you for the exact tactics car dealerships use — the trade-in trap, the monthly-payment pivot, the finance manager's add-on list — with the phrases that deflect each one and the walk-away line you'll actually use.",
     "features": [
       "Dealership-specific tactic map",

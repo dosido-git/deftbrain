@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔖",
-    "headline": "Decide cleanly: pick it back up, or let it go",
+    "headline": "DeftBrain helps you decide cleanly: pick it back up, or let it go",
     "body": "Bookmark gives you a quick honest assessment — what's worth returning to, what's changed, what's stayed good — so you can decide without spending hours finding out.",
     "features": [
       "Current-season status checks",

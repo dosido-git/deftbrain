@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "👁️",
-    "headline": "Find the lines that read wrong — before you send",
+    "headline": "DeftBrain finds the lines that read wrong — before you send",
     "body": "Paste your draft and Context Collapse flags ambiguous tone shifts, lines with two readings, and missing context that creates negative interpretations.",
     "features": [
       "Tone-shift detection",

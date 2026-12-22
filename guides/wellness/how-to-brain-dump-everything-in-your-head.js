@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧠",
-    "headline": "Get from cluttered head to one clear next step",
+    "headline": "DeftBrain takes you from cluttered head to one clear next step",
     "body": "Brain Dump Buddy takes the unstructured pile in your head and sorts it into tasks, decisions, worries, and ideas — and surfaces the single next step worth doing now.",
     "features": [
       "Type-based sorting",

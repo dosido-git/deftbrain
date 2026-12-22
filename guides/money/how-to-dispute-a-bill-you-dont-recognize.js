@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧾",
-    "headline": "Generate the dispute letter and a phone script in 30 seconds.",
+    "headline": "DeftBrain helps you write the dispute letter and plan the phone call.",
     "body": "Paste or photograph the bill. Bill Rescue tells you whether it is normal, worth questioning, or worth fighting — then generates the right letter, script, and escalation plan.",
     "features": [
       "AI bill autopsy in seconds",

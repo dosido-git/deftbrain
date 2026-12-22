@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚪",
-    "headline": "Find the path past the first-tier no",
+    "headline": "DeftBrain helps you find the path past the first-tier no",
     "body": "Not So Fast! maps the escalation ladder for the institution you are dealing with — the overlooked options, what to say next, and the regulators that carry weight — for when the official answer is 'nothing we can do' and you think that is wrong.",
     "features": [
       "Why the answer was no",

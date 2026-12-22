@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📧",
-    "headline": "Build the campaign that they cannot ignore.",
+    "headline": "DeftBrain helps you build a campaign that is hard to ignore.",
     "body": "Complaint Escalation Writer maps your situation into a 5-stage campaign with executive contacts, regulatory filings, and chargeback templates — all pre-written and ready to send.",
     "features": [
       "5-stage escalation campaign",

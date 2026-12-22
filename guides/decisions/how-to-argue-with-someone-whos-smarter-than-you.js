@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🥊",
-    "headline": "Practice against an opponent who won't go easy",
+    "headline": "This DeftBrain tool is a practice opponent who won't go easy",
     "body": "Argue Smarter generates the strongest opposing case at the challenge level you choose — up to no-mercy, no softening. Practice the asymmetric argument before the real one, with fallacy flags, coaching angles, and strategic concession.",
     "features": [
       "Steelman at full strength",

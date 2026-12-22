@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🗺️",
-    "headline": "Map the gap. Close it.",
+    "headline": "DeftBrain helps you map the gap and start closing it.",
     "body": "Skill Gap Map compares what you already know with what your target role is likely to require, then shows you which gaps are worth working on first — without inventing a proficiency score or a fixed timeline. Optional deeper sections cover a learning sequence, portfolio proof ideas, company targeting, and interview prep.",
     "features": [
       "What carries over and what isn't established yet — from your own supplied experience, not a guess",

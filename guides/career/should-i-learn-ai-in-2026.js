@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔮",
-    "headline": "Get the AI-bet analysis for your specific situation",
+    "headline": "DeftBrain analyzes the AI bet for your specific situation",
     "body": "Future Proof analyzes the AI-skill bet against your field, career stage, and goals — produces bull, base, and bear scenarios, identifies the right level of investment, and suggests the domain pairings worth making.",
     "features": [
       "Bet-level analysis",

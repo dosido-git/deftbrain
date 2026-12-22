@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏷️",
-    "headline": "Run the price through a quick autopsy",
+    "headline": "DeftBrain runs the price through a quick autopsy",
     "body": "MarkupDetective breaks down any price into its actual components — physical cost, location premium, brand premium, fees, and pure margin — so you can see what's structural and what's extractive before you decide to pay it.",
     "features": [
       "Five-second price autopsy",

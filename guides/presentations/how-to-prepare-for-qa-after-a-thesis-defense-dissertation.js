@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎤",
-    "headline": "See the hardest questions before they hit.",
+    "headline": "DeftBrain shows you the hardest questions before they hit.",
     "body": "Describe what you are pitching and who you are pitching to. Get the 10 hardest questions they will ask, with model answers, the concern behind each, and a bail-out for when you do not know.",
     "features": [
       "10 hardest questions surfaced",

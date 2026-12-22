@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎯",
-    "headline": "Turn 90 minutes of lecture into 15 minutes of study material.",
+    "headline": "DeftBrain finds the ideas that matter most in a 90-minute lecture.",
     "body": "Paste a transcript, or upload a PDF or recording, and pick a mode: ranked key points, a plain breakdown of the core concepts, or themes across several lectures. Everything stays grounded in what you supplied.",
     "features": [
       "Three modes: Distill, Understand, Connect",

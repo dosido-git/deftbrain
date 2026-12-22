@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🛡",
-    "headline": "Get redirect language before the meeting starts",
+    "headline": "This DeftBrain tool gives you redirect language before the meeting starts",
     "body": "Meeting Hijack Stopper prepares you for the airtime problem without deciding who causes it or why. You get a prevention, a response, and a line to say — and nothing in the plan describes anyone in your room as dominant, because you told it about a pattern, not a person.",
     "features": [
       "Dominator-redirect scripts",

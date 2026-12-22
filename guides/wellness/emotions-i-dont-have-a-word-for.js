@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎭",
-    "headline": "Find language for the feeling you're trying to name",
+    "headline": "DeftBrain finds language for the feeling you're trying to name",
     "body": "Name That Feeling matches your description of an emotion to the closest word it can support — an English phrase when that's the honest answer, a word from another language when one genuinely fits — and says plainly how well it actually matches.",
     "features": [
       "Description-to-word matching",

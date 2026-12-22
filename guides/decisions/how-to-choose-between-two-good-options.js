@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎯",
-    "headline": "Get the tiebreaker that actually breaks the tie",
+    "headline": "DeftBrain gives you the tiebreaker that actually breaks the tie",
     "body": "Decision Coach takes both options, applies your specific constraints and preferences, runs reversibility and regret analysis, and returns a single answer — not 'consider these factors' but a real choice you can act on.",
     "features": [
       "Tiebreaker analysis",

@@ -59,7 +59,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏡",
-    "headline": "Don't read the lease alone",
+    "headline": "DeftBrain reads the lease with you",
     "body": "Lease Trap Detector reads it for you, flags the clauses that override your rights, identifies what's unenforceable in your jurisdiction, and tells you exactly what to push back on before you sign.",
     "features": [
       "Red, yellow, and green flag detection",

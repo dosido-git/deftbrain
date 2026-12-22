@@ -66,7 +66,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏦",
-    "headline": "Make your move-in record the evidence that settles it",
+    "headline": "DeftBrain helps you make your move-in record the evidence that settles it",
     "body": "Renter's Deposit Saver walks you through the unit room by room, gives you a photo shot list and a formal condition report, and writes a cover letter to your landlord with your state's deposit rights cited.",
     "features": [
       "Room-by-room walkthrough guidance",

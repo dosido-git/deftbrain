@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🛡️",
-    "headline": "Walk into the resort with the script ready",
+    "headline": "This DeftBrain tool gets your script ready before the resort pitch",
     "body": "UpsellShield maps the exact flow of a timeshare presentation — the time-extension move, the closer hand-off, the parting offer — and gives you the responses that get you to the gift card desk without buying.",
     "features": [
       "Timeshare-specific tactic map",

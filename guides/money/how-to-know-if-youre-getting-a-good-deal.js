@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💰",
-    "headline": "Get a real read on the price in front of you",
+    "headline": "This DeftBrain tool gives you a real read on the price in front of you",
     "body": "Buy Wise pulls price history, cross-retailer comparison, and unit-cost analysis in seconds — and tells you whether the 'deal' is real or theatrical.",
     "features": [
       "Price-history check",

@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧠",
-    "headline": "Stop holding everything in your head",
+    "headline": "DeftBrain gives you somewhere to put everything in your head",
     "body": "Dump everything swirling in your head — typed or spoken, no structure required — and Brain Dump Buddy sorts the chaos into real tasks, decisions, worries, and things you can drop, then hands you the one thing to do first.",
     "features": [
       "Type, rapid-fire, or voice capture — raw stream of consciousness",

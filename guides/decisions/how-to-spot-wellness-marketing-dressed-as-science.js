@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📡",
-    "headline": "Cut through the noise. See what the evidence actually says.",
+    "headline": "DeftBrain cuts through the noise to what the evidence actually says.",
     "body": "Drop in any health, wellness, finance, or productivity claim and Signal vs Noise tells you what the actual evidence shows, where the consensus is, who disagrees, and how strong the case is.",
     "features": [
       "Strength-of-evidence rating",

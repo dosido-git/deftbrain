@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏦",
-    "headline": "Generate the condition report that actually protects you",
+    "headline": "This DeftBrain tool writes the condition report that actually protects you",
     "body": "Renter's Deposit Saver walks you through your apartment room by room, generates a formal, specific, signed condition report keyed to your photos, and produces the cover letter and delivery options to make it stick.",
     "features": [
       "Room-by-room walkthrough",

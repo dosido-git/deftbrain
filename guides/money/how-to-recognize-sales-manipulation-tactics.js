@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🛡️",
-    "headline": "Walk in already knowing the playbook",
+    "headline": "DeftBrain helps you walk in already knowing the playbook",
     "body": "UpsellShield maps the exact tactics you're about to face — by venue, by industry, by what you're shopping for — and gives you the phrases that deflect each one, your walk-away line, and the questions that shift power back to you.",
     "features": [
       "Venue-specific tactic map",

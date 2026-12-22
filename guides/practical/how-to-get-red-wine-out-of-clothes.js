@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧺",
-    "headline": "Stop guessing what to do with the load.",
+    "headline": "DeftBrain takes the guesswork out of the load.",
     "body": "Snap the care label or describe what you are washing. Get exact cycle settings, drying risks, and time estimates — plus emergency stain treatment using stuff already in your kitchen.",
     "features": [
       "AI load advisor with cycle settings",

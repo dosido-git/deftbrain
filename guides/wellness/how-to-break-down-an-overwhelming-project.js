@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⛏️",
-    "headline": "Turn the mountain into 2-minute tasks.",
+    "headline": "DeftBrain finds one small place to start on the mountain.",
     "body": "Task Avalanche Breaker takes the project that has been crushing you and explodes it into ultra-specific micro-tasks — each one 2 to 5 minutes, each one requiring zero decisions. The first task is often something like 'stand in the doorway.' That is intentional. Momentum builds from there.",
     "features": [
       "Ultra-specific micro-tasks — no decisions required",

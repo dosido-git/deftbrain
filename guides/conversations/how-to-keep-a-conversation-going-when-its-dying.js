@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💬",
-    "headline": "Get a real conversation rescue, in real time",
+    "headline": "DeftBrain finds you something natural to say when a conversation stalls",
     "body": "Awkward Silence Filler reads the moment — energy level, relationship, setting — and gives you specific moves to redirect, deepen, or wrap cleanly.",
     "features": [
       "Context-tuned redirects",

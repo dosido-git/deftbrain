@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🥂",
-    "headline": "Get a starting draft when the blank page is too much",
+    "headline": "DeftBrain gives you a starting draft when the blank page is too much",
     "body": "ToastWriter takes the details you can manage to provide — your relationship to the person, the moment you want to anchor on, what they meant to you — and generates three complete drafts in different registers: Warm (gentle), Quiet (understated), and Direct (shorter, plainer). Each comes with delivery cues, highlighted opening and closing lines, and an emergency closer if you need to cut it short.",
     "features": [
       "Three drafts in three registers — the right starting point for the room and your voice",

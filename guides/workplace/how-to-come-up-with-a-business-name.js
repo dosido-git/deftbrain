@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚡",
-    "headline": "Generate names that work — across 15 style categories.",
+    "headline": "DeftBrain helps you find names that work, in a range of styles.",
     "body": "Tell it what you are naming. Get 25-35 names with pronunciation guides, Name DNA explaining why each works, problem flags for foreign-language meanings, and live domain and social handle availability checks.",
     "features": [
       "15 style categories from Clever Wordplay to Mythic to Mashup",

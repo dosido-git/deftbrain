@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📞",
-    "headline": "Practice the call before they practice on you",
+    "headline": "DeftBrain lets you practice the call before they practice on you",
     "body": "Bill Rescue's rehearsal plays the retention rep — offers, pushback, and all — and coaches you after each exchange, so the real call is the second time you have heard every move. Hard mode is there for when you expect them to dig in.",
     "features": [
       "Rehearse against a rep who pushes back",

@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚨",
-    "headline": "Find your first move in the next ten minutes",
+    "headline": "DeftBrain helps you find your first move in the next ten minutes",
     "body": "Crisis Prioritizer cuts the list to a workable size, finds the cheapest opening action, and gets you moving — not strategizing.",
     "features": [
       "First-move detection",

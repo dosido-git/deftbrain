@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧠",
-    "headline": "Pull the jumble apart, one thread at a time",
+    "headline": "DeftBrain helps you pull the jumble apart, one thread at a time",
     "body": "Brain Dump Buddy guides you through pulling the threads loose, separating actionable ones from parked ones, and ending the session with a clearer picture instead of a vague hum.",
     "features": [
       "Thread-pulling prompts",

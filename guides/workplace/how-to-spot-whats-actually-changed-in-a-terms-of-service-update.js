@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔇",
-    "headline": "Get the actual diff in two minutes",
+    "headline": "DeftBrain helps you see what actually changed",
     "body": "Paste the new ToS and Noise Canceler diffs it against the previous version, surfaces every change in data, billing, arbitration, and rights granted, and flags any opt-out window before the effective date.",
     "features": [
       "Version-to-version diff",

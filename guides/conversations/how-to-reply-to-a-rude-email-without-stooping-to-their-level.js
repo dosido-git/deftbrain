@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📱",
-    "headline": "Send the email you'll be glad they kept",
+    "headline": "DeftBrain helps you write the email you'll be glad they kept",
     "body": "Conflict Coach reads the email you received, surfaces what's actually being communicated, and helps you draft a reply that addresses the substance without matching the tone — measured, professional, and on-the-record-friendly.",
     "features": [
       "Tone and subtext analysis",

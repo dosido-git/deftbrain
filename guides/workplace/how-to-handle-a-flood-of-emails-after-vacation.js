@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "📬",
-    "headline": "Sort the post-vacation pile in under twenty minutes",
+    "headline": "DeftBrain helps you sort the post-vacation pile in under twenty minutes",
     "body": "Email Urgency Triager processes the backlog in batches and tells you exactly which messages are still live versus which ones already resolved themselves while you were out — with reply templates for the catch-up notes you actually need to send.",
     "features": [
       "Batch inbox analysis",

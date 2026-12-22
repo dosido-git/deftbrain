@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📧",
-    "headline": "Build the full chargeback case in minutes.",
+    "headline": "DeftBrain helps you build the full chargeback case.",
     "body": "Complaint Escalation Writer pulls together the merchant letter, evidence checklist, dispute reason code, and rebuttal-ready documentation as part of a 5-stage campaign.",
     "features": [
       "5-stage escalation campaign",

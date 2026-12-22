@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌙",
-    "headline": "Find out who they actually represent",
+    "headline": "DeftBrain helps you explore who they might represent",
     "body": "Describe the dream — who appeared, what happened, how it felt — and Dream Pattern Spotter analyzes it with Jungian, Freudian, and neuroscience lenses to surface what the person is standing in for. Log a few more dreams and pattern mode finds what keeps coming back.",
     "features": [
       "Single-dream deep analysis with themes and symbols",

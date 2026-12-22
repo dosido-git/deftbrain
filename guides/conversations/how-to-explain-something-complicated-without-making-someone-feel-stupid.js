@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💡",
-    "headline": "Find the right framing — for the right person",
+    "headline": "DeftBrain helps you find the right framing — for the right person",
     "body": "Analogy Engine takes any concept and the specific person you're explaining to — and finds the framing that respects what they already know.",
     "features": [
       "Listener-tuned framing",

@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "📋",
-    "headline": "Skip the manual extraction — paste the transcript and get the summary",
+    "headline": "DeftBrain pulls the summary out of your transcript, so you can skip the manual extraction",
     "body": "The Debrief takes raw transcripts from Zoom, Teams, Otter.ai, Google Meet, or typed notes and produces the distilled output: decisions, action items with owners, UNASSIGNED items flagged, tensions detected, and a meeting health score. The 30-minute extraction job becomes a 30-second one, and the structure is consistent across every meeting you process.",
     "features": [
       "Works with raw transcripts from any source — Zoom captions, Teams, Otter.ai, Google Meet",

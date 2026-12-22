@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏦",
-    "headline": "Walk in with the high-stakes list, not the busywork list",
+    "headline": "DeftBrain helps you walk in with the high-stakes list, not the busywork list",
     "body": "Renter's Deposit Saver walks you through the move-in tasks that actually matter — pre-existing damage documentation, condition reports, system testing — and generates the records you'll need a year from now when the deposit dispute starts.",
     "features": [
       "Room-by-room walkthrough",

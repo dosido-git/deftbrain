@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎧",
-    "headline": "Find your real answer, not the internet average",
+    "headline": "DeftBrain helps you find your real answer, not the internet average",
     "body": "Focus Sound Architect runs the silence-vs-ambient comparison for your actual work, your actual environment, and your actual nervous system — and gives you a verdict you can trust.",
     "features": [
       "Silence vs ambient testing",

@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🔨",
-    "headline": "Get a calm response to a hostile email — without matching the hostility",
+    "headline": "This DeftBrain tool writes a calm response to a hostile email — without matching the hostility",
     "body": "VelvetHammer takes the response you'd write while irritated and returns three professional variants that address the substantive content without picking up the passive-aggressive frame. The Collaborative variant takes the email at face value; the Balanced variant addresses the underlying concern directly; the Firm variant draws a line professionally if the pattern needs addressing.",
     "features": [
       "Three response levels — Collaborative (face value), Balanced (address concern), Firm (name pattern)",

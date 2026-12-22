@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚡",
-    "headline": "Know what tends to come before you hit the wall",
+    "headline": "This DeftBrain tool shows you what tends to come before you hit the wall",
     "body": "Before the Crash tracks energy, sleep, stress, and the warning signs you choose, and compares the days before the ones you marked as a crash. The next time you are deciding whether to push, you can check it against what usually came first for you.",
     "features": [
       "A one-minute daily check-in",

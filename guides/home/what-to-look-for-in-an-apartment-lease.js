@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏡",
-    "headline": "See what your lease is really asking you to agree to",
+    "headline": "DeftBrain shows you what your lease is really asking you to agree to",
     "body": "Lease Trap Detector reads every clause, calculates the true monthly cost including all fees, flags missing protections, and shows you exactly which terms are unenforceable in your jurisdiction.",
     "features": [
       "Full-fee monthly cost calculation",

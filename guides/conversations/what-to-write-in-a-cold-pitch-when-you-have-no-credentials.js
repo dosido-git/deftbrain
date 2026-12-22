@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "✉️",
-    "headline": "Write a cold pitch that earns a yes without credentials",
+    "headline": "DeftBrain helps you write a cold pitch that earns a yes without credentials",
     "body": "Cold Open Craft drafts a pre-credentials pitch that leads with concrete work, offers a low-risk first engagement, and skips the apologies — tuned to your specific target.",
     "features": [
       "Sample-work prompts",

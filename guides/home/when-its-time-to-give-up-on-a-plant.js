@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🪴",
-    "headline": "Get an honest read on whether the plant can recover",
+    "headline": "This DeftBrain tool gives you an honest read on whether the plant can recover",
     "body": "Plant Rescue assesses your struggling plant from a photo or symptom description, gives you a realistic recovery timeline, and tells you when the most useful move is to stop trying — without judgment.",
     "features": [
       "Recoverability assessment",

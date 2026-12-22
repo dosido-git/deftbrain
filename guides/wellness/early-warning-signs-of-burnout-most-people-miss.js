@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚡",
-    "headline": "See the early signs you've been ignoring",
+    "headline": "DeftBrain helps you see the early signs you've been ignoring",
     "body": "Before the Crash is a one-minute daily check-in — energy, sleep, stress, mood, and the warning signs you choose to track. Mark the days you hit a wall, and it compares what changed in the days before them, so the early signs that are specific to you start to show.",
     "features": [
       "A one-minute daily check-in",

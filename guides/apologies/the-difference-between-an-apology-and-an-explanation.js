@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "⚖️",
-    "headline": "Find out which one you actually owe — and what to say if it's both",
+    "headline": "DeftBrain helps you work out which one you actually owe — and what to say if it's both",
     "body": "Mend reads what happened against your actual responsibility, then says plainly whether this needs an apology at all or whether an explanation is the right response. The 'these usually make things worse' list catches the ways the two get tangled together, and heads off the 'apology with a but' that detonates both.",
     "features": [
       "5-level calibration tells you when no apology is needed (level 1) — explanation only",

@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💔",
-    "headline": "If the test comes back warm, never let it fade silently again.",
+    "headline": "If the test comes back warm, DeftBrain helps you keep it from fading again.",
     "body": "This friendship went dormant because nobody was watching it. After you reconnect, add them to Friendship Fade Alerter, set how often you actually want to be in touch, and it flags them before the silence creeps back — with a conversation starter ready when it is time.",
     "features": [
       "Color-coded overdue dashboard",

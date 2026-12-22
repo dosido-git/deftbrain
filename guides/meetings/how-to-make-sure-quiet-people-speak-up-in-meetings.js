@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🛡",
-    "headline": "Generate inclusion prompts for your specific room",
+    "headline": "DeftBrain helps you bring in the quiet people in your specific room",
     "body": "Meeting Hijack Stopper chooses participation methods from what the meeting needs — written input, thinking time, opening the floor to perspectives not yet heard — instead of demanding that everyone speak. It addresses someone by name only if you supplied the name, and it never reads silence as discomfort.",
     "features": [
       "Topic-specific prompts",

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🩺",
-    "headline": "Translate the visit notes into your starting point",
+    "headline": "This DeftBrain tool translates the visit notes into your starting point",
     "body": "Doctor Visit Translator reads your diagnosis paperwork, explains the condition and the plan in plain English, separates what's controllable from what isn't, and gives you the right questions to bring to your next appointment.",
     "features": [
       "Diagnosis-specific plain-English summary",

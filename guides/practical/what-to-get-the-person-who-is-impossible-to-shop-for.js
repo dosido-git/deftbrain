@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎁",
-    "headline": "Find the right kind of gift for them, not just the right gift",
+    "headline": "DeftBrain helps you find the right kind of gift for them, not just the right gift",
     "body": "Giftology figures out which kind of impossible they are — taste, minimalism, self-supplied, no-strong-interests, or no-thank-you — and tailors the gift to the diagnosis.",
     "features": [
       "Diagnosis-first matching",

@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "📋",
-    "headline": "Never lose a decision again — paste the transcript when it happens",
+    "headline": "DeftBrain pulls the decisions from your transcript before they get lost",
     "body": "The Debrief takes the original meeting transcript and produces the structured decision record you wish you'd had at the time: decisions with owners, action items with deadlines, UNASSIGNED items flagged, and tensions captured. Run it on the original meeting and the artifact you needed for the recovery question is already there.",
     "features": [
       "Structured decision records — what was decided, who drove it, what's pending",

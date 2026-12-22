@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚨",
-    "headline": "Triage your list with rules, not judgment",
+    "headline": "This DeftBrain tool triages your list by deadlines and consequences",
     "body": "Crisis Prioritizer runs your list through the triage rules — time-lock, blockage, age, context — and gives you a sequence you can execute even when thinking isn't working.",
     "features": [
       "Rule-based triage",

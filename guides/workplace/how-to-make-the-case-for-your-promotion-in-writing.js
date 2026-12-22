@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🏆",
-    "headline": "Build a promotion case that argues for the next level, not the current one",
+    "headline": "DeftBrain helps you build a promotion case that argues for the next level, not the current one",
     "body": "Brag Sheet Builder takes your accomplishments and uses Strength Radar to score them against role expectations across 6-8 dimensions, surfacing the dimensions where your case is strong and where it has gaps. The Raise mode produces business-value estimates and a meeting script for the conversation, and integrates with Difficult Talk Coach for rehearsing the actual ask.",
     "features": [
       "Strength Radar — scores against next-level role expectations, finds gaps to fill",

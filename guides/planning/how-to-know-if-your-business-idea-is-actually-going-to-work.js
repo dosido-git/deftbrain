@@ -59,7 +59,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💀",
-    "headline": "Run Break My Plan? on your business idea before you start",
+    "headline": "DeftBrain stress-tests your business idea before you start",
     "body": "Break My Plan? takes your idea — startup, side business, career move — and produces a fictional failure memo, then works backward to the Assumption to Test First and the failure paths worth addressing. The Assumptions Autopsy becomes your pre-launch checklist. The technique used by NASA, military planners, and venture investors, applied in minutes.",
     "features": [
       "Failure memo from an imagined future — a specific failure mechanism, not abstract risk",

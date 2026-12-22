@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏦",
-    "headline": "Get the shot list before you walk in with the keys",
+    "headline": "DeftBrain gives you the shot list before you walk in with the keys",
     "body": "Renter's Deposit Saver gives you the room-by-room photo shot list, generates the formal condition report, drafts the cover letter to your landlord, and stores everything in a single timestamped record you can produce a year later if needed.",
     "features": [
       "Room-by-room shot list",

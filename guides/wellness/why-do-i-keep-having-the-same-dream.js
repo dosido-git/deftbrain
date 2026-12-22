@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌙",
-    "headline": "Read what your recurring dream is actually pointing at",
+    "headline": "DeftBrain helps you explore what your recurring dream may be pointing at",
     "body": "Dream Pattern Spotter finds the structural elements across your dreams — the timing, the feeling, the role — and maps them to current-life patterns instead of generic symbol meanings.",
     "features": [
       "Pattern detection",

@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "📋",
-    "headline": "Track action items across meetings — and catch the ones that disappear",
+    "headline": "DeftBrain helps you track action items across meetings — and catch the ones that disappear",
     "body": "The Debrief's Series mode is built for exactly this problem: paste your last 3+ recurring meetings (standups, weekly syncs, client check-ins) and it surfaces the action items that have been resurfacing without resolution, the decisions that keep getting revisited, and the topics that keep being deferred. The pattern that's invisible meeting-by-meeting becomes obvious across the series.",
     "features": [
       "Series mode catches action items that 'disappear' across multiple meetings",

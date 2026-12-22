@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚡",
-    "headline": "Build a real batching plan for your actual week",
+    "headline": "DeftBrain builds a real batching plan for your actual week",
     "body": "Batch Flow looks at your real schedule and tasks, identifies your highest-cost transitions, and builds a batch plan that fits the day you actually have.",
     "features": [
       "Real-schedule input",

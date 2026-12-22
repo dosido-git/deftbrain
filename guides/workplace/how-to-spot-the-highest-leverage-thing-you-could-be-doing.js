@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚖️",
-    "headline": "Find the highest-yield move in front of you.",
+    "headline": "DeftBrain helps you find the strongest move in front of you.",
     "body": "List your resources — time, money, skills, network — and the opportunities you are weighing. Get a leverage score for each and a projected ROI on the time you would invest.",
     "features": [
       "Leverage score per opportunity",

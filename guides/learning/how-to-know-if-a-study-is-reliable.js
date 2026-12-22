@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📄",
-    "headline": "Read the paper, not just the headline.",
+    "headline": "DeftBrain helps you read the paper, not just the headline.",
     "body": "Paste a paper URL, abstract, or PDF and Research Decoder gives you the one-sentence finding, methodology, limitations, and an honest \"so what\" — plus a Media Check that flags how the news got it wrong.",
     "features": [
       "Plain-language summary",

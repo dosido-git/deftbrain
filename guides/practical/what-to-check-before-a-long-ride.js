@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚲",
-    "headline": "Run the pre-ride check in two minutes.",
+    "headline": "DeftBrain walks you through the pre-ride check.",
     "body": "Bike Medic includes a Quick Checks mode with checklists for pre-ride, post-crash, after-rain, long-storage, and pre-tour. Tap through the steps and know your bike is ready.",
     "features": [
       "Pre-ride and pre-tour checklists",

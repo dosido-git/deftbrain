@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🛡",
-    "headline": "Get reclaim-the-floor language for the moment",
+    "headline": "DeftBrain gives you the words to reclaim the floor",
     "body": "Meeting Hijack Stopper takes 'people interrupt each other' as a problem to design around and hands you the language for it — short, conversational, firm where it needs to be, and written to protect the meeting's purpose rather than to correct anyone.",
     "features": [
       "Floor-holding language",

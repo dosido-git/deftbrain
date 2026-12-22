@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚨",
-    "headline": "Find the actual order in five minutes",
+    "headline": "DeftBrain helps you find the actual order in five minutes",
     "body": "Crisis Prioritizer takes your dump, scores each item by real consequence, and gives you the top three to do today — and the deferral notes for the rest.",
     "features": [
       "Consequence scoring",

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚪",
-    "headline": "Walk into the supervisor call knowing what to ask for",
+    "headline": "DeftBrain helps you walk into the supervisor call knowing what to ask for",
     "body": "Not So Fast! shows who can actually decide on your problem, what that system responds to, and what to say next — so the supervisor call starts with a request they have the authority to grant.",
     "features": [
       "Who can actually decide",

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚲",
-    "headline": "Track down the click without dismantling the bike.",
+    "headline": "DeftBrain helps you track down the click without dismantling the bike.",
     "body": "Describe when the click happens and what makes it louder. Bike Medic narrows the cause and walks you through the fix — with animated guides and a parts list if you need them.",
     "features": [
       "Symptom-narrowing diagnosis",

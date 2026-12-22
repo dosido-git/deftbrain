@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧾",
-    "headline": "Get the full hospital bill rescue plan.",
+    "headline": "DeftBrain helps you build a plan for the hospital bill.",
     "body": "Enter the bill details. Bill Rescue gives you scripts, letters for every step, and a practice mode to rehearse the negotiation call before you dial.",
     "features": [
       "Hospital-specific scripts and letters",

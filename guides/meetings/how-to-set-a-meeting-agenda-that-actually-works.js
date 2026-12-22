@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🛡",
-    "headline": "Generate the working agenda in two minutes",
+    "headline": "DeftBrain builds the working agenda for you",
     "body": "Meeting Hijack Stopper asks what genuinely needs to happen live to reach your stated outcome, then builds only that: blocks with timings that fit the time you have, each with a purpose and a way to run it. If the design does not need every minute, it leaves some unscheduled rather than padding to fill the slot.",
     "features": [
       "Outcome-named agenda items",

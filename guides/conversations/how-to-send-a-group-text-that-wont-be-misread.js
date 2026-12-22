@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "👁",
-    "headline": "See how your group text will land for each reader",
+    "headline": "DeftBrain shows you how your group text will land for each reader",
     "body": "Context Collapse simulates how your message reads to each person in the group — flags ambiguous lines, sarcasm risks, and tone mismatches before you send.",
     "features": [
       "Per-person tone read",

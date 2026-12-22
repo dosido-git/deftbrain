@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📖",
-    "headline": "Find the words for your version of the story.",
+    "headline": "DeftBrain helps you find the words for your version of the story.",
     "body": "Tell The Whole Story what actually happened and who you are explaining it to: an interviewer, a recruiter, a networking contact. It reads the situation, suggests an honest framing, and gives you a few versions of the answer, plus the follow-up questions to be ready for.",
     "features": [
       "Honest framing, not spin",

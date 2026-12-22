@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🪴",
-    "headline": "Find out what's actually wrong before you do anything",
+    "headline": "DeftBrain helps you find out what may be wrong before you do anything",
     "body": "Plant Rescue diagnoses your struggling plant from a photo or symptom description, identifies the species, and gives you a prioritized recovery plan with realistic timelines and stop-or-save guidance.",
     "features": [
       "Photo-based plant identification",

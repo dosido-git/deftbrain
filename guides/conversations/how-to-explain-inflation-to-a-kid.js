@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💡",
-    "headline": "Get the right analogy for any concept, in seconds",
+    "headline": "This DeftBrain tool finds an analogy for any concept, in seconds",
     "body": "Analogy Engine takes any concept and any audience — and finds the analogy from their world that makes it click. Kids, in-laws, your boss, anyone.",
     "features": [
       "Audience-tuned analogies",

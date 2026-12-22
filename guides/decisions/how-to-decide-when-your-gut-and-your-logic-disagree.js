@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎯",
-    "headline": "Reconcile gut and logic on a specific decision",
+    "headline": "DeftBrain helps you reconcile gut and logic on a specific decision",
     "body": "Decision Coach takes the situation, the analytical case, and the gut signal that's pulling against it, then produces a single answer that accounts for both — including the third option neither side may have named.",
     "features": [
       "Multi-signal reconciliation",

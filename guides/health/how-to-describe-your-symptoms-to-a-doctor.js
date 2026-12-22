@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📝",
-    "headline": "Turn scattered symptoms into a clear description",
+    "headline": "DeftBrain turns scattered symptoms into a clear description",
     "body": "Doctor Visit Prep helps you organize what you've been experiencing into the specific, structured description doctors actually need — onset, frequency, intensity, triggers, and the pattern across time.",
     "features": [
       "Symptom timeline builder",

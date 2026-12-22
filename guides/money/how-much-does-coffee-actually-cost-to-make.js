@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏷️",
-    "headline": "See the cost stack on your daily drink",
+    "headline": "DeftBrain shows you the cost stack on your daily drink",
     "body": "MarkupDetective breaks down what you're really paying for in any product or service — raw ingredients, labor, rent, overhead, and the brand premium that turns a 20-cent input into a $6 purchase.",
     "features": [
       "Cost-stack breakdown for any food or drink",

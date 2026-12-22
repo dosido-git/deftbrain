@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🕵️",
-    "headline": "Read reviews like the algorithm doesn't want you to",
+    "headline": "DeftBrain helps you read reviews with a more skeptical eye",
     "body": "Fake Review Detective shows you the long-tail problem reports, the use-case-specific reviews, and the version-history shifts that make great-rated products underwhelm.",
     "features": [
       "Long-tail review surfacing",

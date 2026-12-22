@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💌",
-    "headline": "Match the weight of what they did",
+    "headline": "DeftBrain helps you match the weight of what they did",
     "body": "Gratitude Debt Clearer takes your bullet points — what they did, what it meant, what you went through — and drafts something that says it without performing it.",
     "features": [
       "Specific-moment drafting",

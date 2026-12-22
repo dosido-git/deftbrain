@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧭",
-    "headline": "Find hobbies you didn't know existed.",
+    "headline": "DeftBrain finds hobbies you didn't know existed.",
     "body": "Describe your personality, schedule, budget, and what you have already tried. Get five or six matches you have not heard of, each with a first step you can take tonight.",
     "features": [
       "Five to six tailored matches",

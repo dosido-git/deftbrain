@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏷️",
-    "headline": "See where the money actually goes",
+    "headline": "This DeftBrain tool shows you where the money actually goes",
     "body": "MarkupDetective breaks down the real cost structure of any product or service — raw materials, labor, distribution, brand premium, and the psychological pricing tactics being used on you. See the fair price and the playbook for paying less.",
     "features": [
       "Cost-stack breakdown for any product",

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌙",
-    "headline": "Read what the dream is doing — and what it isn't",
+    "headline": "This DeftBrain tool helps you explore what the dream may be doing — and what it isn't",
     "body": "Dream Pattern Spotter maps the timing, the role they played, and the part of you that's authoring their presence — without pretending to know whether it's more than that.",
     "features": [
       "Grief-stage mapping",

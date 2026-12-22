@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🛡️",
-    "headline": "Walk in already knowing when to walk out",
+    "headline": "DeftBrain helps you walk in already knowing when to walk out",
     "body": "UpsellShield preps you with the specific exit lines, the 24-hour-rule script, and the response to whatever the salesperson says when you stand up — so the walk-away isn't a moment of nerve, it's part of the plan.",
     "features": [
       "24-hour-rule scripts",

@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎭",
-    "headline": "Read the room before you walk in.",
+    "headline": "DeftBrain helps you read the room before you walk in.",
     "body": "Tell it the situation — who is going to be there, what kind of event, your role — and get a prep sheet with conversation openers, energy notes, and an exit plan if it goes sideways.",
     "features": [
       "12 modes covering prep, navigate, recover, debrief",

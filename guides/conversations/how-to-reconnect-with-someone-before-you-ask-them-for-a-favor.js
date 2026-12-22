@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌌",
-    "headline": "Build the relationship before you need the favor",
+    "headline": "DeftBrain helps you build the relationship before you need the favor",
     "body": "Gravity Well plans the multi-month reconnection that earns the ask — visibility, useful contributions, separate framing — so the favor lands inside a real relationship, not an extracted one.",
     "features": [
       "90-day reconnection plan",

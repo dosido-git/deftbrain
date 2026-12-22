@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🥊",
-    "headline": "Pressure-test your wins before declaring victory",
+    "headline": "DeftBrain pressure-tests your wins before you declare victory",
     "body": "Argue Smarter's post-debate scorecard scores your sharpness and names your blind spots, and an Audience Verdict judges who was actually more persuasive to an undecided observer — not who talked loudest. The Highlight Reel then finds the patterns across all your debates, including your Debater Type.",
     "features": [
       "Sharpness score + blind spots after every debate",

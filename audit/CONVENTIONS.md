@@ -2552,6 +2552,21 @@ In code: each tool maps its `c` keys to these variables inside `if (sv) Object.a
 - **Neutral inactive chips need their own `sv ?` branch** — the old greys miss 4.5:1 on the category field.
 - **The contrast scan must run with transitions off.** The hidden browser pane freezes CSS transitions, and a scan mid-transition reports false failures.
 
+## Guide tool lines (owner, 2026-12-22)
+
+The line in a guide's tool box (`cta.headline` in `guides/<category>/<slug>.js`)
+is a DeftBrain recommendation, not a command: it guides the reader to the tool.
+
+- Yes: "DeftBrain helps you diagnose your plant before you water again"
+- No: "Diagnose your plant before you water again"
+- Vary the opening: "DeftBrain shows you…", "DeftBrain writes…", "This DeftBrain
+  tool…". Hundreds of lines starting the same way look mass-produced.
+- Say only what the linked tool really does.
+- A line that isn't a command ("There's a word for that.") can stay; the label
+  above every box ("Try this DeftBrain tool — free", `scripts/build-guides.js`)
+  names DeftBrain.
+- A wording-only change like this doesn't move a guide's `modified` date.
+
 ## Speed defaults (owner, 2026-10-27: speed is primary)
 
 A visitor who waits 70–90s leaves and does not come back. A call's wait is set

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏡",
-    "headline": "Find your cleanest exit before you write the check",
+    "headline": "DeftBrain helps you find your cleanest exit before you write the check",
     "body": "Lease Trap Detector reviews your lease against your jurisdiction's tenant law, identifies any landlord breaches that may already void the lease, and tells you exactly what your termination options are.",
     "features": [
       "Termination clause review",

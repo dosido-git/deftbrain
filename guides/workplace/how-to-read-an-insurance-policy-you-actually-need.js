@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📋",
-    "headline": "Know what you are agreeing to before you sign.",
+    "headline": "DeftBrain helps you know what you are agreeing to before you sign.",
     "body": "Paste the contract, or upload the file, and Contract Decoder gives you a plain-English breakdown of the important terms, the questions to ask, and the points you may want to clarify or negotiate before you sign. It quotes the language it is explaining and keeps what the contract says separate from what still needs checking.",
     "features": [
       "Plain-English overview of what the contract actually says",

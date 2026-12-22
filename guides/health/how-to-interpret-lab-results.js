@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🩺",
-    "headline": "Read the panel before the call comes in",
+    "headline": "DeftBrain helps you read the panel before the call comes in",
     "body": "Doctor Visit Translator reads your full lab report, explains every flagged value in context, identifies which results actually need attention versus which are statistical noise, and gives you the right portal message if you need to send one.",
     "features": [
       "Full panel plain-English read",

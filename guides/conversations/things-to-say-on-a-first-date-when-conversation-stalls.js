@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💬",
-    "headline": "Find the next thread before the silence lands",
+    "headline": "DeftBrain helps you find the next thread before the silence lands",
     "body": "Awkward Silence Filler tunes to the date — early dinner, coffee, walk, post-drink lull — and gives you specific, in-character questions and confessions that move things forward.",
     "features": [
       "Date-stage tuned",

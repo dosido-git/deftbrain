@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🛡",
-    "headline": "Get the facilitation playbook for the room you're in",
+    "headline": "DeftBrain writes the facilitation playbook for the room you're in",
     "body": "Meeting Hijack Stopper never assumes authority you did not tell it about. If who makes the final call is unresolved, it says so and puts that first rather than inventing an escalation path — and the facilitation language it gives you invites rather than commands.",
     "features": [
       "Seniority-aware scripts",

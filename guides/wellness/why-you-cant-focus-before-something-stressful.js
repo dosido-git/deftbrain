@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⏳",
-    "headline": "Reclaim the time before the thing.",
+    "headline": "DeftBrain helps you reclaim the time before the thing.",
     "body": "Tell Waiting Mode Liberator what you have coming up and when. It tells you what is realistic to do with the hours before — what is too risky to start, what is safe to actually finish, and what to skip entirely.",
     "features": [
       "Hour-by-hour pre-event plan",

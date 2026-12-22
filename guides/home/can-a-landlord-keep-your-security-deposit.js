@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏡",
-    "headline": "Know which charges to fight before you write",
+    "headline": "DeftBrain helps you know which charges to fight before you write",
     "body": "Lease Trap Detector reviews your lease and your deposit-withholding statement against your state's actual law, identifies which charges are recoverable, and drafts the demand letter for you.",
     "features": [
       "Charge-by-charge legal review",

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌙",
-    "headline": "Catch your dreams before they evaporate",
+    "headline": "DeftBrain helps you catch your dreams before they evaporate",
     "body": "Dream Pattern Spotter helps you build the recall habit, capture fragments without friction, and reconstruct the dream from anchors before they fade.",
     "features": [
       "Fragment capture",

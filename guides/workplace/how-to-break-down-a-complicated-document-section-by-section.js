@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔍",
-    "headline": "Process any document section by section automatically",
+    "headline": "DeftBrain explains any document in plain language",
     "body": "PlainTalk breaks complex documents into sections, generates the three-question summary for each, surfaces the load-bearing paragraphs, and reassembles your notes into a single readable map of the whole document.",
     "features": [
       "Section-level analysis",

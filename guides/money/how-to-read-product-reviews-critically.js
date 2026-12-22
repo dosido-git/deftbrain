@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🕵️",
-    "headline": "Predict your own experience, not the average",
+    "headline": "DeftBrain helps you predict your own experience, not the average",
     "body": "Fake Review Detective surfaces the three-star reviews, the matched-to-you reviewers, the failure modes, and the comparative reviews — so the verdict is calibrated to you.",
     "features": [
       "Three-star surfacing",

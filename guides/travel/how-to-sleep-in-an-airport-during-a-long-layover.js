@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "✈️",
-    "headline": "Scope the overnight before you claim a bench.",
+    "headline": "DeftBrain helps you scope the overnight before you claim a bench.",
     "body": "Tell Layover Maximizer your airport and your hours and it builds a stay-in-the-terminal plan ranked by what's actually worth your window — plus which lounges your cards unlock (some with recliners and showers) and a screenshot-ready survival kit with the WiFi password and outlet intel before you lose signal.",
     "features": [
       "Airside stay plan built for your specific window",

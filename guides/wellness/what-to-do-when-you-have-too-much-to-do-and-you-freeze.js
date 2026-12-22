@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚨",
-    "headline": "Break the freeze in the next fifteen minutes",
+    "headline": "DeftBrain helps you break the freeze in the next fifteen minutes",
     "body": "Crisis Prioritizer gives you the smallest possible first action, then the next, until the freeze breaks — without asking you to plan, decide, or think your way out.",
     "features": [
       "Freeze-breaking sequence",

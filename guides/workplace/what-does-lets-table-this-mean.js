@@ -59,7 +59,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔍",
-    "headline": "Get a read on the specific 'let's table this' moment you're trying to decode",
+    "headline": "This DeftBrain tool gives you a read on the 'let's table this' moment you're trying to decode",
     "body": "This guide covers five common contexts. Decoder Ring takes the actual situation — what was being discussed, who tabled it, whether a follow-up was proposed, how often this topic has come up before — and tells you what's most likely happening, plus three response strategies calibrated to whether you want to accept the deferral, push for specifics, or surface the underlying decision.",
     "features": [
       "A specific read on the specific deferral you're decoding",

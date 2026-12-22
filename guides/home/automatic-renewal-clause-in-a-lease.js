@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏡",
-    "headline": "Find the renewal clause, and everything else worth a second look.",
+    "headline": "DeftBrain finds the renewal clause, and everything else worth a second look.",
     "body": "Upload your lease and Lease Trap Detector flags unusual clauses, including automatic renewals and notice deadlines, explains each one in plain English, and points out what to ask about before you sign.",
     "features": [
       "Clause-by-clause review in plain English",

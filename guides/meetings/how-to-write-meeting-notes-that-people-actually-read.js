@@ -55,7 +55,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📋",
-    "headline": "Get the structure done for you in seconds",
+    "headline": "DeftBrain does the structure for you",
     "body": "The Debrief takes a meeting transcript — Zoom captions, Teams, Otter.ai, Google Meet, or typed notes — and produces the structured output: decisions (with who drove each), action items with owners and deadlines, UNASSIGNED items flagged, tensions detected, open questions, and a meeting health score. The notes you'd spend twenty minutes writing arrive in seconds.",
     "features": [
       "Distinguishes 'we agreed to' (decisions) from 'someone said we should' (not decisions)",

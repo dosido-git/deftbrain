@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "✋",
-    "headline": "Get the exact phrasing for your specific situation",
+    "headline": "DeftBrain helps you find the phrasing for your specific situation",
     "body": "Difficult Talk Coach drafts scripts tuned to your manager's style, predicts their likely response, and lets you rehearse the conversation until the first sentence feels easy.",
     "features": [
       "Situation-specific scripts",

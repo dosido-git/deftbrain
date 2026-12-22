@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🔨",
-    "headline": "Get the right level of pushback for the situation",
+    "headline": "DeftBrain helps you find the right level of pushback for the situation",
     "body": "VelvetHammer takes your draft response and produces three professional variants — Collaborative (assumes good faith), Balanced (clear boundaries), and Firm (direct but professional) — calibrated by relationship, goal, and power dynamic. Pick the variant that matches the situation, not the one that matches your frustration level.",
     "features": [
       "Three escalation levels from one draft — Collaborative, Balanced, Firm",

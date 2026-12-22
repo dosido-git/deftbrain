@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📝",
-    "headline": "Walk in with the script already written",
+    "headline": "This DeftBrain tool writes the script before you walk in",
     "body": "Doctor Visit Prep turns scattered worries and symptoms into a focused appointment script — a clear opener, prioritized questions, things to mention even if the doctor doesn't ask, and a pre-visit checklist.",
     "features": [
       "Symptom and timeline organizer",

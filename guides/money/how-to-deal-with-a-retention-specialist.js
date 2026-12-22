@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📞",
-    "headline": "Rehearse the call before you make it",
+    "headline": "This DeftBrain tool lets you rehearse the call before you make it",
     "body": "Bill Rescue plays the retention specialist so you can practice saying no — or holding out for a better price — with a coach's note after each exchange. Choose hard mode if you expect them to cite policy and offer a bad deal first.",
     "features": [
       "Practice with a realistic rep",

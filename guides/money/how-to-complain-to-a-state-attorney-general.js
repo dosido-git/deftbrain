@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📧",
-    "headline": "Get the AG complaint pre-written, with the right citations.",
+    "headline": "DeftBrain drafts the AG complaint, with the rules that may apply.",
     "body": "Complaint Escalation Writer drafts the AG complaint as Stage 2 of your campaign — with the relevant consumer protection laws cited, the timeline, and the evidence checklist.",
     "features": [
       "5-stage escalation campaign",

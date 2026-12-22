@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌃",
-    "headline": "Break the rut without forcing it",
+    "headline": "DeftBrain helps you break the rut without forcing it",
     "body": "Date Night finds places you'd never pick by default, constraints that generate the right kind of novelty, and full-evening plans that disrupt the pattern without feeling like a performance.",
     "features": [
       "Non-date-spot finder",

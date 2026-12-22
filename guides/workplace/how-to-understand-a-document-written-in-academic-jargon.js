@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔍",
-    "headline": "Translate the paper into the actual finding",
+    "headline": "This DeftBrain tool translates the paper into the actual finding",
     "body": "PlainTalk parses academic papers and reports — abstract, methods, results, discussion — and produces a plain-language translation that surfaces the central finding, the strength of the evidence, and the authors' actual hedges.",
     "features": [
       "Plain-language translation",

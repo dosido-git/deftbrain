@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚨",
-    "headline": "Check the urgency before you act on it",
+    "headline": "DeftBrain helps you check the urgency before you act on it",
     "body": "Crisis Prioritizer runs the four-question test in 60 seconds — consequence, deadline source, replaceability, body signal — and tells you the actual response window.",
     "features": [
       "Urgency diagnosis",

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🗺",
-    "headline": "Get your specific timeline based on where you are",
+    "headline": "DeftBrain helps you see the gaps between where you are and where you're going",
     "body": "Skill Gap Map analyzes your starting point, target role, and available study time, then produces a personalized timeline — by skill, by milestone, with a specific portfolio plan and interview-ramp schedule.",
     "features": [
       "Starting-point audit",

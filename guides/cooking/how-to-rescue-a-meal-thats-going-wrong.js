@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🍳",
-    "headline": "Cooking emergency? Get the fix in seconds.",
+    "headline": "Cooking emergency? DeftBrain helps you rescue the dish.",
     "body": "Tell Recipe Chaos Solver what went wrong, what you have, or what you ran out of. Get a substitute, a rescue, or a step-by-step recovery — fast enough that dinner still happens.",
     "features": [
       "Ingredient substitutes",

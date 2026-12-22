@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏷️",
-    "headline": "Find the markup before you sign the contract",
+    "headline": "DeftBrain helps you find the markup before you sign the contract",
     "body": "MarkupDetective breaks down the cost structure of any venue, vendor, or service — base cost, bundle premiums, segmentation pricing, and where the room to negotiate actually is.",
     "features": [
       "Bundle-vs-base price analysis",

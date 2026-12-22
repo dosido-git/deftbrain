@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💌",
-    "headline": "Send the note that's been sitting on your list",
+    "headline": "DeftBrain helps you send the note that's been sitting on your list",
     "body": "Gratitude Debt Clearer drafts the late thank-you with the right amount of acknowledgment, a real reflection on use over time, and a current line — so the note lands warmly instead of awkwardly.",
     "features": [
       "Brief-acknowledgment drafting",

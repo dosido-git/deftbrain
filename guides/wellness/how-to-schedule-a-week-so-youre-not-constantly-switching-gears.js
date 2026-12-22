@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚡",
-    "headline": "Reshape your week — without overhauling your calendar",
+    "headline": "This DeftBrain tool reshapes your week — without overhauling your calendar",
     "body": "List your tasks and fixed commitments, and Batch Flow groups them by the kind of thinking each one needs — then builds a batched schedule around your energy pattern and day type, so the week has fewer gear shifts without a calendar overhaul.",
     "features": [
       "Groups tasks by mental mode, not topic",

@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💡",
-    "headline": "Get a custom analogy for your audience, instantly",
+    "headline": "DeftBrain builds a custom analogy for your audience",
     "body": "Analogy Engine takes any concept and any audience — and finds the analogy from their world that lands. Non-technical relatives, executives, students, customers.",
     "features": [
       "Audience-tuned analogies",

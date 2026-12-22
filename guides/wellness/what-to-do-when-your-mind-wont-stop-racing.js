@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧠",
-    "headline": "Drain the racing in five minutes, not five hours",
+    "headline": "DeftBrain helps you drain the racing in five minutes, not five hours",
     "body": "Brain Dump Buddy takes the chaotic stream and externalizes it fast — surfaces the repeating thoughts, converts each into a tomorrow-step, and lets you stop holding it.",
     "features": [
       "Fast transcription mode",

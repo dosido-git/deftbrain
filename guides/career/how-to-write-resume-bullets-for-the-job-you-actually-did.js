@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🏆",
-    "headline": "Get bullets that reflect your actual scope — not your printed title",
+    "headline": "DeftBrain writes bullets that reflect your actual scope — not your printed title",
     "body": "Brag Sheet Builder transforms vague descriptions of your work into outcome-focused bullets with verb upgrades, then uses the Metrics Excavator to replace estimates with real numbers. JD Tailoring rewrites bullets to match a specific job posting's language, scoring your match and surfacing the gaps to address before applying.",
     "features": [
       "Verb upgrades — replaces 'helped/assisted/worked on' with verbs that name what you did",

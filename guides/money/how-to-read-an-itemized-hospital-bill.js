@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧾",
-    "headline": "Go through the bill with someone who reads these all day.",
+    "headline": "DeftBrain goes through the bill with you, line by line.",
     "body": "Tell Bill Rescue what the bill says and what happened during the visit. It helps you spot the lines worth questioning, explains what the codes mean, and gives you the words for the call or the letter, with a practice mode for the conversation itself.",
     "features": [
       "Itemized-bill error spotting",

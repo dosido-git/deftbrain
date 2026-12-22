@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💔",
-    "headline": "Never lose touch by accident again.",
+    "headline": "DeftBrain helps you notice before you lose touch by accident again.",
     "body": "Add the people who matter, set how often you want to reach out, and the tool tracks who is overdue. When it is time, it gives you a message to send.",
     "features": [
       "Color-coded overdue dashboard",

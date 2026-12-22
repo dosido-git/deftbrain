@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💰",
-    "headline": "Catch the catch before you click buy",
+    "headline": "DeftBrain helps you catch the catch before you click buy",
     "body": "Buy Wise audits the listing — brand legitimacy, review patterns, photo consistency, return policy traps — and tells you whether the deal is real or you're about to be that guy.",
     "features": [
       "Brand-history checks",

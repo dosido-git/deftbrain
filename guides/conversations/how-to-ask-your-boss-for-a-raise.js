@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🗣️",
-    "headline": "Get the script before you make the ask.",
+    "headline": "DeftBrain writes the script before you make the ask.",
     "body": "Tell it what you want and the situation. It analyzes the power dynamics, finds your strongest angle, writes the exact words to use, and coaches the delivery.",
     "features": [
       "Custom script with opener, ask, and pushback responses",

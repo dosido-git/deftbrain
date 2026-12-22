@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏦",
-    "headline": "Walk in with the checklist that holds the landlord to careful documentation",
+    "headline": "DeftBrain gives you the checklist that holds the landlord to careful documentation",
     "body": "Renter's Deposit Saver gives you the room-by-room walkthrough checklist, generates the joint condition report ready for both signatures, and produces the photo organization that makes the walkthrough produce evidence you can use later.",
     "features": [
       "Room-by-room walkthrough checklist",

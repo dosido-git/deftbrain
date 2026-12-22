@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌌",
-    "headline": "Be in their orbit before you reach out",
+    "headline": "DeftBrain helps you get into their orbit before you reach out",
     "body": "Gravity Well builds the multi-month plan — shared context, light engagement, useful sends, kind word-of-mouth — that puts you on their radar without making the effort visible.",
     "features": [
       "Visibility planning",

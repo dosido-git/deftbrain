@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "⚖️",
-    "headline": "Get the right size and shape for a public apology",
+    "headline": "DeftBrain helps you find the right size and shape for a public apology",
     "body": "Mend analyzes the mistake, the audience, and your responsibility, then returns a calibrated apology with templates tuned for public/professional contexts. The 'what NOT to say' list catches over-apology patterns that shrink you in the room, and the calibration prevents both under- and over-correcting in front of an audience.",
     "features": [
       "5-level calibration with templates tuned for public/professional contexts",

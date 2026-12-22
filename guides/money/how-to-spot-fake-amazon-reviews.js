@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🕵️",
-    "headline": "See past the fake five-stars",
+    "headline": "DeftBrain helps you see past the fake five-stars",
     "body": "Fake Review Detective scans the patterns — distribution shape, timing clusters, copy-pasted phrases, reviewer history — and tells you what the real review pool looks like.",
     "features": [
       "Distribution analysis",

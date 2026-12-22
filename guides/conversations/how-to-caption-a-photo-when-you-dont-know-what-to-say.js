@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📸",
-    "headline": "Get a caption that fits without the forcing",
+    "headline": "This DeftBrain tool finds a caption that fits without the forcing",
     "body": "Caption Magic looks at the photo, identifies what kind of post it is, and drafts low-effort options — short observations, detail-anchored lines, or a clean no-caption recommendation.",
     "features": [
       "Post-type detection",

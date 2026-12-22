@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "✈️",
-    "headline": "Know if an hour is enough before you book.",
+    "headline": "DeftBrain helps you see if an hour is enough before you book.",
     "body": "Enter the airport, your flights, and your passport and bag situation. Layover Maximizer works out the time you actually have, gives a clear verdict with the math, and plans the time around it.",
     "features": [
       "YES/NO/RISKY verdict with math",

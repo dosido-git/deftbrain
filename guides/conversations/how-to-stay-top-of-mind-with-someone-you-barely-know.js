@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌌",
-    "headline": "Stay in their mind without taking up much room",
+    "headline": "This DeftBrain tool helps you stay in their mind without taking up much room",
     "body": "Gravity Well runs the light-touch maintenance — early-touch timing, useful-send cadence, moment-detection — so when something matters, you're already on their list.",
     "features": [
       "Early-touch reminders",

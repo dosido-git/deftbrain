@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "💀",
-    "headline": "Run the structured stress-test on your own thinking",
+    "headline": "DeftBrain runs the structured stress-test on your own thinking",
     "body": "Break My Plan? inverts your plan and writes a fictional failure memo — then works backward to the assumptions you've been treating as settled, the observable warning signs worth watching for, and the Assumption to Test First most likely to change the conclusion. The technique used by NASA, military planners, and venture investors — applied to your own reasoning before someone else applies it for you.",
     "features": [
       "Cognitive inversion — assume your conclusion is wrong, then work backward to why",

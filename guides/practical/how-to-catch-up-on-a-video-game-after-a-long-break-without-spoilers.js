@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔖",
-    "headline": "Drop back into your game without losing 30 hours",
+    "headline": "DeftBrain helps you drop back into your game without losing 30 hours",
     "body": "Bookmark gives you a save-bounded recap of the story so far — what's resolved, what's open, what your character was about to do — without spoiling what's ahead.",
     "features": [
       "Save-bounded recaps",

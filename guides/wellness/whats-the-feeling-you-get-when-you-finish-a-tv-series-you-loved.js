@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎭",
-    "headline": "Find language for any modern feeling",
+    "headline": "This DeftBrain tool finds language for any modern feeling",
     "body": "Name That Feeling matches descriptions of contemporary emotional experiences — post-series emptiness, doomscroll exhaustion, group-chat dread — to the closest word or phrase it can support, in English or another language, and says honestly how well it fits.",
     "features": [
       "Modern-emotion vocabulary",

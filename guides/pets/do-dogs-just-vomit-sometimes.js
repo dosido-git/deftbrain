@@ -59,7 +59,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🐶",
-    "headline": "Get a personalized triage read on your dog's vomiting",
+    "headline": "DeftBrain gives you a personalized triage read on your dog's vomiting",
     "body": "This guide covers the general framework. Pet Behavior Decoder takes the specifics — what came up, how many times, what else is happening, your dog's age and breed — and gives you a personalized triage read: reassure, watch and wait, or call the vet today.",
     "features": [
       "A specific read on your dog's specific situation",

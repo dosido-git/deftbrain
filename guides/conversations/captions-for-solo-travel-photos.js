@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📸",
-    "headline": "Get a travel caption that sounds like a postcard, not a brand",
+    "headline": "DeftBrain writes a travel caption that sounds like a postcard, not a brand",
     "body": "Caption Magic takes the photo and the actual moment behind it — and writes captions that are specific, grounded, and don't reach for the wanderlust thesaurus.",
     "features": [
       "Moment-anchored drafts",

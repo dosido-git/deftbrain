@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "👁️",
-    "headline": "Read your post through every audience's eyes — before you publish",
+    "headline": "DeftBrain reads your post through every audience's eyes — before you publish",
     "body": "Paste your draft and Context Collapse shows you how the closest reader, the distant acquaintance, and the worst-case reader will each interpret it.",
     "features": [
       "Per-audience reading",

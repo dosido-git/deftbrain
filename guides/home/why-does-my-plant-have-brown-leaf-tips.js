@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🪴",
-    "headline": "Find out which kind of brown is yours",
+    "headline": "DeftBrain helps you find out which kind of brown is yours",
     "body": "Plant Rescue diagnoses leaf-tip browning from a photo or description, identifies the cause (humidity, water quality, schedule, salts, or species sensitivity), and gives you the specific fix with timeline.",
     "features": [
       "Pattern-based diagnostic",

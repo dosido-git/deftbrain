@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏡",
-    "headline": "Find every red flag before you sign",
+    "headline": "DeftBrain helps you find the red flags before you sign",
     "body": "Lease Trap Detector scans your lease for unenforceable clauses, hidden fees, rights waivers, and language that overrides standard tenant protections — with specific citations to your local law.",
     "features": [
       "Red, yellow, and green flag detection",

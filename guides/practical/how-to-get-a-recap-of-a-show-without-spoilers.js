@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔖",
-    "headline": "Get a recap bounded by exactly where you stopped",
+    "headline": "DeftBrain gives you a recap bounded by exactly where you stopped",
     "body": "Bookmark generates spoiler-free recaps tuned to your specific cutoff — past tense, current state, no foreshadowing of what's next.",
     "features": [
       "Bounded by your stopping point",

@@ -55,7 +55,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔍",
-    "headline": "Get a read on the specific 'K.' you just received",
+    "headline": "DeftBrain gives you a read on the specific 'K.' you just received",
     "body": "This guide covers five common contexts. Decoder Ring takes the actual exchange — what you sent, the exact reply, the relationship context, the prior tone — and tells you which interpretation is most likely, ranks the alternatives, and gives you draft responses calibrated to whether the moment calls for backing off, reconnecting later, or shifting channels.",
     "features": [
       "A specific read on the specific message you received",

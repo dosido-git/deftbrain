@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🍳",
-    "headline": "Get the line that reclaims the floor cleanly.",
+    "headline": "DeftBrain finds you the line that reclaims the floor cleanly.",
     "body": "Describe the moment and the interrupter. Comeback Cooker generates 5 responses calibrated to your mood — surgical, witty, dignified — with delivery notes for the actual room.",
     "features": [
       "4 mood modes for any audience",

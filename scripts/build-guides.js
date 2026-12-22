@@ -429,7 +429,7 @@ ${stepsHtml}
 
 ${sourcesHtml}
       <div class="cta-block" data-glyph="${spec.cta.glyph}">
-        <div class="cta-eyebrow">Try it now — free</div>
+        <div class="cta-eyebrow">Try this DeftBrain tool — free</div>
         <p class="cta-headline">${rich(spec.cta.headline)}</p>
         <p>${esc(spec.cta.body)}</p>
         <div class="cta-features">

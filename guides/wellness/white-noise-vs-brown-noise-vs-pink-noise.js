@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎧",
-    "headline": "Stop guessing which sound works.",
+    "headline": "DeftBrain takes the guesswork out of which sound works.",
     "body": "Pick your task, environment, and what bugs your ears. Get a layered soundscape recipe — what to play, at what volume, why it works for your specific situation.",
     "features": [
       "Layered sound recipe with volumes",

@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🍳",
-    "headline": "Get five comebacks for the moment still looping in your head.",
+    "headline": "This DeftBrain tool writes comebacks for the moment still looping in your head.",
     "body": "Describe what happened and quote what they said. Comeback Cooker generates 5 comebacks across the mood you pick — plus a high-road option and a nuclear option kept safely in the fantasy drawer.",
     "features": [
       "4 mood modes (Surgical / Witty / Petty / Dignified)",

@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔖",
-    "headline": "Reload a book in ten minutes, not ten hours",
+    "headline": "DeftBrain helps you reload a book in ten minutes, not ten hours",
     "body": "Bookmark gives you a focused refresher tuned to what you originally got out of the book — major beats, key passages, themes — without forcing a re-read.",
     "features": [
       "Focused summaries",

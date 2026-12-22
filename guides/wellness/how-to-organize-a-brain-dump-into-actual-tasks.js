@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧠",
-    "headline": "Turn the dump into a clean four-pile system",
+    "headline": "This DeftBrain tool sorts the dump into clear piles",
     "body": "Brain Dump Buddy takes your raw fragments and translates them into tasks, decisions, worries, and ideas — with each task properly shaped to be doable.",
     "features": [
       "Fragment translation",

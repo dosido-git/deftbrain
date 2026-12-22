@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🕵",
-    "headline": "Get the right cancel-message for any meeting",
+    "headline": "DeftBrain helps you find the right cancel-message for a meeting",
     "body": "The Zombie Check in Justify My Meeting compares what a recurring meeting was set up for with what it does now, using only what you supply. It says what would actually be lost if it stopped, what to change instead of cancelling, and — when it comes to that — how to ask.",
     "features": [
       "Cancel-request scripts",

@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔍",
-    "headline": "Paste the message. Get the layer underneath the layer.",
+    "headline": "DeftBrain helps you find the layer underneath the message.",
     "body": "Decoder Ring runs the message through pragmatics, tone analysis, and emotional-undercurrent detection — surfaces hedging, power moves, passive aggression, emotional bids, non-answers, and genuine warmth. You get a translation, a confidence rating, what they actually want, and three response strategies with copyable drafts and risk notes.",
     "features": [
       "Layer-by-layer breakdown: surface, subtext, emotional undercurrent",

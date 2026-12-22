@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏦",
-    "headline": "Document the damage that came with the apartment",
+    "headline": "DeftBrain helps you document the damage that came with the apartment",
     "body": "Renter's Deposit Saver walks you through every room, generates a formal condition report distinguishing damage from wear, drafts the repair-request letter to your landlord, and produces your state-specific deposit rights for reference.",
     "features": [
       "Damage-vs-wear language",

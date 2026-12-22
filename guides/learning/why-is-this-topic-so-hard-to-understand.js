@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⛓️",
-    "headline": "Find where your understanding actually broke.",
+    "headline": "DeftBrain helps you find where your understanding actually broke.",
     "body": "Tell Missing Link what you are stuck on and it works backward to find the missing prerequisite — the specific concept underneath the one you cannot grasp. Then it names the kind of gap, gives a short refresher, and lays out a three-step study plan.",
     "features": [
       "Prerequisite-tracing diagnosis",

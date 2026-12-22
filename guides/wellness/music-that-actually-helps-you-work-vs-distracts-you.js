@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎧",
-    "headline": "Get music that fades into the work, not in front of it",
+    "headline": "This DeftBrain tool finds music that fades into the work, not in front of it",
     "body": "Brain State Deejay surfaces background-grade music tuned to your task — and learns the signature of what helps you specifically vs what hijacks attention.",
     "features": [
       "Background-grade filtering",

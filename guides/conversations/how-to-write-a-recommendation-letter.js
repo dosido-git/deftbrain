@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "✍️",
-    "headline": "Turn rough notes into a polished letter in minutes",
+    "headline": "DeftBrain turns rough notes into a polished letter in minutes",
     "body": "Ghost Writer takes your bullet points, your relationship, and the role they're applying for and writes a structured letter — opener, headline, anecdote, comparison, counter-question — in your voice.",
     "features": [
       "Structured drafting",

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📝",
-    "headline": "Walk into the second opinion already prepared",
+    "headline": "DeftBrain helps you walk into the second opinion already prepared",
     "body": "Doctor Visit Prep helps you assemble the right information to bring, the specific questions to ask the second doctor, and the script for telling the first doctor — so the second opinion is actually useful, not just another visit.",
     "features": [
       "Records and data checklist",

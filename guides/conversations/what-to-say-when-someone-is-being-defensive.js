@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📱",
-    "headline": "Find the response that lowers the temperature",
+    "headline": "DeftBrain helps you find the response that lowers the temperature",
     "body": "Conflict Coach reads what's actually happening underneath a defensive response, surfaces what the other person is protecting, and gives you the specific phrases that resolve the threat without conceding the point.",
     "features": [
       "Defensiveness-pattern analysis",

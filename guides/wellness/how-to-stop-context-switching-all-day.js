@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚡",
-    "headline": "Audit your switching cost — and cut it",
+    "headline": "DeftBrain helps you see your switching cost — and cut it",
     "body": "Batch Flow analyzes your real calendar, identifies the transitions that are costing you the most, and builds protected runways without trying to overhaul your entire workflow.",
     "features": [
       "Calendar-aware analysis",

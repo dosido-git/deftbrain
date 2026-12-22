@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🪴",
-    "headline": "Diagnose your plant before you water again",
+    "headline": "DeftBrain helps you diagnose your plant before you water again",
     "body": "Plant Rescue identifies what's actually wrong with your struggling plant — overwatering, underwatering, light, drainage, soil, or pest issues — and gives you a step-by-step recovery plan with realistic timeline.",
     "features": [
       "Symptom-based diagnostic",

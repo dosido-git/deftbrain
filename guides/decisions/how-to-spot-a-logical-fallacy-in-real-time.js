@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🥊",
-    "headline": "Train fallacy detection until it's automatic",
+    "headline": "DeftBrain helps you train fallacy detection until it's automatic",
     "body": "Argue Smarter's Fallacy Gym drills real-time fallacy recognition — spot the fallacy at easy, medium, or hard difficulty, build a streak, and get specific feedback on why you were right or wrong. Then test the skill in a live debate with fallacy flags.",
     "features": [
       "Fallacy Gym training mode",

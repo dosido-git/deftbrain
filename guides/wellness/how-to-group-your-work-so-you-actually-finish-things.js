@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚡",
-    "headline": "Group your work to finish, not just start",
+    "headline": "DeftBrain helps you group your work to finish, not just start",
     "body": "Batch Flow takes your open threads, identifies what's closest to done, and builds a finishing-first plan that closes out work instead of letting it pile up.",
     "features": [
       "Stage-based grouping",

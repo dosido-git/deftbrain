@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📚",
-    "headline": "Find a real quote that fits your child and this day.",
+    "headline": "DeftBrain helps you find a real quote that fits your child and this day.",
     "body": "Tell Someone Said It Better about the wedding in your own words: who is getting married, what you want the toast to hold, and the voice you're after. It finds two or three real quotations that fit, each checked against a source, says why each one connects, and links to the source so you can check it yourself.",
     "features": [
       "Only verified quotations, never invented ones",

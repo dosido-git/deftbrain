@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⏳",
-    "headline": "Find the gap between perception and reality.",
+    "headline": "DeftBrain helps you find the gap between perception and reality.",
     "body": "Describe your day, optionally guess where the hours went, and Where Did the Time Go? traces the invisible overhead — transitions, post-meeting recovery, context switches. It shows you the gap between what you think happened and what actually happened, plus one structural change to get time back.",
     "features": [
       "Tracks invisible overhead like context switches and recovery time",

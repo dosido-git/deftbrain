@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💡",
-    "headline": "Stop waiting for the right analogy to come to you",
+    "headline": "DeftBrain finds the analogy so you don't have to wait for one",
     "body": "Analogy Engine takes any concept, any audience, and the specific feature you want to highlight — and gives you working analogies, ranked by fit.",
     "features": [
       "Multiple candidates per concept",

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚲",
-    "headline": "Squeaky brakes? Get the right fix the first time.",
+    "headline": "Squeaky brakes? DeftBrain helps you narrow down the right fix.",
     "body": "Describe the noise, when it happens, and what type of brakes you have. Bike Medic walks you through the fix with animated demos and tells you what parts you need.",
     "features": [
       "Symptom-based diagnosis",

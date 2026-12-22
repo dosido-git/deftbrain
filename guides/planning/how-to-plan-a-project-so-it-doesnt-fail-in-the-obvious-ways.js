@@ -55,7 +55,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💀",
-    "headline": "Run Break My Plan? on the project you're about to start",
+    "headline": "DeftBrain stress-tests the project you're about to start",
     "body": "Break My Plan? takes your plan, imagines it failed, and works backward — surfacing the failure paths worth watching, the Assumption to Test First, observable warning signs, and the highest-value first move. The technique used by NASA, military planners, and venture investors, in about a minute.",
     "features": [
       "Failure narrative — a disciplined imagined failure mechanism, not a forecast",

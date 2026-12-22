@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎭",
-    "headline": "Find language for what you're actually feeling",
+    "headline": "DeftBrain helps you find language for what you're actually feeling",
     "body": "Name That Feeling handles mixtures — describe the contradictory feelings you're holding together, and it looks for the closest word or phrase it can support, in English or another language, and says honestly how well it actually fits.",
     "features": [
       "Mixed-emotion naming",

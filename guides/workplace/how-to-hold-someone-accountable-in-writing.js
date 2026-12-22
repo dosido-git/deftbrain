@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🔨",
-    "headline": "Hold the line without crossing it",
+    "headline": "DeftBrain helps you hold the line without crossing it",
     "body": "VelvetHammer takes the accountability draft you'd write when frustrated and produces three professional variants — Collaborative (assumes good faith reasons), Balanced (clear documentation of the issue), and Firm (after polite attempts have failed). Each preserves the factual specifics while removing language that reads as character attack rather than behavior documentation.",
     "features": [
       "Three accountability levels — Collaborative, Balanced, Firm — for different stages of the pattern",

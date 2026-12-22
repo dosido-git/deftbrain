@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "✉️",
-    "headline": "Get a first message that earns a reply",
+    "headline": "DeftBrain helps you write a first message that earns a reply",
     "body": "Cold Open Craft reads the profile and drafts a first message tuned to one specific thing — reference plus real question — without the pickup-line traps.",
     "features": [
       "Profile-specific references",

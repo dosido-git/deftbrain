@@ -52,7 +52,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💵",
-    "headline": "Get the number, and the words for the conversation.",
+    "headline": "DeftBrain gives you the number, and the words for the conversation.",
     "body": "Tell Money Diplomat about the rooms, the rent, and what each person cares about. It works out a split that fits your situation and gives you a way to bring it up, so the money conversation happens once and calmly.",
     "features": [
       "Splits worked out from your actual rooms and rent",

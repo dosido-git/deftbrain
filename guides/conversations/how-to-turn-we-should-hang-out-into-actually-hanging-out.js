@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔔",
-    "headline": "Turn the should into the actual plan",
+    "headline": "This DeftBrain tool turns the should into an actual plan",
     "body": "Friendship Fade Alerter drafts the specific-date proposals, the two-option templates, and the activity suggestions — so the next \"we should hang out\" turns into Thursday at 7.",
     "features": [
       "Specific-date drafting",

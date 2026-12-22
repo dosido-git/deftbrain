@@ -55,7 +55,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏡",
-    "headline": "Know exactly what to push back on",
+    "headline": "This DeftBrain tool shows you what to push back on",
     "body": "Lease Trap Detector tells you which clauses are likely negotiable, which are unenforceable, and which are non-starters — so you walk into the conversation knowing where the leverage actually is.",
     "features": [
       "Negotiability ranking per clause",

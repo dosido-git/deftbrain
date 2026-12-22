@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔬",
-    "headline": "Go in with the right questions for your procedure",
+    "headline": "DeftBrain helps you go in with the right questions for your procedure",
     "body": "Procedure Probe explains the procedure you were offered in plain language, whether it is standard for your situation, the exact questions to ask, and the alternatives worth raising.",
     "features": [
       "Plain-language explanation of the procedure",

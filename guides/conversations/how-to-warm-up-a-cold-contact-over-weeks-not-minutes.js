@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌌",
-    "headline": "Convert cold to warm without the desperate cold message",
+    "headline": "DeftBrain helps you turn cold to warm without the desperate cold message",
     "body": "Gravity Well plans the multi-week warm-up — visible engagement, real connection points, value-first outreach — so by the time you message, you're not a stranger anymore.",
     "features": [
       "Engagement-cadence planning",

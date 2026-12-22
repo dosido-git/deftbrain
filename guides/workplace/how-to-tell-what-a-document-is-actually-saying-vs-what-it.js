@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔍",
-    "headline": "Hear what the document is actually saying",
+    "headline": "DeftBrain helps you hear what the document is actually saying",
     "body": "PlainTalk parses commitments versus intentions, surfaces every modal-verb hedge, extracts the conditions buried in subordinate clauses, and flags the questions the document doesn't address — so you read content, not tone.",
     "features": [
       "Commitment-vs-hedge analysis",

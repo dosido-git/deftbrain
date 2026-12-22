@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🌌",
-    "headline": "Come back gradually, without making the silence the subject",
+    "headline": "DeftBrain helps you come back gradually, without making the silence the subject",
     "body": "Gravity Well plans the slow re-entry — visibility moves, low-stakes touches, gradual escalation — over weeks instead of trying to bridge the whole gap in one message.",
     "features": [
       "Visibility-first plan",

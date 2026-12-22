@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📱",
-    "headline": "Paste the message. Get a response that does not light the match.",
+    "headline": "DeftBrain helps you answer a heated message without lighting the match.",
     "body": "Conflict Coach reads the emotional temperature of what they sent, names the buttons being pushed, and gives you 3-5 different response strategies — validate, set a boundary, disengage, schedule a real talk — with pros, cons, and what NOT to say. Built for the moment your thumbs are faster than your judgment.",
     "features": [
       "Emotional temperature reading of their message (HIGH / MEDIUM / LOW)",

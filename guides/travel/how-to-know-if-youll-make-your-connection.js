@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "✈️",
-    "headline": "Know if you'll make it before you book.",
+    "headline": "DeftBrain helps you know if you'll make it before you book.",
     "body": "Enter the airport, your terminals, and your passport situation. Get a YES/NO/RISKY verdict with the actual time math, gate-to-gate directions, and a plan for the time you have.",
     "features": [
       "YES/NO/RISKY verdict with math",

@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔔",
-    "headline": "Keep distant friendships from drifting",
+    "headline": "DeftBrain helps you keep distant friendships from drifting",
     "body": "Friendship Fade Alerter installs the recurring structure long-distance friendships need — standing calls, micro-contact prompts, visit planning, and the narrative-not-news cue.",
     "features": [
       "Recurring-call scheduling",

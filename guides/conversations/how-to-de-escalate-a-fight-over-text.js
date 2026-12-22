@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📱",
-    "headline": "Slow the fight down before someone says something they can't take back",
+    "headline": "DeftBrain helps you slow the fight down before someone says something they can't take back",
     "body": "Conflict Coach reads the trajectory of an escalating exchange, identifies what's actually being argued about, and gives you specific de-escalation responses calibrated to the relationship and the moment.",
     "features": [
       "Trajectory and escalation analysis",

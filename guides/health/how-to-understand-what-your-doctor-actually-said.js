@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🩺",
-    "headline": "Turn the visit notes into plain English",
+    "headline": "DeftBrain turns the visit notes into plain English",
     "body": "Doctor Visit Translator reads your visit notes, lab results, or any medical document and gives you a plain-English summary, a prioritized action list, medication explanations, and the right questions to ask at your next appointment.",
     "features": [
       "Plain-English summary",

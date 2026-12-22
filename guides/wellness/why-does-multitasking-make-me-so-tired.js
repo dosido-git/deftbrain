@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚡",
-    "headline": "Cap the switching that's wearing you out",
+    "headline": "DeftBrain helps you cap the switching that's wearing you out",
     "body": "Batch Flow audits your real day, identifies where the invisible switching is, and builds a structure that gives you back coherence — without making you a hermit.",
     "features": [
       "Switching-cost diagnosis",

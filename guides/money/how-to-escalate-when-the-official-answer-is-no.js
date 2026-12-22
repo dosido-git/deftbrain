@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚪",
-    "headline": "A tool to help you find the external path that has actual teeth",
+    "headline": "This DeftBrain tool helps you find the external path that has actual teeth",
     "body": "Not So Fast! maps the escalation ladder for your specific dispute — the internal steps, the regulator that applies and how to file with it, and the last resorts — with an honest read on the likely odds and when to stop.",
     "features": [
       "An escalation ladder in the order to try it",

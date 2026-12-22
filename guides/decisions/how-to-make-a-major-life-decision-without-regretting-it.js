@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔮",
-    "headline": "See the road not taken.",
+    "headline": "DeftBrain helps you see the road not taken.",
     "body": "Which Life? doesn't list pros and cons — it writes a vivid 'day in the life' for each path you're weighing, a plausible Tuesday set in each future, so your gut reacts before your brain does.",
     "features": [
       "Pick a timeframe: 1, 2, 5, or 10 years out",

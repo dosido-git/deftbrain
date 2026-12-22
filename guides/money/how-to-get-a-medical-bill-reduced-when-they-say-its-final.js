@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚪",
-    "headline": "Find the path past the 'final' bill",
+    "headline": "DeftBrain helps you find the path past the 'final' bill",
     "body": "Not So Fast! looks at your specific bill and maps the paths past 'final' — the overlooked options that apply to it, who can actually approve a reduction, what to say on the call, and the regulator to involve if they will not move.",
     "features": [
       "Who can actually decide",

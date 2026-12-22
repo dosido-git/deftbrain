@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🔄",
-    "headline": "Prepare the case before you walk back in",
+    "headline": "DeftBrain helps you prepare the case before you walk back in",
     "body": "Difficult Talk Coach helps you identify what's genuinely new information versus a rehash, frame your concern as risk rather than dissent, and rehearse the ask so it lands as judgment instead of insubordination.",
     "features": [
       "New-information framing",

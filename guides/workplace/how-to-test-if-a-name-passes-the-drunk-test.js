@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔍",
-    "headline": "Stress-test your name before you commit.",
+    "headline": "DeftBrain stress-tests your name before you commit.",
     "body": "Enter the name. Get an honest read: how it sounds, how it looks, what could trip up word of mouth, and what still needs checking before you commit — plus a domain DNS check for business names.",
     "features": [
       "Word-of-mouth test — including the drunk test",

@@ -55,7 +55,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🐶",
-    "headline": "Get a personalized read on your dog's specific weirdness",
+    "headline": "DeftBrain gives you a personalized read on your dog's specific weirdness",
     "body": "This guide covers five common patterns. Pet Behavior Decoder takes whatever your dog is actually doing — the specific behavior, the timeline, what changed — and gives you a personalized triage read: reassure, watch and wait, or call the vet today.",
     "features": [
       "A specific read on your dog's specific behavior",

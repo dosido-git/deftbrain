@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "👥",
-    "headline": "Get coworking-style structure on your own schedule",
+    "headline": "DeftBrain gives you coworking-style structure on your own schedule",
     "body": "Virtual Body Double provides the structured-session benefits of coworking — co-presence, check-ins, defined start and end — without the membership fee, the commute, or the need to find a session partner.",
     "features": [
       "Structured focus sessions",

@@ -59,7 +59,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📝",
-    "headline": "Build the version of your case that gets heard",
+    "headline": "DeftBrain helps you build the version of your case that gets heard",
     "body": "Doctor Visit Prep helps you organize the specifics that make dismissal harder — what's changed, what hasn't worked, what you want considered — so you walk in with a structured case rather than scattered concerns.",
     "features": [
       "Symptom progression timeline",

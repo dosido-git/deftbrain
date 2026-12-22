@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔮",
-    "headline": "Run the math for a specific student and school",
+    "headline": "DeftBrain helps you stress-test the choice for a specific student and school",
     "body": "Future Proof analyzes the degree decision — school, field, cost, alternatives, family situation — and produces bull, base, and bear scenarios with the specific lifetime-earnings math, plus the alternative paths worth comparing against.",
     "features": [
       "Field-specific earnings analysis",

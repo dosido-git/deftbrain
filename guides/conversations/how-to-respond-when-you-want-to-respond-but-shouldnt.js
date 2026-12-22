@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📱",
-    "headline": "Get the response right before you send it",
+    "headline": "This DeftBrain tool helps you get the response right before you send it",
     "body": "Conflict Coach analyzes the message you received, surfaces what's really going on emotionally, and helps you draft a response you'll actually want to have sent — calm, clear, and not regrettable.",
     "features": [
       "Emotional analysis of received messages",

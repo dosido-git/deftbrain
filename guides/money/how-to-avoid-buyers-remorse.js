@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💰",
-    "headline": "Catch the regret before the purchase happens",
+    "headline": "DeftBrain helps you catch the regret before the purchase happens",
     "body": "Buy Wise runs a pre-purchase check against the patterns that predict remorse — fantasy use cases, redundancy with what you already own, missing storage plan — and surfaces the warning signs.",
     "features": [
       "Use-case reality check",

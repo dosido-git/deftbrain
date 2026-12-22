@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💡",
-    "headline": "Get the right way to describe your job, for any audience",
+    "headline": "DeftBrain helps you describe your job to any audience",
     "body": "Analogy Engine takes your actual work and the person you're talking to — and writes the version that lands. Family dinners, dating profiles, elevator pitches.",
     "features": [
       "Tunes to the listener",

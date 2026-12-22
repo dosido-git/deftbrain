@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🔨",
-    "headline": "Skip the 11pm-to-8am cycle — translate in one pass",
+    "headline": "DeftBrain helps you skip the 11pm-to-8am cycle",
     "body": "VelvetHammer takes the unfiltered late-night draft and produces three morning-ready professional variants — Collaborative, Balanced, and Firm — calibrated to the relationship and goal. The translation work that would take overnight rest happens in seconds; the rage draft stays private; the message that sends is the one a morning self would have written.",
     "features": [
       "Three professional variants from one rage draft — translated, not just sanded",

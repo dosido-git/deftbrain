@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔇",
-    "headline": "Pull the 10% that matters out of the 90% that doesn't.",
+    "headline": "DeftBrain pulls the 10% that matters out of the 90% that doesn't.",
     "body": "Noise Canceler is a relevance filter, not a summarizer. Paste any dense document — HOA notice, insurance EOB, benefits packet, policy update — describe your situation, and it returns only what requires action, what costs you money, what saves you money, and what you can safely ignore.",
     "features": [
       "Cross-references the document against your specific situation",

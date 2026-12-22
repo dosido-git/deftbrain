@@ -55,7 +55,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📋",
-    "headline": "Get the right artifact in seconds — minutes, notes, or a Boss Update",
+    "headline": "This DeftBrain tool turns your notes into decisions, commitments and deadlines",
     "body": "The Debrief takes a meeting transcript and produces the format you actually need: structured notes (decisions, action items, tensions, open questions) for working teams, or a Boss Update (3–5 sentence upward summary) for managers, or full distilled output you can adapt into formal minutes. Pick the artifact that matches the use case rather than producing the hybrid that fails both.",
     "features": [
       "Multiple output formats for different audiences and use cases",

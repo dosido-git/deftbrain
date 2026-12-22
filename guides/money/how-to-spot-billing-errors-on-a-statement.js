@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧾",
-    "headline": "Photograph or paste any bill for an instant scan.",
+    "headline": "DeftBrain can read a photo or a pasted copy of any bill.",
     "body": "Bill Rescue's AI bill autopsy flags suspicious charges, missing discounts, and items worth questioning — plus generates the dispute letter or call script if you want to fight one.",
     "features": [
       "AI bill autopsy",

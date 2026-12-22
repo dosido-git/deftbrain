@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔔",
-    "headline": "Catch the quiet fade before it completes",
+    "headline": "DeftBrain helps you catch the quiet fade before it completes",
     "body": "Friendship Fade Alerter watches the pattern in friendships you don't want to lose — symmetric pullback, lapsed maintenance, eroding context — and surfaces the small reach-out that breaks the silence.",
     "features": [
       "Quiet-fade detection",

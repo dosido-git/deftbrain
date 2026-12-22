@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎧",
-    "headline": "Get a study playlist tuned to your actual task",
+    "headline": "DeftBrain builds a study playlist tuned to your actual task",
     "body": "Brain State Deejay matches music to the cognitive demand of what you're doing — language-brain vs spatial-brain, drilling vs absorption — and serves the right thing.",
     "features": [
       "Task-tuned playlists",

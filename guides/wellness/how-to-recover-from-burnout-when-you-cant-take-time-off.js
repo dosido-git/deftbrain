@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚡",
-    "headline": "Rebuild capacity inside the life you actually have",
+    "headline": "DeftBrain helps you rebuild capacity inside the life you actually have",
     "body": "Before the Crash will not plan your recovery, but it shows whether it is working: a one-minute daily check-in on energy, sleep, stress, and mood, compared across your own history, so you can see which small changes are actually moving the numbers.",
     "features": [
       "A one-minute daily check-in",

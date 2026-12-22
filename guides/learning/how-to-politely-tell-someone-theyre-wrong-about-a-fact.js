@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚖️",
-    "headline": "Settle it. With facts, fast.",
+    "headline": "DeftBrain settles it. With facts, fast.",
     "body": "Drop in the disputed claim and The Final Word checks the actual evidence, surfaces the cleanest source, and gives you the settled answer plus a polite way to share it without making the conversation worse.",
     "features": [
       "Fact-checked answer with source",

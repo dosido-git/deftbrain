@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚲",
-    "headline": "Stranded with a flat? Get the steps with animated demos.",
+    "headline": "Stranded with a flat? DeftBrain walks you through the fix with animated demos.",
     "body": "Pick the symptom or describe what is happening. Bike Medic walks you through the fix step-by-step, with visual guides and AI deeper diagnosis if the standard fix does not hold.",
     "features": [
       "Trailside-friendly step tracking",

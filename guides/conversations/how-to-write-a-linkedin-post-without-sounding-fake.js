@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "👁",
-    "headline": "See how your post will read to different audiences",
+    "headline": "This DeftBrain tool shows you how your post will read to different audiences",
     "body": "Context Collapse simulates how your LinkedIn post will land for connections, peers, recruiters, and randos — flagging where it reads as fake or where the substance is buried.",
     "features": [
       "Multi-audience reads",

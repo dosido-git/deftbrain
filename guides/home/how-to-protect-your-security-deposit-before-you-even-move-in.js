@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏦",
-    "headline": "Build the move-in record that wins the move-out dispute",
+    "headline": "DeftBrain helps you build the move-in record that wins the move-out dispute",
     "body": "Renter's Deposit Saver walks you through your apartment room by room on move-in day, generates a formal condition report, gives you a photo shot list, and produces the cover letter for your landlord with your state-specific deposit rights cited.",
     "features": [
       "Room-by-room walkthrough guidance",

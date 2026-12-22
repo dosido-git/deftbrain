@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💰",
-    "headline": "Make the call between two close options, fast",
+    "headline": "DeftBrain helps you make the call between two close options, fast",
     "body": "Buy Wise compares your two finalists by frequency-weighted real differences, projects each one's likely future regret, and surfaces a defensible recommendation.",
     "features": [
       "Real-difference filter",

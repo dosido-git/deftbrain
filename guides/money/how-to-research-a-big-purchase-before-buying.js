@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💰",
-    "headline": "Skip the rabbit hole. Get the research done in minutes.",
+    "headline": "DeftBrain does the research, so you can skip the rabbit hole.",
     "body": "Buy Wise pulls together the negative-review patterns, real expert sources, and use-case fit — and gives you a defensible recommendation in a tiny fraction of the time.",
     "features": [
       "Need-first analysis",

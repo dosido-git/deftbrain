@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🧾",
-    "headline": "Get an instant verdict on any charge.",
+    "headline": "DeftBrain helps you see whether a charge looks right.",
     "body": "Quick Check tells you in 5 seconds whether a charge is normal, worth questioning, or worth fighting. If it is worth fighting, get the script and letter automatically.",
     "features": [
       "5-second charge verdict",

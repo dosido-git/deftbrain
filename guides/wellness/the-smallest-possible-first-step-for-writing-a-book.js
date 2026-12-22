@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⛏",
-    "headline": "Get the smallest first step for any big project",
+    "headline": "This DeftBrain tool finds the smallest first step for any big project",
     "body": "Task Avalanche Breaker takes any aspirational project — book, job switch, business idea, side project — and produces the smallest, most failure-proof first action, plus the next 5-10 micro-steps that turn imagined into begun.",
     "features": [
       "Two-minute first action",

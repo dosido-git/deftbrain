@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔖",
-    "headline": "Get a custom recap that stops where you stopped",
+    "headline": "This DeftBrain tool writes a recap that stops where you stopped",
     "body": "Bookmark gives you a spoiler-free catch-up tuned to your exact stopping point — what's happening, who matters, and what you missed without revealing what's next.",
     "features": [
       "Spoiler-free recaps",

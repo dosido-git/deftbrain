@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🛡",
-    "headline": "Get redirect language for the moment of drift",
+    "headline": "DeftBrain gives you redirect language for the moment of drift",
     "body": "Meeting Hijack Stopper writes the in-meeting language for a wandering conversation: naming the tangent, capturing it if it deserves capturing, and getting back to the question in front of you. No corporate facilitation filler — just words you could say aloud.",
     "features": [
       "Tangent-redirect scripts",

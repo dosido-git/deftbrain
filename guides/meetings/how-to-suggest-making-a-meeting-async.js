@@ -49,7 +49,7 @@ module.exports = {
   },
   "cta": {
     "glyph": "🕵",
-    "headline": "Generate the exact async-suggestion script",
+    "headline": "DeftBrain helps you suggest handling it async",
     "body": "Justify My Meeting checks whether async genuinely fits the goal before it writes anything, then drafts a message calibrated to who owns the meeting. It proposes rather than announces, and gives you a version for when the answer is no.",
     "features": [
       "Async format suggestions",

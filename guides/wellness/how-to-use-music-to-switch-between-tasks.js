@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎧",
-    "headline": "Make mode-switches faster and cleaner",
+    "headline": "DeftBrain helps you make mode-switches faster and cleaner",
     "body": "Brain State Deejay builds you a small library of transition cues — task-to-task, day-to-evening — engineered to break the previous mode and load the next one fast.",
     "features": [
       "Transition-only tracks",

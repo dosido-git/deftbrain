@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🥊",
-    "headline": "Face the strongest version of the opposing case",
+    "headline": "DeftBrain gives you the strongest version of the opposing case",
     "body": "Argue Smarter generates the steelman against any position you state — multi-turn, in five debate formats, with fallacy flags and a Rematch mode that targets the documented blind spots from your previous debates.",
     "features": [
       "Steelman opposing case",

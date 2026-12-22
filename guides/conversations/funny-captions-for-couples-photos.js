@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📸",
-    "headline": "Land the line without the cringe",
+    "headline": "DeftBrain helps you land the line without the cringe",
     "body": "Caption Magic generates captions tuned to your relationship's actual tone — dry, specific, self-aware — without the formats that age badly.",
     "features": [
       "Tone-matched humor",

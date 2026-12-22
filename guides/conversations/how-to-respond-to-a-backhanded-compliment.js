@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🍳",
-    "headline": "Get the right response for the speaker and the room.",
+    "headline": "DeftBrain finds the right response for the speaker and the room.",
     "body": "Quote what they said. Comeback Cooker generates 5 calibrated responses across moods, with delivery notes — and a high-road option for the moments where the dignified move is the win.",
     "features": [
       "4 mood modes for any speaker",

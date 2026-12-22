@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⛏",
-    "headline": "Diagnose what actually stopped the project",
+    "headline": "DeftBrain helps you see what actually stopped the project",
     "body": "Task Avalanche Breaker analyzes a long-stuck project — when it stopped, why it stopped, what the specific blocker is — and produces a tailored restart sequence, including the option to close the project cleanly if the goal has expired.",
     "features": [
       "Stuckness diagnostics",

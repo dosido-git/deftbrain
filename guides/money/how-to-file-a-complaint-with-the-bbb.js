@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📧",
-    "headline": "Get the BBB filing — plus the next stages if it fails.",
+    "headline": "DeftBrain drafts the BBB filing — plus the next stages if it fails.",
     "body": "Complaint Escalation Writer drafts the BBB complaint as one stage in a full campaign. If the BBB stage stalls, the next stage is already pre-written.",
     "features": [
       "5-stage escalation campaign",

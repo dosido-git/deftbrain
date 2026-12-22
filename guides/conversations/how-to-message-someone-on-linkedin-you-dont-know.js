@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "✉️",
-    "headline": "Get a LinkedIn message that doesn't go straight to trash",
+    "headline": "DeftBrain helps you write a LinkedIn message that doesn't go straight to trash",
     "body": "Cold Open Craft drafts a LinkedIn outreach tuned to the specific person — opens with a real reference, owns the cold context, and ends with a small bounded ask.",
     "features": [
       "Profile-specific opens",

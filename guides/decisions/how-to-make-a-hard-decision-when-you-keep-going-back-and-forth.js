@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎯",
-    "headline": "Get the one answer that ends the loop",
+    "headline": "DeftBrain gives you the one answer that ends the loop",
     "body": "Decision Coach takes your situation, your constraints, and the options you're flipping between, then produces a single answer with execution steps — no second-guessing, no follow-up options to weigh.",
     "features": [
       "Single-answer output",

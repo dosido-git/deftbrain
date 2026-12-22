@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "⚖️",
-    "headline": "Settle the roommate dispute without the argument.",
+    "headline": "DeftBrain helps you settle the roommate dispute without the argument.",
     "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and RoommateCourt produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
     "features": [
       "Fair-split chore allocation",

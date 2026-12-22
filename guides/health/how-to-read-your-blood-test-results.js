@@ -50,7 +50,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🩺",
-    "headline": "Get the numbers in plain English before your appointment",
+    "headline": "DeftBrain puts the numbers in plain English before your appointment",
     "body": "Doctor Visit Translator reads your full lab panel, explains each value in context, flags which results actually warrant attention, and gives you the specific questions to ask about anything unclear.",
     "features": [
       "Full panel plain-English read",

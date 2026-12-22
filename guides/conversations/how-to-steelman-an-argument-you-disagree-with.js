@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🥊",
-    "headline": "Face the strongest version of the other side, before you have to face the real one.",
+    "headline": "DeftBrain shows you the strongest version of the other side, before you have to face the real one.",
     "body": "Argue Smarter is the intellectual sparring partner that will not let you off easy. State your position and get hit with the steelman — not a caricature, but what a thoughtful, well-informed person who genuinely disagrees would actually say. Switch sides mid-debate to argue the other case yourself, or concede strategically when a point lands.",
     "features": [
       "A real steelman of any position you state — never a strawman",

@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🗂️",
-    "headline": "See the paperwork after a loss, in the order it gets done",
+    "headline": "DeftBrain shows you the paperwork after a loss, in the order it gets done",
     "body": "Paperwork Path lists the documents to gather after a death in the family, why each matters and where to get it, in the order that keeps one step from blocking the next.",
     "features": [
       "Documents to gather",

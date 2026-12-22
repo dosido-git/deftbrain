@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🎯",
-    "headline": "Skip the rumination and get the answer",
+    "headline": "This DeftBrain tool helps you skip the rumination and get to an answer",
     "body": "Decision Coach takes your decision, your constraints, and what you've already considered, then gives you a single answer with execution steps — designed to end the rumination loop, not extend it.",
     "features": [
       "Single-answer output",

@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🔍",
-    "headline": "See through any text.",
+    "headline": "DeftBrain helps you see through any text.",
     "body": "Paste any document — a contract, a research paper, a medical form, a corporate memo — and PlainTalk gives you two things: a plain-English translation, and a structural X-ray showing how the text is built. It surfaces obligations, deadlines, hidden asymmetries, and the parts that actually matter.",
     "features": [
       "Plain-English translation of any document, any length",

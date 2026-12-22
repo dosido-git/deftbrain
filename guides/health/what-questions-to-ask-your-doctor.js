@@ -59,7 +59,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "📝",
-    "headline": "Get the right questions before you walk in",
+    "headline": "DeftBrain helps you find the right questions before you walk in",
     "body": "Doctor Visit Prep generates the questions that match your specific situation — the ones tailored to your symptoms, your concerns, and your visit type — so you don't have to remember them on the spot.",
     "features": [
       "Situation-specific question generation",

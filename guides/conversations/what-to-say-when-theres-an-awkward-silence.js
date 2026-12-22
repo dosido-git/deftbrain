@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💬",
-    "headline": "Get a clean conversation rescue, in any context",
+    "headline": "This DeftBrain tool offers a clean conversation rescue, in any context",
     "body": "Awkward Silence Filler reads the situation — first date, family dinner, work lunch, networking event — and gives you specific, in-character moves to break the silence.",
     "features": [
       "Context-tuned suggestions",

@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🪴",
-    "headline": "Identify the actual problem before you treat",
+    "headline": "DeftBrain helps you identify the actual problem before you treat",
     "body": "Plant Rescue diagnoses pest infestations and plant diseases from a photo, distinguishes between them, and gives you the right treatment plan with the right product, application schedule, and recovery timeline.",
     "features": [
       "Photo-based pest and disease ID",

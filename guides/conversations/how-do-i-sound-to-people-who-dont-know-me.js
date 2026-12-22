@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "✨",
-    "headline": "See yourself the way other people see you.",
+    "headline": "DeftBrain helps you see how your writing comes across to other people.",
     "body": "Paste your real texts, emails, Slack messages, or DMs. What's My Vibe analyzes your communication style — your tone, your verbal habits, the patterns you probably don't notice — and tells you how you actually land, not how you meant to.",
     "features": [
       "Reads texts, emails, Slack, social posts — anything you actually write",

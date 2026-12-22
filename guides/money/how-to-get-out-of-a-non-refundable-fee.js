@@ -54,7 +54,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚪",
-    "headline": "Find the path past the 'non-refundable' label",
+    "headline": "DeftBrain helps you find the path past the 'non-refundable' label",
     "body": "Not So Fast! looks at your specific fee and maps the paths past the 'non-refundable' label — overlooked options, what to say next, the regulator that applies, and an honest read on the likely odds and when to stop.",
     "features": [
       "Overlooked options and how to invoke them",

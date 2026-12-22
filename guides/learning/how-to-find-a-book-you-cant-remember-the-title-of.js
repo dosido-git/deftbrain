@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "💭",
-    "headline": "Describe what you almost remember. We will name it.",
+    "headline": "Describe what you almost remember. DeftBrain helps you name it.",
     "body": "Describe the word, song, movie, book, or thing in any words you can — vague vibes, partial memories, \"it was like...\" — and Tip of Tongue identifies what you are reaching for.",
     "features": [
       "Words, songs, movies, books, objects",

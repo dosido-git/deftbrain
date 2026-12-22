@@ -59,7 +59,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🗣️",
-    "headline": "Get the script that actually works on the phone",
+    "headline": "DeftBrain writes the script for the phone call",
     "body": "Tell Magic Mouth you want this fee waived and describe the situation. It reads the dynamics, picks your strongest angle, and writes the exact script — the opener, the ask, what to say if the agent hesitates, and a graceful exit — plus delivery coaching and a backup angle in case the first approach stalls.",
     "features": [
       "Finds your strongest angle for this specific fee",

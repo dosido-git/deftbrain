@@ -44,7 +44,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🕵",
-    "headline": "Get a verdict on the meeting before you accept",
+    "headline": "This DeftBrain tool gives you a verdict on the meeting before you accept",
     "body": "Justify My Meeting reads the invite — title, agenda, duration, attendees — and judges whether the goal actually needs everyone there at the same time. It names what would change the verdict rather than sounding more certain than the information allows.",
     "features": [
       "Pre-meeting verdict",
