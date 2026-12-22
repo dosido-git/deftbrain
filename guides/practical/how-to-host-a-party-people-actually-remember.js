@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎪",
     "headline": "An event strategy, not a Pinterest board.",
-    "body": "Tell it the guest list, the space, the budget, and the vibe. PartyArchitect designs the full event flow: arrival experience, conversation catalysts, activity timing, group-mixing techniques, energy peaks and the graceful wind-down.",
+    "body": "Tell it the guest list, the space, the budget, and the vibe. {tool} designs the full event flow: arrival experience, conversation catalysts, activity timing, group-mixing techniques, energy peaks and the graceful wind-down.",
     "features": [
       "Timeline from arrival to exit, with energy peaks and valleys mapped",
       "Conversation catalysts and ice-breaking strategies for mixed groups",
@@ -53,8 +53,7 @@ module.exports = {
       "Food and drink pacing tied to natural gathering points",
       "The graceful wind-down signal so the party ends well"
     ],
-    "toolId": "PartyArchitect",
-    "toolName": "PartyArchitect"
+    "toolId": "PartyArchitect"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

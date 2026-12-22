@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🔮",
     "headline": "5-year trajectory on any skill, career, or bet.",
-    "body": "Future Proof stress-tests anything you are betting on — a skill, a career, a technology, a degree. It surfaces tailwinds, headwinds, automation risk, and adjacent pivot moves, then delivers three scenarios (bull, base, bear) and the one action worth taking now.",
+    "body": "{tool} stress-tests anything you are betting on — a skill, a career, a technology, a degree. It surfaces tailwinds, headwinds, automation risk, and adjacent pivot moves, then delivers three scenarios (bull, base, bear) and the one action worth taking now.",
     "features": [
       "Trajectory diagnosis: rising, stable, transforming, or declining",
       "Tailwinds and headwinds — the structural forces actually moving the field",
       "Three scenarios (bull, base, bear) plus the honest take",
       "Adjacent pivot moves — sometimes a better bet than the original"
     ],
-    "toolId": "FutureProof",
-    "toolName": "Future Proof"
+    "toolId": "FutureProof"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

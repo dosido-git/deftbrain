@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "💬",
     "headline": "DeftBrain helps you find the right hook for any new person",
-    "body": "Awkward Silence Filler tunes to the situation — wedding, conference, dinner party, first date — and surfaces specific topics and questions that get past the surface fast.",
+    "body": "{tool} tunes to the situation — wedding, conference, dinner party, first date — and surfaces specific topics and questions that get past the surface fast.",
     "features": [
       "Context-tuned topics",
       "Opinion-shaped questions",
@@ -53,8 +53,7 @@ module.exports = {
       "Avoids exhausted openers",
       "Tone-matched to the room"
     ],
-    "toolId": "AwkwardSilenceFiller",
-    "toolName": "Awkward Silence Filler"
+    "toolId": "AwkwardSilenceFiller"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

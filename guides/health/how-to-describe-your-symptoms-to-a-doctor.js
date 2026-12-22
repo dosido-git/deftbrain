@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "📝",
     "headline": "DeftBrain turns scattered symptoms into a clear description",
-    "body": "Doctor Visit Prep helps you organize what you've been experiencing into the specific, structured description doctors actually need — onset, frequency, intensity, triggers, and the pattern across time.",
+    "body": "{tool} helps you organize what you've been experiencing into the specific, structured description doctors actually need — onset, frequency, intensity, triggers, and the pattern across time.",
     "features": [
       "Symptom timeline builder",
       "Trigger and reliever tracking",
@@ -63,8 +63,7 @@ module.exports = {
       "Severity scaling guidance",
       "Doctor-ready summary export"
     ],
-    "toolId": "DoctorVisitPrep",
-    "toolName": "Doctor Visit Prep"
+    "toolId": "DoctorVisitPrep"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

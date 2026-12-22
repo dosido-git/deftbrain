@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🩺",
     "headline": "DeftBrain puts the numbers in plain English before your appointment",
-    "body": "Doctor Visit Translator reads your full lab panel, explains each value in context, flags which results actually warrant attention, and gives you the specific questions to ask about anything unclear.",
+    "body": "{tool} reads your full lab panel, explains each value in context, flags which results actually warrant attention, and gives you the specific questions to ask about anything unclear.",
     "features": [
       "Full panel plain-English read",
       "Context-aware significance ranking",
@@ -59,8 +59,7 @@ module.exports = {
       "Appointment question prep",
       "Action priority list"
     ],
-    "toolId": "DoctorVisitTranslator",
-    "toolName": "Doctor Visit Translator"
+    "toolId": "DoctorVisitTranslator"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "💀",
     "headline": "This DeftBrain tool shows you the assumptions and the likely failures before you commit",
-    "body": "Break My Plan? produces a fictional failure memo that surfaces what you're implicitly betting on, then works backward to the Assumption to Test First and the failure paths worth addressing. The technique used by NASA, military planners, and venture investors — applied in minutes, not weeks.",
+    "body": "{tool} produces a fictional failure memo that surfaces what you're implicitly betting on, then works backward to the Assumption to Test First and the failure paths worth addressing. The technique used by NASA, military planners, and venture investors — applied in minutes, not weeks.",
     "features": [
       "Failure memo from an imagined future — a disciplined failure narrative, not fabricated statistics",
       "Assumptions Autopsy — each dependency, what's actually known about it, and how to test it",
@@ -58,8 +58,7 @@ module.exports = {
       "Observable warning signs — early evidence to watch for, not predictions about what you'll ignore",
       "Plan-type tuning — startup, project, career move, investment each get specialized analysis"
     ],
-    "toolId": "BreakMyPlan",
-    "toolName": "Break My Plan?"
+    "toolId": "BreakMyPlan"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

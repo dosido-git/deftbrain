@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🔇",
     "headline": "DeftBrain helps you see what actually changed",
-    "body": "Paste the new ToS and Noise Canceler diffs it against the previous version, surfaces every change in data, billing, arbitration, and rights granted, and flags any opt-out window before the effective date.",
+    "body": "Paste the new ToS and {tool} diffs it against the previous version, surfaces every change in data, billing, arbitration, and rights granted, and flags any opt-out window before the effective date.",
     "features": [
       "Version-to-version diff",
       "Substantive-change detection",
@@ -63,8 +63,7 @@ module.exports = {
       "Effective-date extraction",
       "Plain-language change summaries"
     ],
-    "toolId": "DocumentDetective",
-    "toolName": "Noise Canceler"
+    "toolId": "DocumentDetective"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

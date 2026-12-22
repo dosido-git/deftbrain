@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "✍️",
     "headline": "DeftBrain turns rough notes into a polished letter in minutes",
-    "body": "Ghost Writer takes your bullet points, your relationship, and the role they're applying for and writes a structured letter — opener, headline, anecdote, comparison, counter-question — in your voice.",
+    "body": "{tool} takes your bullet points, your relationship, and the role they're applying for and writes a structured letter — opener, headline, anecdote, comparison, counter-question — in your voice.",
     "features": [
       "Structured drafting",
       "Specific-anecdote prompting",
@@ -53,8 +53,7 @@ module.exports = {
       "Multiple drafts",
       "Voice matching"
     ],
-    "toolId": "GhostWriter",
-    "toolName": "Ghost Writer"
+    "toolId": "GhostWriter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

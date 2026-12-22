@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🚲",
     "headline": "This DeftBrain tool helps you diagnose the skip before you spend money on parts",
-    "body": "Bike Medic walks you through the chain-skipping diagnostic in order, identifies the specific cause from your observations, and gives you the step-by-step fix with visual demos and tool requirements.",
+    "body": "{tool} walks you through the chain-skipping diagnostic in order, identifies the specific cause from your observations, and gives you the step-by-step fix with visual demos and tool requirements.",
     "features": [
       "Skip-pattern diagnostic",
       "Cable tension adjustment guide",
@@ -63,8 +63,7 @@ module.exports = {
       "Derailleur hanger alignment",
       "Drivetrain replacement decision frame"
     ],
-    "toolId": "BikeMedic",
-    "toolName": "Bike Medic"
+    "toolId": "BikeMedic"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

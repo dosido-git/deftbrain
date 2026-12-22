@@ -58,8 +58,7 @@ module.exports = {
       "Honors sensory sensitivities",
       "Explains why each layer helps"
     ],
-    "toolId": "FocusSoundArchitect",
-    "toolName": "Focus Sound Architect"
+    "toolId": "FocusSoundArchitect"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

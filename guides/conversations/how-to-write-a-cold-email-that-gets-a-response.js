@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "✉️",
     "headline": "This DeftBrain tool writes a cold email that doesn't sound like a template",
-    "body": "Cold Open Craft drafts a cold email tuned to the specific recipient — opens with concrete proof you've engaged with them, makes one small specific ask, and cuts everything else.",
+    "body": "{tool} drafts a cold email tuned to the specific recipient — opens with concrete proof you've engaged with them, makes one small specific ask, and cuts everything else.",
     "features": [
       "Specific-reference opener",
       "Recipient-focused body",
@@ -53,8 +53,7 @@ module.exports = {
       "Auto-trim filler",
       "Suggested follow-up"
     ],
-    "toolId": "ColdOpenCraft",
-    "toolName": "Cold Open Craft"
+    "toolId": "ColdOpenCraft"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

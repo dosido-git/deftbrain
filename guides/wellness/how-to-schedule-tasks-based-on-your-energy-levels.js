@@ -45,14 +45,13 @@ module.exports = {
   "cta": {
     "glyph": "✨",
     "headline": "Not sure what fits the energy you have right now?",
-    "body": "Tell PEP how much you have in you, how much time, and what's going on. Get one suggestion that actually fits, plus a couple of alternatives — never framed as guaranteed to help.",
+    "body": "Tell {tool} how much you have in you, how much time, and what's going on. Get one suggestion that actually fits, plus a couple of alternatives — never framed as guaranteed to help.",
     "features": [
       "One top pick plus alternatives, matched to your energy, time, mood, and location",
       "Just tell me what to do skips the menu when even choosing feels like too much",
       "Rate what you try — PEP learns from your own reported results, not a formula"
     ],
-    "toolId": "PEP",
-    "toolName": "PEP"
+    "toolId": "PEP"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -59,7 +59,7 @@ module.exports = {
   "cta": {
     "glyph": "🧾",
     "headline": "DeftBrain helps you triage the bill before the timeline closes options",
-    "body": "Bill Rescue analyzes any bill — paste or photograph it — surfaces the hardship programs and payment options that apply, generates the scripts and letters, and shows you the priority order if you have multiple bills you can't pay.",
+    "body": "{tool} analyzes any bill — paste or photograph it — surfaces the hardship programs and payment options that apply, generates the scripts and letters, and shows you the priority order if you have multiple bills you can't pay.",
     "features": [
       "Hardship-program identification by company",
       "Payment-plan negotiation scripts",
@@ -67,8 +67,7 @@ module.exports = {
       "Cost-of-borrowing comparison",
       "Credit counseling referral guidance"
     ],
-    "toolId": "BillRescue",
-    "toolName": "Bill Rescue"
+    "toolId": "BillRescue"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

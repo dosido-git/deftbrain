@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain helps you work out which one you actually owe — and what to say if it's both",
-    "body": "Mend reads what happened against your actual responsibility, then says plainly whether this needs an apology at all or whether an explanation is the right response. The 'these usually make things worse' list catches the ways the two get tangled together, and heads off the 'apology with a but' that detonates both.",
+    "body": "{tool} reads what happened against your actual responsibility, then says plainly whether this needs an apology at all or whether an explanation is the right response. The 'these usually make things worse' list catches the ways the two get tangled together, and heads off the 'apology with a but' that detonates both.",
     "features": [
       "5-level calibration tells you when no apology is needed (level 1) — explanation only",
       "Templates separate apology language from explanation language",
@@ -58,8 +58,7 @@ module.exports = {
       "Permission framing when you don't actually owe an apology",
       "Sequencing guidance for situations where both are owed"
     ],
-    "toolId": "Mend",
-    "toolName": "Apology Calibrator"
+    "toolId": "Mend"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

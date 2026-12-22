@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "DeftBrain helps you see through any text.",
-    "body": "Paste any document — a contract, a research paper, a medical form, a corporate memo — and PlainTalk gives you two things: a plain-English translation, and a structural X-ray showing how the text is built. It surfaces obligations, deadlines, hidden asymmetries, and the parts that actually matter.",
+    "body": "Paste any document — a contract, a research paper, a medical form, a corporate memo — and {tool} gives you two things: a plain-English translation, and a structural X-ray showing how the text is built. It surfaces obligations, deadlines, hidden asymmetries, and the parts that actually matter.",
     "features": [
       "Plain-English translation of any document, any length",
       "Structural X-ray showing how the text is architecturally built",
       "Side-by-side view to compare original to translation",
       "Auto-detects document type and adapts the analysis"
     ],
-    "toolId": "PlainTalk",
-    "toolName": "PlainTalk — Document Analyst"
+    "toolId": "PlainTalk"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

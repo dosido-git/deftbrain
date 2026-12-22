@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "💬",
     "headline": "DeftBrain finds you something natural to say when a conversation stalls",
-    "body": "Awkward Silence Filler reads the moment — energy level, relationship, setting — and gives you specific moves to redirect, deepen, or wrap cleanly.",
+    "body": "{tool} reads the moment — energy level, relationship, setting — and gives you specific moves to redirect, deepen, or wrap cleanly.",
     "features": [
       "Context-tuned redirects",
       "Depth-mining questions",
@@ -53,8 +53,7 @@ module.exports = {
       "Energy-aware pacing",
       "Graceful exit lines"
     ],
-    "toolId": "AwkwardSilenceFiller",
-    "toolName": "Awkward Silence Filler"
+    "toolId": "AwkwardSilenceFiller"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

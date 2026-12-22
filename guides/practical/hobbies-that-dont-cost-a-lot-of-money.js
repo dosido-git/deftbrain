@@ -52,8 +52,7 @@ module.exports = {
       "Realistic startup costs",
       "Where to find your people"
     ],
-    "toolId": "HobbyMatch",
-    "toolName": "Hobby Match"
+    "toolId": "HobbyMatch"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

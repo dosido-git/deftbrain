@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🎧",
     "headline": "This DeftBrain tool finds music that fades into the work, not in front of it",
-    "body": "Brain State Deejay surfaces background-grade music tuned to your task — and learns the signature of what helps you specifically vs what hijacks attention.",
+    "body": "{tool} surfaces background-grade music tuned to your task — and learns the signature of what helps you specifically vs what hijacks attention.",
     "features": [
       "Background-grade filtering",
       "Personal signature learning",
@@ -59,8 +59,7 @@ module.exports = {
       "Curiosity-suppression",
       "Silence-recommendation when warranted"
     ],
-    "toolId": "BrainStateDeejay",
-    "toolName": "Brain State Deejay"
+    "toolId": "BrainStateDeejay"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

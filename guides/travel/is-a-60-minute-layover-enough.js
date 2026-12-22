@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "✈️",
     "headline": "DeftBrain helps you see if an hour is enough before you book.",
-    "body": "Enter the airport, your flights, and your passport and bag situation. Layover Maximizer works out the time you actually have, gives a clear verdict with the math, and plans the time around it.",
+    "body": "Enter the airport, your flights, and your passport and bag situation. {tool} works out the time you actually have, gives a clear verdict with the math, and plans the time around it.",
     "features": [
       "YES/NO/RISKY verdict with math",
       "Gate-to-gate directions",
       "Lounge finder matched to your cards",
       "Worst-case risk analysis"
     ],
-    "toolId": "LayoverMaximizer",
-    "toolName": "Layover Maximizer"
+    "toolId": "LayoverMaximizer"
   },
   "published": "2026-10-05",
   "modified": "2026-10-09",

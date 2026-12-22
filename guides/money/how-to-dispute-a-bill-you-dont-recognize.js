@@ -59,15 +59,14 @@ module.exports = {
   "cta": {
     "glyph": "🧾",
     "headline": "DeftBrain helps you write the dispute letter and plan the phone call.",
-    "body": "Paste or photograph the bill. Bill Rescue tells you whether it is normal, worth questioning, or worth fighting — then generates the right letter, script, and escalation plan.",
+    "body": "Paste or photograph the bill. {tool} tells you whether it is normal, worth questioning, or worth fighting — then generates the right letter, script, and escalation plan.",
     "features": [
       "AI bill autopsy in seconds",
       "7 letter templates ready to send",
       "Practice calls with AI billing rep",
       "Tracks deadlines and follow-ups"
     ],
-    "toolId": "BillRescue",
-    "toolName": "Bill Rescue"
+    "toolId": "BillRescue"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

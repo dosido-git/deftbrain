@@ -56,7 +56,7 @@ module.exports = {
   "cta": {
     "glyph": "📋",
     "headline": "DeftBrain does the structure for you",
-    "body": "The Debrief takes a meeting transcript — Zoom captions, Teams, Otter.ai, Google Meet, or typed notes — and produces the structured output: decisions (with who drove each), action items with owners and deadlines, UNASSIGNED items flagged, tensions detected, open questions, and a meeting health score. The notes you'd spend twenty minutes writing arrive in seconds.",
+    "body": "{tool} takes a meeting transcript — Zoom captions, Teams, Otter.ai, Google Meet, or typed notes — and produces the structured output: decisions (with who drove each), action items with owners and deadlines, UNASSIGNED items flagged, tensions detected, open questions, and a meeting health score. The notes you'd spend twenty minutes writing arrive in seconds.",
     "features": [
       "Distinguishes 'we agreed to' (decisions) from 'someone said we should' (not decisions)",
       "Flags UNASSIGNED action items in red — the ones that fall through the cracks",
@@ -64,8 +64,7 @@ module.exports = {
       "Boss Update mode: 3–5 sentence upward summary for keeping your manager in the loop",
       "Series mode: paste 3+ recurring meetings to spot disappearing action items and re-litigated decisions"
     ],
-    "toolId": "TheDebrief",
-    "toolName": "The Debrief"
+    "toolId": "TheDebrief"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

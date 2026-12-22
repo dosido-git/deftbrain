@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🥊",
     "headline": "DeftBrain helps you prep for any debate against the steelman",
-    "body": "Argue Smarter's Devil's Advocate Prep mode drills your position by generating the five hardest questions you'll face — with angles, landmines to avoid, and openers — then lets you jump straight into a full practice debate in any of five formats.",
+    "body": "{tool}'s Devil's Advocate Prep mode drills your position by generating the five hardest questions you'll face — with angles, landmines to avoid, and openers — then lets you jump straight into a full practice debate in any of five formats.",
     "features": [
       "Devil's Advocate Prep mode",
       "Steelman objection generation",
@@ -53,8 +53,7 @@ module.exports = {
       "Fallacy flags mid-debate",
       "Multi-turn rehearsal at three challenge levels"
     ],
-    "toolId": "ArgueSmarter",
-    "toolName": "Argue Smarter"
+    "toolId": "ArgueSmarter"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

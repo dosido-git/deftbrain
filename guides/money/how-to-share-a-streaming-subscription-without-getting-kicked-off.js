@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🤝",
     "headline": "DeftBrain helps you split the shared plan without the awkward math",
-    "body": "Money Diplomat proposes a fair split for a shared subscription, explains each share in a sentence, gives whoever manages the account a small break, and checks whether separate plans would actually cost more.",
+    "body": "{tool} proposes a fair split for a shared subscription, explains each share in a sentence, gives whoever manages the account a small break, and checks whether separate plans would actually cost more.",
     "features": [
       "A fair split with a reason for each share",
       "A manager's discount for whoever handles billing",
       "Exact words for leaving the plan",
       "Whether separate plans would be cheaper"
     ],
-    "toolId": "MoneyDiplomat",
-    "toolName": "Money Diplomat"
+    "toolId": "MoneyDiplomat"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "📸",
     "headline": "DeftBrain finds a caption that fits the photo and your voice",
-    "body": "Caption Magic reads the photo and the situation, then drafts captions that match your tone — the off-screen story, the strongest opener, the line that invites a reply.",
+    "body": "{tool} reads the photo and the situation, then drafts captions that match your tone — the off-screen story, the strongest opener, the line that invites a reply.",
     "features": [
       "Voice-matched drafts",
       "Multiple caption options",
@@ -59,8 +59,7 @@ module.exports = {
       "Reply-shaped endings",
       "Skip the influencer voice"
     ],
-    "toolId": "CaptionMagic",
-    "toolName": "Caption Magic"
+    "toolId": "CaptionMagic"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

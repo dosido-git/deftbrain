@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🛡️",
     "headline": "DeftBrain helps you walk in already knowing when to walk out",
-    "body": "UpsellShield preps you with the specific exit lines, the 24-hour-rule script, and the response to whatever the salesperson says when you stand up — so the walk-away isn't a moment of nerve, it's part of the plan.",
+    "body": "{tool} preps you with the specific exit lines, the 24-hour-rule script, and the response to whatever the salesperson says when you stand up — so the walk-away isn't a moment of nerve, it's part of the plan.",
     "features": [
       "24-hour-rule scripts",
       "Exit lines for warm sales",
@@ -63,8 +63,7 @@ module.exports = {
       "Sunk-cost recognition prompts",
       "Walk-away-to-get-the-deal strategy"
     ],
-    "toolId": "UpsellShield",
-    "toolName": "UpsellShield"
+    "toolId": "UpsellShield"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

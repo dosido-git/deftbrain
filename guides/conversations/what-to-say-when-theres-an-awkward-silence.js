@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "💬",
     "headline": "This DeftBrain tool offers a clean conversation rescue, in any context",
-    "body": "Awkward Silence Filler reads the situation — first date, family dinner, work lunch, networking event — and gives you specific, in-character moves to break the silence.",
+    "body": "{tool} reads the situation — first date, family dinner, work lunch, networking event — and gives you specific, in-character moves to break the silence.",
     "features": [
       "Context-tuned suggestions",
       "Multiple options to pick from",
@@ -53,8 +53,7 @@ module.exports = {
       "Topic threads to extend",
       "Tone-matched to the moment"
     ],
-    "toolId": "AwkwardSilenceFiller",
-    "toolName": "Awkward Silence Filler"
+    "toolId": "AwkwardSilenceFiller"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

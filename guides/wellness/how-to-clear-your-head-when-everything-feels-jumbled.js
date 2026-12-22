@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🧠",
     "headline": "DeftBrain helps you pull the jumble apart, one thread at a time",
-    "body": "Brain Dump Buddy guides you through pulling the threads loose, separating actionable ones from parked ones, and ending the session with a clearer picture instead of a vague hum.",
+    "body": "{tool} guides you through pulling the threads loose, separating actionable ones from parked ones, and ending the session with a clearer picture instead of a vague hum.",
     "features": [
       "Thread-pulling prompts",
       "Action vs park sorting",
@@ -59,8 +59,7 @@ module.exports = {
       "Acknowledgment list",
       "Realistic relief targets"
     ],
-    "toolId": "BrainDumpBuddy",
-    "toolName": "Brain Dump Buddy"
+    "toolId": "BrainDumpBuddy"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -38,7 +38,7 @@ module.exports = {
     },
     {
       "name": "What if a boundary conversation with your roommate goes badly?",
-      "body": "If the first conversation doesn't land, give it a day, then try once more with the same specific request, perhaps with a compromise attached. If you live in university housing, a resident adviser can help mediate. A written roommate agreement, covering guests, quiet hours, borrowing and shared spaces, gives both of you something neutral to point to. [RoommateCourt](/RoommateCourt) can help draft wording suited to how friendly or tense things already are."
+      "body": "If the first conversation doesn't land, give it a day, then try once more with the same specific request, perhaps with a compromise attached. If you live in university housing, a resident adviser can help mediate. A written roommate agreement, covering guests, quiet hours, borrowing and shared spaces, gives both of you something neutral to point to. [Roommate Court](/RoommateCourt) can help draft wording suited to how friendly or tense things already are."
     }
   ],
   "sources": [
@@ -54,15 +54,14 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain helps you settle the roommate dispute without the argument.",
-    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and RoommateCourt produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
+    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and {tool} produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
     "features": [
       "Fair-split chore allocation",
       "Talking scripts for the hard conversation",
       "Tracks ongoing situations",
       "Treats both sides as adults"
     ],
-    "toolId": "RoommateCourt",
-    "toolName": "RoommateCourt"
+    "toolId": "RoommateCourt"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

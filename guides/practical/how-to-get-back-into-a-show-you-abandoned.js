@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔖",
     "headline": "This DeftBrain tool writes a recap that stops where you stopped",
-    "body": "Bookmark gives you a spoiler-free catch-up tuned to your exact stopping point — what's happening, who matters, and what you missed without revealing what's next.",
+    "body": "{tool} gives you a spoiler-free catch-up tuned to your exact stopping point — what's happening, who matters, and what you missed without revealing what's next.",
     "features": [
       "Spoiler-free recaps",
       "Stops at your episode",
@@ -53,8 +53,7 @@ module.exports = {
       "Skip the wiki dive",
       "Works for any show"
     ],
-    "toolId": "Bookmark",
-    "toolName": "Bookmark"
+    "toolId": "Bookmark"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

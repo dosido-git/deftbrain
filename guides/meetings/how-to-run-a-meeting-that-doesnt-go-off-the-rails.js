@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🛡",
     "headline": "DeftBrain builds the agenda and the scripts before you start",
-    "body": "Meeting Hijack Stopper gives you a timed agenda built around what has to be true at the end, the words for the moments it drifts, and a short list for before people leave. Run it against the built-in timer, then write the follow-up from what you actually captured.",
+    "body": "{tool} gives you a timed agenda built around what has to be true at the end, the words for the moments it drifts, and a short list for before people leave. Run it against the built-in timer, then write the follow-up from what you actually captured.",
     "features": [
       "Time-boxed agenda generator",
       "Facilitator opening scripts",
@@ -58,8 +58,7 @@ module.exports = {
       "Closing recap structure",
       "Inclusion-prompt suggestions"
     ],
-    "toolId": "MeetingHijackStopper",
-    "toolName": "Meeting Hijack Stopper"
+    "toolId": "MeetingHijackStopper"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "⚡",
     "headline": "DeftBrain helps you group your work to finish, not just start",
-    "body": "Batch Flow takes your open threads, identifies what's closest to done, and builds a finishing-first plan that closes out work instead of letting it pile up.",
+    "body": "{tool} takes your open threads, identifies what's closest to done, and builds a finishing-first plan that closes out work instead of letting it pile up.",
     "features": [
       "Stage-based grouping",
       "Completion-stage detection",
@@ -53,8 +53,7 @@ module.exports = {
       "Open-thread limits",
       "Re-entry notes"
     ],
-    "toolId": "BatchFlow",
-    "toolName": "Batch Flow"
+    "toolId": "BatchFlow"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

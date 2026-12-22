@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎁",
     "headline": "A gift that punches above its price",
-    "body": "Giftology finds the best version of a small thing, the local producer near you, and the kit-and-card structure that makes $50 land thoughtfully.",
+    "body": "{tool} finds the best version of a small thing, the local producer near you, and the kit-and-card structure that makes $50 land thoughtfully.",
     "features": [
       "Best-of-small-category picks",
       "Local-producer search",
@@ -53,8 +53,7 @@ module.exports = {
       "Effort-gift drafting",
       "Presentation calibration"
     ],
-    "toolId": "Giftology",
-    "toolName": "Giftology"
+    "toolId": "Giftology"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

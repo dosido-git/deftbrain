@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "DeftBrain gives you a personalized read on the specific reply you got",
-    "body": "This guide covers four common contexts. Decoder Ring takes the actual message and reply you received — wording matters, tone matters — and tells you which interpretation is most likely, ranks the alternatives, and gives you draft responses calibrated to whichever reading you choose.",
+    "body": "This guide covers four common contexts. {tool} takes the actual message and reply you received — wording matters, tone matters — and tells you which interpretation is most likely, ranks the alternatives, and gives you draft responses calibrated to whichever reading you choose.",
     "features": [
       "A specific read on the specific reply you received",
       "The most likely interpretation, plus alternatives ranked",
@@ -58,8 +58,7 @@ module.exports = {
       "Three response strategies calibrated to different readings",
       "Draft language you can actually send"
     ],
-    "toolId": "DecoderRing",
-    "toolName": "Decoder Ring"
+    "toolId": "DecoderRing"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

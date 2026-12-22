@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "✨",
     "headline": "DeftBrain helps you see how your writing comes across to other people.",
-    "body": "Paste your real texts, emails, Slack messages, or DMs. What's My Vibe analyzes your communication style — your tone, your verbal habits, the patterns you probably don't notice — and tells you how you actually land, not how you meant to.",
+    "body": "Paste your real texts, emails, Slack messages, or DMs. {tool} analyzes your communication style — your tone, your verbal habits, the patterns you probably don't notice — and tells you how you actually land, not how you meant to.",
     "features": [
       "Reads texts, emails, Slack, social posts — anything you actually write",
       "Surfaces verbal habits and tone patterns you can't see yourself",
       "Compares how your vibe shifts across casual vs professional contexts",
       "A specific personality archetype with examples from your own writing"
     ],
-    "toolId": "WhatsMyVibe",
-    "toolName": "What's My Vibe"
+    "toolId": "WhatsMyVibe"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

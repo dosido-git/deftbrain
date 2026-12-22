@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "💰",
     "headline": "DeftBrain helps you catch the regret before the purchase happens",
-    "body": "Buy Wise runs a pre-purchase check against the patterns that predict remorse — fantasy use cases, redundancy with what you already own, missing storage plan — and surfaces the warning signs.",
+    "body": "{tool} runs a pre-purchase check against the patterns that predict remorse — fantasy use cases, redundancy with what you already own, missing storage plan — and surfaces the warning signs.",
     "features": [
       "Use-case reality check",
       "Redundancy detection",
@@ -63,8 +63,7 @@ module.exports = {
       "Emotional-purchase flags",
       "Space-planning prompts"
     ],
-    "toolId": "BuyWise",
-    "toolName": "Buy Wise"
+    "toolId": "BuyWise"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

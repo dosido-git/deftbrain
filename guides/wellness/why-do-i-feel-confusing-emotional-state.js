@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🎭",
     "headline": "DeftBrain helps you find language for what you're actually feeling",
-    "body": "Name That Feeling handles mixtures — describe the contradictory feelings you're holding together, and it looks for the closest word or phrase it can support, in English or another language, and says honestly how well it actually fits.",
+    "body": "{tool} handles mixtures — describe the contradictory feelings you're holding together, and it looks for the closest word or phrase it can support, in English or another language, and says honestly how well it actually fits.",
     "features": [
       "Mixed-emotion naming",
       "Rates how closely a word actually fits",
@@ -59,8 +59,7 @@ module.exports = {
       "Description-to-word matching",
       "Says plainly where a match falls short"
     ],
-    "toolId": "NameThatFeeling",
-    "toolName": "Name That Feeling"
+    "toolId": "NameThatFeeling"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

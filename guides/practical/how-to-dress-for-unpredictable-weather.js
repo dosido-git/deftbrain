@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "🧺",
     "headline": "When the outfit problem is actually a laundry problem",
-    "body": "Sometimes what's standing between you and getting dressed isn't indecision — it's a stain, a shrunk sweater, or a care label you can't read. LaundroMat gives you a wash plan for any load, fast stain treatment, honest rescue advice for something already damaged, and a plain-English translation of care symbols.",
+    "body": "Sometimes what's standing between you and getting dressed isn't indecision — it's a stain, a shrunk sweater, or a care label you can't read. {tool} gives you a wash plan for any load, fast stain treatment, honest rescue advice for something already damaged, and a plain-English translation of care symbols.",
     "features": [
       "AI load advisor: what to separate and which cycle settings",
       "Stain SOS: fast treatment steps using what you already have",
       "Garment Rescue: honest odds for something shrunk, faded, or bled",
       "Care Symbols: any label translated into plain English"
     ],
-    "toolId": "LaundroMat",
-    "toolName": "LaundroMat"
+    "toolId": "LaundroMat"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

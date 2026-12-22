@@ -59,15 +59,14 @@ module.exports = {
   "cta": {
     "glyph": "📞",
     "headline": "DeftBrain lets you rehearse the cancellation call before you make it",
-    "body": "Bill Rescue lets you practice the call against a billing rep who pushes back, with a coach's note after every exchange. If charges keep coming after you have cancelled, it drafts a formal dispute letter for those specific charges.",
+    "body": "{tool} lets you practice the call against a billing rep who pushes back, with a coach's note after every exchange. If charges keep coming after you have cancelled, it drafts a formal dispute letter for those specific charges.",
     "features": [
       "Practice the call with a realistic rep",
       "A harder mode for reps who won't take no",
       "Coaching after every exchange",
       "Dispute letters for charges you didn't agree to"
     ],
-    "toolId": "BillRescue",
-    "toolName": "Bill Rescue"
+    "toolId": "BillRescue"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

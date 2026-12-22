@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎯",
     "headline": "DeftBrain helps you decide under the uncertainty you actually have",
-    "body": "Decision Coach takes your situation, the information you have, and the uncertainty you can't resolve, then produces a single answer with execution steps — including which uncertainties to test cheaply before committing.",
+    "body": "{tool} takes your situation, the information you have, and the uncertainty you can't resolve, then produces a single answer with execution steps — including which uncertainties to test cheaply before committing.",
     "features": [
       "Uncertainty-aware reasoning",
       "Cheap-experiment suggestions",
@@ -53,8 +53,7 @@ module.exports = {
       "Single-answer output",
       "Execution-step plan"
     ],
-    "toolId": "DecisionCoach",
-    "toolName": "Decision Coach"
+    "toolId": "DecisionCoach"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

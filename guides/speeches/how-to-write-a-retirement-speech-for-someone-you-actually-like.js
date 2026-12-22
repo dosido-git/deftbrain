@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🥂",
     "headline": "This DeftBrain tool writes a retirement speech that sounds like you",
-    "body": "ToastWriter takes the specifics — your relationship, the story you want to anchor it on, what she meant to the team — and generates three complete retirement speeches: Warm (heartfelt), Funny (light without being flippant), and Elegant (shorter, refined). Each comes with delivery cues, highlighted opening and closing lines, and an emergency closer.",
+    "body": "{tool} takes the specifics — your relationship, the story you want to anchor it on, what she meant to the team — and generates three complete retirement speeches: Warm (heartfelt), Funny (light without being flippant), and Elegant (shorter, refined). Each comes with delivery cues, highlighted opening and closing lines, and an emergency closer.",
     "features": [
       "Three speeches in three tones — pick by your style and the room",
       "Inline delivery cues for pauses, eye contact, and timing",
@@ -58,8 +58,7 @@ module.exports = {
       "Emergency closer for the moment you go blank",
       "Adjustable length — short remarks at the cake-cutting or full sit-down speech"
     ],
-    "toolId": "ToastWriter",
-    "toolName": "ToastWriter"
+    "toolId": "ToastWriter"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

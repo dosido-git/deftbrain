@@ -52,8 +52,7 @@ module.exports = {
       "Snooze during busy stretches",
       "Guilt-free reconnection scripts"
     ],
-    "toolId": "FriendshipFadeAlerter",
-    "toolName": "Friendship Fade Alerter"
+    "toolId": "FriendshipFadeAlerter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "👁",
     "headline": "DeftBrain shows you how your group text will land for each reader",
-    "body": "Context Collapse simulates how your message reads to each person in the group — flags ambiguous lines, sarcasm risks, and tone mismatches before you send.",
+    "body": "{tool} simulates how your message reads to each person in the group — flags ambiguous lines, sarcasm risks, and tone mismatches before you send.",
     "features": [
       "Per-person tone read",
       "Sarcasm-risk flagging",
@@ -53,8 +53,7 @@ module.exports = {
       "Punctuation suggestions",
       "Frame-clarifying rewrites"
     ],
-    "toolId": "ContextCollapse",
-    "toolName": "Context Collapse"
+    "toolId": "ContextCollapse"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

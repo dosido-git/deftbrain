@@ -62,8 +62,7 @@ module.exports = {
       "Tone and delivery coaching",
       "Backup plan if the first ask gets a no"
     ],
-    "toolId": "MagicMouth",
-    "toolName": "Magic Mouth"
+    "toolId": "MagicMouth"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵",
     "headline": "DeftBrain helps you find the right cancel-message for a meeting",
-    "body": "The Zombie Check in Justify My Meeting compares what a recurring meeting was set up for with what it does now, using only what you supply. It says what would actually be lost if it stopped, what to change instead of cancelling, and — when it comes to that — how to ask.",
+    "body": "The Zombie Check in {tool} compares what a recurring meeting was set up for with what it does now, using only what you supply. It says what would actually be lost if it stopped, what to change instead of cancelling, and — when it comes to that — how to ask.",
     "features": [
       "Cancel-request scripts",
       "Tone calibration",
@@ -58,8 +58,7 @@ module.exports = {
       "Meeting-purpose audit",
       "Time-saved estimates"
     ],
-    "toolId": "JustifyMyMeeting",
-    "toolName": "Justify My Meeting"
+    "toolId": "JustifyMyMeeting"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

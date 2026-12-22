@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵",
     "headline": "DeftBrain runs the test on any meeting before you accept",
-    "body": "Justify My Meeting takes a meeting description and asks what being in the room together actually accomplishes here. You get the verdict, the reasoning, the time footprint calculated from your own numbers, and the message that proposes the alternative.",
+    "body": "{tool} takes a meeting description and asks what being in the room together actually accomplishes here. You get the verdict, the reasoning, the time footprint calculated from your own numbers, and the message that proposes the alternative.",
     "features": [
       "Five-question diagnostic",
       "BS/borderline/legitimate verdict",
@@ -58,8 +58,7 @@ module.exports = {
       "Time-saved estimates",
       "Diplomatic decline scripts"
     ],
-    "toolId": "JustifyMyMeeting",
-    "toolName": "Justify My Meeting"
+    "toolId": "JustifyMyMeeting"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

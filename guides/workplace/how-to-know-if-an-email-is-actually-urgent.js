@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "📬",
     "headline": "DeftBrain gives you a real urgency rating for any email",
-    "body": "Email Urgency Triager reads past the all-caps subject lines and exclamation points to tell you whether a message is actually time-sensitive — and gives you the reasoning, so you can trust the call.",
+    "body": "{tool} reads past the all-caps subject lines and exclamation points to tell you whether a message is actually time-sensitive — and gives you the reasoning, so you can trust the call.",
     "features": [
       "Real-urgency analysis",
       "Per-email reasoning",
@@ -53,8 +53,7 @@ module.exports = {
       "Suggested response time",
       "Anxiety-relief read-out"
     ],
-    "toolId": "EmailUrgencyTriager",
-    "toolName": "Email Urgency Triager"
+    "toolId": "EmailUrgencyTriager"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

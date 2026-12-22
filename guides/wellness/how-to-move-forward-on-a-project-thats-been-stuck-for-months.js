@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "⛏",
     "headline": "DeftBrain helps you see what actually stopped the project",
-    "body": "Task Avalanche Breaker analyzes a long-stuck project — when it stopped, why it stopped, what the specific blocker is — and produces a tailored restart sequence, including the option to close the project cleanly if the goal has expired.",
+    "body": "{tool} analyzes a long-stuck project — when it stopped, why it stopped, what the specific blocker is — and produces a tailored restart sequence, including the option to close the project cleanly if the goal has expired.",
     "features": [
       "Stuckness diagnostics",
       "Goal-still-applies audit",
@@ -53,8 +53,7 @@ module.exports = {
       "Lowered-bar restart sessions",
       "Bounded-recommit framing"
     ],
-    "toolId": "TaskAvalancheBreaker",
-    "toolName": "Task Avalanche Breaker"
+    "toolId": "TaskAvalancheBreaker"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

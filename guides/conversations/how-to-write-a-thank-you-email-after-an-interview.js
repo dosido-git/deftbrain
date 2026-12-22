@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "💌",
     "headline": "A thank-you email that does real work",
-    "body": "Gratitude Debt Clearer takes your interview notes and the role you're applying for and drafts an email that thanks them, adds value, closes gaps, and ends on a specific forward-look.",
+    "body": "{tool} takes your interview notes and the role you're applying for and drafts an email that thanks them, adds value, closes gaps, and ends on a specific forward-look.",
     "features": [
       "Add-something prompts",
       "Gap-closing drafts",
@@ -63,8 +63,7 @@ module.exports = {
       "Subject line picker",
       "Multiple variants"
     ],
-    "toolId": "GratitudeDebtClearer",
-    "toolName": "Gratitude Debt Clearer"
+    "toolId": "GratitudeDebtClearer"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

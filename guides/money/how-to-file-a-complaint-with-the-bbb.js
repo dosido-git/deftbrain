@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "📧",
     "headline": "DeftBrain drafts the BBB filing — plus the next stages if it fails.",
-    "body": "Complaint Escalation Writer drafts the BBB complaint as one stage in a full campaign. If the BBB stage stalls, the next stage is already pre-written.",
+    "body": "{tool} drafts the BBB complaint as one stage in a full campaign. If the BBB stage stalls, the next stage is already pre-written.",
     "features": [
       "5-stage escalation campaign",
       "Industry-specific leverage check",
       "Pre-written letters at every stage",
       "Tactical timeline with triggers"
     ],
-    "toolId": "ComplaintEscalationWriter",
-    "toolName": "Complaint Escalation Writer"
+    "toolId": "ComplaintEscalationWriter"
   },
   "published": "2026-04-29",
   "modified": "2026-12-21",

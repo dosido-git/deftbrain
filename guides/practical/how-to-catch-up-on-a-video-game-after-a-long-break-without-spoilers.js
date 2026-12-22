@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔖",
     "headline": "DeftBrain helps you drop back into your game without losing 30 hours",
-    "body": "Bookmark gives you a save-bounded recap of the story so far — what's resolved, what's open, what your character was about to do — without spoiling what's ahead.",
+    "body": "{tool} gives you a save-bounded recap of the story so far — what's resolved, what's open, what your character was about to do — without spoiling what's ahead.",
     "features": [
       "Save-bounded recaps",
       "Quest-state refresh",
@@ -53,8 +53,7 @@ module.exports = {
       "Major-NPC reminders",
       "Works across long games"
     ],
-    "toolId": "Bookmark",
-    "toolName": "Bookmark"
+    "toolId": "Bookmark"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

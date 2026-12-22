@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "💰",
     "headline": "DeftBrain helps you make the call between two close options, fast",
-    "body": "Buy Wise compares your two finalists by frequency-weighted real differences, projects each one's likely future regret, and surfaces a defensible recommendation.",
+    "body": "{tool} compares your two finalists by frequency-weighted real differences, projects each one's likely future regret, and surfaces a defensible recommendation.",
     "features": [
       "Real-difference filter",
       "Frequency-weighted comparison",
@@ -63,8 +63,7 @@ module.exports = {
       "Gut-check prompt",
       "Return-policy awareness"
     ],
-    "toolId": "BuyWise",
-    "toolName": "Buy Wise"
+    "toolId": "BuyWise"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

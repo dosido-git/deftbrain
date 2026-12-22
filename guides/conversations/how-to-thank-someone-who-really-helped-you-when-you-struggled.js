@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "💌",
     "headline": "DeftBrain helps you match the weight of what they did",
-    "body": "Gratitude Debt Clearer takes your bullet points — what they did, what it meant, what you went through — and drafts something that says it without performing it.",
+    "body": "{tool} takes your bullet points — what they did, what it meant, what you went through — and drafts something that says it without performing it.",
     "features": [
       "Specific-moment drafting",
       "Impact-language prompts",
@@ -53,8 +53,7 @@ module.exports = {
       "Honest-acknowledgment lines",
       "No-reciprocity framing"
     ],
-    "toolId": "GratitudeDebtClearer",
-    "toolName": "Gratitude Debt Clearer"
+    "toolId": "GratitudeDebtClearer"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "💰",
     "headline": "This DeftBrain tool gives you a real read on the price in front of you",
-    "body": "Buy Wise pulls price history, cross-retailer comparison, and unit-cost analysis in seconds — and tells you whether the 'deal' is real or theatrical.",
+    "body": "{tool} pulls price history, cross-retailer comparison, and unit-cost analysis in seconds — and tells you whether the 'deal' is real or theatrical.",
     "features": [
       "Price-history check",
       "Cross-retailer comparison",
@@ -63,8 +63,7 @@ module.exports = {
       "Discount-pattern detection",
       "Honest 'pay-this-tomorrow' framing"
     ],
-    "toolId": "BuyWise",
-    "toolName": "Buy Wise"
+    "toolId": "BuyWise"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

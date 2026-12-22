@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🛡️",
     "headline": "This DeftBrain tool gets your script ready before the resort pitch",
-    "body": "UpsellShield maps the exact flow of a timeshare presentation — the time-extension move, the closer hand-off, the parting offer — and gives you the responses that get you to the gift card desk without buying.",
+    "body": "{tool} maps the exact flow of a timeshare presentation — the time-extension move, the closer hand-off, the parting offer — and gives you the responses that get you to the gift card desk without buying.",
     "features": [
       "Timeshare-specific tactic map",
       "Pre-pitch firm-decision script",
@@ -59,8 +59,7 @@ module.exports = {
       "Response to the closer hand-off",
       "Walk-away sequence"
     ],
-    "toolId": "UpsellShield",
-    "toolName": "UpsellShield"
+    "toolId": "UpsellShield"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

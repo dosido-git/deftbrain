@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "👁️",
     "headline": "DeftBrain reads your post through every audience's eyes — before you publish",
-    "body": "Paste your draft and Context Collapse shows you how the closest reader, the distant acquaintance, and the worst-case reader will each interpret it.",
+    "body": "Paste your draft and {tool} shows you how the closest reader, the distant acquaintance, and the worst-case reader will each interpret it.",
     "features": [
       "Per-audience reading",
       "Speculation detection",
@@ -53,8 +53,7 @@ module.exports = {
       "Distant-reader pass",
       "Tone calibration"
     ],
-    "toolId": "ContextCollapse",
-    "toolName": "Context Collapse"
+    "toolId": "ContextCollapse"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

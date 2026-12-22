@@ -62,8 +62,7 @@ module.exports = {
       "Lounge finder matched to your cards",
       "Worst-case risk analysis"
     ],
-    "toolId": "LayoverMaximizer",
-    "toolName": "Layover Maximizer"
+    "toolId": "LayoverMaximizer"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

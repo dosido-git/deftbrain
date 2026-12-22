@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "💌",
     "headline": "Personal wedding thank-yous, without three weekends of agony",
-    "body": "Gratitude Debt Clearer holds the gift-and-giver list, builds the template once, and drafts each note with the three personal slots filled in — so 80 notes feels like 80 short tasks, not one impossible one.",
+    "body": "{tool} holds the gift-and-giver list, builds the template once, and drafts each note with the three personal slots filled in — so 80 notes feels like 80 short tasks, not one impossible one.",
     "features": [
       "Gift-list tracking",
       "Template scaffolding",
@@ -63,8 +63,7 @@ module.exports = {
       "Wedding-memory prompts",
       "Batch-writing structure"
     ],
-    "toolId": "GratitudeDebtClearer",
-    "toolName": "Gratitude Debt Clearer"
+    "toolId": "GratitudeDebtClearer"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "⛏",
     "headline": "This DeftBrain tool finds the smallest first step for any big project",
-    "body": "Task Avalanche Breaker takes any aspirational project — book, job switch, business idea, side project — and produces the smallest, most failure-proof first action, plus the next 5-10 micro-steps that turn imagined into begun.",
+    "body": "{tool} takes any aspirational project — book, job switch, business idea, side project — and produces the smallest, most failure-proof first action, plus the next 5-10 micro-steps that turn imagined into begun.",
     "features": [
       "Two-minute first action",
       "Decision-free micro-steps",
@@ -53,8 +53,7 @@ module.exports = {
       "Project-momentum sequencing",
       "Recurring-session planning"
     ],
-    "toolId": "TaskAvalancheBreaker",
-    "toolName": "Task Avalanche Breaker"
+    "toolId": "TaskAvalancheBreaker"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

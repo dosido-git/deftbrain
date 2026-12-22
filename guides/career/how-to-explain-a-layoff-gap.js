@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "📖",
     "headline": "DeftBrain helps you find the words for your version of the story.",
-    "body": "Tell The Whole Story what actually happened and who you are explaining it to: an interviewer, a recruiter, a networking contact. It reads the situation, suggests an honest framing, and gives you a few versions of the answer, plus the follow-up questions to be ready for.",
+    "body": "Tell {tool} what actually happened and who you are explaining it to: an interviewer, a recruiter, a networking contact. It reads the situation, suggests an honest framing, and gives you a few versions of the answer, plus the follow-up questions to be ready for.",
     "features": [
       "Honest framing, not spin",
       "Versions for interviews, networking, and more",
       "Follow-up questions to prepare for",
       "Common mistakes to avoid"
     ],
-    "toolId": "TheWholeStory",
-    "toolName": "The Whole Story"
+    "toolId": "TheWholeStory"
   },
   "published": "2026-10-05",
   "modified": "2026-10-09",

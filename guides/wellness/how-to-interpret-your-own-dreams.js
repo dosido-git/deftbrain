@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🌙",
     "headline": "DeftBrain helps you read your dreams in your own vocabulary",
-    "body": "Dream Pattern Spotter walks you through your associations, your feeling-arcs, and your current-life shapes — using your meanings, not a generic dictionary.",
+    "body": "{tool} walks you through your associations, your feeling-arcs, and your current-life shapes — using your meanings, not a generic dictionary.",
     "features": [
       "Personal association mapping",
       "Feeling-arc tracking",
@@ -63,8 +63,7 @@ module.exports = {
       "Reading-test calibration",
       "Dream journal"
     ],
-    "toolId": "DreamPatternSpotter",
-    "toolName": "Dream Pattern Spotter"
+    "toolId": "DreamPatternSpotter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "⚡",
     "headline": "DeftBrain helps you see your switching cost — and cut it",
-    "body": "Batch Flow analyzes your real calendar, identifies the transitions that are costing you the most, and builds protected runways without trying to overhaul your entire workflow.",
+    "body": "{tool} analyzes your real calendar, identifies the transitions that are costing you the most, and builds protected runways without trying to overhaul your entire workflow.",
     "features": [
       "Calendar-aware analysis",
       "Cost-ranked transitions",
@@ -59,8 +59,7 @@ module.exports = {
       "Reactive-window scheduling",
       "Sustainable adjustments"
     ],
-    "toolId": "BatchFlow",
-    "toolName": "Batch Flow"
+    "toolId": "BatchFlow"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

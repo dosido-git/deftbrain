@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🎭",
     "headline": "DeftBrain finds language for the feeling you're trying to name",
-    "body": "Name That Feeling matches your description of an emotion to the closest word it can support — an English phrase when that's the honest answer, a word from another language when one genuinely fits — and says plainly how well it actually matches.",
+    "body": "{tool} matches your description of an emotion to the closest word it can support — an English phrase when that's the honest answer, a word from another language when one genuinely fits — and says plainly how well it actually matches.",
     "features": [
       "Description-to-word matching",
       "Rates how closely a word actually fits",
@@ -63,8 +63,7 @@ module.exports = {
       "Mixed-emotion naming",
       "Adjacent-feeling distinctions"
     ],
-    "toolId": "NameThatFeeling",
-    "toolName": "Name That Feeling"
+    "toolId": "NameThatFeeling"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

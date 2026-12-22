@@ -39,7 +39,7 @@ module.exports = {
     },
     {
       "name": "How do you prepare to talk to a roommate about chores?",
-      "body": "Bring the specifics: the last couple of weeks of who did what, and a proposed split with rough time per chore. Decide in advance the one change you most need, and one compromise you'd accept. Aim for a request, not just a complaint: the point is fixing the situation going forward. [RoommateCourt](/RoommateCourt) can draft a fair-split proposal and a script if you'd like a starting point."
+      "body": "Bring the specifics: the last couple of weeks of who did what, and a proposed split with rough time per chore. Decide in advance the one change you most need, and one compromise you'd accept. Aim for a request, not just a complaint: the point is fixing the situation going forward. [Roommate Court](/RoommateCourt) can draft a fair-split proposal and a script if you'd like a starting point."
     }
   ],
   "sources": [
@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain helps you settle the roommate dispute without the argument.",
-    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and RoommateCourt produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
+    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and {tool} produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
     "features": [
       "Fair-split chore allocation",
       "Talking scripts for the hard conversation",
       "Tracks ongoing situations",
       "Treats both sides as adults"
     ],
-    "toolId": "RoommateCourt",
-    "toolName": "RoommateCourt"
+    "toolId": "RoommateCourt"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

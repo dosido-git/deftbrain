@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏦",
     "headline": "DeftBrain gives you the shot list before you walk in with the keys",
-    "body": "Renter's Deposit Saver gives you the room-by-room photo shot list, generates the formal condition report, drafts the cover letter to your landlord, and stores everything in a single timestamped record you can produce a year later if needed.",
+    "body": "{tool} gives you the room-by-room photo shot list, generates the formal condition report, drafts the cover letter to your landlord, and stores everything in a single timestamped record you can produce a year later if needed.",
     "features": [
       "Room-by-room shot list",
       "Appliance and cabinet checklist",
@@ -63,8 +63,7 @@ module.exports = {
       "Timestamped photo organization",
       "Landlord cover letter"
     ],
-    "toolId": "RentersDepositSaver",
-    "toolName": "Renter's Deposit Saver"
+    "toolId": "RentersDepositSaver"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

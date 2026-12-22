@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏦",
     "headline": "DeftBrain helps you make your move-in record the evidence that settles it",
-    "body": "Renter's Deposit Saver walks you through the unit room by room, gives you a photo shot list and a formal condition report, and writes a cover letter to your landlord with your state's deposit rights cited.",
+    "body": "{tool} walks you through the unit room by room, gives you a photo shot list and a formal condition report, and writes a cover letter to your landlord with your state's deposit rights cited.",
     "features": [
       "Room-by-room walkthrough guidance",
       "Photo shot list",
@@ -63,8 +63,7 @@ module.exports = {
       "Landlord cover letter",
       "State-specific deposit rights"
     ],
-    "toolId": "RentersDepositSaver",
-    "toolName": "Renter's Deposit Saver"
+    "toolId": "RentersDepositSaver"
   },
   "published": "2026-11-18",
   "modified": "2026-11-18",

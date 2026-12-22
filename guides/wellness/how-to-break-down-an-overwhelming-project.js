@@ -51,15 +51,14 @@ module.exports = {
   "cta": {
     "glyph": "⛏️",
     "headline": "DeftBrain finds one small place to start on the mountain.",
-    "body": "Task Avalanche Breaker takes the project that has been crushing you and explodes it into ultra-specific micro-tasks — each one 2 to 5 minutes, each one requiring zero decisions. The first task is often something like 'stand in the doorway.' That is intentional. Momentum builds from there.",
+    "body": "{tool} takes the project that has been crushing you and explodes it into ultra-specific micro-tasks — each one 2 to 5 minutes, each one requiring zero decisions. The first task is often something like 'stand in the doorway.' That is intentional. Momentum builds from there.",
     "features": [
       "Ultra-specific micro-tasks — no decisions required",
       "Energy slider adapts the breakdown to how exhausted you are",
       "'This is too hard' button breaks any task down further",
       "Stop at any time — progress is progress, full stop"
     ],
-    "toolId": "TaskAvalancheBreaker",
-    "toolName": "Task Avalanche Breaker"
+    "toolId": "TaskAvalancheBreaker"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

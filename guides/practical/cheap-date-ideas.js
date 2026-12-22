@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🌃",
     "headline": "A complete cheap evening — locations, timing, and the closing move",
-    "body": "Date Night plans the whole night around your city, your budget, and what kind of vibe you're going for. Activities, food, route, and a strong ending — under your number.",
+    "body": "{tool} plans the whole night around your city, your budget, and what kind of vibe you're going for. Activities, food, route, and a strong ending — under your number.",
     "features": [
       "Local-event search",
       "Activity sequencing",
@@ -53,8 +53,7 @@ module.exports = {
       "Punctuated ending",
       "Route planning"
     ],
-    "toolId": "DateNight",
-    "toolName": "Date Night"
+    "toolId": "DateNight"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

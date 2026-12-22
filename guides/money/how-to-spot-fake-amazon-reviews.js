@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵️",
     "headline": "DeftBrain helps you see past the fake five-stars",
-    "body": "Fake Review Detective scans the patterns — distribution shape, timing clusters, copy-pasted phrases, reviewer history — and tells you what the real review pool looks like.",
+    "body": "{tool} scans the patterns — distribution shape, timing clusters, copy-pasted phrases, reviewer history — and tells you what the real review pool looks like.",
     "features": [
       "Distribution analysis",
       "Timing-cluster detection",
@@ -63,8 +63,7 @@ module.exports = {
       "Reviewer-history check",
       "Real-review extraction"
     ],
-    "toolId": "FakeReviewDetective",
-    "toolName": "Fake Review Detective"
+    "toolId": "FakeReviewDetective"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

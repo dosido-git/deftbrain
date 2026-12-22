@@ -2562,6 +2562,8 @@ is a DeftBrain recommendation, not a command: it guides the reader to the tool.
 - Vary the opening: "DeftBrain shows you…", "DeftBrain writes…", "This DeftBrain
   tool…". Hundreds of lines starting the same way look mass-produced.
 - Say only what the linked tool really does.
+- Never type the tool's name in the box: write `{tool}` in `cta.body`. The build
+  fills it, and the button, from `src/data/tools.js`, so a rename carries over.
 - A line that isn't a command ("There's a word for that.") can stay; the label
   above every box ("Try this DeftBrain tool — free", `scripts/build-guides.js`)
   names DeftBrain.

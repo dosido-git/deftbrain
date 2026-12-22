@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🗺",
     "headline": "DeftBrain maps the engineer-to-PM transition for you specifically",
-    "body": "Skill Gap Map analyzes your engineering background, identifies which PM tracks you're closest to, plans the internal-pivot conversation, and produces a 12-month transition plan with proof-of-skill milestones.",
+    "body": "{tool} analyzes your engineering background, identifies which PM tracks you're closest to, plans the internal-pivot conversation, and produces a 12-month transition plan with proof-of-skill milestones.",
     "features": [
       "Engineer-to-PM gap analysis",
       "Track-fit recommendations",
@@ -53,8 +53,7 @@ module.exports = {
       "Proof-of-skill milestones",
       "12-month transition plan"
     ],
-    "toolId": "SkillGapMap",
-    "toolName": "Skill Gap Map"
+    "toolId": "SkillGapMap"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

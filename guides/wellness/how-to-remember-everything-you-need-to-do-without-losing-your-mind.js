@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🧠",
     "headline": "DeftBrain gives you somewhere to put everything in your head",
-    "body": "Dump everything swirling in your head — typed or spoken, no structure required — and Brain Dump Buddy sorts the chaos into real tasks, decisions, worries, and things you can drop, then hands you the one thing to do first.",
+    "body": "Dump everything swirling in your head — typed or spoken, no structure required — and {tool} sorts the chaos into real tasks, decisions, worries, and things you can drop, then hands you the one thing to do first.",
     "features": [
       "Type, rapid-fire, or voice capture — raw stream of consciousness",
       "Sorts the dump into buckets: actions, decisions, worries, droppables",
@@ -53,8 +53,7 @@ module.exports = {
       "Worry Excavator digs into an anxiety to find the hidden task",
       "Emergency mode strips it to just 3 things when you can barely function"
     ],
-    "toolId": "BrainDumpBuddy",
-    "toolName": "Brain Dump Buddy"
+    "toolId": "BrainDumpBuddy"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

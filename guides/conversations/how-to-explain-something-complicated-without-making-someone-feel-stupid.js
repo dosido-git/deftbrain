@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "💡",
     "headline": "DeftBrain helps you find the right framing — for the right person",
-    "body": "Analogy Engine takes any concept and the specific person you're explaining to — and finds the framing that respects what they already know.",
+    "body": "{tool} takes any concept and the specific person you're explaining to — and finds the framing that respects what they already know.",
     "features": [
       "Listener-tuned framing",
       "Multiple analogy options",
@@ -53,8 +53,7 @@ module.exports = {
       "Built-in checkpoints",
       "Adjustable detail"
     ],
-    "toolId": "AnalogyEngine",
-    "toolName": "Analogy Engine"
+    "toolId": "AnalogyEngine"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -52,8 +52,7 @@ module.exports = {
       "Conversation recovery scripts",
       "Persistent Playbook of what works"
     ],
-    "toolId": "ReadTheRoom",
-    "toolName": "Read the Room"
+    "toolId": "ReadTheRoom"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "💌",
     "headline": "A thank-you that doesn't sound like the template",
-    "body": "Gratitude Debt Clearer takes your bullet points — what they did, what made it land, what you've done with it — and writes a note that sounds like you wrote it, not the template.",
+    "body": "{tool} takes your bullet points — what they did, what made it land, what you've done with it — and writes a note that sounds like you wrote it, not the template.",
     "features": [
       "Specific-detail prompting",
       "Generic-language detection",
@@ -59,8 +59,7 @@ module.exports = {
       "Unrelated-warmth lines",
       "Multiple drafts"
     ],
-    "toolId": "GratitudeDebtClearer",
-    "toolName": "Gratitude Debt Clearer"
+    "toolId": "GratitudeDebtClearer"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

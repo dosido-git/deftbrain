@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "📱",
     "headline": "DeftBrain helps you slow the fight down before someone says something they can't take back",
-    "body": "Conflict Coach reads the trajectory of an escalating exchange, identifies what's actually being argued about, and gives you specific de-escalation responses calibrated to the relationship and the moment.",
+    "body": "{tool} reads the trajectory of an escalating exchange, identifies what's actually being argued about, and gives you specific de-escalation responses calibrated to the relationship and the moment.",
     "features": [
       "Trajectory and escalation analysis",
       "Underlying-conflict identification",
@@ -53,8 +53,7 @@ module.exports = {
       "Medium-shift recommendations",
       "Cool-down timing guidance"
     ],
-    "toolId": "ConflictCoach",
-    "toolName": "Conflict Coach"
+    "toolId": "ConflictCoach"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "✋",
     "headline": "DeftBrain helps you find the phrasing for your specific situation",
-    "body": "Difficult Talk Coach drafts scripts tuned to your manager's style, predicts their likely response, and lets you rehearse the conversation until the first sentence feels easy.",
+    "body": "{tool} drafts scripts tuned to your manager's style, predicts their likely response, and lets you rehearse the conversation until the first sentence feels easy.",
     "features": [
       "Situation-specific scripts",
       "Tradeoff framing built in",
@@ -58,8 +58,7 @@ module.exports = {
       "Real-time coaching",
       "Post-conversation debrief"
     ],
-    "toolId": "DifficultTalkCoach",
-    "toolName": "Difficult Talk Coach"
+    "toolId": "DifficultTalkCoach"
   },
   "published": "2026-04-22",
   "modified": "2026-10-09",

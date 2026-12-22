@@ -52,8 +52,7 @@ module.exports = {
       "Resource-fit calculation",
       "Sortable by highest yield"
     ],
-    "toolId": "LeverageLogic",
-    "toolName": "Leverage Logic"
+    "toolId": "LeverageLogic"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

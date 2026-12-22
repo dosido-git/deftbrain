@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏦",
     "headline": "DeftBrain helps you walk in with the high-stakes list, not the busywork list",
-    "body": "Renter's Deposit Saver walks you through the move-in tasks that actually matter — pre-existing damage documentation, condition reports, system testing — and generates the records you'll need a year from now when the deposit dispute starts.",
+    "body": "{tool} walks you through the move-in tasks that actually matter — pre-existing damage documentation, condition reports, system testing — and generates the records you'll need a year from now when the deposit dispute starts.",
     "features": [
       "Room-by-room walkthrough",
       "Photo shot list",
@@ -63,8 +63,7 @@ module.exports = {
       "System-test checklist",
       "First-week landlord communications"
     ],
-    "toolId": "RentersDepositSaver",
-    "toolName": "Renter's Deposit Saver"
+    "toolId": "RentersDepositSaver"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

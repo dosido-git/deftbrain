@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "⏳",
     "headline": "DeftBrain helps you reclaim the time before the thing.",
-    "body": "Tell Waiting Mode Liberator what you have coming up and when. It tells you what is realistic to do with the hours before — what is too risky to start, what is safe to actually finish, and what to skip entirely.",
+    "body": "Tell {tool} what you have coming up and when. It tells you what is realistic to do with the hours before — what is too risky to start, what is safe to actually finish, and what to skip entirely.",
     "features": [
       "Hour-by-hour pre-event plan",
       "Realistic task suggestions for the time you have",
       "Energy-aware sequencing",
       "Decompression and prep windows protected"
     ],
-    "toolId": "WaitingModeLiberator",
-    "toolName": "Waiting Mode Liberator"
+    "toolId": "WaitingModeLiberator"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

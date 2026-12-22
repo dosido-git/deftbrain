@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "📱",
     "headline": "DeftBrain helps you write the email you'll be glad they kept",
-    "body": "Conflict Coach reads the email you received, surfaces what's actually being communicated, and helps you draft a reply that addresses the substance without matching the tone — measured, professional, and on-the-record-friendly.",
+    "body": "{tool} reads the email you received, surfaces what's actually being communicated, and helps you draft a reply that addresses the substance without matching the tone — measured, professional, and on-the-record-friendly.",
     "features": [
       "Tone and subtext analysis",
       "Multiple reply drafts",
@@ -53,8 +53,7 @@ module.exports = {
       "Forward-safe phrasing",
       "Pattern-flagging across threads"
     ],
-    "toolId": "ConflictCoach",
-    "toolName": "Conflict Coach"
+    "toolId": "ConflictCoach"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

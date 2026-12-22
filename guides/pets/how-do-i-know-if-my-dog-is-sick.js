@@ -60,7 +60,7 @@ module.exports = {
   "cta": {
     "glyph": "🐶",
     "headline": "DeftBrain gives you a personalized read on your dog's specific signs",
-    "body": "This guide is the general checklist. Pet Behavior Decoder takes the specifics — your dog's breed, age, what's actually happening, how long it's been — and gives you a personalized triage read: reassure, watch and wait, or call the vet today.",
+    "body": "This guide is the general checklist. {tool} takes the specifics — your dog's breed, age, what's actually happening, how long it's been — and gives you a personalized triage read: reassure, watch and wait, or call the vet today.",
     "features": [
       "A specific read on your dog's specific situation",
       "Triage timing — today, this week, or watch-and-wait",
@@ -68,8 +68,7 @@ module.exports = {
       "Questions to ask the vet if you go",
       "What to track if you're watching and waiting"
     ],
-    "toolId": "PetBehaviorDecoder",
-    "toolName": "Pet Behavior Decoder"
+    "toolId": "PetBehaviorDecoder"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

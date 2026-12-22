@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "📄",
     "headline": "DeftBrain helps you read the paper, not just the headline.",
-    "body": "Paste a paper URL, abstract, or PDF and Research Decoder gives you the one-sentence finding, methodology, limitations, and an honest \"so what\" — plus a Media Check that flags how the news got it wrong.",
+    "body": "Paste a paper URL, abstract, or PDF and {tool} gives you the one-sentence finding, methodology, limitations, and an honest \"so what\" — plus a Media Check that flags how the news got it wrong.",
     "features": [
       "Plain-language summary",
       "Methodology and limitations",
       "Media Check vs the headlines",
       "Auto-built jargon dictionary"
     ],
-    "toolId": "ResearchDecoder",
-    "toolName": "Research Decoder"
+    "toolId": "ResearchDecoder"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

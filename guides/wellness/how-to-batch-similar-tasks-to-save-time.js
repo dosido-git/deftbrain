@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "⚡",
     "headline": "DeftBrain builds a real batching plan for your actual week",
-    "body": "Batch Flow looks at your real schedule and tasks, identifies your highest-cost transitions, and builds a batch plan that fits the day you actually have.",
+    "body": "{tool} looks at your real schedule and tasks, identifies your highest-cost transitions, and builds a batch plan that fits the day you actually have.",
     "features": [
       "Real-schedule input",
       "Mode-based grouping",
@@ -59,8 +59,7 @@ module.exports = {
       "Realistic time blocks",
       "Adjusts as you go"
     ],
-    "toolId": "BatchFlow",
-    "toolName": "Batch Flow"
+    "toolId": "BatchFlow"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

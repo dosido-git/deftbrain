@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🩺",
     "headline": "DeftBrain turns the visit notes into plain English",
-    "body": "Doctor Visit Translator reads your visit notes, lab results, or any medical document and gives you a plain-English summary, a prioritized action list, medication explanations, and the right questions to ask at your next appointment.",
+    "body": "{tool} reads your visit notes, lab results, or any medical document and gives you a plain-English summary, a prioritized action list, medication explanations, and the right questions to ask at your next appointment.",
     "features": [
       "Plain-English summary",
       "Action item prioritization",
@@ -59,8 +59,7 @@ module.exports = {
       "Medication explanations",
       "Follow-up question generation"
     ],
-    "toolId": "DoctorVisitTranslator",
-    "toolName": "Doctor Visit Translator"
+    "toolId": "DoctorVisitTranslator"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

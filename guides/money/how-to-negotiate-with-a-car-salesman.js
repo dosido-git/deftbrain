@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🛡️",
     "headline": "DeftBrain helps you walk into the dealership with the script already written",
-    "body": "UpsellShield preps you for the exact tactics car dealerships use — the trade-in trap, the monthly-payment pivot, the finance manager's add-on list — with the phrases that deflect each one and the walk-away line you'll actually use.",
+    "body": "{tool} preps you for the exact tactics car dealerships use — the trade-in trap, the monthly-payment pivot, the finance manager's add-on list — with the phrases that deflect each one and the walk-away line you'll actually use.",
     "features": [
       "Dealership-specific tactic map",
       "Out-the-door price scripts",
@@ -63,8 +63,7 @@ module.exports = {
       "Add-on response phrases",
       "Walk-away line and timing"
     ],
-    "toolId": "UpsellShield",
-    "toolName": "UpsellShield"
+    "toolId": "UpsellShield"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

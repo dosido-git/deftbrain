@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔇",
     "headline": "DeftBrain filters newsletters and notices down to what affects you",
-    "body": "Paste any school newsletter or HOA notice, describe your situation — kid's grade, address, committees, pets — and Noise Canceler extracts only the items that apply, with every date and required action pulled into a clean list.",
+    "body": "Paste any school newsletter or HOA notice, describe your situation — kid's grade, address, committees, pets — and {tool} extracts only the items that apply, with every date and required action pulled into a clean list.",
     "features": [
       "Situation-aware filtering",
       "Date and deadline extraction",
@@ -53,8 +53,7 @@ module.exports = {
       "Audience-targeted summary",
       "Calendar-ready action list"
     ],
-    "toolId": "DocumentDetective",
-    "toolName": "Noise Canceler"
+    "toolId": "DocumentDetective"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

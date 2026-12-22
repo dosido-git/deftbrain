@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🚨",
     "headline": "DeftBrain helps you find your first move in the next ten minutes",
-    "body": "Crisis Prioritizer cuts the list to a workable size, finds the cheapest opening action, and gets you moving — not strategizing.",
+    "body": "{tool} cuts the list to a workable size, finds the cheapest opening action, and gets you moving — not strategizing.",
     "features": [
       "First-move detection",
       "Activation-cost scoring",
@@ -53,8 +53,7 @@ module.exports = {
       "Twenty-minute timer",
       "Tie-breaking"
     ],
-    "toolId": "ChaosPilot",
-    "toolName": "Crisis Prioritizer"
+    "toolId": "ChaosPilot"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "DeftBrain helps you find the layer underneath the message.",
-    "body": "Decoder Ring runs the message through pragmatics, tone analysis, and emotional-undercurrent detection — surfaces hedging, power moves, passive aggression, emotional bids, non-answers, and genuine warmth. You get a translation, a confidence rating, what they actually want, and three response strategies with copyable drafts and risk notes.",
+    "body": "{tool} runs the message through pragmatics, tone analysis, and emotional-undercurrent detection — surfaces hedging, power moves, passive aggression, emotional bids, non-answers, and genuine warmth. You get a translation, a confidence rating, what they actually want, and three response strategies with copyable drafts and risk notes.",
     "features": [
       "Layer-by-layer breakdown: surface, subtext, emotional undercurrent",
       "Confidence rating so you know when to trust the read",
@@ -53,8 +53,7 @@ module.exports = {
       "3 response strategies with pros, risks, and copyable examples",
       "Channel-aware (text vs email vs Slack vs dating app behave differently)"
     ],
-    "toolId": "DecoderRing",
-    "toolName": "Decoder Ring"
+    "toolId": "DecoderRing"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

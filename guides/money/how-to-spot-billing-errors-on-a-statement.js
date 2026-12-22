@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🧾",
     "headline": "DeftBrain can read a photo or a pasted copy of any bill.",
-    "body": "Bill Rescue's AI bill autopsy flags suspicious charges, missing discounts, and items worth questioning — plus generates the dispute letter or call script if you want to fight one.",
+    "body": "{tool}'s AI bill autopsy flags suspicious charges, missing discounts, and items worth questioning — plus generates the dispute letter or call script if you want to fight one.",
     "features": [
       "AI bill autopsy",
       "Quick Check for any charge",
       "Generates dispute letters instantly",
       "Tracks every win with dollar totals"
     ],
-    "toolId": "BillRescue",
-    "toolName": "Bill Rescue"
+    "toolId": "BillRescue"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

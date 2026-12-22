@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🌙",
     "headline": "DeftBrain helps you explore what your recurring dream may be pointing at",
-    "body": "Dream Pattern Spotter finds the structural elements across your dreams — the timing, the feeling, the role — and maps them to current-life patterns instead of generic symbol meanings.",
+    "body": "{tool} finds the structural elements across your dreams — the timing, the feeling, the role — and maps them to current-life patterns instead of generic symbol meanings.",
     "features": [
       "Pattern detection",
       "Feeling extraction",
@@ -63,8 +63,7 @@ module.exports = {
       "Current-life mapping",
       "Recurrence tracking"
     ],
-    "toolId": "DreamPatternSpotter",
-    "toolName": "Dream Pattern Spotter"
+    "toolId": "DreamPatternSpotter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

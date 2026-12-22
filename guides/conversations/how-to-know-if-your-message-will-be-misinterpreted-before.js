@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "👁️",
     "headline": "DeftBrain finds the lines that read wrong — before you send",
-    "body": "Paste your draft and Context Collapse flags ambiguous tone shifts, lines with two readings, and missing context that creates negative interpretations.",
+    "body": "Paste your draft and {tool} flags ambiguous tone shifts, lines with two readings, and missing context that creates negative interpretations.",
     "features": [
       "Tone-shift detection",
       "Ambiguity flagging",
@@ -53,8 +53,7 @@ module.exports = {
       "Bad-mood reading",
       "Revision suggestions"
     ],
-    "toolId": "ContextCollapse",
-    "toolName": "Context Collapse"
+    "toolId": "ContextCollapse"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

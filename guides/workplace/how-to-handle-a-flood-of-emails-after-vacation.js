@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "📬",
     "headline": "DeftBrain helps you sort the post-vacation pile in under twenty minutes",
-    "body": "Email Urgency Triager processes the backlog in batches and tells you exactly which messages are still live versus which ones already resolved themselves while you were out — with reply templates for the catch-up notes you actually need to send.",
+    "body": "{tool} processes the backlog in batches and tells you exactly which messages are still live versus which ones already resolved themselves while you were out — with reply templates for the catch-up notes you actually need to send.",
     "features": [
       "Batch inbox analysis",
       "Catch-up reply templates",
@@ -58,8 +58,7 @@ module.exports = {
       "Permission to archive",
       "Per-email reasoning"
     ],
-    "toolId": "EmailUrgencyTriager",
-    "toolName": "Email Urgency Triager"
+    "toolId": "EmailUrgencyTriager"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

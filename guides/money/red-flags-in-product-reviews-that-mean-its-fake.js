@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵️",
     "headline": "[DeftBrain's tool](/FakeReviewDetective) helps you catch the fakes in real time.",
-    "body": "Fake Review Detective scans for the five red-flag patterns — generic praise, full-name repetition, competitor disparagement, reviewer bursts, anchored-flaw paragraphs — and rates how trustworthy the review pool actually is.",
+    "body": "{tool} scans for the five red-flag patterns — generic praise, full-name repetition, competitor disparagement, reviewer bursts, anchored-flaw paragraphs — and rates how trustworthy the review pool actually is.",
     "features": [
       "Pattern detection",
       "Profile burst-check",
@@ -63,8 +63,7 @@ module.exports = {
       "Trust-score per review",
       "Real-review filtering"
     ],
-    "toolId": "FakeReviewDetective",
-    "toolName": "Fake Review Detective"
+    "toolId": "FakeReviewDetective"
   },
   "published": "2026-04-29",
   "modified": "2026-12-22",

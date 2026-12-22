@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain helps you size the apology you owe",
-    "body": "Mend reads what happened and the relationship, then tells you what this actually needs — usually an acknowledgment rather than a grand repair, with the words to send. The 'these usually make things worse' list catches the common ghost-apology failure modes: over-explanation, manufactured reasons, asking for forgiveness, and a length that puts the burden on the person you ghosted.",
+    "body": "{tool} reads what happened and the relationship, then tells you what this actually needs — usually an acknowledgment rather than a grand repair, with the words to send. The 'these usually make things worse' list catches the common ghost-apology failure modes: over-explanation, manufactured reasons, asking for forgiveness, and a length that puts the burden on the person you ghosted.",
     "features": [
       "5-level calibration prevents over-apologizing for low-stakes ghosting",
       "Templates tuned to relationship type — friend, romantic interest, professional contact",
@@ -58,8 +58,7 @@ module.exports = {
       "Length guidance — when a two-sentence apology is right and when more is needed",
       "Permission framing when contacting them at all would be more disruptive than helpful"
     ],
-    "toolId": "Mend",
-    "toolName": "Apology Calibrator"
+    "toolId": "Mend"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

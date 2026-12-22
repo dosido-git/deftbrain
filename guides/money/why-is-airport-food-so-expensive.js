@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏷️",
     "headline": "DeftBrain shows you the cost stack on any meal",
-    "body": "MarkupDetective breaks down what you're actually paying for in any food, drink, or product — ingredients, labor, overhead, location premium, and pure margin. See where the money goes and how to pay less.",
+    "body": "{tool} breaks down what you're actually paying for in any food, drink, or product — ingredients, labor, overhead, location premium, and pure margin. See where the money goes and how to pay less.",
     "features": [
       "Cost-stack breakdown for any product or meal",
       "Location-premium analysis",
@@ -63,8 +63,7 @@ module.exports = {
       "Pricing-tactic identification",
       "How-to-pay-less playbook"
     ],
-    "toolId": "MarkupDetective",
-    "toolName": "MarkupDetective"
+    "toolId": "MarkupDetective"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

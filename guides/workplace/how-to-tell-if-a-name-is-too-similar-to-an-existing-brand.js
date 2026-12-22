@@ -62,8 +62,7 @@ module.exports = {
       "Domain DNS check and a suggested social handle",
       "Compare mode for choosing between finalists"
     ],
-    "toolId": "NameAudit",
-    "toolName": "NameAudit"
+    "toolId": "NameAudit"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

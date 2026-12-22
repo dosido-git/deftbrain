@@ -51,15 +51,14 @@ module.exports = {
   "cta": {
     "glyph": "👥",
     "headline": "A quiet coworking partner, on demand.",
-    "body": "Virtual Body Double recreates the effect of having someone in the room with you — checking in at intervals you choose, helping you split a task into sub-steps, getting you unstuck when you drift. Six personality modes adapt the whole experience: Deep Work, Sprint, Grind, Creative, Avoidance Buster, or Standard.",
+    "body": "{tool} recreates the effect of having someone in the room with you — checking in at intervals you choose, helping you split a task into sub-steps, getting you unstuck when you drift. Six personality modes adapt the whole experience: Deep Work, Sprint, Grind, Creative, Avoidance Buster, or Standard.",
     "features": [
       "Six modes — pick the one matching the work and your energy",
       "AI-split tasks into sub-steps with time estimates before you start",
       "'I'm stuck' button surfaces concrete micro-steps to restart",
       "Shareable accountability card at the end of each session"
     ],
-    "toolId": "VirtualBodyDouble",
-    "toolName": "Virtual Body Double"
+    "toolId": "VirtualBodyDouble"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🚲",
     "headline": "DeftBrain helps you track down the click without dismantling the bike.",
-    "body": "Describe when the click happens and what makes it louder. Bike Medic narrows the cause and walks you through the fix — with animated guides and a parts list if you need them.",
+    "body": "Describe when the click happens and what makes it louder. {tool} narrows the cause and walks you through the fix — with animated guides and a parts list if you need them.",
     "features": [
       "Symptom-narrowing diagnosis",
       "Animated step-by-step fixes",
       "Tools and parts shopping list",
       "Static troubleshooting works offline"
     ],
-    "toolId": "BikeMedic",
-    "toolName": "Bike Medic"
+    "toolId": "BikeMedic"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

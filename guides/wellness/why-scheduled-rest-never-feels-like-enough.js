@@ -51,15 +51,14 @@ module.exports = {
   "cta": {
     "glyph": "⚡",
     "headline": "DeftBrain helps you spot what leads to a low-battery week.",
-    "body": "Drop in this week's events and Social Battery Advisor forecasts your energy cost per day, flags your lowest point, and tells you what to skip, shorten, or modify before you crash.",
+    "body": "Drop in this week's events and {tool} forecasts your energy cost per day, flags your lowest point, and tells you what to skip, shorten, or modify before you crash.",
     "features": [
       "Energy cost per event",
       "Lowest-battery day forecast",
       "Skip / shorten / modify triage",
       "Recharge windows you actually have"
     ],
-    "toolId": "SocialBatteryAdvisor",
-    "toolName": "Social Battery Advisor"
+    "toolId": "SocialBatteryAdvisor"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

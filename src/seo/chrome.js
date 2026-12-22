@@ -34,7 +34,7 @@ function getToolList() {
   const content = fs.readFileSync(file, 'utf8');
   // Key may be quoted ("id":) or unquoted (id:) — tolerate both.
   const idRe = /["']?\bid\b["']?\s*:\s*['"]([^'"]+)['"]/;
-  const titleRe = /["']?\btitle\b["']?\s*:\s*['"]([^'"]+)['"]/;
+  const titleRe = /["']?\btitle\b["']?\s*:\s*(['"])((?:\\.|(?!\1).)+)\1/;
   const blocks = content.split(/\n(?=\{\n)/);
   const out = [];
   const seen = new Set();
@@ -45,9 +45,17 @@ function getToolList() {
     if (!id || seen.has(id)) continue;
     const titleM = titleRe.exec(block);
     seen.add(id);
-    out.push({ id, title: (titleM ? titleM[1] : id).trim() });
+    out.push({ id, title: (titleM ? titleM[2].replace(/\\(.)/g, '$1') : id).trim() });
   }
   return out;
+}
+
+// The name a guide uses for a tool, always from the catalog so a rename carries
+// over. Drops a trailing "(M²)" or "— Personal Energy Planner".
+let toolNames;
+function toolName(id) {
+  toolNames = toolNames || new Map(getToolList().map(t => [t.id, t.title.replace(/\s+[(—].*$/, '')]));
+  return toolNames.get(id);
 }
 
 function getFooterHTML() {
@@ -217,4 +225,4 @@ function getPageSearchHTML(opts) {
   return `<div class="page-search">${getSearchFormHTML(opts)}</div>`;
 }
 
-module.exports = { getFooterHTML, getToolList, getSearchFormHTML, getSiteHeaderHTML, getPageSearchHTML, getSiteFooterBar, getSiteEndHTML };
+module.exports = { getFooterHTML, getToolList, toolName, getSearchFormHTML, getSiteHeaderHTML, getPageSearchHTML, getSiteFooterBar, getSiteEndHTML };

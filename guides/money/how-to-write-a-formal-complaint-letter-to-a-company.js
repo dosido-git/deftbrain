@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "📧",
     "headline": "DeftBrain helps you write the letter that actually gets read",
-    "body": "Complaint Escalation Writer drafts your formal complaint with the specific structure that gets cases resolved — outcome-led opening, dated facts, policy citations, deadline language, and the right addressee for your situation.",
+    "body": "{tool} drafts your formal complaint with the specific structure that gets cases resolved — outcome-led opening, dated facts, policy citations, deadline language, and the right addressee for your situation.",
     "features": [
       "Outcome-led letter drafting",
       "Policy and law citation",
@@ -63,8 +63,7 @@ module.exports = {
       "Deadline-language templates",
       "Executive addressee identification"
     ],
-    "toolId": "ComplaintEscalationWriter",
-    "toolName": "Complaint Escalation Writer"
+    "toolId": "ComplaintEscalationWriter"
   },
   "published": "2026-04-27",
   "modified": "2026-12-21",

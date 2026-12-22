@@ -60,7 +60,7 @@ module.exports = {
   "cta": {
     "glyph": "🗣️",
     "headline": "DeftBrain writes the script for the phone call",
-    "body": "Tell Magic Mouth you want this fee waived and describe the situation. It reads the dynamics, picks your strongest angle, and writes the exact script — the opener, the ask, what to say if the agent hesitates, and a graceful exit — plus delivery coaching and a backup angle in case the first approach stalls.",
+    "body": "Tell {tool} you want this fee waived and describe the situation. It reads the dynamics, picks your strongest angle, and writes the exact script — the opener, the ask, what to say if the agent hesitates, and a graceful exit — plus delivery coaching and a backup angle in case the first approach stalls.",
     "features": [
       "Finds your strongest angle for this specific fee",
       "Full script: opener, ask, hesitation response, exit",
@@ -68,8 +68,7 @@ module.exports = {
       "Backup angle if the first answer is no",
       "'Already tried' field sharpens the strategy after a refusal"
     ],
-    "toolId": "MagicMouth",
-    "toolName": "Magic Mouth"
+    "toolId": "MagicMouth"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

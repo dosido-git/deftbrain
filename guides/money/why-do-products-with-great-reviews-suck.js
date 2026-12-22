@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵️",
     "headline": "DeftBrain helps you read reviews with a more skeptical eye",
-    "body": "Fake Review Detective shows you the long-tail problem reports, the use-case-specific reviews, and the version-history shifts that make great-rated products underwhelm.",
+    "body": "{tool} shows you the long-tail problem reports, the use-case-specific reviews, and the version-history shifts that make great-rated products underwhelm.",
     "features": [
       "Long-tail review surfacing",
       "Use-case filtering",
@@ -59,8 +59,7 @@ module.exports = {
       "Critical-review extraction",
       "Time-weighted ratings"
     ],
-    "toolId": "FakeReviewDetective",
-    "toolName": "Fake Review Detective"
+    "toolId": "FakeReviewDetective"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

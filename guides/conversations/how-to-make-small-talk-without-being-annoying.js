@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "💬",
     "headline": "DeftBrain helps you make small talk that actually feels like contact",
-    "body": "Awkward Silence Filler tunes to the setting — coffee line, elevator, meeting opener, networking — and gives you specific, low-effort moves that don't sound like a script.",
+    "body": "{tool} tunes to the setting — coffee line, elevator, meeting opener, networking — and gives you specific, low-effort moves that don't sound like a script.",
     "features": [
       "Context-tuned openers",
       "Observation prompts",
@@ -53,8 +53,7 @@ module.exports = {
       "Energy-reading cues",
       "Clean exit lines"
     ],
-    "toolId": "AwkwardSilenceFiller",
-    "toolName": "Awkward Silence Filler"
+    "toolId": "AwkwardSilenceFiller"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

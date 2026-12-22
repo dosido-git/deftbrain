@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏡",
     "headline": "DeftBrain helps you find the red flags before you sign",
-    "body": "Lease Trap Detector scans your lease for unenforceable clauses, hidden fees, rights waivers, and language that overrides standard tenant protections — with specific citations to your local law.",
+    "body": "{tool} scans your lease for unenforceable clauses, hidden fees, rights waivers, and language that overrides standard tenant protections — with specific citations to your local law.",
     "features": [
       "Red, yellow, and green flag detection",
       "Specific law citations by jurisdiction",
@@ -63,8 +63,7 @@ module.exports = {
       "Risk-level assessment",
       "Side-by-side lease comparison"
     ],
-    "toolId": "LeaseTrapDetector",
-    "toolName": "Lease Trap Detector"
+    "toolId": "LeaseTrapDetector"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎁",
     "headline": "A gift that lands without faking closeness",
-    "body": "Giftology calibrates to the actual relationship — context, occasion, and price band — and produces options that signal thoughtfulness without overreaching.",
+    "body": "{tool} calibrates to the actual relationship — context, occasion, and price band — and produces options that signal thoughtfulness without overreaching.",
     "features": [
       "Context-matched gifts",
       "Price-band calibration",
@@ -53,8 +53,7 @@ module.exports = {
       "Card drafting",
       "Acquaintance-tier filtering"
     ],
-    "toolId": "Giftology",
-    "toolName": "Giftology"
+    "toolId": "Giftology"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🗣",
     "headline": "This DeftBrain tool lets you practice the conversation before it happens",
-    "body": "Difficult Talk Coach generates exact scripts for your specific situation, predicts your manager's likely responses, and lets you run the conversation live until you feel ready.",
+    "body": "{tool} generates exact scripts for your specific situation, predicts your manager's likely responses, and lets you run the conversation live until you feel ready.",
     "features": [
       "Multiple strategic approaches",
       "Predicted pushback + responses",
@@ -58,8 +58,7 @@ module.exports = {
       "Real-time coaching",
       "Post-conversation debrief"
     ],
-    "toolId": "DifficultTalkCoach",
-    "toolName": "Difficult Talk Coach"
+    "toolId": "DifficultTalkCoach"
   },
   "published": "2026-03-30",
   "modified": "2026-10-09",

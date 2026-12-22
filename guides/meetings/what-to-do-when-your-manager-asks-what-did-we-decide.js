@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "📋",
     "headline": "DeftBrain pulls the decisions from your transcript before they get lost",
-    "body": "The Debrief takes the original meeting transcript and produces the structured decision record you wish you'd had at the time: decisions with owners, action items with deadlines, UNASSIGNED items flagged, and tensions captured. Run it on the original meeting and the artifact you needed for the recovery question is already there.",
+    "body": "{tool} takes the original meeting transcript and produces the structured decision record you wish you'd had at the time: decisions with owners, action items with deadlines, UNASSIGNED items flagged, and tensions captured. Run it on the original meeting and the artifact you needed for the recovery question is already there.",
     "features": [
       "Structured decision records — what was decided, who drove it, what's pending",
       "Distinguishes real decisions ('we agreed to') from soft ones ('someone said we should')",
@@ -58,8 +58,7 @@ module.exports = {
       "Series mode: paste recurring meetings to spot decisions that keep getting revisited",
       "Works retroactively — paste a transcript from three weeks ago and recover the decisions"
     ],
-    "toolId": "TheDebrief",
-    "toolName": "The Debrief"
+    "toolId": "TheDebrief"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "💬",
     "headline": "DeftBrain helps you find the next thread before the silence lands",
-    "body": "Awkward Silence Filler tunes to the date — early dinner, coffee, walk, post-drink lull — and gives you specific, in-character questions and confessions that move things forward.",
+    "body": "{tool} tunes to the date — early dinner, coffee, walk, post-drink lull — and gives you specific, in-character questions and confessions that move things forward.",
     "features": [
       "Date-stage tuned",
       "Taste-shifting questions",
@@ -53,8 +53,7 @@ module.exports = {
       "Room-based conversation hooks",
       "Clean wrap-up lines"
     ],
-    "toolId": "AwkwardSilenceFiller",
-    "toolName": "Awkward Silence Filler"
+    "toolId": "AwkwardSilenceFiller"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

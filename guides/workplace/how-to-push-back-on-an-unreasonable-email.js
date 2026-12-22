@@ -58,8 +58,7 @@ module.exports = {
       "Preserves your specific factual concerns; removes language that reads as defensive",
       "Privacy by design — your unfiltered draft is never stored"
     ],
-    "toolId": "VelvetHammer",
-    "toolName": "Velvet Hammer"
+    "toolId": "VelvetHammer"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

@@ -52,8 +52,7 @@ module.exports = {
       "Underlying concern explained",
       "Bail-out for blanks"
     ],
-    "toolId": "HecklerPrep",
-    "toolName": "HecklerPrep"
+    "toolId": "HecklerPrep"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🏆",
     "headline": "DeftBrain helps you write bullets and stories that sound credible, not arrogant",
-    "body": "Brag Sheet Builder produces outcome-focused statements with three tone options — Bold, Balanced, and Quietly Powerful — calibrated to your audience and goals. Voice Match rewrites everything in your natural writing voice so the result sounds like you, not AI-confident. Tone tweak buttons let you fine-tune individual bullets between Softer and Stronger.",
+    "body": "{tool} produces outcome-focused statements with three tone options — Bold, Balanced, and Quietly Powerful — calibrated to your audience and goals. Voice Match rewrites everything in your natural writing voice so the result sounds like you, not AI-confident. Tone tweak buttons let you fine-tune individual bullets between Softer and Stronger.",
     "features": [
       "Three tone options: Bold, Balanced, Quietly Powerful — pick by audience",
       "Tweak buttons (Softer / Stronger / Reword) for fine-tuning individual bullets",
@@ -58,8 +58,7 @@ module.exports = {
       "Outcome-focused phrasing — turns adjective claims into impact statements",
       "STAR story generation — turns bullets into interview-ready narratives"
     ],
-    "toolId": "BragSheetBuilder",
-    "toolName": "Brag Sheet Builder"
+    "toolId": "BragSheetBuilder"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🪴",
     "headline": "DeftBrain helps you read the yellow before you guess",
-    "body": "Plant Rescue diagnoses yellowing patterns from a photo or description, identifies the underlying cause (water, light, nutrients, shock, or age), and gives you the right intervention with timeline.",
+    "body": "{tool} diagnoses yellowing patterns from a photo or description, identifies the underlying cause (water, light, nutrients, shock, or age), and gives you the right intervention with timeline.",
     "features": [
       "Photo-based diagnostic",
       "Yellowing-pattern recognition",
@@ -63,8 +63,7 @@ module.exports = {
       "Recovery timelines",
       "When-to-do-nothing guidance"
     ],
-    "toolId": "PlantRescue",
-    "toolName": "Plant Rescue"
+    "toolId": "PlantRescue"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

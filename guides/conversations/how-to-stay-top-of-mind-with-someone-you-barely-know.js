@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🌌",
     "headline": "This DeftBrain tool helps you stay in their mind without taking up much room",
-    "body": "Gravity Well runs the light-touch maintenance — early-touch timing, useful-send cadence, moment-detection — so when something matters, you're already on their list.",
+    "body": "{tool} runs the light-touch maintenance — early-touch timing, useful-send cadence, moment-detection — so when something matters, you're already on their list.",
     "features": [
       "Early-touch reminders",
       "Useful-send scheduling",
@@ -53,8 +53,7 @@ module.exports = {
       "Engagement cadence",
       "Light-ask drafting"
     ],
-    "toolId": "BeforeHello",
-    "toolName": "Gravity Well"
+    "toolId": "BeforeHello"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "✉️",
     "headline": "DeftBrain helps you write a cold pitch that earns a yes without credentials",
-    "body": "Cold Open Craft drafts a pre-credentials pitch that leads with concrete work, offers a low-risk first engagement, and skips the apologies — tuned to your specific target.",
+    "body": "{tool} drafts a pre-credentials pitch that leads with concrete work, offers a low-risk first engagement, and skips the apologies — tuned to your specific target.",
     "features": [
       "Sample-work prompts",
       "Effort-based framing",
@@ -53,8 +53,7 @@ module.exports = {
       "Avoids 'I know I'm new'",
       "Target-fit calibration"
     ],
-    "toolId": "ColdOpenCraft",
-    "toolName": "Cold Open Craft"
+    "toolId": "ColdOpenCraft"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

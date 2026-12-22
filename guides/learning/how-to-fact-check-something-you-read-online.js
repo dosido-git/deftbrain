@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain settles it. With facts, fast.",
-    "body": "Drop in the disputed claim and The Final Word checks the actual evidence, surfaces the cleanest source, and gives you the settled answer plus a polite way to share it without making the conversation worse.",
+    "body": "Drop in the disputed claim and {tool} checks the actual evidence, surfaces the cleanest source, and gives you the settled answer plus a polite way to share it without making the conversation worse.",
     "features": [
       "Fact-checked answer with source",
       "Strength-of-evidence note",
       "Polite \"actually\" script",
       "Catches widely-believed myths"
     ],
-    "toolId": "TheFinalWord",
-    "toolName": "The Final Word"
+    "toolId": "TheFinalWord"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "💰",
     "headline": "DeftBrain helps you catch the catch before you click buy",
-    "body": "Buy Wise audits the listing — brand legitimacy, review patterns, photo consistency, return policy traps — and tells you whether the deal is real or you're about to be that guy.",
+    "body": "{tool} audits the listing — brand legitimacy, review patterns, photo consistency, return policy traps — and tells you whether the deal is real or you're about to be that guy.",
     "features": [
       "Brand-history checks",
       "Review-pattern analysis",
@@ -63,8 +63,7 @@ module.exports = {
       "Return-policy parsing",
       "Risk-grade verdict"
     ],
-    "toolId": "BuyWise",
-    "toolName": "Buy Wise"
+    "toolId": "BuyWise"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

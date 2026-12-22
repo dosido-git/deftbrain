@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🧠",
     "headline": "DeftBrain takes you from cluttered head to one clear next step",
-    "body": "Brain Dump Buddy takes the unstructured pile in your head and sorts it into tasks, decisions, worries, and ideas — and surfaces the single next step worth doing now.",
+    "body": "{tool} takes the unstructured pile in your head and sorts it into tasks, decisions, worries, and ideas — and surfaces the single next step worth doing now.",
     "features": [
       "Type-based sorting",
       "Worry-vs-task separation",
@@ -53,8 +53,7 @@ module.exports = {
       "Decision queue",
       "Park-list for non-urgent ideas"
     ],
-    "toolId": "BrainDumpBuddy",
-    "toolName": "Brain Dump Buddy"
+    "toolId": "BrainDumpBuddy"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

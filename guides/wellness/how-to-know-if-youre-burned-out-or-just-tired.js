@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "⚡",
     "headline": "DeftBrain helps you see whether rest is actually working",
-    "body": "Before the Crash does not diagnose burnout. It gives you a one-minute daily check-in and compares your own history over time, so you can see whether a weekend actually brought your energy back or the same dip keeps returning.",
+    "body": "{tool} does not diagnose burnout. It gives you a one-minute daily check-in and compares your own history over time, so you can see whether a weekend actually brought your energy back or the same dip keeps returning.",
     "features": [
       "A one-minute daily check-in",
       "Your own history, compared over time",
       "Mark the days you hit a wall",
       "Patterns marked 'worth watching' until they hold up"
     ],
-    "toolId": "BeforeTheCrash",
-    "toolName": "Before the Crash"
+    "toolId": "BeforeTheCrash"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

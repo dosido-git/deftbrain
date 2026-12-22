@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "💭",
     "headline": "Describe what you almost remember. DeftBrain helps you name it.",
-    "body": "Describe the word, song, movie, book, or thing in any words you can — vague vibes, partial memories, \"it was like...\" — and Tip of Tongue identifies what you are reaching for.",
+    "body": "Describe the word, song, movie, book, or thing in any words you can — vague vibes, partial memories, \"it was like...\" — and {tool} identifies what you are reaching for.",
     "features": [
       "Words, songs, movies, books, objects",
       "Works from vague descriptions",
       "Surfaces near-misses to confirm or rule out",
       "Builds your personal \"found\" list"
     ],
-    "toolId": "TipOfTongue",
-    "toolName": "Tip of Tongue"
+    "toolId": "TipOfTongue"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

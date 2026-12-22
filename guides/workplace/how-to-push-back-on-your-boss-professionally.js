@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🔄",
     "headline": "DeftBrain helps you prepare the case before you walk back in",
-    "body": "Difficult Talk Coach helps you identify what's genuinely new information versus a rehash, frame your concern as risk rather than dissent, and rehearse the ask so it lands as judgment instead of insubordination.",
+    "body": "{tool} helps you identify what's genuinely new information versus a rehash, frame your concern as risk rather than dissent, and rehearse the ask so it lands as judgment instead of insubordination.",
     "features": [
       "New-information framing",
       "Risk-management language",
@@ -58,8 +58,7 @@ module.exports = {
       "Predicted pushback + responses",
       "Post-conversation debrief"
     ],
-    "toolId": "DifficultTalkCoach",
-    "toolName": "Difficult Talk Coach"
+    "toolId": "DifficultTalkCoach"
   },
   "published": "2026-04-22",
   "modified": "2026-10-09",

@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🪴",
     "headline": "This DeftBrain tool gives you an honest read on whether the plant can recover",
-    "body": "Plant Rescue assesses your struggling plant from a photo or symptom description, gives you a realistic recovery timeline, and tells you when the most useful move is to stop trying — without judgment.",
+    "body": "{tool} assesses your struggling plant from a photo or symptom description, gives you a realistic recovery timeline, and tells you when the most useful move is to stop trying — without judgment.",
     "features": [
       "Recoverability assessment",
       "Realistic timeline projection",
@@ -63,8 +63,7 @@ module.exports = {
       "Species-fit-for-space evaluation",
       "Replacement species recommendations"
     ],
-    "toolId": "PlantRescue",
-    "toolName": "Plant Rescue"
+    "toolId": "PlantRescue"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

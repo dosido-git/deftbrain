@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🚪",
     "headline": "DeftBrain helps you find the path past the first-tier no",
-    "body": "Not So Fast! maps the escalation ladder for the institution you are dealing with — the overlooked options, what to say next, and the regulators that carry weight — for when the official answer is 'nothing we can do' and you think that is wrong.",
+    "body": "{tool} maps the escalation ladder for the institution you are dealing with — the overlooked options, what to say next, and the regulators that carry weight — for when the official answer is 'nothing we can do' and you think that is wrong.",
     "features": [
       "Why the answer was no",
       "An escalation ladder in the order to try it",
@@ -63,8 +63,7 @@ module.exports = {
       "The regulator that applies and how to file",
       "Likely odds, and when to stop"
     ],
-    "toolId": "NotSoFast",
-    "toolName": "Not So Fast!"
+    "toolId": "NotSoFast"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

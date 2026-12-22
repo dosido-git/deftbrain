@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "📋",
     "headline": "DeftBrain pulls the summary out of your transcript, so you can skip the manual extraction",
-    "body": "The Debrief takes raw transcripts from Zoom, Teams, Otter.ai, Google Meet, or typed notes and produces the distilled output: decisions, action items with owners, UNASSIGNED items flagged, tensions detected, and a meeting health score. The 30-minute extraction job becomes a 30-second one, and the structure is consistent across every meeting you process.",
+    "body": "{tool} takes raw transcripts from Zoom, Teams, Otter.ai, Google Meet, or typed notes and produces the distilled output: decisions, action items with owners, UNASSIGNED items flagged, tensions detected, and a meeting health score. The 30-minute extraction job becomes a 30-second one, and the structure is consistent across every meeting you process.",
     "features": [
       "Works with raw transcripts from any source — Zoom captions, Teams, Otter.ai, Google Meet",
       "Distinguishes decisions from discussion automatically",
@@ -58,8 +58,7 @@ module.exports = {
       "Captures tensions diplomatically without softening them into uselessness",
       "Meeting type tuning — standup vs planning vs client meetings get different extraction logic"
     ],
-    "toolId": "TheDebrief",
-    "toolName": "The Debrief"
+    "toolId": "TheDebrief"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

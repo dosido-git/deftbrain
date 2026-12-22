@@ -62,8 +62,7 @@ module.exports = {
       "Recovery for after rough days",
       "Tracks whether it actually helps"
     ],
-    "toolId": "LazyWorkoutAdapter",
-    "toolName": "Lazy Workout Adapter"
+    "toolId": "LazyWorkoutAdapter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

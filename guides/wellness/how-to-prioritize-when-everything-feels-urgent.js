@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🚨",
     "headline": "DeftBrain helps you find the actual order in five minutes",
-    "body": "Crisis Prioritizer takes your dump, scores each item by real consequence, and gives you the top three to do today — and the deferral notes for the rest.",
+    "body": "{tool} takes your dump, scores each item by real consequence, and gives you the top three to do today — and the deferral notes for the rest.",
     "features": [
       "Consequence scoring",
       "Top-three selection",
@@ -53,8 +53,7 @@ module.exports = {
       "Sort by impact",
       "Five-minute output"
     ],
-    "toolId": "ChaosPilot",
-    "toolName": "Crisis Prioritizer"
+    "toolId": "ChaosPilot"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🌙",
     "headline": "DeftBrain helps you explore who they might represent",
-    "body": "Describe the dream — who appeared, what happened, how it felt — and Dream Pattern Spotter analyzes it with Jungian, Freudian, and neuroscience lenses to surface what the person is standing in for. Log a few more dreams and pattern mode finds what keeps coming back.",
+    "body": "Describe the dream — who appeared, what happened, how it felt — and {tool} analyzes it with Jungian, Freudian, and neuroscience lenses to surface what the person is standing in for. Log a few more dreams and pattern mode finds what keeps coming back.",
     "features": [
       "Single-dream deep analysis with themes and symbols",
       "Pattern mode: analyze 2-6 dreams for recurring threads",
@@ -63,8 +63,7 @@ module.exports = {
       "Life-context field ties dreams to what's happening now",
       "Reflection questions that connect it to waking life"
     ],
-    "toolId": "DreamPatternSpotter",
-    "toolName": "Dream Pattern Spotter"
+    "toolId": "DreamPatternSpotter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

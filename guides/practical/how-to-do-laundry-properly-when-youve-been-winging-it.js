@@ -70,8 +70,7 @@ module.exports = {
       "Smart timers with audio alerts",
       "Care-label photo decoder"
     ],
-    "toolId": "LaundroMat",
-    "toolName": "LaundroMat"
+    "toolId": "LaundroMat"
   },
   "published": "2026-04-29",
   "modified": "2026-11-10",

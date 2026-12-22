@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🏆",
     "headline": "DeftBrain turns humble descriptions into bullets that hold up in calibration",
-    "body": "Brag Sheet Builder takes your work in your own words — however vague — and produces polished outcome bullets with verb upgrades, then asks the metrics questions that replace estimates with real numbers. The Strength Radar scores your sheet against role expectations and finds gaps before your manager does.",
+    "body": "{tool} takes your work in your own words — however vague — and produces polished outcome bullets with verb upgrades, then asks the metrics questions that replace estimates with real numbers. The Strength Radar scores your sheet against role expectations and finds gaps before your manager does.",
     "features": [
       "Before/After bullets — turns 'helped with onboarding' into outcome statements with metrics",
       "Metrics Excavator — multi-round questions that replace estimates with real numbers",
@@ -58,8 +58,7 @@ module.exports = {
       "Voice Match — rewrites bullets in your natural writing voice, not AI voice",
       "Raise mode — produces business-value estimates and a meeting script for the conversation"
     ],
-    "toolId": "BragSheetBuilder",
-    "toolName": "Brag Sheet Builder"
+    "toolId": "BragSheetBuilder"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

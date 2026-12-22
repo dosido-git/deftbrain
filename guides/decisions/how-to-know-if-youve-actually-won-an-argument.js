@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🥊",
     "headline": "DeftBrain pressure-tests your wins before you declare victory",
-    "body": "Argue Smarter's post-debate scorecard scores your sharpness and names your blind spots, and an Audience Verdict judges who was actually more persuasive to an undecided observer — not who talked loudest. The Highlight Reel then finds the patterns across all your debates, including your Debater Type.",
+    "body": "{tool}'s post-debate scorecard scores your sharpness and names your blind spots, and an Audience Verdict judges who was actually more persuasive to an undecided observer — not who talked loudest. The Highlight Reel then finds the patterns across all your debates, including your Debater Type.",
     "features": [
       "Sharpness score + blind spots after every debate",
       "Audience Verdict: who really persuaded an undecided observer",
@@ -53,8 +53,7 @@ module.exports = {
       "Highlight Reel pattern analysis",
       "Debater Type classification"
     ],
-    "toolId": "ArgueSmarter",
-    "toolName": "Argue Smarter"
+    "toolId": "ArgueSmarter"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

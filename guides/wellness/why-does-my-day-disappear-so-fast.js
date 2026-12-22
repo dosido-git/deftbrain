@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "⏳",
     "headline": "DeftBrain helps you find the gap between perception and reality.",
-    "body": "Describe your day, optionally guess where the hours went, and Where Did the Time Go? traces the invisible overhead — transitions, post-meeting recovery, context switches. It shows you the gap between what you think happened and what actually happened, plus one structural change to get time back.",
+    "body": "Describe your day, optionally guess where the hours went, and {tool} traces the invisible overhead — transitions, post-meeting recovery, context switches. It shows you the gap between what you think happened and what actually happened, plus one structural change to get time back.",
     "features": [
       "Tracks invisible overhead like context switches and recovery time",
       "Compares your perception of the day to a realistic reconstruction",
       "Surfaces a single structural change (not 'be more disciplined')",
       "Works on a single day, a week, or a weekend"
     ],
-    "toolId": "WhereDidTheTimeGo",
-    "toolName": "Where Did the Time Go?"
+    "toolId": "WhereDidTheTimeGo"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

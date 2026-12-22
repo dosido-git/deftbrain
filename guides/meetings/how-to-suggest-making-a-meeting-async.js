@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵",
     "headline": "DeftBrain helps you suggest handling it async",
-    "body": "Justify My Meeting checks whether async genuinely fits the goal before it writes anything, then drafts a message calibrated to who owns the meeting. It proposes rather than announces, and gives you a version for when the answer is no.",
+    "body": "{tool} checks whether async genuinely fits the goal before it writes anything, then drafts a message calibrated to who owns the meeting. It proposes rather than announces, and gives you a version for when the answer is no.",
     "features": [
       "Async format suggestions",
       "Tailored DM scripts",
@@ -58,8 +58,7 @@ module.exports = {
       "Trial-period framing",
       "Time-saved estimates"
     ],
-    "toolId": "JustifyMyMeeting",
-    "toolName": "Justify My Meeting"
+    "toolId": "JustifyMyMeeting"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

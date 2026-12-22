@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🛡",
     "headline": "DeftBrain gives you the words to reclaim the floor",
-    "body": "Meeting Hijack Stopper takes 'people interrupt each other' as a problem to design around and hands you the language for it — short, conversational, firm where it needs to be, and written to protect the meeting's purpose rather than to correct anyone.",
+    "body": "{tool} takes 'people interrupt each other' as a problem to design around and hands you the language for it — short, conversational, firm where it needs to be, and written to protect the meeting's purpose rather than to correct anyone.",
     "features": [
       "Floor-holding language",
       "Post-interrupt reclaim phrases",
@@ -53,8 +53,7 @@ module.exports = {
       "Private-conversation scripts",
       "Tone calibration"
     ],
-    "toolId": "MeetingHijackStopper",
-    "toolName": "Meeting Hijack Stopper"
+    "toolId": "MeetingHijackStopper"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

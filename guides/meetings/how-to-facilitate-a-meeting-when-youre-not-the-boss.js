@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🛡",
     "headline": "DeftBrain writes the facilitation playbook for the room you're in",
-    "body": "Meeting Hijack Stopper never assumes authority you did not tell it about. If who makes the final call is unresolved, it says so and puts that first rather than inventing an escalation path — and the facilitation language it gives you invites rather than commands.",
+    "body": "{tool} never assumes authority you did not tell it about. If who makes the final call is unresolved, it says so and puts that first rather than inventing an escalation path — and the facilitation language it gives you invites rather than commands.",
     "features": [
       "Seniority-aware scripts",
       "Pre-meeting alignment prompts",
@@ -53,8 +53,7 @@ module.exports = {
       "Acknowledgment templates",
       "Structured-close language"
     ],
-    "toolId": "MeetingHijackStopper",
-    "toolName": "Meeting Hijack Stopper"
+    "toolId": "MeetingHijackStopper"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

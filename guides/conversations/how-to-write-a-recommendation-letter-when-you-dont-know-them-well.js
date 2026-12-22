@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "✍️",
     "headline": "A credible letter from limited material",
-    "body": "Ghost Writer takes what you actually observed, the specific path they're applying for, and your honest scope — and produces a letter that's strong because it's accurate, not because it overreaches.",
+    "body": "{tool} takes what you actually observed, the specific path they're applying for, and your honest scope — and produces a letter that's strong because it's accurate, not because it overreaches.",
     "features": [
       "Limited-window framing",
       "Specific-evidence drafting",
@@ -53,8 +53,7 @@ module.exports = {
       "Narrow-recommendation paths",
       "Honest-suggestion templates"
     ],
-    "toolId": "GhostWriter",
-    "toolName": "Ghost Writer"
+    "toolId": "GhostWriter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

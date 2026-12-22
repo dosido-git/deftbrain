@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎯",
     "headline": "This DeftBrain tool helps you skip the rumination and get to an answer",
-    "body": "Decision Coach takes your decision, your constraints, and what you've already considered, then gives you a single answer with execution steps — designed to end the rumination loop, not extend it.",
+    "body": "{tool} takes your decision, your constraints, and what you've already considered, then gives you a single answer with execution steps — designed to end the rumination loop, not extend it.",
     "features": [
       "Single-answer output",
       "Constraint-based reasoning",
@@ -53,8 +53,7 @@ module.exports = {
       "Execution-step plan",
       "Deadline-forced resolution"
     ],
-    "toolId": "DecisionCoach",
-    "toolName": "Decision Coach"
+    "toolId": "DecisionCoach"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

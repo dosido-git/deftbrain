@@ -59,15 +59,14 @@ module.exports = {
   "cta": {
     "glyph": "📧",
     "headline": "DeftBrain helps you build the full chargeback case.",
-    "body": "Complaint Escalation Writer pulls together the merchant letter, evidence checklist, dispute reason code, and rebuttal-ready documentation as part of a 5-stage campaign.",
+    "body": "{tool} pulls together the merchant letter, evidence checklist, dispute reason code, and rebuttal-ready documentation as part of a 5-stage campaign.",
     "features": [
       "5-stage escalation campaign",
       "Evidence checklist by situation",
       "Pre-written letters at every stage",
       "Cites the specific consumer protection laws"
     ],
-    "toolId": "ComplaintEscalationWriter",
-    "toolName": "Complaint Escalation Writer"
+    "toolId": "ComplaintEscalationWriter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

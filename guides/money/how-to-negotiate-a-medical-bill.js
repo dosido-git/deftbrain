@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🧾",
     "headline": "DeftBrain gives you a practice call before you dial.",
-    "body": "Bill Rescue's Rehearse mode lets you practice with an AI billing rep — normal or hard mode — with coaching after every exchange so you walk into the real call ready.",
+    "body": "{tool}'s Rehearse mode lets you practice with an AI billing rep — normal or hard mode — with coaching after every exchange so you walk into the real call ready.",
     "features": [
       "AI billing rep practice mode",
       "Per-turn coaching",
       "Negotiation scripts and letters",
       "Outcome tracker for follow-ups"
     ],
-    "toolId": "BillRescue",
-    "toolName": "Bill Rescue"
+    "toolId": "BillRescue"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

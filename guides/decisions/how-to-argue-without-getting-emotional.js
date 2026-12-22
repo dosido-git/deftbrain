@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🥊",
     "headline": "DeftBrain lets you practice arguing under pressure without the cost",
-    "body": "Argue Smarter lets you practice high-stakes arguments — multi-turn, against the strongest opposing case — at a temperature you control, with three challenge levels from curious to no-mercy. Stress-test your composure on a steelman before stress-testing it in real life.",
+    "body": "{tool} lets you practice high-stakes arguments — multi-turn, against the strongest opposing case — at a temperature you control, with three challenge levels from curious to no-mercy. Stress-test your composure on a steelman before stress-testing it in real life.",
     "features": [
       "Steelman opposing case",
       "Challenge level you control",
@@ -59,8 +59,7 @@ module.exports = {
       "Multi-turn practice",
       "Strategic concession coaching"
     ],
-    "toolId": "ArgueSmarter",
-    "toolName": "Argue Smarter"
+    "toolId": "ArgueSmarter"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

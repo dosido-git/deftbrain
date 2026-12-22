@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏡",
     "headline": "DeftBrain helps you find your cleanest exit before you write the check",
-    "body": "Lease Trap Detector reviews your lease against your jurisdiction's tenant law, identifies any landlord breaches that may already void the lease, and tells you exactly what your termination options are.",
+    "body": "{tool} reviews your lease against your jurisdiction's tenant law, identifies any landlord breaches that may already void the lease, and tells you exactly what your termination options are.",
     "features": [
       "Termination clause review",
       "Jurisdiction-specific exit rights",
@@ -63,8 +63,7 @@ module.exports = {
       "Replacement tenant negotiation script",
       "Demand letter generation"
     ],
-    "toolId": "LeaseTrapDetector",
-    "toolName": "Lease Trap Detector"
+    "toolId": "LeaseTrapDetector"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

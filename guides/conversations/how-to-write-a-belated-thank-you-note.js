@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "💌",
     "headline": "DeftBrain helps you send the note that's been sitting on your list",
-    "body": "Gratitude Debt Clearer drafts the late thank-you with the right amount of acknowledgment, a real reflection on use over time, and a current line — so the note lands warmly instead of awkwardly.",
+    "body": "{tool} drafts the late thank-you with the right amount of acknowledgment, a real reflection on use over time, and a current line — so the note lands warmly instead of awkwardly.",
     "features": [
       "Brief-acknowledgment drafting",
       "Use-over-time prompts",
@@ -63,8 +63,7 @@ module.exports = {
       "Send-confidence checks",
       "Multiple drafts"
     ],
-    "toolId": "GratitudeDebtClearer",
-    "toolName": "Gratitude Debt Clearer"
+    "toolId": "GratitudeDebtClearer"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

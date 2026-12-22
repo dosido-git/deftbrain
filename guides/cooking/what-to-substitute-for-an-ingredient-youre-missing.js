@@ -51,15 +51,14 @@ module.exports = {
   "cta": {
     "glyph": "🍳",
     "headline": "Cooking emergency? DeftBrain helps you rescue the dish.",
-    "body": "Tell Recipe Chaos Solver what went wrong, what you have, or what you ran out of. Get a substitute, a rescue, or a step-by-step recovery — fast enough that dinner still happens.",
+    "body": "Tell {tool} what went wrong, what you have, or what you ran out of. Get a substitute, a rescue, or a step-by-step recovery — fast enough that dinner still happens.",
     "features": [
       "Ingredient substitutes",
       "Cooking-disaster rescues",
       "Scaling and conversion math",
       "Works with what you actually have"
     ],
-    "toolId": "RecipeChaosSolver",
-    "toolName": "Recipe Chaos Solver"
+    "toolId": "RecipeChaosSolver"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

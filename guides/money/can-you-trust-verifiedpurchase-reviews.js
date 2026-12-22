@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵️",
     "headline": "DeftBrain helps you read the badge as one signal among many",
-    "body": "Fake Review Detective checks the verified-purchase distribution against the unverified one, flags incentivized reviews, and weights the badge alongside other trust signals.",
+    "body": "{tool} checks the verified-purchase distribution against the unverified one, flags incentivized reviews, and weights the badge alongside other trust signals.",
     "features": [
       "Verified vs unverified comparison",
       "Incentive-disclosure flagging",
@@ -63,8 +63,7 @@ module.exports = {
       "Trust-weighted scoring",
       "Real-pool extraction"
     ],
-    "toolId": "FakeReviewDetective",
-    "toolName": "Fake Review Detective"
+    "toolId": "FakeReviewDetective"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

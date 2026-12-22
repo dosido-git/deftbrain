@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "⛓️",
     "headline": "DeftBrain helps you find where your understanding actually broke.",
-    "body": "Tell Missing Link what you are stuck on and it works backward to find the missing prerequisite — the specific concept underneath the one you cannot grasp. Then it names the kind of gap, gives a short refresher, and lays out a three-step study plan.",
+    "body": "Tell {tool} what you are stuck on and it works backward to find the missing prerequisite — the specific concept underneath the one you cannot grasp. Then it names the kind of gap, gives a short refresher, and lays out a three-step study plan.",
     "features": [
       "Prerequisite-tracing diagnosis",
       "A quick self-test for each prerequisite",
       "A three-step study plan for the gap",
       "Deep Dive with worked examples and practice problems"
     ],
-    "toolId": "MissingLink",
-    "toolName": "Missing Link"
+    "toolId": "MissingLink"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

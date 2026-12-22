@@ -59,15 +59,14 @@ module.exports = {
   "cta": {
     "glyph": "📧",
     "headline": "This DeftBrain tool lays out the full escalation campaign, step by step.",
-    "body": "Complaint Escalation Writer builds your 5-stage campaign — letters, regulatory filings, executive contacts, and chargeback templates — with a timeline that tells you when to execute each.",
+    "body": "{tool} builds your 5-stage campaign — letters, regulatory filings, executive contacts, and chargeback templates — with a timeline that tells you when to execute each.",
     "features": [
       "5-stage escalation campaign",
       "Pre-written letters per stage",
       "Tactical timeline with triggers",
       "Industry-aware leverage analysis"
     ],
-    "toolId": "ComplaintEscalationWriter",
-    "toolName": "Complaint Escalation Writer"
+    "toolId": "ComplaintEscalationWriter"
   },
   "published": "2026-04-29",
   "modified": "2026-12-21",

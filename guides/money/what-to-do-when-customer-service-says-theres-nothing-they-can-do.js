@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🚪",
     "headline": "DeftBrain helps you find what they can do that they didn't say",
-    "body": "Not So Fast! maps the options most agents will not volunteer — overlooked exceptions, the escalation ladder, the regulator that applies — for your company and situation, with an honest read on the likely odds and when to stop.",
+    "body": "{tool} maps the options most agents will not volunteer — overlooked exceptions, the escalation ladder, the regulator that applies — for your company and situation, with an honest read on the likely odds and when to stop.",
     "features": [
       "Overlooked options and how to invoke them",
       "An escalation ladder in the order to try it",
@@ -63,8 +63,7 @@ module.exports = {
       "What to say next, and why it works",
       "Likely odds, and when to stop"
     ],
-    "toolId": "NotSoFast",
-    "toolName": "Not So Fast!"
+    "toolId": "NotSoFast"
   },
   "published": "2026-04-27",
   "modified": "2026-12-21",

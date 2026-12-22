@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🚪",
     "headline": "DeftBrain helps you walk into the supervisor call knowing what to ask for",
-    "body": "Not So Fast! shows who can actually decide on your problem, what that system responds to, and what to say next — so the supervisor call starts with a request they have the authority to grant.",
+    "body": "{tool} shows who can actually decide on your problem, what that system responds to, and what to say next — so the supervisor call starts with a request they have the authority to grant.",
     "features": [
       "Who can actually decide",
       "What this system responds to",
       "What to say next, and why it works",
       "An escalation ladder if the supervisor says no"
     ],
-    "toolId": "NotSoFast",
-    "toolName": "Not So Fast!"
+    "toolId": "NotSoFast"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

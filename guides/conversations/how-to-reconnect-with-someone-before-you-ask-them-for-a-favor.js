@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🌌",
     "headline": "DeftBrain helps you build the relationship before you need the favor",
-    "body": "Gravity Well plans the multi-month reconnection that earns the ask — visibility, useful contributions, separate framing — so the favor lands inside a real relationship, not an extracted one.",
+    "body": "{tool} plans the multi-month reconnection that earns the ask — visibility, useful contributions, separate framing — so the favor lands inside a real relationship, not an extracted one.",
     "features": [
       "90-day reconnection plan",
       "Useful-contribution prompts",
@@ -53,8 +53,7 @@ module.exports = {
       "Specific-ask drafting",
       "Imposition-acknowledgment lines"
     ],
-    "toolId": "BeforeHello",
-    "toolName": "Gravity Well"
+    "toolId": "BeforeHello"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

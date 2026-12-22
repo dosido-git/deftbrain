@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "⏰",
     "headline": "DeftBrain lets you rehearse the deadline conversation before you have it",
-    "body": "Difficult Talk Coach drafts the exact scoping argument you need, anticipates how your manager will push back, and lets you rehearse the exchange until it lands naturally.",
+    "body": "{tool} drafts the exact scoping argument you need, anticipates how your manager will push back, and lets you rehearse the exchange until it lands naturally.",
     "features": [
       "Scoping framework",
       "Predicted pushback + responses",
@@ -58,8 +58,7 @@ module.exports = {
       "Written-recap templates",
       "Post-conversation debrief"
     ],
-    "toolId": "DifficultTalkCoach",
-    "toolName": "Difficult Talk Coach"
+    "toolId": "DifficultTalkCoach"
   },
   "published": "2026-04-22",
   "modified": "2026-10-09",

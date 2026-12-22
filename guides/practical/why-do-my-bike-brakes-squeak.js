@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🚲",
     "headline": "Squeaky brakes? DeftBrain helps you narrow down the right fix.",
-    "body": "Describe the noise, when it happens, and what type of brakes you have. Bike Medic walks you through the fix with animated demos and tells you what parts you need.",
+    "body": "Describe the noise, when it happens, and what type of brakes you have. {tool} walks you through the fix with animated demos and tells you what parts you need.",
     "features": [
       "Symptom-based diagnosis",
       "Animated alignment demos",
       "Parts list with price ranges",
       "AI deeper diagnosis if standard fix fails"
     ],
-    "toolId": "BikeMedic",
-    "toolName": "Bike Medic"
+    "toolId": "BikeMedic"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

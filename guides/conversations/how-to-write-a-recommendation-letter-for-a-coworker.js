@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "✍️",
     "headline": "A coworker letter that actually helps them",
-    "body": "Ghost Writer takes the projects you worked on together, what you saw them do, and the role they're applying for and produces a peer-perspective letter that lands with credibility.",
+    "body": "{tool} takes the projects you worked on together, what you saw them do, and the role they're applying for and produces a peer-perspective letter that lands with credibility.",
     "features": [
       "Peer-perspective framing",
       "Working-relationship setup",
@@ -53,8 +53,7 @@ module.exports = {
       "Honest-limit acknowledgment",
       "Specific endorsement"
     ],
-    "toolId": "GhostWriter",
-    "toolName": "Ghost Writer"
+    "toolId": "GhostWriter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

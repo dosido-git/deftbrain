@@ -44,14 +44,13 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "Want help with a particular exchange?",
-    "body": "Decoder Ring can help you consider possible interpretations and draft a response using the message and surrounding context. Remove names and sensitive details before sharing.",
+    "body": "{tool} can help you consider possible interpretations and draft a response using the message and surrounding context. Remove names and sensitive details before sharing.",
     "features": [
       "Consider possible interpretations",
       "Review the surrounding context",
       "Draft a response that fits your situation"
     ],
-    "toolId": "DecoderRing",
-    "toolName": "Decoder Ring"
+    "toolId": "DecoderRing"
   },
   "published": "2026-04-25",
   "modified": "2026-11-06",

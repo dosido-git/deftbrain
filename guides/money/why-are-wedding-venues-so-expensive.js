@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🏷️",
     "headline": "DeftBrain helps you find the markup before you sign the contract",
-    "body": "MarkupDetective breaks down the cost structure of any venue, vendor, or service — base cost, bundle premiums, segmentation pricing, and where the room to negotiate actually is.",
+    "body": "{tool} breaks down the cost structure of any venue, vendor, or service — base cost, bundle premiums, segmentation pricing, and where the room to negotiate actually is.",
     "features": [
       "Bundle-vs-base price analysis",
       "Segmentation pricing detection",
@@ -59,8 +59,7 @@ module.exports = {
       "Industry-comparison benchmarks",
       "Specific scripts for vendor pushback"
     ],
-    "toolId": "MarkupDetective",
-    "toolName": "MarkupDetective"
+    "toolId": "MarkupDetective"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

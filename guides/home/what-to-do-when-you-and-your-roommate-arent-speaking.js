@@ -38,7 +38,7 @@ module.exports = {
     },
     {
       "name": "What if your roommate won't respond to your attempt to make up?",
-      "body": "If they decline or don't respond, give it a few days and keep things civil and functional: shared bills paid, shared spaces kept tidy, short necessary messages. You may have your answer about whether repair is possible, and peace may be the realistic goal. In student housing, a resident adviser can mediate; for a private lease, a written agreement on the practical basics can help. [RoommateCourt](/RoommateCourt) can help draft an opener suited to whether you want repair or just peace."
+      "body": "If they decline or don't respond, give it a few days and keep things civil and functional: shared bills paid, shared spaces kept tidy, short necessary messages. You may have your answer about whether repair is possible, and peace may be the realistic goal. In student housing, a resident adviser can mediate; for a private lease, a written agreement on the practical basics can help. [Roommate Court](/RoommateCourt) can help draft an opener suited to whether you want repair or just peace."
     }
   ],
   "sources": [
@@ -54,15 +54,14 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain helps you settle the roommate dispute without the argument.",
-    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and RoommateCourt produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
+    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and {tool} produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
     "features": [
       "Fair-split chore allocation",
       "Talking scripts for the hard conversation",
       "Tracks ongoing situations",
       "Treats both sides as adults"
     ],
-    "toolId": "RoommateCourt",
-    "toolName": "RoommateCourt"
+    "toolId": "RoommateCourt"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

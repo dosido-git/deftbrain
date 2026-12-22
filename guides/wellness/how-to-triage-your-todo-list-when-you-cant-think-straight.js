@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🚨",
     "headline": "This DeftBrain tool triages your list by deadlines and consequences",
-    "body": "Crisis Prioritizer runs your list through the triage rules — time-lock, blockage, age, context — and gives you a sequence you can execute even when thinking isn't working.",
+    "body": "{tool} runs your list through the triage rules — time-lock, blockage, age, context — and gives you a sequence you can execute even when thinking isn't working.",
     "features": [
       "Rule-based triage",
       "Blockage detection",
@@ -53,8 +53,7 @@ module.exports = {
       "Stale-item flagging",
       "Context grouping"
     ],
-    "toolId": "ChaosPilot",
-    "toolName": "Crisis Prioritizer"
+    "toolId": "ChaosPilot"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

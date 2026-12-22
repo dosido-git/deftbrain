@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "📱",
     "headline": "DeftBrain helps you find the response that lowers the temperature",
-    "body": "Conflict Coach reads what's actually happening underneath a defensive response, surfaces what the other person is protecting, and gives you the specific phrases that resolve the threat without conceding the point.",
+    "body": "{tool} reads what's actually happening underneath a defensive response, surfaces what the other person is protecting, and gives you the specific phrases that resolve the threat without conceding the point.",
     "features": [
       "Defensiveness-pattern analysis",
       "De-escalating phrases by relationship type",
@@ -53,8 +53,7 @@ module.exports = {
       "Cool-down timing recommendations",
       "When-to-pause guidance"
     ],
-    "toolId": "ConflictCoach",
-    "toolName": "Conflict Coach"
+    "toolId": "ConflictCoach"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

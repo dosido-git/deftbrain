@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "✍️",
     "headline": "A LinkedIn rec that sounds like you wrote it",
-    "body": "Ghost Writer takes your relationship, one specific moment, and the kind of role they're moving toward — and writes a four-sentence rec that reads like a real person wrote it.",
+    "body": "{tool} takes your relationship, one specific moment, and the kind of role they're moving toward — and writes a four-sentence rec that reads like a real person wrote it.",
     "features": [
       "Concrete-relationship openers",
       "One-quality drafting",
@@ -53,8 +53,7 @@ module.exports = {
       "LinkedIn-language detection",
       "Narrow-endorsement closes"
     ],
-    "toolId": "GhostWriter",
-    "toolName": "Ghost Writer"
+    "toolId": "GhostWriter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

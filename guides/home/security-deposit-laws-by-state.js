@@ -467,7 +467,7 @@ module.exports = {
   "cta": {
     "glyph": "🏦",
     "headline": "[This DeftBrain tool](/RentersDepositSaver) puts your state's deposit rules to work on move-in day",
-    "body": "Renter's Deposit Saver walks you through your apartment room by room, generates a formal condition report and photo shot list, and writes the cover letter to your landlord with your state's deposit rights cited.",
+    "body": "{tool} walks you through your apartment room by room, generates a formal condition report and photo shot list, and writes the cover letter to your landlord with your state's deposit rights cited.",
     "features": [
       "Room-by-room walkthrough guidance",
       "Photo shot list",
@@ -475,8 +475,7 @@ module.exports = {
       "Landlord cover letter",
       "State-specific deposit rights"
     ],
-    "toolId": "RentersDepositSaver",
-    "toolName": "Renter's Deposit Saver"
+    "toolId": "RentersDepositSaver"
   },
   "published": "2026-11-14",
   "modified": "2026-12-22",

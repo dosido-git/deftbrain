@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "📱",
     "headline": "DeftBrain helps you find the response that protects you, not just the relationship",
-    "body": "Conflict Coach reads what's actually being communicated in a tense family message, surfaces the patterns underneath, and helps you draft a response you can live with — for both this exchange and the next decade of family holidays.",
+    "body": "{tool} reads what's actually being communicated in a tense family message, surfaces the patterns underneath, and helps you draft a response you can live with — for both this exchange and the next decade of family holidays.",
     "features": [
       "Family-pattern analysis",
       "Multiple response options ranked by likely outcome",
@@ -53,8 +53,7 @@ module.exports = {
       "Long-term-relationship framing",
       "Pattern-recognition across messages"
     ],
-    "toolId": "ConflictCoach",
-    "toolName": "Conflict Coach"
+    "toolId": "ConflictCoach"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

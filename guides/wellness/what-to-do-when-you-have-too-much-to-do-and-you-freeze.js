@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🚨",
     "headline": "DeftBrain helps you break the freeze in the next fifteen minutes",
-    "body": "Crisis Prioritizer gives you the smallest possible first action, then the next, until the freeze breaks — without asking you to plan, decide, or think your way out.",
+    "body": "{tool} gives you the smallest possible first action, then the next, until the freeze breaks — without asking you to plan, decide, or think your way out.",
     "features": [
       "Freeze-breaking sequence",
       "Smallest-action picker",
@@ -53,8 +53,7 @@ module.exports = {
       "Lowered-bar tasks",
       "No-planning-required flow"
     ],
-    "toolId": "ChaosPilot",
-    "toolName": "Crisis Prioritizer"
+    "toolId": "ChaosPilot"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎯",
     "headline": "DeftBrain helps you fit the decision into the time you have",
-    "body": "Decision Coach takes your situation, your constraints, and your deadline, then produces a single answer — fast — with execution steps to act on immediately. Designed for the decisions you can't afford to drag out.",
+    "body": "{tool} takes your situation, your constraints, and your deadline, then produces a single answer — fast — with execution steps to act on immediately. Designed for the decisions you can't afford to drag out.",
     "features": [
       "Time-constrained reasoning",
       "Worst-case scenario testing",
@@ -53,8 +53,7 @@ module.exports = {
       "Execution-step plan",
       "Deadline-forced resolution"
     ],
-    "toolId": "DecisionCoach",
-    "toolName": "Decision Coach"
+    "toolId": "DecisionCoach"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

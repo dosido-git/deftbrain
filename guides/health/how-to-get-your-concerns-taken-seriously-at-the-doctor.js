@@ -60,7 +60,7 @@ module.exports = {
   "cta": {
     "glyph": "📝",
     "headline": "DeftBrain helps you walk in with the case already built",
-    "body": "Doctor Visit Prep helps you build the version of your story that doctors are trained to take seriously — functional impact, what you've ruled out, the specific concerns to raise, and the questions that get to the differential.",
+    "body": "{tool} helps you build the version of your story that doctors are trained to take seriously — functional impact, what you've ruled out, the specific concerns to raise, and the questions that get to the differential.",
     "features": [
       "Functional impact framing",
       "Symptom timeline and progression",
@@ -68,8 +68,7 @@ module.exports = {
       "Concern-raising script",
       "Differential and rule-out questions"
     ],
-    "toolId": "DoctorVisitPrep",
-    "toolName": "Doctor Visit Prep"
+    "toolId": "DoctorVisitPrep"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

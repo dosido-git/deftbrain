@@ -51,15 +51,14 @@ module.exports = {
   "cta": {
     "glyph": "⚡",
     "headline": "DeftBrain helps you see where your social energy actually goes.",
-    "body": "Drop in a typical week of social interactions and Social Battery Advisor shows you the actual cost of each — which events drain you, which restore you, and which people leave you flat. Then it rebuilds the week around the energy reality.",
+    "body": "Drop in a typical week of social interactions and {tool} shows you the actual cost of each — which events drain you, which restore you, and which people leave you flat. Then it rebuilds the week around the energy reality.",
     "features": [
       "Per-event energy cost breakdown",
       "Identifies who drains and who restores",
       "Rebuilt week proposal",
       "Catches energy traps you keep saying yes to"
     ],
-    "toolId": "SocialBatteryAdvisor",
-    "toolName": "Social Battery Advisor"
+    "toolId": "SocialBatteryAdvisor"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -50,15 +50,14 @@ module.exports = {
   "cta": {
     "glyph": "🕵️",
     "headline": "Should this be a meeting at all?",
-    "body": "Justify My Meeting gives you the argument before the script: why this verdict, what would change it, and what the meeting costs in people's time. Then it drafts the message — one that proposes a shorter or written version and keeps the relationship intact, not one that assumes you can walk away.",
+    "body": "{tool} gives you the argument before the script: why this verdict, what would change it, and what the meeting costs in people's time. Then it drafts the message — one that proposes a shorter or written version and keeps the relationship intact, not one that assumes you can walk away.",
     "features": [
       "Tailored decline messages",
       "Written alternatives to propose",
       "Verdict: worth it, borderline, or not",
       "Tone that invites rather than commands"
     ],
-    "toolId": "JustifyMyMeeting",
-    "toolName": "Justify My Meeting"
+    "toolId": "JustifyMyMeeting"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

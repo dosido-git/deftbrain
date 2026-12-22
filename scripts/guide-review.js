@@ -49,7 +49,7 @@ for (const cat of fs.readdirSync(DIR)) {
     const body = [...(g.ledes || []), ...(g.steps || []).map(s => `${s.name}. ${s.body}`)].join(' ');
     const wc = body.split(/\s+/).filter(Boolean).length;
     const toolId = g.cta && g.cta.toolId;
-    const toolName = (g.cta && g.cta.toolName) || toolTitles[toolId] || '';
+    const toolName = toolTitles[toolId] || '';
     const toolMentions = toolName ? (body.match(new RegExp(toolName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi')) || []).length : 0;
     const stats = (body.match(/\b\d{1,3}(?:\.\d+)?\s?%|\$\s?\d[\d,.]*|\b(?:studies|research|surveys?) (?:show|find|suggest)s?\b/gi) || []).length;
     const flags = [];

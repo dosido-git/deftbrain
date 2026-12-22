@@ -22,7 +22,7 @@
 
 const fs   = require('fs');
 const path = require('path');
-const { getFooterHTML, getSiteHeaderHTML } = require('../src/seo/chrome');
+const { getFooterHTML, getSiteHeaderHTML, toolName } = require('../src/seo/chrome');
 const { categoriesFor } = require('./lib/toolCategories');
 const { buildGuideShelves } = require('./lib/guideShelves');
 const { categoriesForGuide, guideHubs } = require('./lib/guideCategories');
@@ -650,8 +650,7 @@ function renderByTool(specs) {
   const byTool = {};
   for (const spec of specs) {
     const toolId   = spec.cta?.toolId   || '(other)';
-    const toolName = spec.cta?.toolName || 'Other';
-    if (!byTool[toolId]) byTool[toolId] = { toolId, toolName, items: [] };
+    if (!byTool[toolId]) byTool[toolId] = { toolId, toolName: toolName(toolId) || 'Other', items: [] };
     byTool[toolId].items.push(spec);
   }
 
@@ -769,7 +768,7 @@ function renderCategoryPage(catKey, meta, guidesInCat, keepSet) {
     const steps = (g.steps || []).map(st =>
       `            <li>${escHtml(st.name)}</li>`).join('\n');
     const cta = g.cta?.toolId
-      ? `\n          <p class="hub-topic-cta"><a href="/${escHtml(g.cta.toolId)}">${escHtml(g.cta.glyph || '🔧')} ${escHtml(g.cta.toolName || g.cta.toolId)}</a> does this for you.</p>`
+      ? `\n          <p class="hub-topic-cta"><a href="/${escHtml(g.cta.toolId)}">${escHtml(g.cta.glyph || '🔧')} ${escHtml(toolName(g.cta.toolId) || g.cta.toolId)}</a> does this for you.</p>`
       : '';
     // The summary is an overview, not a replacement — link through to the full
     // guide, which is a live standalone page (noindexed, not redirected).

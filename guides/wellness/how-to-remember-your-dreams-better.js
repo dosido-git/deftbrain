@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🌙",
     "headline": "DeftBrain helps you catch your dreams before they evaporate",
-    "body": "Dream Pattern Spotter helps you build the recall habit, capture fragments without friction, and reconstruct the dream from anchors before they fade.",
+    "body": "{tool} helps you build the recall habit, capture fragments without friction, and reconstruct the dream from anchors before they fade.",
     "features": [
       "Fragment capture",
       "Recall prompts",
@@ -63,8 +63,7 @@ module.exports = {
       "Dream journal",
       "Anchor reconstruction"
     ],
-    "toolId": "DreamPatternSpotter",
-    "toolName": "Dream Pattern Spotter"
+    "toolId": "DreamPatternSpotter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

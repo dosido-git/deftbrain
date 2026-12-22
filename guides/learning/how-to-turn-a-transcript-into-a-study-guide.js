@@ -58,8 +58,7 @@ module.exports = {
       "Paste text, or upload a PDF or audio recording",
       "Connect finds themes across 2 to 5 lectures"
     ],
-    "toolId": "HeartOfTheMatter",
-    "toolName": "Heart of the Matter"
+    "toolId": "HeartOfTheMatter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

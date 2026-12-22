@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🚲",
     "headline": "DeftBrain walks you through the pre-ride check.",
-    "body": "Bike Medic includes a Quick Checks mode with checklists for pre-ride, post-crash, after-rain, long-storage, and pre-tour. Tap through the steps and know your bike is ready.",
+    "body": "{tool} includes a Quick Checks mode with checklists for pre-ride, post-crash, after-rain, long-storage, and pre-tour. Tap through the steps and know your bike is ready.",
     "features": [
       "Pre-ride and pre-tour checklists",
       "Post-crash inspection mode",
       "After-rain and storage checks",
       "Bike profile auto-skips irrelevant items"
     ],
-    "toolId": "BikeMedic",
-    "toolName": "Bike Medic"
+    "toolId": "BikeMedic"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

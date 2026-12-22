@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🌃",
     "headline": "A full at-home evening — theme, dish, activity, ending",
-    "body": "Date Night builds the whole shape of an indoor evening: lighting moves, a specific dish to make together, an activity that beats the movie default, and a real closing.",
+    "body": "{tool} builds the whole shape of an indoor evening: lighting moves, a specific dish to make together, an activity that beats the movie default, and a real closing.",
     "features": [
       "Theme generation",
       "Specific-dish picker",
@@ -53,8 +53,7 @@ module.exports = {
       "Lighting & ambiance",
       "Closing rituals"
     ],
-    "toolId": "DateNight",
-    "toolName": "Date Night"
+    "toolId": "DateNight"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

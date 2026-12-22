@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎯",
     "headline": "DeftBrain gives you the one answer that ends the loop",
-    "body": "Decision Coach takes your situation, your constraints, and the options you're flipping between, then produces a single answer with execution steps — no second-guessing, no follow-up options to weigh.",
+    "body": "{tool} takes your situation, your constraints, and the options you're flipping between, then produces a single answer with execution steps — no second-guessing, no follow-up options to weigh.",
     "features": [
       "Single-answer output",
       "Constraint-based reasoning",
@@ -53,8 +53,7 @@ module.exports = {
       "Reversibility analysis",
       "Deadline-forced resolution"
     ],
-    "toolId": "DecisionCoach",
-    "toolName": "Decision Coach"
+    "toolId": "DecisionCoach"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

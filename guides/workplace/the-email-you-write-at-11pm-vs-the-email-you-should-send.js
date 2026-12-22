@@ -58,8 +58,7 @@ module.exports = {
       "Privacy by design — your unfiltered draft is never stored",
       "Faster than waiting until morning, with the same structural translation"
     ],
-    "toolId": "VelvetHammer",
-    "toolName": "Velvet Hammer"
+    "toolId": "VelvetHammer"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

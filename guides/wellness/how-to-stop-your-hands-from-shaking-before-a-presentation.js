@@ -62,8 +62,7 @@ module.exports = {
       "Words ready for if you blank or it gets awkward",
       "A debrief that extracts evidence, not a verdict on your character"
     ],
-    "toolId": "NerveCheck",
-    "toolName": "Nerve Check"
+    "toolId": "NerveCheck"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

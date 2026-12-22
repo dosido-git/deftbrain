@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "✉️",
     "headline": "DeftBrain helps you write a first message that earns a reply",
-    "body": "Cold Open Craft reads the profile and drafts a first message tuned to one specific thing — reference plus real question — without the pickup-line traps.",
+    "body": "{tool} reads the profile and drafts a first message tuned to one specific thing — reference plus real question — without the pickup-line traps.",
     "features": [
       "Profile-specific references",
       "Question-shape openers",
@@ -53,8 +53,7 @@ module.exports = {
       "Skip the appearance compliments",
       "Tone-matched to vibe"
     ],
-    "toolId": "ColdOpenCraft",
-    "toolName": "Cold Open Craft"
+    "toolId": "ColdOpenCraft"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

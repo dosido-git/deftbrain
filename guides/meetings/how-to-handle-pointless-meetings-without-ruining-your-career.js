@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵",
     "headline": "DeftBrain helps you question the meetings across your whole calendar",
-    "body": "Justify My Meeting judges each meeting on its own: keep it, shorten it, fix it, or make it async. For the ones worth saving it builds the agenda; for the ones that should change it writes the message. It never suggests you simply skip, because that is rarely the move that survives contact with the office.",
+    "body": "{tool} judges each meeting on its own: keep it, shorten it, fix it, or make it async. For the ones worth saving it builds the agenda; for the ones that should change it writes the message. It never suggests you simply skip, because that is rarely the move that survives contact with the office.",
     "features": [
       "Portfolio meeting analysis",
       "Trim and decline scripts",
@@ -53,8 +53,7 @@ module.exports = {
       "Capacity-framed language",
       "Agenda improvement nudges"
     ],
-    "toolId": "JustifyMyMeeting",
-    "toolName": "Justify My Meeting"
+    "toolId": "JustifyMyMeeting"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

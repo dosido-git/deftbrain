@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🏆",
     "headline": "DeftBrain writes bullets that reflect your actual scope — not your printed title",
-    "body": "Brag Sheet Builder transforms vague descriptions of your work into outcome-focused bullets with verb upgrades, then uses the Metrics Excavator to replace estimates with real numbers. JD Tailoring rewrites bullets to match a specific job posting's language, scoring your match and surfacing the gaps to address before applying.",
+    "body": "{tool} transforms vague descriptions of your work into outcome-focused bullets with verb upgrades, then uses the Metrics Excavator to replace estimates with real numbers. JD Tailoring rewrites bullets to match a specific job posting's language, scoring your match and surfacing the gaps to address before applying.",
     "features": [
       "Verb upgrades — replaces 'helped/assisted/worked on' with verbs that name what you did",
       "Metrics Excavator — multi-round questions to find real numbers behind estimates",
@@ -58,8 +58,7 @@ module.exports = {
       "Strength Radar — scores against role expectations so you know where to add depth",
       "Voice Match — rewrites in your natural writing voice, not generic AI voice"
     ],
-    "toolId": "BragSheetBuilder",
-    "toolName": "Brag Sheet Builder"
+    "toolId": "BragSheetBuilder"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

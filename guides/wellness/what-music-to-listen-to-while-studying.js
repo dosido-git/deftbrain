@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🎧",
     "headline": "DeftBrain builds a study playlist tuned to your actual task",
-    "body": "Brain State Deejay matches music to the cognitive demand of what you're doing — language-brain vs spatial-brain, drilling vs absorption — and serves the right thing.",
+    "body": "{tool} matches music to the cognitive demand of what you're doing — language-brain vs spatial-brain, drilling vs absorption — and serves the right thing.",
     "features": [
       "Task-tuned playlists",
       "Lyric-aware filtering",
@@ -63,8 +63,7 @@ module.exports = {
       "Familiar-music focus mode",
       "One-tap start"
     ],
-    "toolId": "BrainStateDeejay",
-    "toolName": "Brain State Deejay"
+    "toolId": "BrainStateDeejay"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

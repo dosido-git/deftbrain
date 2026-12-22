@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🥊",
     "headline": "DeftBrain shows you the strongest version of the other side, before you have to face the real one.",
-    "body": "Argue Smarter is the intellectual sparring partner that will not let you off easy. State your position, pick a format, and get hit with the steelman — the strongest possible counter-argument from a thoughtful opponent who actually disagrees. Devil's Advocate Prep drills you on the five hardest questions before your real meeting — audience, context, and stakes included. Fallacy Gym trains pattern recognition. Rematch targets your documented blind spots.",
+    "body": "{tool} is the intellectual sparring partner that will not let you off easy. State your position, pick a format, and get hit with the steelman — the strongest possible counter-argument from a thoughtful opponent who actually disagrees. Devil's Advocate Prep drills you on the five hardest questions before your real meeting — audience, context, and stakes included. Fallacy Gym trains pattern recognition. Rematch targets your documented blind spots.",
     "features": [
       "Devil's Advocate Prep: the 5 hardest questions you will get, with angles and landmines",
       "Five debate formats including Socratic, Lincoln-Douglas, and Oxford",
@@ -53,8 +53,7 @@ module.exports = {
       "Source check any claim while you argue — yours or theirs",
       "Highlight Reel: cross-debate analysis of your habitual blind spots"
     ],
-    "toolId": "ArgueSmarter",
-    "toolName": "Argue Smarter"
+    "toolId": "ArgueSmarter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

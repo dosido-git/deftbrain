@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "📬",
     "headline": "What actually needs a reply today.",
-    "body": "Email Urgency Triager separates real urgency from perceived urgency. Paste any batch of emails — it sorts them into Reply Now, Reply This Week, and Optional/Never, with reasoning for each. Quick-response templates included for the urgent ones. Permission-to-breathe section for the anxiety.",
+    "body": "{tool} separates real urgency from perceived urgency. Paste any batch of emails — it sorts them into Reply Now, Reply This Week, and Optional/Never, with reasoning for each. Quick-response templates included for the urgent ones. Permission-to-breathe section for the anxiety.",
     "features": [
       "Three-tier sort: Reply Now, Reply This Week, Optional/Never",
       "Detailed reasoning per email — not just labels",
       "Quick-response templates for the urgent items",
       "Permission-to-breathe section for inbox anxiety"
     ],
-    "toolId": "EmailUrgencyTriager",
-    "toolName": "Email Urgency Triager"
+    "toolId": "EmailUrgencyTriager"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

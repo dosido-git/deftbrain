@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🩺",
     "headline": "DeftBrain helps you read the panel before the call comes in",
-    "body": "Doctor Visit Translator reads your full lab report, explains every flagged value in context, identifies which results actually need attention versus which are statistical noise, and gives you the right portal message if you need to send one.",
+    "body": "{tool} reads your full lab report, explains every flagged value in context, identifies which results actually need attention versus which are statistical noise, and gives you the right portal message if you need to send one.",
     "features": [
       "Full panel plain-English read",
       "Statistical noise vs real signal",
@@ -59,8 +59,7 @@ module.exports = {
       "Portal message draft",
       "Critical value flagging"
     ],
-    "toolId": "DoctorVisitTranslator",
-    "toolName": "Doctor Visit Translator"
+    "toolId": "DoctorVisitTranslator"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

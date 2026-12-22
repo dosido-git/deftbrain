@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔖",
     "headline": "DeftBrain helps you decide cleanly: pick it back up, or let it go",
-    "body": "Bookmark gives you a quick honest assessment — what's worth returning to, what's changed, what's stayed good — so you can decide without spending hours finding out.",
+    "body": "{tool} gives you a quick honest assessment — what's worth returning to, what's changed, what's stayed good — so you can decide without spending hours finding out.",
     "features": [
       "Current-season status checks",
       "Spoiler-free quality reads",
@@ -53,8 +53,7 @@ module.exports = {
       "Recommendation to resume or drop",
       "Works for any show"
     ],
-    "toolId": "Bookmark",
-    "toolName": "Bookmark"
+    "toolId": "Bookmark"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -62,8 +62,7 @@ module.exports = {
       "Letter and script generators",
       "Practice mode for the call"
     ],
-    "toolId": "BillRescue",
-    "toolName": "Bill Rescue"
+    "toolId": "BillRescue"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

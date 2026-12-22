@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "👥",
     "headline": "DeftBrain gives you coworking-style structure on your own schedule",
-    "body": "Virtual Body Double provides the structured-session benefits of coworking — co-presence, check-ins, defined start and end — without the membership fee, the commute, or the need to find a session partner.",
+    "body": "{tool} provides the structured-session benefits of coworking — co-presence, check-ins, defined start and end — without the membership fee, the commute, or the need to find a session partner.",
     "features": [
       "Structured focus sessions",
       "Six focus modes",
@@ -59,8 +59,7 @@ module.exports = {
       "Defined start and end",
       "Quiet companionship"
     ],
-    "toolId": "VirtualBodyDouble",
-    "toolName": "Virtual Body Double"
+    "toolId": "VirtualBodyDouble"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

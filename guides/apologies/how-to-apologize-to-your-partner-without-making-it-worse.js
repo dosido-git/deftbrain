@@ -56,7 +56,7 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "This DeftBrain tool fits the apology to the actual hurt",
-    "body": "Mend analyzes what happened, the relationship context, and your actual responsibility, then returns a calibrated apology with templates tuned to a partner specifically. The 'what NOT to say' list catches defensive language like 'but,' 'if you felt,' and other patterns that detonate apologies between partners.",
+    "body": "{tool} analyzes what happened, the relationship context, and your actual responsibility, then returns a calibrated apology with templates tuned to a partner specifically. The 'what NOT to say' list catches defensive language like 'but,' 'if you felt,' and other patterns that detonate apologies between partners.",
     "features": [
       "5-level calibration with templates tuned for partner / spouse / close relationships",
       "'What NOT to say' catches defensive language and centering-your-feelings patterns",
@@ -64,8 +64,7 @@ module.exports = {
       "Phrasing alternatives for the most common failure modes",
       "Permission framing when an apology isn't needed at all"
     ],
-    "toolId": "Mend",
-    "toolName": "Apology Calibrator"
+    "toolId": "Mend"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "✉️",
     "headline": "DeftBrain helps you reach out in a way that earns a real reply",
-    "body": "Cold Open Craft drafts an outreach message tuned to the specific person — leads with a real thought, brings a small offering, asks one specific question — without the fan-mail frame.",
+    "body": "{tool} drafts an outreach message tuned to the specific person — leads with a real thought, brings a small offering, asks one specific question — without the fan-mail frame.",
     "features": [
       "Specific-thought openers",
       "Offering-shaped content",
@@ -53,8 +53,7 @@ module.exports = {
       "Avoids time-asks",
       "Tone-matched to recipient"
     ],
-    "toolId": "ColdOpenCraft",
-    "toolName": "Cold Open Craft"
+    "toolId": "ColdOpenCraft"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

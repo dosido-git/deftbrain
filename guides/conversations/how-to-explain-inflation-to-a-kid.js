@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "💡",
     "headline": "This DeftBrain tool finds an analogy for any concept, in seconds",
-    "body": "Analogy Engine takes any concept and any audience — and finds the analogy from their world that makes it click. Kids, in-laws, your boss, anyone.",
+    "body": "{tool} takes any concept and any audience — and finds the analogy from their world that makes it click. Kids, in-laws, your boss, anyone.",
     "features": [
       "Audience-tuned analogies",
       "Multiple options to pick from",
@@ -63,8 +63,7 @@ module.exports = {
       "Why-this-works reasoning",
       "Refines until it lands"
     ],
-    "toolId": "AnalogyEngine",
-    "toolName": "Analogy Engine"
+    "toolId": "AnalogyEngine"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "📝",
     "headline": "DeftBrain helps you walk into the second opinion already prepared",
-    "body": "Doctor Visit Prep helps you assemble the right information to bring, the specific questions to ask the second doctor, and the script for telling the first doctor — so the second opinion is actually useful, not just another visit.",
+    "body": "{tool} helps you assemble the right information to bring, the specific questions to ask the second doctor, and the script for telling the first doctor — so the second opinion is actually useful, not just another visit.",
     "features": [
       "Records and data checklist",
       "Second-opinion-specific questions",
@@ -63,8 +63,7 @@ module.exports = {
       "Specialty match guidance",
       "Third-opinion criteria if needed"
     ],
-    "toolId": "DoctorVisitPrep",
-    "toolName": "Doctor Visit Prep"
+    "toolId": "DoctorVisitPrep"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

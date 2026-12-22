@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🌌",
     "headline": "DeftBrain helps you get into their orbit before you reach out",
-    "body": "Gravity Well builds the multi-month plan — shared context, light engagement, useful sends, kind word-of-mouth — that puts you on their radar without making the effort visible.",
+    "body": "{tool} builds the multi-month plan — shared context, light engagement, useful sends, kind word-of-mouth — that puts you on their radar without making the effort visible.",
     "features": [
       "Visibility planning",
       "Useful-send prompts",
@@ -53,8 +53,7 @@ module.exports = {
       "Opening-detection cues",
       "No-effort-required outreach"
     ],
-    "toolId": "BeforeHello",
-    "toolName": "Gravity Well"
+    "toolId": "BeforeHello"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

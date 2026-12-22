@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "📱",
     "headline": "DeftBrain helps you answer a heated message without lighting the match.",
-    "body": "Conflict Coach reads the emotional temperature of what they sent, names the buttons being pushed, and gives you 3-5 different response strategies — validate, set a boundary, disengage, schedule a real talk — with pros, cons, and what NOT to say. Built for the moment your thumbs are faster than your judgment.",
+    "body": "{tool} reads the emotional temperature of what they sent, names the buttons being pushed, and gives you 3-5 different response strategies — validate, set a boundary, disengage, schedule a real talk — with pros, cons, and what NOT to say. Built for the moment your thumbs are faster than your judgment.",
     "features": [
       "Emotional temperature reading of their message (HIGH / MEDIUM / LOW)",
       "3-5 response strategies side by side, with pros and risks",
@@ -53,8 +53,7 @@ module.exports = {
       "20-minute cooling-off timer if you are too hot to send",
       "Repair strategy for reconnecting once the dust settles"
     ],
-    "toolId": "ConflictCoach",
-    "toolName": "Conflict Coach"
+    "toolId": "ConflictCoach"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

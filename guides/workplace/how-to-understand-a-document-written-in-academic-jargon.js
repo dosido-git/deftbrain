@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "This DeftBrain tool translates the paper into the actual finding",
-    "body": "PlainTalk parses academic papers and reports — abstract, methods, results, discussion — and produces a plain-language translation that surfaces the central finding, the strength of the evidence, and the authors' actual hedges.",
+    "body": "{tool} parses academic papers and reports — abstract, methods, results, discussion — and produces a plain-language translation that surfaces the central finding, the strength of the evidence, and the authors' actual hedges.",
     "features": [
       "Plain-language translation",
       "Central-finding extraction",
@@ -53,8 +53,7 @@ module.exports = {
       "Glossary of technical terms",
       "Reading-level controls"
     ],
-    "toolId": "PlainTalk",
-    "toolName": "PlainTalk"
+    "toolId": "PlainTalk"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

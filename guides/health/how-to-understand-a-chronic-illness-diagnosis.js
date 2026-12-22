@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🩺",
     "headline": "This DeftBrain tool translates the visit notes into your starting point",
-    "body": "Doctor Visit Translator reads your diagnosis paperwork, explains the condition and the plan in plain English, separates what's controllable from what isn't, and gives you the right questions to bring to your next appointment.",
+    "body": "{tool} reads your diagnosis paperwork, explains the condition and the plan in plain English, separates what's controllable from what isn't, and gives you the right questions to bring to your next appointment.",
     "features": [
       "Diagnosis-specific plain-English summary",
       "Medication purpose explanations",
@@ -63,8 +63,7 @@ module.exports = {
       "Action priority list",
       "Follow-up question generation"
     ],
-    "toolId": "DoctorVisitTranslator",
-    "toolName": "Doctor Visit Translator"
+    "toolId": "DoctorVisitTranslator"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

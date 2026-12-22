@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🚨",
     "headline": "DeftBrain helps you check the urgency before you act on it",
-    "body": "Crisis Prioritizer runs the four-question test in 60 seconds — consequence, deadline source, replaceability, body signal — and tells you the actual response window.",
+    "body": "{tool} runs the four-question test in 60 seconds — consequence, deadline source, replaceability, body signal — and tells you the actual response window.",
     "features": [
       "Urgency diagnosis",
       "60-second test",
@@ -53,8 +53,7 @@ module.exports = {
       "Body-signal check",
       "Replaceability score"
     ],
-    "toolId": "ChaosPilot",
-    "toolName": "Crisis Prioritizer"
+    "toolId": "ChaosPilot"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -60,7 +60,7 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "This DeftBrain tool gives you a read on the 'let's table this' moment you're trying to decode",
-    "body": "This guide covers five common contexts. Decoder Ring takes the actual situation — what was being discussed, who tabled it, whether a follow-up was proposed, how often this topic has come up before — and tells you what's most likely happening, plus three response strategies calibrated to whether you want to accept the deferral, push for specifics, or surface the underlying decision.",
+    "body": "This guide covers five common contexts. {tool} takes the actual situation — what was being discussed, who tabled it, whether a follow-up was proposed, how often this topic has come up before — and tells you what's most likely happening, plus three response strategies calibrated to whether you want to accept the deferral, push for specifics, or surface the underlying decision.",
     "features": [
       "A specific read on the specific deferral you're decoding",
       "The most likely interpretation, plus alternatives ranked",
@@ -68,8 +68,7 @@ module.exports = {
       "Three response strategies — accept, push for specifics, or surface the decision",
       "Draft language for whichever path you choose"
     ],
-    "toolId": "DecoderRing",
-    "toolName": "Decoder Ring"
+    "toolId": "DecoderRing"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

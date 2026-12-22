@@ -62,8 +62,7 @@ module.exports = {
       "Catches misleading marketing dressed as science",
       "Plain-language summary"
     ],
-    "toolId": "SignalVsNoise",
-    "toolName": "Signal vs. Noise"
+    "toolId": "SignalVsNoise"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

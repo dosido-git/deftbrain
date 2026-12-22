@@ -52,8 +52,7 @@ module.exports = {
       "Specific timing and pro tips",
       "Solo-friendly and group-friendly options"
     ],
-    "toolId": "MicroAdventureMapper",
-    "toolName": "Micro-Adventure Mapper"
+    "toolId": "MicroAdventureMapper"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

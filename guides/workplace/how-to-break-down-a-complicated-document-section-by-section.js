@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "DeftBrain explains any document in plain language",
-    "body": "PlainTalk breaks complex documents into sections, generates the three-question summary for each, surfaces the load-bearing paragraphs, and reassembles your notes into a single readable map of the whole document.",
+    "body": "{tool} breaks complex documents into sections, generates the three-question summary for each, surfaces the load-bearing paragraphs, and reassembles your notes into a single readable map of the whole document.",
     "features": [
       "Section-level analysis",
       "Three-question summaries",
@@ -53,8 +53,7 @@ module.exports = {
       "Reading-pace controls",
       "Document map reassembly"
     ],
-    "toolId": "PlainTalk",
-    "toolName": "PlainTalk"
+    "toolId": "PlainTalk"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

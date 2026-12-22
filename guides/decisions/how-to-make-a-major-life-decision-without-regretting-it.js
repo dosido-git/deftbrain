@@ -51,15 +51,14 @@ module.exports = {
   "cta": {
     "glyph": "🔮",
     "headline": "DeftBrain helps you see the road not taken.",
-    "body": "Which Life? doesn't list pros and cons — it writes a vivid 'day in the life' for each path you're weighing, a plausible Tuesday set in each future, so your gut reacts before your brain does.",
+    "body": "{tool} doesn't list pros and cons — it writes a vivid 'day in the life' for each path you're weighing, a plausible Tuesday set in each future, so your gut reacts before your brain does.",
     "features": [
       "Pick a timeframe: 1, 2, 5, or 10 years out",
       "Each narrative includes a best moment, the honest cost, and the pull of that life",
       "Ends with what the AI noticed: what you're trading, and the real question underneath",
       "Use the simulation to surface buried preferences, not predict the future"
     ],
-    "toolId": "WhichLife",
-    "toolName": "Which Life?"
+    "toolId": "WhichLife"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

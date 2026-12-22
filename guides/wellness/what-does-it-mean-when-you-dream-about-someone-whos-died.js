@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🌙",
     "headline": "This DeftBrain tool helps you explore what the dream may be doing — and what it isn't",
-    "body": "Dream Pattern Spotter maps the timing, the role they played, and the part of you that's authoring their presence — without pretending to know whether it's more than that.",
+    "body": "{tool} maps the timing, the role they played, and the part of you that's authoring their presence — without pretending to know whether it's more than that.",
     "features": [
       "Grief-stage mapping",
       "Role analysis",
@@ -63,8 +63,7 @@ module.exports = {
       "Timing context",
       "Reading guidance"
     ],
-    "toolId": "DreamPatternSpotter",
-    "toolName": "Dream Pattern Spotter"
+    "toolId": "DreamPatternSpotter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

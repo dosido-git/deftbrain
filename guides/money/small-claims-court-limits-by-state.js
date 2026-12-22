@@ -436,15 +436,14 @@ module.exports = {
   "cta": {
     "glyph": "🚪",
     "headline": "This DeftBrain tool helps you find who can overrule a company's no",
-    "body": "Not So Fast! maps the escalation ladder for your specific dispute: the internal steps, the regulator that applies and how to file with it and the last resorts, with an honest read on the likely odds and when to stop.",
+    "body": "{tool} maps the escalation ladder for your specific dispute: the internal steps, the regulator that applies and how to file with it and the last resorts, with an honest read on the likely odds and when to stop.",
     "features": [
       "An escalation ladder in the order to try it",
       "The regulator that applies and how to file",
       "Last resorts, for when the ladder runs out",
       "Likely odds, and when to stop"
     ],
-    "toolId": "NotSoFast",
-    "toolName": "Not So Fast!"
+    "toolId": "NotSoFast"
   },
   "published": "2026-12-21",
   "modified": "2026-12-21",

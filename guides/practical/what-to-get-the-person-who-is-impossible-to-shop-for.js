@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎁",
     "headline": "DeftBrain helps you find the right kind of gift for them, not just the right gift",
-    "body": "Giftology figures out which kind of impossible they are — taste, minimalism, self-supplied, no-strong-interests, or no-thank-you — and tailors the gift to the diagnosis.",
+    "body": "{tool} figures out which kind of impossible they are — taste, minimalism, self-supplied, no-strong-interests, or no-thank-you — and tailors the gift to the diagnosis.",
     "features": [
       "Diagnosis-first matching",
       "Consumable suggestions",
@@ -53,8 +53,7 @@ module.exports = {
       "Specification-precision",
       "Honor-the-request gifts"
     ],
-    "toolId": "Giftology",
-    "toolName": "Giftology"
+    "toolId": "Giftology"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

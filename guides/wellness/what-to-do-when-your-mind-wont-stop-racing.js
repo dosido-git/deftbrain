@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🧠",
     "headline": "DeftBrain helps you drain the racing in five minutes, not five hours",
-    "body": "Brain Dump Buddy takes the chaotic stream and externalizes it fast — surfaces the repeating thoughts, converts each into a tomorrow-step, and lets you stop holding it.",
+    "body": "{tool} takes the chaotic stream and externalizes it fast — surfaces the repeating thoughts, converts each into a tomorrow-step, and lets you stop holding it.",
     "features": [
       "Fast transcription mode",
       "Pattern detection",
@@ -63,8 +63,7 @@ module.exports = {
       "Worry-vs-task split",
       "No re-read trap"
     ],
-    "toolId": "BrainDumpBuddy",
-    "toolName": "Brain Dump Buddy"
+    "toolId": "BrainDumpBuddy"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

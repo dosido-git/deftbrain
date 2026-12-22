@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "⚡",
     "headline": "This DeftBrain tool shows you what tends to come before you hit the wall",
-    "body": "Before the Crash tracks energy, sleep, stress, and the warning signs you choose, and compares the days before the ones you marked as a crash. The next time you are deciding whether to push, you can check it against what usually came first for you.",
+    "body": "{tool} tracks energy, sleep, stress, and the warning signs you choose, and compares the days before the ones you marked as a crash. The next time you are deciding whether to push, you can check it against what usually came first for you.",
     "features": [
       "A one-minute daily check-in",
       "Mark the days you hit a wall",
       "See what changed in the days before",
       "It compares your patterns; it does not diagnose"
     ],
-    "toolId": "BeforeTheCrash",
-    "toolName": "Before the Crash"
+    "toolId": "BeforeTheCrash"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

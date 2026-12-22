@@ -58,8 +58,7 @@ module.exports = {
       "Goal-tuned — respond to issue vs respond to pattern",
       "Privacy by design — your unfiltered first draft is never stored"
     ],
-    "toolId": "VelvetHammer",
-    "toolName": "Velvet Hammer"
+    "toolId": "VelvetHammer"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

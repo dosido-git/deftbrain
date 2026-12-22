@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain lets you rehearse the conversation before the sting wears off",
-    "body": "Difficult Talk Coach helps you separate feedback from verdict, structure your evidence, and rehearse the exact phrasing — so when you walk into the follow-up conversation, you sound like someone who's thought this through, not someone who's still upset.",
+    "body": "{tool} helps you separate feedback from verdict, structure your evidence, and rehearse the exact phrasing — so when you walk into the follow-up conversation, you sound like someone who's thought this through, not someone who's still upset.",
     "features": [
       "Evidence-based framing",
       "Defensive-sounding phrases flagged",
@@ -58,8 +58,7 @@ module.exports = {
       "Predicted manager responses",
       "Written-recap templates"
     ],
-    "toolId": "DifficultTalkCoach",
-    "toolName": "Difficult Talk Coach"
+    "toolId": "DifficultTalkCoach"
   },
   "published": "2026-04-22",
   "modified": "2026-10-09",

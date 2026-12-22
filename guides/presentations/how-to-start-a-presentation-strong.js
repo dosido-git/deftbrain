@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "🎙️",
     "headline": "DeftBrain helps you rehearse the presentation like a coach is watching.",
-    "body": "Drop in your slides or speaking notes and The Runthrough times your delivery, flags weak spots, generates likely Q&A, and gives you a calibrated rehearsal plan for however much time you have.",
+    "body": "Drop in your slides or speaking notes and {tool} times your delivery, flags weak spots, generates likely Q&A, and gives you a calibrated rehearsal plan for however much time you have.",
     "features": [
       "Slide-by-slide rehearsal feedback",
       "Likely audience Q&A predictions",
       "Strong opening and closing drafts",
       "Time-budgeted rehearsal plan"
     ],
-    "toolId": "TheRunthrough",
-    "toolName": "The Runthrough"
+    "toolId": "TheRunthrough"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

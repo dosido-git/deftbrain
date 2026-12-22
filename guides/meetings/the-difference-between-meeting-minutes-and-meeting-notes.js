@@ -56,7 +56,7 @@ module.exports = {
   "cta": {
     "glyph": "📋",
     "headline": "This DeftBrain tool turns your notes into decisions, commitments and deadlines",
-    "body": "The Debrief takes a meeting transcript and produces the format you actually need: structured notes (decisions, action items, tensions, open questions) for working teams, or a Boss Update (3–5 sentence upward summary) for managers, or full distilled output you can adapt into formal minutes. Pick the artifact that matches the use case rather than producing the hybrid that fails both.",
+    "body": "{tool} takes a meeting transcript and produces the format you actually need: structured notes (decisions, action items, tensions, open questions) for working teams, or a Boss Update (3–5 sentence upward summary) for managers, or full distilled output you can adapt into formal minutes. Pick the artifact that matches the use case rather than producing the hybrid that fails both.",
     "features": [
       "Multiple output formats for different audiences and use cases",
       "Boss Update mode: 3–5 sentence upward summary for managers",
@@ -64,8 +64,7 @@ module.exports = {
       "Series mode: cross-meeting patterns for recurring meetings",
       "Adapts by meeting type — standup vs planning vs client meetings"
     ],
-    "toolId": "TheDebrief",
-    "toolName": "The Debrief"
+    "toolId": "TheDebrief"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

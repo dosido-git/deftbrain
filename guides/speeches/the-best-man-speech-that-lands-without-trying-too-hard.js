@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🥂",
     "headline": "DeftBrain helps you find the toast that fits the room",
-    "body": "ToastWriter takes the details — your friendship, the story you want to tell, the partner, the audience — and generates three complete best man speeches: Warm (the storyteller), Funny (the affectionate roast), and Elegant (shorter and refined). Each comes with delivery cues, highlighted opening and closing lines, and an emergency closer if you freeze.",
+    "body": "{tool} takes the details — your friendship, the story you want to tell, the partner, the audience — and generates three complete best man speeches: Warm (the storyteller), Funny (the affectionate roast), and Elegant (shorter and refined). Each comes with delivery cues, highlighted opening and closing lines, and an emergency closer if you freeze.",
     "features": [
       "Three speeches in three tones — pick by your style and the room",
       "Inline delivery cues mark pauses, eye contact moments, and timing",
@@ -58,8 +58,7 @@ module.exports = {
       "Emergency closer for the moment you go blank mid-speech",
       "Adjustable length and tone for the specific wedding"
     ],
-    "toolId": "ToastWriter",
-    "toolName": "ToastWriter"
+    "toolId": "ToastWriter"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "This DeftBrain tool gives you a read on the 'take this offline' moment you're trying to decode",
-    "body": "This guide covers four common contexts. Decoder Ring takes the actual situation — what was being discussed, who said the phrase, whether a follow-up got proposed — and tells you what's most likely happening, plus three response strategies calibrated to whether you want to accept the redirect or push back in the room.",
+    "body": "This guide covers four common contexts. {tool} takes the actual situation — what was being discussed, who said the phrase, whether a follow-up got proposed — and tells you what's most likely happening, plus three response strategies calibrated to whether you want to accept the redirect or push back in the room.",
     "features": [
       "A specific read on the specific moment you're decoding",
       "The most likely interpretation, plus alternatives ranked",
@@ -58,8 +58,7 @@ module.exports = {
       "Three response strategies — accept, push back, or escalate later",
       "Draft language for whichever path you choose"
     ],
-    "toolId": "DecoderRing",
-    "toolName": "Decoder Ring"
+    "toolId": "DecoderRing"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

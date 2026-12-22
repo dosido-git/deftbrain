@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏡",
     "headline": "DeftBrain shows you what your lease is really asking you to agree to",
-    "body": "Lease Trap Detector reads every clause, calculates the true monthly cost including all fees, flags missing protections, and shows you exactly which terms are unenforceable in your jurisdiction.",
+    "body": "{tool} reads every clause, calculates the true monthly cost including all fees, flags missing protections, and shows you exactly which terms are unenforceable in your jurisdiction.",
     "features": [
       "Full-fee monthly cost calculation",
       "Missing protection detection",
@@ -63,8 +63,7 @@ module.exports = {
       "Daily-life clause summary",
       "Jurisdiction-specific legal review"
     ],
-    "toolId": "LeaseTrapDetector",
-    "toolName": "Lease Trap Detector"
+    "toolId": "LeaseTrapDetector"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

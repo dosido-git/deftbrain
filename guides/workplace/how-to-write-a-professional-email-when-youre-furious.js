@@ -58,8 +58,7 @@ module.exports = {
       "Calibration by power dynamic (you have leverage / equal / they have leverage)",
       "Your original rage draft is never stored — privacy by design"
     ],
-    "toolId": "VelvetHammer",
-    "toolName": "Velvet Hammer"
+    "toolId": "VelvetHammer"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

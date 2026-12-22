@@ -111,7 +111,7 @@ function main() {
         description: g.deck || g.description || '',
         steps: (g.steps || []).map(s => s.name).join(' | '),
         category: categoriesForGuide(g).join(' | '),
-        tool: g.cta ? [g.cta.toolName || toolNames[g.cta.toolId], stripLinks(g.cta.headline)].filter(Boolean).join(' | ') : '',
+        tool: g.cta ? [toolNames[g.cta.toolId], stripLinks(g.cta.headline)].filter(Boolean).join(' | ') : '',
       },
     }))
     .sort((a, b) => a.title.localeCompare(b.title));

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🌃",
     "headline": "DeftBrain helps you break the rut without forcing it",
-    "body": "Date Night finds places you'd never pick by default, constraints that generate the right kind of novelty, and full-evening plans that disrupt the pattern without feeling like a performance.",
+    "body": "{tool} finds places you'd never pick by default, constraints that generate the right kind of novelty, and full-evening plans that disrupt the pattern without feeling like a performance.",
     "features": [
       "Non-date-spot finder",
       "Constraint generation",
@@ -53,8 +53,7 @@ module.exports = {
       "Tiny-trip planning",
       "Pattern disruption"
     ],
-    "toolId": "DateNight",
-    "toolName": "Date Night"
+    "toolId": "DateNight"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

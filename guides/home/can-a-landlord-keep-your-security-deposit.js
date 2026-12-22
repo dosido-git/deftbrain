@@ -59,7 +59,7 @@ module.exports = {
   "cta": {
     "glyph": "🏡",
     "headline": "DeftBrain helps you know which charges to fight before you write",
-    "body": "Lease Trap Detector reviews your lease and your deposit-withholding statement against your state's actual law, identifies which charges are recoverable, and drafts the demand letter for you.",
+    "body": "{tool} reviews your lease and your deposit-withholding statement against your state's actual law, identifies which charges are recoverable, and drafts the demand letter for you.",
     "features": [
       "Charge-by-charge legal review",
       "State-specific deposit law citations",
@@ -67,8 +67,7 @@ module.exports = {
       "Depreciation calculations",
       "Small claims thresholds and timing"
     ],
-    "toolId": "LeaseTrapDetector",
-    "toolName": "Lease Trap Detector"
+    "toolId": "LeaseTrapDetector"
   },
   "published": "2026-04-27",
   "modified": "2026-12-21",

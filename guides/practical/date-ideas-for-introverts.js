@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🌃",
     "headline": "A real date outside, sized for your battery",
-    "body": "Date Night finds quieter venues, plans the right number of transitions, and builds in a real ending — so you can be present the whole time instead of rationing energy.",
+    "body": "{tool} finds quieter venues, plans the right number of transitions, and builds in a real ending — so you can be present the whole time instead of rationing energy.",
     "features": [
       "Quiet-venue search",
       "Transition limit",
@@ -53,8 +53,7 @@ module.exports = {
       "Earlier-slot planning",
       "Built-in ending"
     ],
-    "toolId": "DateNight",
-    "toolName": "Date Night"
+    "toolId": "DateNight"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🥂",
     "headline": "DeftBrain helps you find the toast that fits the room",
-    "body": "ToastWriter takes the details — your relationship, the story, the partner, the venue — and generates three complete speeches at different warmth/humor levels: Warm, Funny, and Elegant. Each comes with delivery cues ([PAUSE], [LOOK AT THEM]), highlighted opening hook and closing line for memorization, and an emergency closer if you freeze mid-speech.",
+    "body": "{tool} takes the details — your relationship, the story, the partner, the venue — and generates three complete speeches at different warmth/humor levels: Warm, Funny, and Elegant. Each comes with delivery cues ([PAUSE], [LOOK AT THEM]), highlighted opening hook and closing line for memorization, and an emergency closer if you freeze mid-speech.",
     "features": [
       "Three speeches in three tones — pick the one that matches your style and the room",
       "Inline delivery cues mark where to pause, look at the couple, smile",
@@ -58,8 +58,7 @@ module.exports = {
       "Emergency closer that works regardless of where you freeze",
       "Adjustable length — input target time, get a speech that fits"
     ],
-    "toolId": "ToastWriter",
-    "toolName": "ToastWriter"
+    "toolId": "ToastWriter"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

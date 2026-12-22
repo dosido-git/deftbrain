@@ -60,7 +60,7 @@ module.exports = {
   "cta": {
     "glyph": "🏡",
     "headline": "DeftBrain reads the lease with you",
-    "body": "Lease Trap Detector reads it for you, flags the clauses that override your rights, identifies what's unenforceable in your jurisdiction, and tells you exactly what to push back on before you sign.",
+    "body": "{tool} reads it for you, flags the clauses that override your rights, identifies what's unenforceable in your jurisdiction, and tells you exactly what to push back on before you sign.",
     "features": [
       "Red, yellow, and green flag detection",
       "Unenforceable clause identification",
@@ -68,8 +68,7 @@ module.exports = {
       "Negotiation priority list",
       "PDF or pasted-text input"
     ],
-    "toolId": "LeaseTrapDetector",
-    "toolName": "Lease Trap Detector"
+    "toolId": "LeaseTrapDetector"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

@@ -58,8 +58,7 @@ module.exports = {
       "Technique notes calibrated to your level",
       "Leftovers plan baked in"
     ],
-    "toolId": "MiseEnPlace",
-    "toolName": "Mise en Place"
+    "toolId": "MiseEnPlace"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

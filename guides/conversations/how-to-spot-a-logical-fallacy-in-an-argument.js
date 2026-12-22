@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🥊",
     "headline": "DeftBrain shows you the strongest version of the other side, before you have to face the real one.",
-    "body": "Argue Smarter is the intellectual sparring partner that will not let you off easy. Fallacy Gym trains you to spot logical errors at easy, medium, or hard difficulty, with streak tracking and specific feedback on why you were right or wrong. Then take it live: state a position, get hit with the steelman, and watch the fallacy flags in real time.",
+    "body": "{tool} is the intellectual sparring partner that will not let you off easy. Fallacy Gym trains you to spot logical errors at easy, medium, or hard difficulty, with streak tracking and specific feedback on why you were right or wrong. Then take it live: state a position, get hit with the steelman, and watch the fallacy flags in real time.",
     "features": [
       "Fallacy Gym: spot-the-fallacy training with streak tracking",
       "Specific feedback on every call — why you were right or wrong",
@@ -59,8 +59,7 @@ module.exports = {
       "Source check any claim while you argue — yours or theirs",
       "Highlight Reel: your most common fallacy, with exercises to fix it"
     ],
-    "toolId": "ArgueSmarter",
-    "toolName": "Argue Smarter"
+    "toolId": "ArgueSmarter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

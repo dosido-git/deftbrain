@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🌃",
     "headline": "First-date plans with a real read on the person",
-    "body": "Date Night finds the right format for a first meeting — activity-based, hour-long, with a clean exit and a natural extension if it's going well.",
+    "body": "{tool} finds the right format for a first meeting — activity-based, hour-long, with a clean exit and a natural extension if it's going well.",
     "features": [
       "Activity-based formats",
       "Hour-long structure",
@@ -53,8 +53,7 @@ module.exports = {
       "Walk-extension options",
       "Local destination finder"
     ],
-    "toolId": "DateNight",
-    "toolName": "Date Night"
+    "toolId": "DateNight"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

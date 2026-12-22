@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "🗺️",
     "headline": "DeftBrain helps you map the gap and start closing it.",
-    "body": "Skill Gap Map compares what you already know with what your target role is likely to require, then shows you which gaps are worth working on first — without inventing a proficiency score or a fixed timeline. Optional deeper sections cover a learning sequence, portfolio proof ideas, company targeting, and interview prep.",
+    "body": "{tool} compares what you already know with what your target role is likely to require, then shows you which gaps are worth working on first — without inventing a proficiency score or a fixed timeline. Optional deeper sections cover a learning sequence, portfolio proof ideas, company targeting, and interview prep.",
     "features": [
       "What carries over and what isn't established yet — from your own supplied experience, not a guess",
       "One gap worth starting with, and a next move you can actually take",
       "Role expectations labeled as things to verify, not facts about your target employer",
       "Optional: learning sequence, proof-of-skill ideas, job posting decoder, and more"
     ],
-    "toolId": "SkillGapMap",
-    "toolName": "Skill Gap Map"
+    "toolId": "SkillGapMap"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

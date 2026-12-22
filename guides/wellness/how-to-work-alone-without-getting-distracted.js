@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "👥",
     "headline": "DeftBrain helps you stay on task with quiet structure",
-    "body": "Virtual Body Double pairs the environment changes with structured co-presence — adaptive check-ins, six focus modes, scheduled break times — so the focus is reinforced from outside, not just from willpower.",
+    "body": "{tool} pairs the environment changes with structured co-presence — adaptive check-ins, six focus modes, scheduled break times — so the focus is reinforced from outside, not just from willpower.",
     "features": [
       "Six focus modes",
       "Scheduled break structure",
@@ -63,8 +63,7 @@ module.exports = {
       "Distraction-resistance prompts",
       "Quiet companionship"
     ],
-    "toolId": "VirtualBodyDouble",
-    "toolName": "Virtual Body Double"
+    "toolId": "VirtualBodyDouble"
   },
   "published": "2026-04-28",
   "modified": "2026-12-22",

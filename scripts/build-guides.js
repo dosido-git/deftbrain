@@ -23,7 +23,7 @@
 const fs = require('fs');
 const path = require('path');
 const { spawnSync } = require('child_process');
-const { getFooterHTML, getToolList, getSiteHeaderHTML } = require('../src/seo/chrome');
+const { getFooterHTML, getToolList, toolName, getSiteHeaderHTML } = require('../src/seo/chrome');
 const { authorJsonLd, bylineHTML } = require('../src/seo/author');
 const { GA_SNIPPET } = require('./lib/gaSnippet');
 const { THEME_SNIPPET } = require('./lib/themeSnippet');
@@ -130,7 +130,7 @@ function validate(spec, source) {
       throw new Error(`${source}: callout missing scriptedLine or explanation`);
     }
   }
-  const { toolId, toolName, headline, body, features, glyph } = spec.cta;
+  const { toolId, headline, body, features, glyph } = spec.cta;
   if (!toolId || !/^[A-Z][A-Za-z0-9]+$/.test(toolId)) {
     throw new Error(`${source}: cta.toolId must be PascalCase (got '${toolId}')`);
   }
@@ -140,7 +140,12 @@ function validate(spec, source) {
   if (!LIVE_TOOL_IDS.has(toolId)) {
     throw new Error(`${source}: cta.toolId '${toolId}' is not a live tool in src/data/tools.js — renamed or deleted? Point the guide at the current tool (see audit/RENAMES.md).`);
   }
-  if (!toolName || !headline || !body || !glyph) {
+  // The button's name comes from the catalog, and cta.body writes it as {tool}
+  // (2026-12-22): names typed into guides outlived four renames.
+  if (spec.cta.toolName) {
+    throw new Error(`${source}: remove cta.toolName — the name comes from src/data/tools.js; write {tool} in cta.body`);
+  }
+  if (!headline || !body || !glyph) {
     throw new Error(`${source}: cta missing required subfield`);
   }
   if (!Array.isArray(features) || features.length < 3 || features.length > 6) {
@@ -431,12 +436,12 @@ ${sourcesHtml}
       <div class="cta-block" data-glyph="${spec.cta.glyph}">
         <div class="cta-eyebrow">Try this DeftBrain tool — free</div>
         <p class="cta-headline">${rich(spec.cta.headline)}</p>
-        <p>${esc(spec.cta.body)}</p>
+        <p>${esc(spec.cta.body.replace(/\{tool\}/g, () => toolName(spec.cta.toolId)))}</p>
         <div class="cta-features">
 ${featuresHtml}
         </div>
         <a href="/${spec.cta.toolId}" class="cta-btn">
-          Open ${esc(spec.cta.toolName)} →
+          Open ${esc(toolName(spec.cta.toolId))} →
         </a>
         <span class="cta-subtext">No account required to get started.</span>
       </div>

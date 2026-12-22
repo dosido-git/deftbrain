@@ -59,15 +59,14 @@ module.exports = {
   "cta": {
     "glyph": "📧",
     "headline": "DeftBrain helps you build a campaign that is hard to ignore.",
-    "body": "Complaint Escalation Writer maps your situation into a 5-stage campaign with executive contacts, regulatory filings, and chargeback templates — all pre-written and ready to send.",
+    "body": "{tool} maps your situation into a 5-stage campaign with executive contacts, regulatory filings, and chargeback templates — all pre-written and ready to send.",
     "features": [
       "5-stage escalation campaign",
       "Executive contact research",
       "Industry-aware regulatory filings",
       "Tactical timeline with triggers"
     ],
-    "toolId": "ComplaintEscalationWriter",
-    "toolName": "Complaint Escalation Writer"
+    "toolId": "ComplaintEscalationWriter"
   },
   "published": "2026-04-29",
   "modified": "2026-12-21",

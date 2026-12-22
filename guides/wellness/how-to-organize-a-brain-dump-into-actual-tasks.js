@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🧠",
     "headline": "This DeftBrain tool sorts the dump into clear piles",
-    "body": "Brain Dump Buddy takes your raw fragments and translates them into tasks, decisions, worries, and ideas — with each task properly shaped to be doable.",
+    "body": "{tool} takes your raw fragments and translates them into tasks, decisions, worries, and ideas — with each task properly shaped to be doable.",
     "features": [
       "Fragment translation",
       "Four-pile sorting",
@@ -53,8 +53,7 @@ module.exports = {
       "Decision queue",
       "Worry parking"
     ],
-    "toolId": "BrainDumpBuddy",
-    "toolName": "Brain Dump Buddy"
+    "toolId": "BrainDumpBuddy"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

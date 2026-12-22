@@ -51,15 +51,14 @@ module.exports = {
   "cta": {
     "glyph": "✈️",
     "headline": "DeftBrain helps you scope the overnight before you claim a bench.",
-    "body": "Tell Layover Maximizer your airport and your hours and it builds a stay-in-the-terminal plan ranked by what's actually worth your window — plus which lounges your cards unlock (some with recliners and showers) and a screenshot-ready survival kit with the WiFi password and outlet intel before you lose signal.",
+    "body": "Tell {tool} your airport and your hours and it builds a stay-in-the-terminal plan ranked by what's actually worth your window — plus which lounges your cards unlock (some with recliners and showers) and a screenshot-ready survival kit with the WiFi password and outlet intel before you lose signal.",
     "features": [
       "Airside stay plan built for your specific window",
       "Lounge finder matched to your credit cards",
       "Offline survival kit — WiFi, outlets, key phrases",
       "Delay tracker recalculates the plan if your flight slips"
     ],
-    "toolId": "LayoverMaximizer",
-    "toolName": "Layover Maximizer"
+    "toolId": "LayoverMaximizer"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

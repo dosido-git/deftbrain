@@ -56,7 +56,7 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "DeftBrain gives you a read on the specific 'kindly' email you received",
-    "body": "This guide covers five common contexts. Decoder Ring takes the actual email and the relationship context — who sent it, how they normally write, what came before in the thread — and tells you which interpretation is most likely, plus three response strategies calibrated to whichever reading you choose.",
+    "body": "This guide covers five common contexts. {tool} takes the actual email and the relationship context — who sent it, how they normally write, what came before in the thread — and tells you which interpretation is most likely, plus three response strategies calibrated to whichever reading you choose.",
     "features": [
       "A specific read on the specific email you received",
       "The most likely interpretation, plus alternatives ranked",
@@ -64,8 +64,7 @@ module.exports = {
       "Three response strategies calibrated to different readings",
       "Draft language that matches the right register without overcorrecting"
     ],
-    "toolId": "DecoderRing",
-    "toolName": "Decoder Ring"
+    "toolId": "DecoderRing"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

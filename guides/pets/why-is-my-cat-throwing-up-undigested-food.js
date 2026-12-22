@@ -60,7 +60,7 @@ module.exports = {
   "cta": {
     "glyph": "🐱",
     "headline": "This DeftBrain tool gives you a personalized read on your cat's pattern",
-    "body": "This guide covers the five common causes. Pet Behavior Decoder takes the specifics — your cat's breed, age, how often it's happening, what else is going on, what you've already tried — and gives you a personalized triage read: try this fix, monitor for these signs, or call the vet today.",
+    "body": "This guide covers the five common causes. {tool} takes the specifics — your cat's breed, age, how often it's happening, what else is going on, what you've already tried — and gives you a personalized triage read: try this fix, monitor for these signs, or call the vet today.",
     "features": [
       "A specific read on your cat's specific pattern",
       "Triage timing — today, this week, or watch-and-wait",
@@ -68,8 +68,7 @@ module.exports = {
       "Questions to ask the vet if you go",
       "What to track if you're watching and waiting"
     ],
-    "toolId": "PetBehaviorDecoder",
-    "toolName": "Pet Behavior Decoder"
+    "toolId": "PetBehaviorDecoder"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

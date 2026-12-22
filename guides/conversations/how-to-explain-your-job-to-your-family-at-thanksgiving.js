@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "💡",
     "headline": "DeftBrain helps you describe your job to any audience",
-    "body": "Analogy Engine takes your actual work and the person you're talking to — and writes the version that lands. Family dinners, dating profiles, elevator pitches.",
+    "body": "{tool} takes your actual work and the person you're talking to — and writes the version that lands. Family dinners, dating profiles, elevator pitches.",
     "features": [
       "Tunes to the listener",
       "Multiple framings to choose from",
@@ -53,8 +53,7 @@ module.exports = {
       "Adjustable detail level",
       "Avoids industry jargon"
     ],
-    "toolId": "AnalogyEngine",
-    "toolName": "Analogy Engine"
+    "toolId": "AnalogyEngine"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -53,8 +53,7 @@ module.exports = {
       "A confidence script for the moment you have to say it out loud",
       "Batch mode for travel prep, menus, or guest lists"
     ],
-    "toolId": "PronounceItRight",
-    "toolName": "Pronounce It Right"
+    "toolId": "PronounceItRight"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

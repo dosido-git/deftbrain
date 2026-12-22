@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎁",
     "headline": "A real gift for the impossible-to-shop-for person",
-    "body": "Giftology takes who they are, what you've noticed about them, and your budget — and finds the kind of gift that breaks through the \"has everything\" wall.",
+    "body": "{tool} takes who they are, what you've noticed about them, and your budget — and finds the kind of gift that breaks through the \"has everything\" wall.",
     "features": [
       "Person-specific suggestions",
       "Experience-vs-object framing",
@@ -53,8 +53,7 @@ module.exports = {
       "One-of-one finders",
       "Donation-pairing options"
     ],
-    "toolId": "Giftology",
-    "toolName": "Giftology"
+    "toolId": "Giftology"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

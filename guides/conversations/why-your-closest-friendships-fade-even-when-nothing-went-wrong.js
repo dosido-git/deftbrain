@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔔",
     "headline": "DeftBrain helps you catch the quiet fade before it completes",
-    "body": "Friendship Fade Alerter watches the pattern in friendships you don't want to lose — symmetric pullback, lapsed maintenance, eroding context — and surfaces the small reach-out that breaks the silence.",
+    "body": "{tool} watches the pattern in friendships you don't want to lose — symmetric pullback, lapsed maintenance, eroding context — and surfaces the small reach-out that breaks the silence.",
     "features": [
       "Quiet-fade detection",
       "Pattern recognition",
@@ -53,8 +53,7 @@ module.exports = {
       "Per-friendship cadence",
       "Priority tagging"
     ],
-    "toolId": "FriendshipFadeAlerter",
-    "toolName": "Friendship Fade Alerter"
+    "toolId": "FriendshipFadeAlerter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

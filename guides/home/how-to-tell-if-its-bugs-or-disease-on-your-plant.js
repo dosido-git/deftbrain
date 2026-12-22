@@ -59,7 +59,7 @@ module.exports = {
   "cta": {
     "glyph": "🪴",
     "headline": "DeftBrain helps you identify the actual problem before you treat",
-    "body": "Plant Rescue diagnoses pest infestations and plant diseases from a photo, distinguishes between them, and gives you the right treatment plan with the right product, application schedule, and recovery timeline.",
+    "body": "{tool} diagnoses pest infestations and plant diseases from a photo, distinguishes between them, and gives you the right treatment plan with the right product, application schedule, and recovery timeline.",
     "features": [
       "Photo-based pest and disease ID",
       "Bug-vs-disease differentiation",
@@ -67,8 +67,7 @@ module.exports = {
       "Isolation and quarantine guidance",
       "Multi-issue prioritization"
     ],
-    "toolId": "PlantRescue",
-    "toolName": "Plant Rescue"
+    "toolId": "PlantRescue"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

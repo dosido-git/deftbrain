@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏷️",
     "headline": "DeftBrain shows you the cost stack on your daily drink",
-    "body": "MarkupDetective breaks down what you're really paying for in any product or service — raw ingredients, labor, rent, overhead, and the brand premium that turns a 20-cent input into a $6 purchase.",
+    "body": "{tool} breaks down what you're really paying for in any product or service — raw ingredients, labor, rent, overhead, and the brand premium that turns a 20-cent input into a $6 purchase.",
     "features": [
       "Cost-stack breakdown for any food or drink",
       "Industry-comparison benchmarks",
@@ -63,8 +63,7 @@ module.exports = {
       "Pricing-tactic identification",
       "Fair-price calculation"
     ],
-    "toolId": "MarkupDetective",
-    "toolName": "MarkupDetective"
+    "toolId": "MarkupDetective"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

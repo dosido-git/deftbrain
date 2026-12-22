@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain helps you match the apology to the actual harm you caused",
-    "body": "Mend reads what happened, who was affected, and your actual responsibility, then tells you what this needs and gives you the words. For a serious mistake that means full accountability rather than a quick sorry — plus one thing to do today, and a 'these usually make things worse' list that catches the ways serious apologies go sideways.",
+    "body": "{tool} reads what happened, who was affected, and your actual responsibility, then tells you what this needs and gives you the words. For a serious mistake that means full accountability rather than a quick sorry — plus one thing to do today, and a 'these usually make things worse' list that catches the ways serious apologies go sideways.",
     "features": [
       "5-level calibration system — matches apology weight to actual harm",
       "Templates scaled to relationship (boss, peer, direct report, partner, stranger)",
@@ -58,8 +58,7 @@ module.exports = {
       "Repair-language guidance for serious mistakes (level 4–5)",
       "Permission framing when no apology is needed (level 1)"
     ],
-    "toolId": "Mend",
-    "toolName": "Apology Calibrator"
+    "toolId": "Mend"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

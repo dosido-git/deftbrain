@@ -39,7 +39,7 @@ module.exports = {
     },
     {
       "name": "How do you keep a chore split from falling apart?",
-      "body": "Write it down. A shared note, a list on the fridge or a recurring calendar works better than a remembered conversation, which tends to drift within a couple of weeks. Include each chore, who does it, and how often. Agree on a check-in after a month to adjust anything that isn't working. [RoommateCourt](/RoommateCourt) can turn a chore list into a split with time estimates if you'd like a starting draft."
+      "body": "Write it down. A shared note, a list on the fridge or a recurring calendar works better than a remembered conversation, which tends to drift within a couple of weeks. Include each chore, who does it, and how often. Agree on a check-in after a month to adjust anything that isn't working. [Roommate Court](/RoommateCourt) can turn a chore list into a split with time estimates if you'd like a starting draft."
     }
   ],
   "sources": [
@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain helps you settle the roommate dispute without the argument.",
-    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and RoommateCourt produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
+    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and {tool} produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
     "features": [
       "Fair-split chore allocation",
       "Talking scripts for the hard conversation",
       "Tracks ongoing situations",
       "Treats both sides as adults"
     ],
-    "toolId": "RoommateCourt",
-    "toolName": "RoommateCourt"
+    "toolId": "RoommateCourt"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

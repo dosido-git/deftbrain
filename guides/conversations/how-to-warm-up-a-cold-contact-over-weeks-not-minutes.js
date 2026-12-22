@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🌌",
     "headline": "DeftBrain helps you turn cold to warm without the desperate cold message",
-    "body": "Gravity Well plans the multi-week warm-up — visible engagement, real connection points, value-first outreach — so by the time you message, you're not a stranger anymore.",
+    "body": "{tool} plans the multi-week warm-up — visible engagement, real connection points, value-first outreach — so by the time you message, you're not a stranger anymore.",
     "features": [
       "Engagement-cadence planning",
       "Connection-point detection",
@@ -53,8 +53,7 @@ module.exports = {
       "Patience-with-pace cues",
       "Long-arc tracking"
     ],
-    "toolId": "BeforeHello",
-    "toolName": "Gravity Well"
+    "toolId": "BeforeHello"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

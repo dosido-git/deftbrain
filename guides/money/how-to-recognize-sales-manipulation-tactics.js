@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🛡️",
     "headline": "DeftBrain helps you walk in already knowing the playbook",
-    "body": "UpsellShield maps the exact tactics you're about to face — by venue, by industry, by what you're shopping for — and gives you the phrases that deflect each one, your walk-away line, and the questions that shift power back to you.",
+    "body": "{tool} maps the exact tactics you're about to face — by venue, by industry, by what you're shopping for — and gives you the phrases that deflect each one, your walk-away line, and the questions that shift power back to you.",
     "features": [
       "Venue-specific tactic map",
       "Deflection phrases for each move",
@@ -63,8 +63,7 @@ module.exports = {
       "Power-shifting questions",
       "Pre-visit prep script"
     ],
-    "toolId": "UpsellShield",
-    "toolName": "UpsellShield"
+    "toolId": "UpsellShield"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "🍳",
     "headline": "DeftBrain helps you find the response that does not take the bait.",
-    "body": "Describe what they said. Comeback Cooker generates 5 calibrated responses across surgical, witty, petty, and dignified modes — plus delivery notes for the actual moment.",
+    "body": "Describe what they said. {tool} generates 5 calibrated responses across surgical, witty, petty, and dignified modes — plus delivery notes for the actual moment.",
     "features": [
       "4 mood modes",
       "Delivery notes per response",
       "High-road option always included",
       "Calibrated to specific phrasings"
     ],
-    "toolId": "ComebackCooker",
-    "toolName": "Comeback Cooker"
+    "toolId": "ComebackCooker"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

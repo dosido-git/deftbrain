@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🥊",
     "headline": "DeftBrain lets you practice arguing against the strongest opposition",
-    "body": "Argue Smarter lets you state any position and face the steelman version of the opposing case — multi-turn, with fallacy flags, coaching angles, strategic concession, and five debate formats from Socratic to Lincoln-Douglas.",
+    "body": "{tool} lets you state any position and face the steelman version of the opposing case — multi-turn, with fallacy flags, coaching angles, strategic concession, and five debate formats from Socratic to Lincoln-Douglas.",
     "features": [
       "Steelman opposing case",
       "Real-time fallacy flags",
@@ -53,8 +53,7 @@ module.exports = {
       "Strategic concession + coaching angles",
       "Blind-spot tracking across debates"
     ],
-    "toolId": "ArgueSmarter",
-    "toolName": "Argue Smarter"
+    "toolId": "ArgueSmarter"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "💔",
     "headline": "If the test comes back warm, DeftBrain helps you keep it from fading again.",
-    "body": "This friendship went dormant because nobody was watching it. After you reconnect, add them to Friendship Fade Alerter, set how often you actually want to be in touch, and it flags them before the silence creeps back — with a conversation starter ready when it is time.",
+    "body": "This friendship went dormant because nobody was watching it. After you reconnect, add them to {tool}, set how often you actually want to be in touch, and it flags them before the silence creeps back — with a conversation starter ready when it is time.",
     "features": [
       "Color-coded overdue dashboard",
       "Personalized conversation starters",
       "Snooze during busy stretches",
       "Guilt-free reconnection scripts"
     ],
-    "toolId": "FriendshipFadeAlerter",
-    "toolName": "Friendship Fade Alerter"
+    "toolId": "FriendshipFadeAlerter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🪴",
     "headline": "DeftBrain helps you find out which kind of brown is yours",
-    "body": "Plant Rescue diagnoses leaf-tip browning from a photo or description, identifies the cause (humidity, water quality, schedule, salts, or species sensitivity), and gives you the specific fix with timeline.",
+    "body": "{tool} diagnoses leaf-tip browning from a photo or description, identifies the cause (humidity, water quality, schedule, salts, or species sensitivity), and gives you the specific fix with timeline.",
     "features": [
       "Pattern-based diagnostic",
       "Species-specific sensitivity check",
@@ -63,8 +63,7 @@ module.exports = {
       "Soil-flush instructions",
       "Cosmetic-vs-real-problem framing"
     ],
-    "toolId": "PlantRescue",
-    "toolName": "Plant Rescue"
+    "toolId": "PlantRescue"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🚲",
     "headline": "DeftBrain helps you diagnose the problem before you spend money.",
-    "body": "Describe what you are hearing or feeling and Bike Medic narrows it to the actual cause. You get the fix steps, parts list, and a clear answer on whether you can do it yourself.",
+    "body": "Describe what you are hearing or feeling and {tool} narrows it to the actual cause. You get the fix steps, parts list, and a clear answer on whether you can do it yourself.",
     "features": [
       "Symptom-to-cause diagnosis",
       "Animated step-by-step fixes",
       "Parts and price ranges",
       "AI deeper diagnosis when stuck"
     ],
-    "toolId": "BikeMedic",
-    "toolName": "Bike Medic"
+    "toolId": "BikeMedic"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -60,7 +60,7 @@ module.exports = {
   "cta": {
     "glyph": "📝",
     "headline": "DeftBrain helps you find the right questions before you walk in",
-    "body": "Doctor Visit Prep generates the questions that match your specific situation — the ones tailored to your symptoms, your concerns, and your visit type — so you don't have to remember them on the spot.",
+    "body": "{tool} generates the questions that match your specific situation — the ones tailored to your symptoms, your concerns, and your visit type — so you don't have to remember them on the spot.",
     "features": [
       "Situation-specific question generation",
       "Symptom-tailored prompts",
@@ -68,8 +68,7 @@ module.exports = {
       "Diagnostic clarification prompts",
       "Treatment plan check-ins"
     ],
-    "toolId": "DoctorVisitPrep",
-    "toolName": "Doctor Visit Prep"
+    "toolId": "DoctorVisitPrep"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

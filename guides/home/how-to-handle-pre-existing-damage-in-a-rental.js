@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏦",
     "headline": "DeftBrain helps you document the damage that came with the apartment",
-    "body": "Renter's Deposit Saver walks you through every room, generates a formal condition report distinguishing damage from wear, drafts the repair-request letter to your landlord, and produces your state-specific deposit rights for reference.",
+    "body": "{tool} walks you through every room, generates a formal condition report distinguishing damage from wear, drafts the repair-request letter to your landlord, and produces your state-specific deposit rights for reference.",
     "features": [
       "Damage-vs-wear language",
       "Repair-request letter generation",
@@ -63,8 +63,7 @@ module.exports = {
       "State-specific deposit rights",
       "Move-out dispute reference materials"
     ],
-    "toolId": "RentersDepositSaver",
-    "toolName": "Renter's Deposit Saver"
+    "toolId": "RentersDepositSaver"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

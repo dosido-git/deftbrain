@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🪴",
     "headline": "DeftBrain helps you find out what may be wrong before you do anything",
-    "body": "Plant Rescue diagnoses your struggling plant from a photo or symptom description, identifies the species, and gives you a prioritized recovery plan with realistic timelines and stop-or-save guidance.",
+    "body": "{tool} diagnoses your struggling plant from a photo or symptom description, identifies the species, and gives you a prioritized recovery plan with realistic timelines and stop-or-save guidance.",
     "features": [
       "Photo-based plant identification",
       "Symptom-driven diagnostic",
@@ -63,8 +63,7 @@ module.exports = {
       "Recovery timeline",
       "Stop-or-save decision frame"
     ],
-    "toolId": "PlantRescue",
-    "toolName": "Plant Rescue"
+    "toolId": "PlantRescue"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

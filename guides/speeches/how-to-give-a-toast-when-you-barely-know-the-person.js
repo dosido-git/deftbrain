@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🥂",
     "headline": "DeftBrain writes a short, well-calibrated toast that uses what you actually have",
-    "body": "ToastWriter takes the actual details — your relationship, how long you've known the person, what you've observed — and generates three short toasts in different registers: Warm, Light, and Ceremonial. Each is sized for the situation (90 seconds or less by default), with delivery cues, a memorizable opening and closing, and an emergency closer.",
+    "body": "{tool} takes the actual details — your relationship, how long you've known the person, what you've observed — and generates three short toasts in different registers: Warm, Light, and Ceremonial. Each is sized for the situation (90 seconds or less by default), with delivery cues, a memorizable opening and closing, and an emergency closer.",
     "features": [
       "Three short toasts in three registers — Warm, Light, Ceremonial",
       "Sized for short relationships — 90 seconds or under by default",
@@ -58,8 +58,7 @@ module.exports = {
       "Inline delivery cues, highlighted opening and closing lines",
       "Emergency closer for the moment you blank"
     ],
-    "toolId": "ToastWriter",
-    "toolName": "ToastWriter"
+    "toolId": "ToastWriter"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

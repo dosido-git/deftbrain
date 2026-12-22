@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🎯",
     "headline": "You do not need options. You need an answer.",
-    "body": "Decision Coach is the tool that makes the call for you when your brain is too fried to choose. Tell it what needs to be decided, drop in your constraints (vegetarian, under $15, no cooking, no driving, low effort), set your capacity level, and get ONE decision with step-by-step execution. No menu of choices. No \"you decide.\" Just an answer that fits your situation, with permission to stop deliberating.",
+    "body": "{tool} is the tool that makes the call for you when your brain is too fried to choose. Tell it what needs to be decided, drop in your constraints (vegetarian, under $15, no cooking, no driving, low effort), set your capacity level, and get ONE decision with step-by-step execution. No menu of choices. No \"you decide.\" Just an answer that fits your situation, with permission to stop deliberating.",
     "features": [
       "ONE decision, not five — the whole point is removing the burden of choosing",
       "Quick-tap constraint chips (low effort, cheap, no driving, no cooking, etc.)",
@@ -59,8 +59,7 @@ module.exports = {
       "Step-by-step execution — what to click, where to go, what to order",
       "No-second-guessing framing built into the response"
     ],
-    "toolId": "DecisionCoach",
-    "toolName": "Decision Coach"
+    "toolId": "DecisionCoach"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -59,7 +59,7 @@ module.exports = {
   "cta": {
     "glyph": "🏷️",
     "headline": "DeftBrain helps you read the receipt that's been getting more expensive",
-    "body": "MarkupDetective breaks down any product or service into its actual cost components — base cost, real inflation, hidden price moves, brand premium, and fees — so you can see what's structural and what's been added.",
+    "body": "{tool} breaks down any product or service into its actual cost components — base cost, real inflation, hidden price moves, brand premium, and fees — so you can see what's structural and what's been added.",
     "features": [
       "Component-by-component cost analysis",
       "Hidden price-move identification",
@@ -67,8 +67,7 @@ module.exports = {
       "Fee unbundling",
       "Fair-price benchmarking"
     ],
-    "toolId": "MarkupDetective",
-    "toolName": "MarkupDetective"
+    "toolId": "MarkupDetective"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

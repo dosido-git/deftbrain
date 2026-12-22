@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🔮",
     "headline": "DeftBrain helps you stress-test the choice for a specific student and school",
-    "body": "Future Proof analyzes the degree decision — school, field, cost, alternatives, family situation — and produces bull, base, and bear scenarios with the specific lifetime-earnings math, plus the alternative paths worth comparing against.",
+    "body": "{tool} analyzes the degree decision — school, field, cost, alternatives, family situation — and produces bull, base, and bear scenarios with the specific lifetime-earnings math, plus the alternative paths worth comparing against.",
     "features": [
       "Field-specific earnings analysis",
       "School-tier comparison",
@@ -59,8 +59,7 @@ module.exports = {
       "Bull/base/bear scenarios",
       "Lifetime-NPV calculator"
     ],
-    "toolId": "FutureProof",
-    "toolName": "Future Proof"
+    "toolId": "FutureProof"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

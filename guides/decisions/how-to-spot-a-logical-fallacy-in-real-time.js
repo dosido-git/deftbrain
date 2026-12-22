@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🥊",
     "headline": "DeftBrain helps you train fallacy detection until it's automatic",
-    "body": "Argue Smarter's Fallacy Gym drills real-time fallacy recognition — spot the fallacy at easy, medium, or hard difficulty, build a streak, and get specific feedback on why you were right or wrong. Then test the skill in a live debate with fallacy flags.",
+    "body": "{tool}'s Fallacy Gym drills real-time fallacy recognition — spot the fallacy at easy, medium, or hard difficulty, build a streak, and get specific feedback on why you were right or wrong. Then test the skill in a live debate with fallacy flags.",
     "features": [
       "Fallacy Gym training mode",
       "Three difficulty levels with streak tracking",
@@ -59,8 +59,7 @@ module.exports = {
       "Fallacy flags in live debates",
       "Post-debate fallacy analysis on your scorecard"
     ],
-    "toolId": "ArgueSmarter",
-    "toolName": "Argue Smarter"
+    "toolId": "ArgueSmarter"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

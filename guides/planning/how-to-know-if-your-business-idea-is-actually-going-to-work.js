@@ -60,7 +60,7 @@ module.exports = {
   "cta": {
     "glyph": "💀",
     "headline": "DeftBrain stress-tests your business idea before you start",
-    "body": "Break My Plan? takes your idea — startup, side business, career move — and produces a fictional failure memo, then works backward to the Assumption to Test First and the failure paths worth addressing. The Assumptions Autopsy becomes your pre-launch checklist. The technique used by NASA, military planners, and venture investors, applied in minutes.",
+    "body": "{tool} takes your idea — startup, side business, career move — and produces a fictional failure memo, then works backward to the Assumption to Test First and the failure paths worth addressing. The Assumptions Autopsy becomes your pre-launch checklist. The technique used by NASA, military planners, and venture investors, applied in minutes.",
     "features": [
       "Failure memo from an imagined future — a specific failure mechanism, not abstract risk",
       "Assumption to Test First — the dependency whose answer would most change the idea's viability",
@@ -68,8 +68,7 @@ module.exports = {
       "Observable warning signs — early evidence to watch for as the idea develops",
       "Plan-type tuning — startup, side business, career move, partnership each get different analysis"
     ],
-    "toolId": "BreakMyPlan",
-    "toolName": "Break My Plan?"
+    "toolId": "BreakMyPlan"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

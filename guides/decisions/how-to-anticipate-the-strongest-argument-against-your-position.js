@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🥊",
     "headline": "DeftBrain gives you the strongest version of the opposing case",
-    "body": "Argue Smarter generates the steelman against any position you state — multi-turn, in five debate formats, with fallacy flags and a Rematch mode that targets the documented blind spots from your previous debates.",
+    "body": "{tool} generates the steelman against any position you state — multi-turn, in five debate formats, with fallacy flags and a Rematch mode that targets the documented blind spots from your previous debates.",
     "features": [
       "Steelman opposing case",
       "Five debate formats",
@@ -53,8 +53,7 @@ module.exports = {
       "Real-time fallacy flags",
       "Devil's Advocate Prep for real-world stakes"
     ],
-    "toolId": "ArgueSmarter",
-    "toolName": "Argue Smarter"
+    "toolId": "ArgueSmarter"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

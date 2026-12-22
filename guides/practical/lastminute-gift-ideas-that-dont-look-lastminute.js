@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🎁",
     "headline": "A gift that doesn't read as last-minute",
-    "body": "Giftology builds an assembled-kit, finds a place with a story near you, drafts the card, and structures the IOU — all in the next two hours.",
+    "body": "{tool} builds an assembled-kit, finds a place with a story near you, drafts the card, and structures the IOU — all in the next two hours.",
     "features": [
       "Assembled-kit ideas",
       "Local-story finders",
@@ -53,8 +53,7 @@ module.exports = {
       "Consumable-first filtering",
       "IOU templates"
     ],
-    "toolId": "Giftology",
-    "toolName": "Giftology"
+    "toolId": "Giftology"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

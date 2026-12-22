@@ -50,7 +50,7 @@ module.exports = {
   "cta": {
     "glyph": "🏆",
     "headline": "DeftBrain's Memory Jogger helps you remember what you did",
-    "body": "Brag Sheet Builder's Memory Jogger button asks role-specific prompting questions across six categories — projects led, problems solved, people developed, processes improved, customers served, decisions driven — surfacing accomplishments you'd forgotten. Combine with the Accomplishment Journal for next year and you'll never have to reconstruct twelve months from artifacts again.",
+    "body": "{tool}'s Memory Jogger button asks role-specific prompting questions across six categories — projects led, problems solved, people developed, processes improved, customers served, decisions driven — surfacing accomplishments you'd forgotten. Combine with the Accomplishment Journal for next year and you'll never have to reconstruct twelve months from artifacts again.",
     "features": [
       "Memory Jogger — role-specific prompting questions across 6 categories",
       "Accomplishment Journal — log wins weekly, import them at review time",
@@ -58,8 +58,7 @@ module.exports = {
       "Metrics Excavator — replace estimates with real numbers",
       "Strength Radar — scores your sheet against role expectations, finds gaps"
     ],
-    "toolId": "BragSheetBuilder",
-    "toolName": "Brag Sheet Builder"
+    "toolId": "BragSheetBuilder"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

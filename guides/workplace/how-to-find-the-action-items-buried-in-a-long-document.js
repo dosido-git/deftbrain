@@ -45,15 +45,14 @@ module.exports = {
   "cta": {
     "glyph": "🔇",
     "headline": "DeftBrain pulls the 10% that matters out of the 90% that doesn't.",
-    "body": "Noise Canceler is a relevance filter, not a summarizer. Paste any dense document — HOA notice, insurance EOB, benefits packet, policy update — describe your situation, and it returns only what requires action, what costs you money, what saves you money, and what you can safely ignore.",
+    "body": "{tool} is a relevance filter, not a summarizer. Paste any dense document — HOA notice, insurance EOB, benefits packet, policy update — describe your situation, and it returns only what requires action, what costs you money, what saves you money, and what you can safely ignore.",
     "features": [
       "Cross-references the document against your specific situation",
       "Extracts only action items, cost changes, and personally-affecting clauses",
       "Flags 'buried but important' items hidden in dense fine print",
       "Tells you explicitly what you can ignore — most of it"
     ],
-    "toolId": "DocumentDetective",
-    "toolName": "Noise Canceler"
+    "toolId": "DocumentDetective"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

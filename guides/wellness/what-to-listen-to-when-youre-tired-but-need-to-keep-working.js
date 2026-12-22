@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🎧",
     "headline": "Music that extends tired focus, not borrows from tomorrow",
-    "body": "Brain State Deejay tunes to your current state — fatigued, depleted, second-wind — and serves music that supports the energy you actually have without forcing a crash.",
+    "body": "{tool} tunes to your current state — fatigued, depleted, second-wind — and serves music that supports the energy you actually have without forcing a crash.",
     "features": [
       "Tired-state aware",
       "Warm vs cold filtering",
@@ -59,8 +59,7 @@ module.exports = {
       "Break-prompting cues",
       "Avoids crash spirals"
     ],
-    "toolId": "BrainStateDeejay",
-    "toolName": "Brain State Deejay"
+    "toolId": "BrainStateDeejay"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

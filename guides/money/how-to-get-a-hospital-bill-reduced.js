@@ -59,15 +59,14 @@ module.exports = {
   "cta": {
     "glyph": "🧾",
     "headline": "DeftBrain helps you build a plan for the hospital bill.",
-    "body": "Enter the bill details. Bill Rescue gives you scripts, letters for every step, and a practice mode to rehearse the negotiation call before you dial.",
+    "body": "Enter the bill details. {tool} gives you scripts, letters for every step, and a practice mode to rehearse the negotiation call before you dial.",
     "features": [
       "Hospital-specific scripts and letters",
       "Itemized-bill error spotting",
       "Financial assistance templates",
       "AI rep practice mode"
     ],
-    "toolId": "BillRescue",
-    "toolName": "Bill Rescue"
+    "toolId": "BillRescue"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

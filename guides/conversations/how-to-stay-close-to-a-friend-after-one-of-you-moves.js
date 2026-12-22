@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔔",
     "headline": "DeftBrain helps you keep distant friendships from drifting",
-    "body": "Friendship Fade Alerter installs the recurring structure long-distance friendships need — standing calls, micro-contact prompts, visit planning, and the narrative-not-news cue.",
+    "body": "{tool} installs the recurring structure long-distance friendships need — standing calls, micro-contact prompts, visit planning, and the narrative-not-news cue.",
     "features": [
       "Recurring-call scheduling",
       "Micro-contact prompts",
@@ -53,8 +53,7 @@ module.exports = {
       "Narrative prompts",
       "Per-friend cadence"
     ],
-    "toolId": "FriendshipFadeAlerter",
-    "toolName": "Friendship Fade Alerter"
+    "toolId": "FriendshipFadeAlerter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -52,8 +52,7 @@ module.exports = {
       "Practice mode for the hard ones",
       "Quick Math for instant tip and split calculations"
     ],
-    "toolId": "MoneyDiplomat",
-    "toolName": "Money Diplomat"
+    "toolId": "MoneyDiplomat"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

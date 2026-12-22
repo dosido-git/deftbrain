@@ -52,8 +52,7 @@ module.exports = {
       "Linguistic problem flagging",
       "More Like This for variations of the one you almost love"
     ],
-    "toolId": "NameStorm",
-    "toolName": "NameStorm"
+    "toolId": "NameStorm"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

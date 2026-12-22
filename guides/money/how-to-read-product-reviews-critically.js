@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵️",
     "headline": "DeftBrain helps you predict your own experience, not the average",
-    "body": "Fake Review Detective surfaces the three-star reviews, the matched-to-you reviewers, the failure modes, and the comparative reviews — so the verdict is calibrated to you.",
+    "body": "{tool} surfaces the three-star reviews, the matched-to-you reviewers, the failure modes, and the comparative reviews — so the verdict is calibrated to you.",
     "features": [
       "Three-star surfacing",
       "Reviewer-match filtering",
@@ -59,8 +59,7 @@ module.exports = {
       "Comparative-review extraction",
       "Personalized verdict"
     ],
-    "toolId": "FakeReviewDetective",
-    "toolName": "Fake Review Detective"
+    "toolId": "FakeReviewDetective"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

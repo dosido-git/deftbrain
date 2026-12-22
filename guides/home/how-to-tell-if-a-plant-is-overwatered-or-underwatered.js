@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🪴",
     "headline": "DeftBrain helps you diagnose your plant before you water again",
-    "body": "Plant Rescue identifies what's actually wrong with your struggling plant — overwatering, underwatering, light, drainage, soil, or pest issues — and gives you a step-by-step recovery plan with realistic timeline.",
+    "body": "{tool} identifies what's actually wrong with your struggling plant — overwatering, underwatering, light, drainage, soil, or pest issues — and gives you a step-by-step recovery plan with realistic timeline.",
     "features": [
       "Symptom-based diagnostic",
       "Photo-upload identification",
@@ -63,8 +63,7 @@ module.exports = {
       "Recovery timelines",
       "Pest-vs-disease differentiation"
     ],
-    "toolId": "PlantRescue",
-    "toolName": "Plant Rescue"
+    "toolId": "PlantRescue"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

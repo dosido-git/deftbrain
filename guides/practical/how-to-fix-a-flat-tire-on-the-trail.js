@@ -55,15 +55,14 @@ module.exports = {
   "cta": {
     "glyph": "🚲",
     "headline": "Stranded with a flat? DeftBrain walks you through the fix with animated demos.",
-    "body": "Pick the symptom or describe what is happening. Bike Medic walks you through the fix step-by-step, with visual guides and AI deeper diagnosis if the standard fix does not hold.",
+    "body": "Pick the symptom or describe what is happening. {tool} walks you through the fix step-by-step, with visual guides and AI deeper diagnosis if the standard fix does not hold.",
     "features": [
       "Trailside-friendly step tracking",
       "Animated visual demos",
       "Quick Checks for pre-ride and post-crash",
       "Works offline for the basics"
     ],
-    "toolId": "BikeMedic",
-    "toolName": "Bike Medic"
+    "toolId": "BikeMedic"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

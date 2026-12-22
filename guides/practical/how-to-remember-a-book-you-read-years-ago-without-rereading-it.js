@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔖",
     "headline": "DeftBrain helps you reload a book in ten minutes, not ten hours",
-    "body": "Bookmark gives you a focused refresher tuned to what you originally got out of the book — major beats, key passages, themes — without forcing a re-read.",
+    "body": "{tool} gives you a focused refresher tuned to what you originally got out of the book — major beats, key passages, themes — without forcing a re-read.",
     "features": [
       "Focused summaries",
       "Key passage retrieval",
@@ -53,8 +53,7 @@ module.exports = {
       "Skips overload",
       "Works for fiction or non-fiction"
     ],
-    "toolId": "Bookmark",
-    "toolName": "Bookmark"
+    "toolId": "Bookmark"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

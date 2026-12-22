@@ -38,7 +38,7 @@ module.exports = {
     },
     {
       "name": "How do you prepare for a difficult talk with a roommate?",
-      "body": "A few minutes of preparation helps. Write down the specific issue, what you've already tried, the outcome you'd like and one or two compromises you could accept. Think about how they might respond and what you'd say back. Keep it to one issue per conversation. If things are already tense, a neutral third party, such as a resident adviser in student housing, can help. [RoommateCourt](/RoommateCourt) can draft an opener and a plan for likely pushback."
+      "body": "A few minutes of preparation helps. Write down the specific issue, what you've already tried, the outcome you'd like and one or two compromises you could accept. Think about how they might respond and what you'd say back. Keep it to one issue per conversation. If things are already tense, a neutral third party, such as a resident adviser in student housing, can help. [Roommate Court](/RoommateCourt) can draft an opener and a plan for likely pushback."
     }
   ],
   "sources": [
@@ -54,15 +54,14 @@ module.exports = {
   "cta": {
     "glyph": "⚖️",
     "headline": "DeftBrain helps you settle the roommate dispute without the argument.",
-    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and RoommateCourt produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
+    "body": "Describe the situation — who is doing what, what is not getting done, what has been tried — and {tool} produces a fair-split chore plan or a calibrated talking script for the conversation you have been avoiding.",
     "features": [
       "Fair-split chore allocation",
       "Talking scripts for the hard conversation",
       "Tracks ongoing situations",
       "Treats both sides as adults"
     ],
-    "toolId": "RoommateCourt",
-    "toolName": "RoommateCourt"
+    "toolId": "RoommateCourt"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

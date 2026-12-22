@@ -59,7 +59,7 @@ module.exports = {
   "cta": {
     "glyph": "🔬",
     "headline": "DeftBrain helps you go in with the right questions for your procedure",
-    "body": "Procedure Probe explains the procedure you were offered in plain language, whether it is standard for your situation, the exact questions to ask, and the alternatives worth raising.",
+    "body": "{tool} explains the procedure you were offered in plain language, whether it is standard for your situation, the exact questions to ask, and the alternatives worth raising.",
     "features": [
       "Plain-language explanation of the procedure",
       "Whether it's standard for your situation",
@@ -67,8 +67,7 @@ module.exports = {
       "Alternatives worth raising",
       "What to ask about cost and coverage"
     ],
-    "toolId": "ProcedureProbe",
-    "toolName": "Procedure Probe"
+    "toolId": "ProcedureProbe"
   },
   "published": "2026-10-09",
   "modified": "2026-10-09",

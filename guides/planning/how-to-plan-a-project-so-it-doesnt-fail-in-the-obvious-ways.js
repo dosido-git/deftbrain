@@ -56,7 +56,7 @@ module.exports = {
   "cta": {
     "glyph": "💀",
     "headline": "DeftBrain stress-tests the project you're about to start",
-    "body": "Break My Plan? takes your plan, imagines it failed, and works backward — surfacing the failure paths worth watching, the Assumption to Test First, observable warning signs, and the highest-value first move. The technique used by NASA, military planners, and venture investors, in about a minute.",
+    "body": "{tool} takes your plan, imagines it failed, and works backward — surfacing the failure paths worth watching, the Assumption to Test First, observable warning signs, and the highest-value first move. The technique used by NASA, military planners, and venture investors, in about a minute.",
     "features": [
       "Failure narrative — a disciplined imagined failure mechanism, not a forecast",
       "Failure modes by priority — one Primary Watch tells you what to address first",
@@ -64,8 +64,7 @@ module.exports = {
       "Observable warning signs — early evidence to watch for, not predicted reactions",
       "Assumptions Autopsy — becomes a pre-launch checklist for verification"
     ],
-    "toolId": "BreakMyPlan",
-    "toolName": "Break My Plan?"
+    "toolId": "BreakMyPlan"
   },
   "published": "2026-04-25",
   "modified": "2026-10-09",

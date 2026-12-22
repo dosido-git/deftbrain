@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "✍️",
     "headline": "A letter that reads like the strong ones",
-    "body": "Ghost Writer takes your knowledge of the applicant, the specific program, and your scholarly relationship, and produces a five-section grad school letter built on real evidence.",
+    "body": "{tool} takes your knowledge of the applicant, the specific program, and your scholarly relationship, and produces a five-section grad school letter built on real evidence.",
     "features": [
       "Five-section template",
       "Comparison-frame drafting",
@@ -53,8 +53,7 @@ module.exports = {
       "Grad-fit framing",
       "Caveat handling"
     ],
-    "toolId": "GhostWriter",
-    "toolName": "Ghost Writer"
+    "toolId": "GhostWriter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

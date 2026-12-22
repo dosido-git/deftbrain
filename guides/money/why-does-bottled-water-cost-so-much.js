@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "🏷️",
     "headline": "This DeftBrain tool shows you where the money actually goes",
-    "body": "MarkupDetective breaks down the real cost structure of any product or service — raw materials, labor, distribution, brand premium, and the psychological pricing tactics being used on you. See the fair price and the playbook for paying less.",
+    "body": "{tool} breaks down the real cost structure of any product or service — raw materials, labor, distribution, brand premium, and the psychological pricing tactics being used on you. See the fair price and the playbook for paying less.",
     "features": [
       "Cost-stack breakdown for any product",
       "Markup multiplier analysis",
@@ -63,8 +63,7 @@ module.exports = {
       "Fair-price benchmarking",
       "Specific ways to pay less"
     ],
-    "toolId": "MarkupDetective",
-    "toolName": "MarkupDetective"
+    "toolId": "MarkupDetective"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

@@ -59,7 +59,7 @@ module.exports = {
   "cta": {
     "glyph": "🏷️",
     "headline": "DeftBrain runs the price through a quick autopsy",
-    "body": "MarkupDetective breaks down any price into its actual components — physical cost, location premium, brand premium, fees, and pure margin — so you can see what's structural and what's extractive before you decide to pay it.",
+    "body": "{tool} breaks down any price into its actual components — physical cost, location premium, brand premium, fees, and pure margin — so you can see what's structural and what's extractive before you decide to pay it.",
     "features": [
       "Five-second price autopsy",
       "Cost-stack breakdown for any item",
@@ -67,8 +67,7 @@ module.exports = {
       "Comparable-price benchmarking",
       "Negotiation leverage identification"
     ],
-    "toolId": "MarkupDetective",
-    "toolName": "MarkupDetective"
+    "toolId": "MarkupDetective"
   },
   "published": "2026-04-27",
   "modified": "2026-10-09",

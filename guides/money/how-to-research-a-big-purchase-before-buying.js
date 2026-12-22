@@ -55,7 +55,7 @@ module.exports = {
   "cta": {
     "glyph": "💰",
     "headline": "DeftBrain does the research, so you can skip the rabbit hole.",
-    "body": "Buy Wise pulls together the negative-review patterns, real expert sources, and use-case fit — and gives you a defensible recommendation in a tiny fraction of the time.",
+    "body": "{tool} pulls together the negative-review patterns, real expert sources, and use-case fit — and gives you a defensible recommendation in a tiny fraction of the time.",
     "features": [
       "Need-first analysis",
       "Real-expert sourcing",
@@ -63,8 +63,7 @@ module.exports = {
       "Defensible recommendations",
       "Honest uncertainty acknowledgment"
     ],
-    "toolId": "BuyWise",
-    "toolName": "Buy Wise"
+    "toolId": "BuyWise"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

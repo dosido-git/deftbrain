@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🥊",
     "headline": "DeftBrain shows you the strongest version of the other side, before you have to face the real one.",
-    "body": "Argue Smarter is the intellectual sparring partner that will not let you off easy. State your position, pick a format and a challenge level, and get hit with the steelman — the strongest possible counter-argument from a thoughtful opponent who actually disagrees. Practice conceding strategically instead of digging in, with coaching angles when you feel yourself getting cornered.",
+    "body": "{tool} is the intellectual sparring partner that will not let you off easy. State your position, pick a format and a challenge level, and get hit with the steelman — the strongest possible counter-argument from a thoughtful opponent who actually disagrees. Practice conceding strategically instead of digging in, with coaching angles when you feel yourself getting cornered.",
     "features": [
       "Steelman opposition at a challenge level you control",
       "Strategic concession — yield a point without losing the argument",
@@ -53,8 +53,7 @@ module.exports = {
       "Fallacy flags mid-debate, plus a full fallacy analysis on your scorecard",
       "Scorecard with sharpness score and your blind spots"
     ],
-    "toolId": "ArgueSmarter",
-    "toolName": "Argue Smarter"
+    "toolId": "ArgueSmarter"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "📸",
     "headline": "DeftBrain helps you land the line without the cringe",
-    "body": "Caption Magic generates captions tuned to your relationship's actual tone — dry, specific, self-aware — without the formats that age badly.",
+    "body": "{tool} generates captions tuned to your relationship's actual tone — dry, specific, self-aware — without the formats that age badly.",
     "features": [
       "Tone-matched humor",
       "Specificity over cliché",
@@ -53,8 +53,7 @@ module.exports = {
       "Inside-joke calibration",
       "Avoids Pinterest territory"
     ],
-    "toolId": "CaptionMagic",
-    "toolName": "Caption Magic"
+    "toolId": "CaptionMagic"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

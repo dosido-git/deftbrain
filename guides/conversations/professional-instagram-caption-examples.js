@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "📸",
     "headline": "Professional captions that don't sound like a press release",
-    "body": "Caption Magic generates captions tuned to your brand voice — composed but warm, value-first, with one human detail — and matches the energy of your visuals.",
+    "body": "{tool} generates captions tuned to your brand voice — composed but warm, value-first, with one human detail — and matches the energy of your visuals.",
     "features": [
       "Brand-voice tuning",
       "Value-first openers",
@@ -53,8 +53,7 @@ module.exports = {
       "Visual-tone matching",
       "Skip-the-corporate-fragments filter"
     ],
-    "toolId": "CaptionMagic",
-    "toolName": "Caption Magic"
+    "toolId": "CaptionMagic"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

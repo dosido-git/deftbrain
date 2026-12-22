@@ -60,7 +60,7 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "This DeftBrain tool analyzes the reviews you paste, as Fakespot used to do",
-    "body": "Fake Review Detective runs the pattern analysis on a set of reviews you paste in — timing clusters, reviewer-history red flags, language repetition, ratings distribution — and tells you which specific reviews look manufactured and why, rather than issuing a grade you can't interrogate. It's free, needs no account, and installs nothing in your browser. The trade-off is honest: you paste the reviews instead of getting a badge on the page, and in exchange you get reasoning you can check.",
+    "body": "{tool} runs the pattern analysis on a set of reviews you paste in — timing clusters, reviewer-history red flags, language repetition, ratings distribution — and tells you which specific reviews look manufactured and why, rather than issuing a grade you can't interrogate. It's free, needs no account, and installs nothing in your browser. The trade-off is honest: you paste the reviews instead of getting a badge on the page, and in exchange you get reasoning you can check.",
     "features": [
       "Flags the specific reviews that look manufactured, with the reason for each",
       "Catches timing clusters and reviewer-history patterns — the two strongest human-checkable signals",
@@ -68,8 +68,7 @@ module.exports = {
       "No extension, no account, nothing reading your browsing",
       "Works on any marketplace's review text, not just the retailers an extension supported"
     ],
-    "toolId": "FakeReviewDetective",
-    "toolName": "Fake Review Detective"
+    "toolId": "FakeReviewDetective"
   },
   "published": "2026-07-29",
   "modified": "2026-10-09",

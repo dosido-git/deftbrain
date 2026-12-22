@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "👁️",
     "headline": "DeftBrain shows you your message through every reader's eyes — before you send",
-    "body": "Paste in your draft, name your audiences, and Context Collapse shows you exactly how each one will read it. Spot the words that shift meaning before you discover it the hard way.",
+    "body": "Paste in your draft, name your audiences, and {tool} shows you exactly how each one will read it. Spot the words that shift meaning before you discover it the hard way.",
     "features": [
       "Per-audience reading",
       "Tone-shift detection",
@@ -53,8 +53,7 @@ module.exports = {
       "Revision suggestions",
       "Final-sentence drafting"
     ],
-    "toolId": "ContextCollapse",
-    "toolName": "Context Collapse"
+    "toolId": "ContextCollapse"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

@@ -51,7 +51,7 @@ module.exports = {
   "cta": {
     "glyph": "⚡",
     "headline": "This DeftBrain tool reshapes your week — without overhauling your calendar",
-    "body": "List your tasks and fixed commitments, and Batch Flow groups them by the kind of thinking each one needs — then builds a batched schedule around your energy pattern and day type, so the week has fewer gear shifts without a calendar overhaul.",
+    "body": "List your tasks and fixed commitments, and {tool} groups them by the kind of thinking each one needs — then builds a batched schedule around your energy pattern and day type, so the week has fewer gear shifts without a calendar overhaul.",
     "features": [
       "Groups tasks by mental mode, not topic",
       "Schedules high-focus batches at your energy peak",
@@ -59,8 +59,7 @@ module.exports = {
       "Day types — Maker Day, Meetings Day, Admin Day",
       "Weekly Rhythm builds a repeatable batching pattern"
     ],
-    "toolId": "BatchFlow",
-    "toolName": "Batch Flow"
+    "toolId": "BatchFlow"
   },
   "published": "2026-04-29",
   "modified": "2026-10-09",

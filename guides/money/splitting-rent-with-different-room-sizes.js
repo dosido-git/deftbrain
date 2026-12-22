@@ -53,15 +53,14 @@ module.exports = {
   "cta": {
     "glyph": "💵",
     "headline": "DeftBrain gives you the number, and the words for the conversation.",
-    "body": "Tell Money Diplomat about the rooms, the rent, and what each person cares about. It works out a split that fits your situation and gives you a way to bring it up, so the money conversation happens once and calmly.",
+    "body": "Tell {tool} about the rooms, the rent, and what each person cares about. It works out a split that fits your situation and gives you a way to bring it up, so the money conversation happens once and calmly.",
     "features": [
       "Splits worked out from your actual rooms and rent",
       "Scripts for the conversation, not just the math",
       "Practice mode for the hard ones",
       "Quick Math for instant split calculations"
     ],
-    "toolId": "MoneyDiplomat",
-    "toolName": "Money Diplomat"
+    "toolId": "MoneyDiplomat"
   },
   "published": "2026-10-05",
   "modified": "2026-10-09",

@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🕵",
     "headline": "This DeftBrain tool gives you a verdict on the meeting before you accept",
-    "body": "Justify My Meeting reads the invite — title, agenda, duration, attendees — and judges whether the goal actually needs everyone there at the same time. It names what would change the verdict rather than sounding more certain than the information allows.",
+    "body": "{tool} reads the invite — title, agenda, duration, attendees — and judges whether the goal actually needs everyone there at the same time. It names what would change the verdict rather than sounding more certain than the information allows.",
     "features": [
       "Pre-meeting verdict",
       "Confidence scoring",
@@ -53,8 +53,7 @@ module.exports = {
       "Five-question diagnostic",
       "Decline or trim suggestions"
     ],
-    "toolId": "JustifyMyMeeting",
-    "toolName": "Justify My Meeting"
+    "toolId": "JustifyMyMeeting"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",

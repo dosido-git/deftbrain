@@ -45,7 +45,7 @@ module.exports = {
   "cta": {
     "glyph": "🔍",
     "headline": "DeftBrain helps you hear what the document is actually saying",
-    "body": "PlainTalk parses commitments versus intentions, surfaces every modal-verb hedge, extracts the conditions buried in subordinate clauses, and flags the questions the document doesn't address — so you read content, not tone.",
+    "body": "{tool} parses commitments versus intentions, surfaces every modal-verb hedge, extracts the conditions buried in subordinate clauses, and flags the questions the document doesn't address — so you read content, not tone.",
     "features": [
       "Commitment-vs-hedge analysis",
       "Modal verb mapping",
@@ -53,8 +53,7 @@ module.exports = {
       "Non-denial detection",
       "Silence-and-omission flagging"
     ],
-    "toolId": "PlainTalk",
-    "toolName": "PlainTalk"
+    "toolId": "PlainTalk"
   },
   "published": "2026-04-28",
   "modified": "2026-10-09",
