@@ -23,7 +23,7 @@ module.exports = {
   "steps": [
     {
       "name": "Who can you complain to when a company refuses to help?",
-      "body": "Different industries have different regulators. Banks, credit cards and loans: the Consumer Financial Protection Bureau (CFPB). Phone, internet and cable: the Federal Communications Commission (FCC). Airlines: the Department of Transportation (DOT). Insurance: your state's insurance department. Investment firms: the SEC or FINRA. Utilities: your state's public utility commission. Most have an online complaint form. The CFPB sends complaints to the company and generally expects a response within 15 days, or up to 60 days for a final answer in complex cases. A company that ignored your emails may respond differently when a regulator forwards the complaint."
+      "body": "Different industries have different regulators. Banks, credit cards and loans: the [Consumer Financial Protection Bureau (CFPB)](https://www.consumerfinance.gov/complaint/). Phone, internet and cable: the [Federal Communications Commission (FCC)](https://consumercomplaints.fcc.gov/hc/en-us). Airlines: the [Department of Transportation (DOT)](https://www.transportation.gov/airconsumer/file-consumer-complaint). Insurance: [your state's insurance department](https://content.naic.org/state-insurance-departments). Investment firms: the [SEC](https://www.sec.gov/submit-tip-or-complaint/report-problem-investment-account-or-financial-professional) or [FINRA](https://www.finra.org/investors/need-help/file-a-complaint). Utilities: [your state's public utility commission](https://www.naruc.org/about-naruc/our-mission/regulatory-commissions/). Most have an online complaint form. The CFPB sends complaints to the company and generally expects a response within 15 days, or up to 60 days for a final answer in complex cases. A company that ignored your emails may respond differently when a regulator forwards the complaint."
     },
     {
       "name": "Can a credit card chargeback override a company's refusal?",
@@ -58,7 +58,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🚪",
-    "headline": "Find the external path that has actual teeth",
+    "headline": "A tool to help you find the external path that has actual teeth",
     "body": "Not So Fast! maps the escalation ladder for your specific dispute — the internal steps, the regulator that applies and how to file with it, and the last resorts — with an honest read on the likely odds and when to stop.",
     "features": [
       "An escalation ladder in the order to try it",
@@ -70,6 +70,6 @@ module.exports = {
     "toolName": "Not So Fast!"
   },
   "published": "2026-04-27",
-  "modified": "2026-10-09",
+  "modified": "2026-12-21",
   "reviewed": true
 };
