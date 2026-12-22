@@ -4,16 +4,16 @@
   "lastmod": "2026-12-22"
  },
  "static:about": {
-  "hash": "cb706d452911adb875105cf28bba10f75cacb114",
-  "lastmod": "2026-12-20"
+  "hash": "5fcbfa5f3f068b75dc7a409b64dc70c91b482b6a",
+  "lastmod": "2026-12-22"
  },
  "static:privacy": {
-  "hash": "cdf034f06afb0a3cec5e1f0cdd48bb75a988c65b",
-  "lastmod": "2026-12-06"
+  "hash": "35e24b549087300552c6ab4e71fcf168f15a1cbb",
+  "lastmod": "2026-12-22"
  },
  "static:terms": {
-  "hash": "714a653ba7de5d820535f03b35434497285aee32",
-  "lastmod": "2026-12-06"
+  "hash": "f032359f62ad3840ddc36da18127cab66171c9e7",
+  "lastmod": "2026-12-22"
  },
  "tool:AlternatePath": {
   "hash": "5d9320f8c2b5244696eacbea97e3b61f0010dfe2",
@@ -580,12 +580,12 @@
   "lastmod": "2026-12-18"
  },
  "static:listings": {
-  "hash": "d7627cff4bb178d6e6691fc5e3660033c2fb8d36",
-  "lastmod": "2026-12-11"
+  "hash": "ad4e3bb8ba8d590484442eec05efbc888a65b697",
+  "lastmod": "2026-12-22"
  },
  "static:contact": {
-  "hash": "9c85dfbd68fc1e3d558bae5fbebc5ca1e245c587",
-  "lastmod": "2026-12-06"
+  "hash": "34a6c13402e42c3c1c0cb3dc72334e978f08bea7",
+  "lastmod": "2026-12-22"
  },
  "category:ideas-diversions": {
   "hash": "31bd0c9817dcb7ad721b87000ea496c0fcb5565f",
@@ -593,6 +593,6 @@
  },
  "static:all-tools.pdf": {
   "hash": "f1c23c80eedab66a9eb8d2b5eee4aab077ad07b8",
-  "lastmod": "2026-11-28"
+  "lastmod": "2026-12-22"
  }
 }
