@@ -320,6 +320,8 @@ h2 {
   color: #f7f4ef;
   margin-bottom: 12px;
 }
+.step-body strong { font-weight: 700; color: inherit; }
+.cta-block .cta-headline a { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .cta-block p {
   font-size: 15px;
   font-weight: 300;

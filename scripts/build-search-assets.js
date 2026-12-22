@@ -27,6 +27,7 @@ const path = require('path');
 const { buildGuideShelves } = require('./lib/guideShelves');
 const { categoriesForGuide } = require('./lib/guideCategories');
 const { categoriesFor } = require('./lib/toolCategories');
+const { stripLinks } = require('../src/utils/inlineLinks');
 
 const ROOT = path.join(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'public', 'search');
@@ -110,7 +111,7 @@ function main() {
         description: g.deck || g.description || '',
         steps: (g.steps || []).map(s => s.name).join(' | '),
         category: categoriesForGuide(g).join(' | '),
-        tool: g.cta ? [g.cta.toolName || toolNames[g.cta.toolId], g.cta.headline].filter(Boolean).join(' | ') : '',
+        tool: g.cta ? [g.cta.toolName || toolNames[g.cta.toolId], stripLinks(g.cta.headline)].filter(Boolean).join(' | ') : '',
       },
     }))
     .sort((a, b) => a.title.localeCompare(b.title));

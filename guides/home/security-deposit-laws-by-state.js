@@ -2,13 +2,13 @@ module.exports = {
   "slug": "security-deposit-laws-by-state",
   "category": "home",
   "categoryLabel": "Home",
-  "title": "Security Deposit Laws by State: Limits, Return Deadlines and Interest (2026)",
-  "titleHtml": "Security Deposit Laws by State <em>(Limits, Return Deadlines and Interest, 2026)</em>",
+  "title": "Security Deposit Laws by State: Limits, Return Deadlines and Interest, 2027",
+  "titleHtml": "Security Deposit Laws by State: <em>Limits, Return Deadlines and Interest, 2027</em>",
   "shortTitle": "Security Deposit Laws by State",
   "searchTitle": "Security Deposit Laws by State | Know Your Rights as a Renter",
   "navTitle": "Security deposit laws by state",
   "description": "Security deposit limits, return deadlines and interest rules for all 50 states, DC and Puerto Rico, with the law for each. Current as of November 14, 2026.",
-  "deck": "Each state sets its own security deposit rules. About 30 jurisdictions cap the deposit, usually at one or two months' rent. Return deadlines run from 14 to 60 days after move-out, and 13 jurisdictions require interest in some cases. The table covers all 50 states, DC and Puerto Rico.",
+  "deck": "Each state sets its own security deposit rules. About 30 jurisdictions cap the deposit, usually at one or two months' rent. Return deadlines run from 14 to 60 days after move-out and 13 jurisdictions require interest in some cases. The table covers all 50 states, DC and Puerto Rico.",
   "answerList": [
     "Deposit cap: about 30 jurisdictions cap it, usually at 1 or 2 months' rent.",
     "Return deadline: 14 to 60 days after move-out; 30 days is most common.",
@@ -154,7 +154,7 @@ module.exports = {
       [
         "Louisiana",
         "No cap",
-        "1 month",
+        "1 month (itemized list up to 15 days later)",
         "No",
         "La. R.S. 9:3251"
       ],
@@ -399,7 +399,7 @@ module.exports = {
   "steps": [
     {
       "name": "How much can a landlord charge for a security deposit?",
-      "body": "About 30 jurisdictions cap the deposit. The most common caps are one month's rent (Massachusetts, New York, Maryland, Alabama, Hawaii and others) and two months' rent (Colorado, Georgia, Iowa, Missouri, Virginia and others). Nevada allows up to three months. The rest set no cap at all, which leaves the amount to the lease.\n\nSeveral caps are recent. Colorado set a two-month cap in August 2023. Georgia capped deposits at two months for leases entered or renewed from July 1, 2024. Maryland cut its cap from two months to one for leases signed from October 1, 2024. In states such as Maryland, New York and Georgia, a refundable pet deposit counts toward the cap rather than on top of it."
+      "body": "About 30 jurisdictions cap the deposit. The most common caps are one month's rent (Massachusetts, New York, Maryland, Alabama, Hawaii and others) and two months' rent (Colorado, Georgia, Iowa, Missouri, Virginia and others). Nevada allows up to three months. The rest set no cap at all, which leaves the amount to the lease.\n\nSeveral caps are recent. Colorado set a two-month cap in August 2023, and from January 1, 2027 it won't apply when a home seller stays on as the buyer's tenant. Georgia capped deposits at two months for leases entered or renewed from July 1, 2024. Maryland cut its cap from two months to one for leases signed from October 1, 2024. In states such as Maryland, New York and Georgia, a refundable pet deposit counts toward the cap rather than on top of it."
     },
     {
       "name": "How long does a landlord have to return a security deposit?",
@@ -415,10 +415,18 @@ module.exports = {
     },
     {
       "name": "How do you use your state's rules to get your deposit back?",
-      "body": "Start at move-in: photograph every room, note every existing flaw on the condition form, and email both to the landlord. At move-out, give a forwarding address in writing, note the date, and count forward by your state's deadline. If the deadline passes with no refund or itemized list, send a short written demand that cites the statute in the table and the remedy it provides. Many landlords pay at that point. If yours doesn't, the next stop is often [small claims court](/guides/money/small-claims-court-limits-by-state), where each state sets its own limit and fee.\n\n[Renter's Deposit Saver](/RentersDepositSaver) walks you through the move-in record room by room and lists your state's deposit rights in the cover letter to your landlord."
+      "body": "**Start at move-in:** photograph every room, note every existing flaw on the condition form, and email both to the landlord. At move-out, give a forwarding address in writing, note the date, and count forward by your state's deadline. If the deadline passes with no refund or itemized list, send a short written demand that cites the statute in the table and the remedy it provides. Many landlords pay at that point. If yours doesn't, the next stop is often [small claims court](/guides/money/small-claims-court-limits-by-state), where each state sets its own limit and fee.\n\n[Renter's Deposit Saver](/RentersDepositSaver) walks you through the move-in record room by room and lists your state's deposit rights in the cover letter to your landlord."
     }
   ],
   "sources": [
+    {
+      "label": "Louisiana Revised Statutes 9:3251 (Louisiana Legislature)",
+      "url": "https://www.legis.la.gov/legis/Law.aspx?d=107468"
+    },
+    {
+      "label": "Colorado SB26-054: Security Deposits and Post-Closing Occupancy Agreements",
+      "url": "https://leg.colorado.gov/bills/sb26-054"
+    },
     {
       "label": "Massachusetts General Laws c. 186, § 15B (Mass.gov)",
       "url": "https://www.mass.gov/info-details/mass-general-laws-c186-ss-15b"
@@ -458,7 +466,7 @@ module.exports = {
   ],
   "cta": {
     "glyph": "🏦",
-    "headline": "Put your state's deposit rules to work on move-in day",
+    "headline": "[This DeftBrain tool](/RentersDepositSaver) puts your state's deposit rules to work on move-in day",
     "body": "Renter's Deposit Saver walks you through your apartment room by room, generates a formal condition report and photo shot list, and writes the cover letter to your landlord with your state's deposit rights cited.",
     "features": [
       "Room-by-room walkthrough guidance",
@@ -471,6 +479,6 @@ module.exports = {
     "toolName": "Renter's Deposit Saver"
   },
   "published": "2026-11-14",
-  "modified": "2026-12-21",
+  "modified": "2026-12-22",
   "reviewed": true
 };

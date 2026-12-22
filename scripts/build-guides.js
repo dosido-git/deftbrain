@@ -186,7 +186,7 @@ function renderGuide(spec, siblings) {
 
   // JSON-LD steps — JSON.stringify handles quote/unicode escaping correctly
   const stepsJsonLd = spec.steps
-    .map(s => `      {"@type":"HowToStep","name":${jsonLd(s.name)},"text":${jsonLd(stripLinks(s.body))}}`)
+    .map(s => `      {"@type":"HowToStep","name":${jsonLd(s.name)},"text":${jsonLd(stripLinks(s.body).replace(/\*\*(.+?)\*\*/g, '$1'))}}`)
     .join(',\n');
 
   // Body: steps with optional callout inserted after step N
@@ -198,6 +198,7 @@ function renderGuide(spec, siblings) {
   const rich = (t) => linksToHtml(t, esc);
   // Authored step text may contain paragraphs and simple Markdown tables.
   // Escape every cell through rich(); raw HTML remains plain text.
+  // **text** in a step body is bold.
   const stepBody = (body) => body.split(/\n\s*\n/).map(part => {
     const lines = part.trim().split('\n');
     const cells = line => line.trim().slice(1, -1).split('|').map(cell => cell.trim());
@@ -209,7 +210,7 @@ function renderGuide(spec, siblings) {
         return `<table class="answer-table"><thead><tr>${head.map(cell => `<th scope="col">${rich(cell)}</th>`).join('')}</tr></thead><tbody>${rows.map(row => `<tr>${row.map(cell => `<td>${rich(cell)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
       }
     }
-    return `<p>${rich(part)}</p>`;
+    return `<p>${rich(part).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')}</p>`;
   }).join('\n');
   const stepsHtml = spec.steps.map((s, i) => {
     // Optional per-step artwork. Raw SVG, NOT escaped — these strings are
@@ -429,7 +430,7 @@ ${stepsHtml}
 ${sourcesHtml}
       <div class="cta-block" data-glyph="${spec.cta.glyph}">
         <div class="cta-eyebrow">Try it now — free</div>
-        <p class="cta-headline">${esc(spec.cta.headline)}</p>
+        <p class="cta-headline">${rich(spec.cta.headline)}</p>
         <p>${esc(spec.cta.body)}</p>
         <div class="cta-features">
 ${featuresHtml}
