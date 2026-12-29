@@ -1,3 +1,4 @@
+import './utils/domGuard'; // before React renders anything
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './styles/index.css';

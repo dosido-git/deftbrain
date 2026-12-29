@@ -69,6 +69,10 @@ const ERROR_THRESHOLDS = {
 const ERROR_SHARE_OF_CAP = 0.5;
 const NETWORK_ALERTS_ON = process.env.TOOL_ERROR_ALERT_NETWORK !== 'off';
 
+// A DOM NotFoundError, as Safari, Chrome and Firefox word it: the page's elements
+// were changed behind React's back, so the answer's data is not the suspect.
+const DOM_MOVED = /object can ?not be found here|on 'Node'|is not a child of this node/i;
+
 const seen = new Map(); // fingerprint → { count, sinceLastMail, firstAt, lastMailAt }
 const errorWindows = new Map(); // fingerprint → { hits: number[], lastMailAt }
 let errorsSentThisWindow = 0;
@@ -182,9 +186,16 @@ function reportRenderCrash({ tool, message, where, path, userAgent } = {}) {
       ? `First occurrence.`
       : `Seen ${repeats}× since the last alert, ${entry.count}× total since ${new Date(entry.firstAt).toISOString()}.`,
     ``,
-    `This is tool_render_error — the response was a valid 200 and React threw while rendering it.`,
-    `Usual cause: a field the UI prints directly came back as an object or array instead of a string.`,
-    `Check the three-way sync for that field, and add a server-side coercion if the model can vary the shape.`,
+    ...(DOM_MOVED.test(message || '')
+      ? [
+        `React tried to move or remove a page element that something else had already changed.`,
+        `Usual cause: page translation or a browser extension, not the answer's data. src/utils/domGuard.js should absorb this, so check that it still loads first in src/index.js.`,
+      ]
+      : [
+        `This is tool_render_error — the response was a valid 200 and React threw while rendering it.`,
+        `Usual cause: a field the UI prints directly came back as an object or array instead of a string.`,
+        `Check the three-way sync for that field, and add a server-side coercion if the model can vary the shape.`,
+      ]),
     suppressedNote,
   ].join('\n');
 

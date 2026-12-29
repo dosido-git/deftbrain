@@ -78,6 +78,12 @@ async function testGuards() {
     'the same message in two tools stays two bugs');
 
   _resetCrashAlertState(); sent.length = 0;
+  reportRenderCrash({ tool: 'Moved', message: 'The object can not be found here.' });
+  reportRenderCrash({ tool: 'Shape', message: 'Objects are not valid as a React child' });
+  check(/page translation/.test(sent[0]?.text) && /three-way sync/.test(sent[1]?.text),
+    'a moved page element and a bad field get different advice');
+
+  _resetCrashAlertState(); sent.length = 0;
   const first = reportRenderCrash({ tool: 'A', message: 'boom at 1' });
   const dupe = reportRenderCrash({ tool: 'A', message: 'boom at 2' });
   check(first.reason === 'new' && dupe.reason === 'cooldown' && sent.length === 1,

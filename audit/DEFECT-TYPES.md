@@ -36,6 +36,19 @@ Instances marked *fixed* were fixed per tool (before this file existed) unless t
 | T14 | Crisis help buried or late | `components/CrisisBox.js` + `utils/crisisText.js`: confirmed phone lines on screen before any answer, every tool | **Built 2026-12-07**; hints judged by the model in 2 tools |
 | T15 | The tool's own scaffolding leaks (internal numbering the page never shows; input layout judged as content) | Number items as the page shows them, and show the number; strip parsed layout before the model reads it | **Built 2026-12-14**; Fake Review Detective | 0 (grep found no other route citing 0-based item numbers) |
 | T16 | Cost counted under a different idea of "visitor" than runs (metrics, not answers) | `lib/requestClient.js`: one rule for the beacon filter and the `test` label on model cost; `src/utils/callHeaders.js` on every page call | **Built 2026-12-20**; every route | 0 |
+| T17 | Page changed behind React (translation, extensions) crashes the tool | `src/utils/domGuard.js`, imported first in `src/index.js` | **Built 2026-12-29**; every page | 0 |
+
+---
+
+## T17 — Page changed behind React crashes the tool
+
+**What goes wrong.** Page translators and some extensions replace or wrap text nodes. When React next removes or inserts beside that text, the browser throws NotFoundError ("The object can not be found here." in Safari, "Failed to execute 'removeChild' on 'Node'" in Chrome) and the visitor loses the tool. Any conditional text beside another element is exposed, including the submit button on most tools.
+
+**Shared fix.** `src/utils/domGuard.js` finds the node where it went instead of throwing. Test: `src/utils/domGuard.test.js`. Known limit: if the translator discarded the original text, its translated copy can stay beside the new text. The crash email (`lib/alerts.js`) names this cause for these messages.
+
+| Instance | Status |
+|---|---|
+| Alternate Path, crash in a button, iPhone Safari (alert, 2026-12-29) | **fixed with shared fix** (cause inferred from the error; reproduced by simulating translation, not on the visitor's phone) |
 
 ---
 
