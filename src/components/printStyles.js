@@ -293,6 +293,9 @@ export const PRINT_CSS = `
            that left moves to the next page with its first item. */
         [data-print-handout] .keep-with-next { break-inside: avoid !important; page-break-inside: avoid !important; }
         [data-print-handout] .keep-with-next::after { content: ''; display: block; height: 160px; margin-bottom: -160px; }
+        /* Side-by-side sections stack on paper: when that tail crosses the page
+           end inside a grid, Firefox drops the sections' text (T18). */
+        [data-print-handout] .grid:has(> * > .keep-with-next) { display: block !important; }
         /* A short section (a letter, a script, a ladder) prints whole on one page. */
         [data-print-handout] .keep-together { break-inside: avoid !important; page-break-inside: avoid !important; }
         [data-print-handout] [data-print-section] li { break-inside: avoid !important; page-break-inside: avoid !important; }

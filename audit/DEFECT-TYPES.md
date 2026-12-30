@@ -37,6 +37,20 @@ Instances marked *fixed* were fixed per tool (before this file existed) unless t
 | T15 | The tool's own scaffolding leaks (internal numbering the page never shows; input layout judged as content) | Number items as the page shows them, and show the number; strip parsed layout before the model reads it | **Built 2026-12-14**; Fake Review Detective | 0 (grep found no other route citing 0-based item numbers) |
 | T16 | Cost counted under a different idea of "visitor" than runs (metrics, not answers) | `lib/requestClient.js`: one rule for the beacon filter and the `test` label on model cost; `src/utils/callHeaders.js` on every page call | **Built 2026-12-20**; every route | 0 |
 | T17 | Page changed behind React (translation, extensions) crashes the tool | `src/utils/domGuard.js`, imported first in `src/index.js` | **Built 2026-12-29**; every page | 0 |
+| T18 | Text on the page is missing from the printout | `src/components/printStyles.js` (one print stylesheet for every tool) | **Built 2026-12-29**; every tool | 0 |
+
+---
+
+## T18 — Text on the page is missing from the printout
+
+**What goes wrong.** A section's heading prints with nothing under it, though the text is on the page. In Firefox, the invisible 160px tail that keeps a heading with its text (`.keep-with-next::after`) makes sections inside a CSS grid lose their text when the tail crosses the end of a page. It depends on where the page breaks, not on whether the section is open. Chrome did not lose text in the same test.
+
+**Shared fix.** `src/components/printStyles.js`: a grid holding sections prints stacked, one section under the other. Checked at 20 page-break positions: Firefox lost text at 4 before and 0 after, open or closed; Chrome 0 before and after. Copy and share read the page through `copyFromDom.js`, not the print styles, and include collapsed sections.
+
+| Instance | Status |
+|---|---|
+| Alternate Path: "Biggest surprise" and "Butterfly moment" blank in a Firefox PDF (owner, 2026-12-29); a build from before the T17 guard loses them too | **fixed with shared fix** |
+| Same layout, so same exposure: Analogy Engine, Fan Theory, Future Proof, Plot Hole Finder, Ticket Tackler | **fixed with shared fix** (found by code search, not printed one by one) |
 
 ---
 
