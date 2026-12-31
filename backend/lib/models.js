@@ -58,6 +58,12 @@ const ACKNOWLEDGED_NEWER = [
   // (claude-sonnet-5-5 adopted as the SMART default 2026-10-31, after
   // production had already run it via MODEL_SMART.)
   'claude-opus-5-5',    // released 2026-09-21 (DEEP candidate)
+  // Seen 2026-12-31 (released 12-21), NOT tested: staying put. Thinking is always
+  // on in both and lib/claude.js only adjusts requests for the 5.5 ids, so extend
+  // it there before setting either one, in Railway too. Opus 5.6 also requires
+  // 30-day data retention.
+  'claude-sonnet-5-6',
+  'claude-opus-5-6',
 ];
 
 // ── Price table, USD per million tokens ─────────────────────────────────
