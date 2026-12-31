@@ -19,6 +19,11 @@ import { usePartner } from '../hooks/usePartner';
 import { PartnerChrome } from './PartnerPage';
 import { toolTagline } from '../utils/toolTagline';
 
+// Tools where people describe their own or a family member's health. They share
+// one notice above the form (owner, 2026-12-30): AI can be wrong, leave out names.
+const HEALTH_NOTICE_TOOLS = new Set(['DoctorVisitPrep', 'DoctorVisitTranslator', 'ProcedureProbe', 'SleepArchitect',
+  'MentalHealthNavigator', 'GriefGuide', 'BeforeTheCrash', 'LazyWorkoutAdapter']);
+
 const categorySlug = (name) => CATEGORY_META.find(cm => cm.name === name)?.slug;
 
 // Site style (2026-09-27). Every tool page wears the home page's frame: its
@@ -366,6 +371,11 @@ const ToolPageWrapperInner = ({ children, tool, toolId }) => {
             that the grid carries no base gap, that has to be explicit here
             instead of inherited — see the 2026-09-14 note above. */}
         <main data-print-main className={`lg:col-span-8 mb-8 lg:mb-0 ${sv ? 'rounded-b-[20px] border border-t-0 border-[var(--sc-line)] bg-[var(--sc-envelope)] px-5 sm:px-8 pb-6 sm:pb-8 print:bg-transparent print:border-0 print:p-0' : ''}`}>
+          {HEALTH_NOTICE_TOOLS.has(detectedTool?.id) && (
+            <p data-print-hide className={`mb-4 text-sm leading-relaxed ${sv ? 'text-[var(--sc-text)]' : colors.textSecondary}`}>
+              <span aria-hidden="true">ⓘ</span> {t('health_ai_notice')}
+            </p>
+          )}
           {sv ? (
             /* PROTOTYPE: no outer card — the tool draws its own form and answer cards. */
             <section data-print-section className="scroll-mt-24"><SectionGroup>{children}</SectionGroup></section>
