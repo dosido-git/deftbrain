@@ -1139,11 +1139,10 @@ const server = app.listen(PORT, () => {
     }).catch(e => console.error('[model-check] check failed:', e.message));
   }
 });
-// Keep-alive connections (Railway's proxy holds them) can make server.close()
-// hang past Railway's SIGKILL deadline, so the "graceful" exit never lands and
-// Railway reports a crash. Cap idle sockets short so close() resolves fast.
-server.keepAliveTimeout = 5000;
-server.headersTimeout = 6000;
+// Must outlast the 60s Railway's docs give for idle HTTP/1.1 connections: if we
+// close first, a request can land on a socket we just dropped.
+server.keepAliveTimeout = 65000;
+server.headersTimeout = 66000;
 
 // Graceful shutdown. Railway SIGTERMs the old container at each deploy cutover;
 // we must exit 0 BEFORE Railway's SIGKILL, or it emails a false "Deploy
@@ -1159,6 +1158,7 @@ function shutdown(signal) {
   if (shuttingDown) return;
   shuttingDown = true;
   console.log(`${signal} received — waiting up to ${SHUTDOWN_GRACE_MS / 1000}s for answers in progress, then exit 0`);
+  server.keepAliveTimeout = 1000; // sockets still answering go idle after close(); don't hold the exit 65s
   server.close(() => process.exit(0));
   server.closeIdleConnections(); // idle keep-alive sockets would otherwise hold close() open
   setTimeout(() => { console.log('shutdown grace elapsed — forcing exit 0'); process.exit(0); }, SHUTDOWN_GRACE_MS).unref();
