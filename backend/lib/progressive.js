@@ -14,6 +14,7 @@
 //
 // Wire format (server-sent events, like the streaming routes):
 //   data: {"draft": {...}}                 the answer so far (whole object)
+//   data: {"whole": true}                 every part is in; counts as delivered
 //   data: {"checked": {...}, "changed": ["analogies[1].analogy", ...]}
 //   data: {"error": "message"}
 //   data: {"done": true}
@@ -115,6 +116,7 @@ async function progressive(req, res, { label, parts, ready = () => true, complet
     if (after) {
       try { await after(draft); send({ draft: finish(draft) }); } catch (err) { console.warn(`[${label}] after-part failed (answer kept as shown):`, err.message); }
     }
+    send({ whole: true }); // the answer is complete; what follows only checks it
     const shownAt = Date.now();
     if (check) {
       const before = JSON.parse(JSON.stringify(draft));

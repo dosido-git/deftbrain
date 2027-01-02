@@ -47,7 +47,7 @@ function measureOf(e) {
   if (e.event === 'page_view' && e.props && e.props.newSession) return 'visits';
   if (e.event === 'interact') return 'active';
   if (e.event === 'tool_run') return 'started';
-  if (e.event === 'tool_complete') return 'finished';
+  if (e.event === 'tool_complete' && !e.props?.crashed) return 'finished';
   return null;
 }
 

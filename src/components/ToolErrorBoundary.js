@@ -12,8 +12,9 @@
 // The app had no error boundary at all, so React's default applied: unmount
 // the whole tree and show nothing.
 //
-// `tool_render_error` is the signal. completes − render_errors is the number
-// that actually means "the user saw their answer".
+// `tool_render_error` is the signal. Completes minus the answers a crash cost
+// (lostAnswer, utils/analytics.js) is the number that actually means "the user
+// saw their answer".
 
 import React from 'react';
 import { useTheme } from '../hooks/useTheme';

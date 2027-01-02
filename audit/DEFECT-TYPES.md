@@ -38,6 +38,20 @@ Instances marked *fixed* were fixed per tool (before this file existed) unless t
 | T16 | Cost counted under a different idea of "visitor" than runs (metrics, not answers) | `lib/requestClient.js`: one rule for the beacon filter and the `test` label on model cost; `src/utils/callHeaders.js` on every page call | **Built 2026-12-20**; every route | 0 |
 | T17 | Page changed behind React (translation, extensions) crashes the tool | `src/utils/domGuard.js`, imported first in `src/index.js` | **Built 2026-12-29**; every page | 0 |
 | T18 | Text on the page is missing from the printout | `src/components/printStyles.js` (one print stylesheet for every tool) | **Built 2026-12-29**; every tool | 0 |
+| T19 | The report says an answer was lost when the visitor got it (metrics, not answers) | `src/utils/analytics.js` `outcomeProps`, the `whole` frame in `lib/progressive.js`, `deliveredBy` in `routes/metrics.js` | **Built 2027-01-02**; every tool | 0 |
+
+---
+
+## T19 — The report says an answer was lost when the visitor got it
+
+**What goes wrong.** Two causes. (1) "Delivered" was answers minus crashes, but one run can crash many times or crash before it is counted, so crashes erased answers they did not cost, including other tools' in the daily total. (2) An answer that arrives in parts counted only after the background check finished, so a visitor who read the whole answer and left during the check counted as getting nothing.
+
+**Shared fix (2027-01-02).** The page marks each crash with whether it cost a counted answer (`lostAnswer`) and each answer that came back to a crashed page (`crashed`); `deliveredBy` counts from those marks. The server sends `{"whole": true}` once every part is in, and the page counts the answer then. From this date "avg total time" on these tools stops at the whole answer, not after the check. Test: `src/utils/runOutcome.test.js`.
+
+| Instance | Status |
+|---|---|
+| Alternate Path: 12 runs, 0 delivered (report to 2027-01-01): 5 answers counted, 9 crashes on 2026-12-29 subtracted from them | **fixed with shared fix**; the crash itself is T17 |
+| Task Avalanche Breaker, Awkward Silence Filler: an answer on screen, 0 delivered (same report) | **fixed with shared fix** (leaving during the check is inferred; the records only show no completion) |
 
 ---
 

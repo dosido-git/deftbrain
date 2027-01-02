@@ -244,6 +244,14 @@ export const useClaudeAPI = () => {
     let latest = null;
     let gotChecked = false;
     let gotDone = false;
+    // Counted once, when the whole answer is in: a visitor who leaves during
+    // the check that follows still got their answer (T19).
+    let counted = false;
+    const countComplete = () => {
+      if (counted) return;
+      counted = true;
+      track('tool_complete', { tool: endpoint, ms: Date.now() - _t0 });
+    };
     try {
       let response;
       for (let attempt = 0; ; attempt++) {
@@ -300,6 +308,7 @@ export const useClaudeAPI = () => {
           try { f = JSON.parse(frame.slice(6)); } catch { continue; }
           if (f.error) throw new Error(f.error);
           if (f.done === true) gotDone = true;
+          if (f.whole && !requireComplete) countComplete();
           if (f.searching) setWaitSearching(f.searching);
           if (f.draft) {
             if (onDraft) observeResult();
@@ -321,13 +330,13 @@ export const useClaudeAPI = () => {
       // A route with no check (or a skipped one) still finishes: tell the page,
       // so its CheckNote says "Finished" instead of "Still working" forever.
       if (!gotChecked) onChecked?.(latest, null);
-      track('tool_complete', { tool: endpoint, ms: Date.now() - _t0 });
+      countComplete();
       return latest;
     } catch (err) {
       // Replaced by a newer run or cancelled by a reset: an outcome, not a
       // failure, so the run doesn't read as lost on the dashboard.
-      if (err.name === 'AbortError') { track('tool_cancelled', { tool: endpoint }); return null; }
-      track('tool_error', { tool: endpoint, message: String(err.message || '').slice(0, 80), ...(err.limitType ? { limitType: err.limitType } : {}) });
+      if (err.name === 'AbortError') { if (!counted) track('tool_cancelled', { tool: endpoint }); return null; }
+      if (!counted) track('tool_error', { tool: endpoint, message: String(err.message || '').slice(0, 80), ...(err.limitType ? { limitType: err.limitType } : {}) });
       setError(err.message);
       // A failure after the answer showed (the check stream broke) keeps it.
       if (latest && !requireComplete) return latest;

@@ -135,6 +135,23 @@ function send(payload) {
   }
 }
 
+// Ties each crash to its run, so the report never subtracts a crash from an
+// answer it did not cost (T19): one run can crash many times, or crash before
+// it completes. crashed: this answer came back to a crashed page. lostAnswer:
+// an answer already counted was lost.
+let runState = 'idle'; // idle | running | completed | crashed
+function outcomeProps(event, props) {
+  const was = runState;
+  if (event === 'tool_run') runState = 'running';
+  else if (event === 'tool_complete' && was === 'crashed') return { ...props, crashed: true };
+  else if (event === 'tool_complete') runState = 'completed';
+  else if (event === 'tool_render_error') {
+    runState = 'crashed';
+    return { ...props, lostAnswer: was === 'completed' };
+  }
+  return props;
+}
+
 // Track a named funnel event with optional properties.
 //   track('tool_run', { tool: 'DoctorVisitTranslator' })
 export function track(event, props = {}) {
@@ -148,7 +165,7 @@ export function track(event, props = {}) {
       }
     } catch (_) {}
   }
-  send({ event, props, firstInSession });
+  send({ event, props: outcomeProps(event, props), firstInSession });
   // After a rate-limit refusal, did this visit still get an answer? One
   // limit_recovered per refusal, on the session's next finished run.
   try {

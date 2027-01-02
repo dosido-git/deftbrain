@@ -101,8 +101,8 @@ function locationOf(req) {
 //   POST /api/events    — funnel beacons (page_view, tool_view, tool_run,
 //                         tool_complete, tool_error, tool_render_error) so we
 //                         can see drop-off. tool_complete means the SERVER
-//                         answered; subtract tool_render_error for the number
-//                         of users who actually saw an answer.
+//                         answered; deliveredBy() takes out the answers a
+//                         render crash cost.
 //   POST /api/feedback  — explicit "did this help?" with an optional note,
 //                         the highest-signal evidence that a tool addresses a
 //                         real concern.
@@ -739,6 +739,10 @@ router.get('/metrics/report', rateLimit(METRIC_LIMITS, 'metrics-report:'), (req,
     // while rendering it. `tool_complete` fires before render, so without this
     // a white-screen crash counted as a success. See ToolErrorBoundary.
     const renderErrors = events.filter(e => e.event === 'tool_render_error');
+    // T19: a crash cancels an answer only if it cost one. Records from before
+    // 2027-01-02 don't say, so those crashes still subtract.
+    const deliveredBy = e => e.event === 'tool_complete' ? (e.props?.crashed ? 0 : 1)
+      : e.event === 'tool_render_error' && e.props?.lostAnswer !== false ? -1 : 0;
     // A 200 that rendered as empty cards. Not a crash and not an error — the
     // third way a user gets nothing useful. See lib/completeness.
     const thinResults = events.filter(e => e.event === 'tool_thin_result');
@@ -813,7 +817,7 @@ router.get('/metrics/report', rateLimit(METRIC_LIMITS, 'metrics-report:'), (req,
 
     // ── per tool ──
     const tools = {};
-    const bump = (t, k, n) => { tools[t] = tools[t] || { views: 0, runs: 0, completes: 0, errors: 0, left: 0, cancelled: 0, renderErrors: 0, thin: 0, taken: 0, yes: 0, no: 0, viewedSessions: 0, ranSessions: 0, firstVisible: [], ms: [] }; tools[t][k] += (n == null ? 1 : n); };
+    const bump = (t, k, n) => { tools[t] = tools[t] || { views: 0, runs: 0, delivered: 0, errors: 0, left: 0, cancelled: 0, renderErrors: 0, thin: 0, taken: 0, yes: 0, no: 0, viewedSessions: 0, ranSessions: 0, firstVisible: [], ms: [] }; tools[t][k] += (n == null ? 1 : n); };
     for (const e of pv) { const seg = (e.path || '').split('/')[1]; if (seg && /^[A-Z]/.test(seg)) bump(seg, 'views'); }
     // Match each first run to the date of its first view, even if the
     // visitor leaves a tab open past midnight. No session ID is collected.
@@ -839,10 +843,10 @@ router.get('/metrics/report', rateLimit(METRIC_LIMITS, 'metrics-report:'), (req,
       }
     }
     for (const e of runs) bump(toolOf(e), 'runs');
-    for (const e of completes) { const t = toolOf(e); bump(t, 'completes'); if (e.props && e.props.ms) tools[t].ms.push(e.props.ms); }
+    for (const e of completes) { const t = toolOf(e); bump(t, 'delivered', deliveredBy(e)); if (e.props && e.props.ms) tools[t].ms.push(e.props.ms); }
     for (const e of errors) bump(toolOf(e), isLeftEarly(e) ? 'left' : 'errors');
     for (const e of cancelled) bump(toolOf(e), 'cancelled');
-    for (const e of renderErrors) bump(toolOf(e), 'renderErrors');
+    for (const e of renderErrors) { bump(toolOf(e), 'renderErrors'); bump(toolOf(e), 'delivered', deliveredBy(e)); }
     for (const e of thinResults) bump(toolOf(e), 'thin');
     for (const e of taken) { const seg = (e.path || '').split('/')[1]; if (seg && /^[A-Z]/.test(seg)) bump(seg, 'taken'); }
     for (const f of feedback) bump(f.tool || '?', f.helpful ? 'yes' : 'no');
@@ -907,7 +911,7 @@ router.get('/metrics/report', rateLimit(METRIC_LIMITS, 'metrics-report:'), (req,
           ? `<td style="color:#b91c1c;font-weight:700">${v.renderErrors}</td>`
           : '<td>0</td>';
         const tx = v.thin ? `<td style="color:#b45309;font-weight:700">${v.thin}</td>` : '<td>0</td>';
-        return `<tr><td>${escH(t)}</td><td>${v.views}</td><td>${v.runs}</td><td>${runsPerView}</td><td>${sessionRate}</td><td>${Math.max(0, v.completes - v.renderErrors)}</td><td>${v.errors}</td><td>${v.left}</td><td>${v.cancelled}</td>${rx}${tx}<td>${escH(firstVisible)}</td><td>${averageSeconds(v.ms)}</td>${slowTd}<td>${v.taken}</td><td>${v.yes + v.no ? pct(v.yes, v.yes + v.no) : '—'}</td></tr>`;
+        return `<tr><td>${escH(t)}</td><td>${v.views}</td><td>${v.runs}</td><td>${runsPerView}</td><td>${sessionRate}</td><td>${Math.max(0, v.delivered)}</td><td>${v.errors}</td><td>${v.left}</td><td>${v.cancelled}</td>${rx}${tx}<td>${escH(firstVisible)}</td><td>${averageSeconds(v.ms)}</td>${slowTd}<td>${v.taken}</td><td>${v.yes + v.no ? pct(v.yes, v.yes + v.no) : '—'}</td></tr>`;
       };
     // Tools somebody ran first; tools only viewed fold below (2026-10-04).
     const sortedTools = Object.entries(tools).sort((a, b) => b[1].runs - a[1].runs || b[1].views - a[1].views);
@@ -1320,7 +1324,7 @@ router.get('/metrics/report', rateLimit(METRIC_LIMITS, 'metrics-report:'), (req,
     };
     function emptyBucket() {
       return { views: 0, sessions: 0, returning: 0, runs: 0,
-        completes: 0, errors: 0, renderErrors: 0, taken: 0, bucket1_7: 0,
+        delivered: 0, errors: 0, renderErrors: 0, taken: 0, bucket1_7: 0,
         pages: {}, entries: {}, froms: {}, tools: {} };
     }
     const ledgerByDay = {};
@@ -1365,19 +1369,19 @@ router.get('/metrics/report', rateLimit(METRIC_LIMITS, 'metrics-report:'), (req,
           fm[fromName] = (fm[fromName] || 0) + 1;
         }
       } else if (e.event === 'tool_run') { b.runs++; b.tools[toolOf(e)] = (b.tools[toolOf(e)] || 0) + 1; }
-      else if (e.event === 'tool_complete') { b.completes++; }
+      else if (e.event === 'tool_complete') { b.delivered += deliveredBy(e); }
       else if (e.event === 'tool_error') { if (!isLeftEarly(e)) b.errors++; }
-      else if (e.event === 'tool_render_error') { b.renderErrors++; }
+      else if (e.event === 'tool_render_error') { b.renderErrors++; b.delivered += deliveredBy(e); }
       else if (['print', 'copy', 'share'].includes(e.event)) { b.taken++; }
     }
-    for (const d of ledgerDayList) ledgerByDay[d].delivered = Math.max(0, ledgerByDay[d].completes - ledgerByDay[d].renderErrors);
+    for (const d of ledgerDayList) ledgerByDay[d].delivered = Math.max(0, ledgerByDay[d].delivered);
 
     function sumBuckets(dayStrs) {
       const out = emptyBucket();
       for (const d of dayStrs) {
         const b = ledgerByDay[d]; if (!b) continue;
         out.views += b.views; out.sessions += b.sessions;
-        out.returning += b.returning; out.runs += b.runs; out.completes += b.completes;
+        out.returning += b.returning; out.runs += b.runs; out.delivered += b.delivered;
         out.errors += b.errors; out.renderErrors += b.renderErrors; out.taken += b.taken;
         out.bucket1_7 += b.bucket1_7;
         for (const [k, n] of Object.entries(b.pages)) out.pages[k] = (out.pages[k] || 0) + n;
@@ -1392,7 +1396,6 @@ router.get('/metrics/report', rateLimit(METRIC_LIMITS, 'metrics-report:'), (req,
         }
         for (const [k, n] of Object.entries(b.tools)) out.tools[k] = (out.tools[k] || 0) + n;
       }
-      out.delivered = Math.max(0, out.completes - out.renderErrors);
       return out;
     }
 
